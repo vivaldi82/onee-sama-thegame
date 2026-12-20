@@ -1,0 +1,36 @@
+# TASK-###: <judul singkat>
+
+- Dibuat oleh: Claude | PO
+- Tanggal: YYYY-MM-DD
+- Dikerjakan oleh: Codex (GPT-6.3-Astra)
+- Reasoning effort: low | medium | high | xhigh (lihat RULEBOOK §10.4)
+- Status: Open | In Progress | Done | Blocked
+
+## Fase dan batas
+Fase aktif: Phase <n>. Batas yang berlaku: <kutip baris relevan dari RULEBOOK §3>.
+
+## Tujuan
+<satu paragraf: apa yang harus dihasilkan dan mengapa>
+
+## Dokumen input (baca, jangan diringkas ulang)
+- `<path>` §<bagian>
+
+## Batasan
+- Ikuti RULEBOOK. Hal yang tidak ada di dokumen ditulis sebagai OPEN QUESTION.
+- <batasan spesifik tugas>
+
+## Output yang diharapkan
+- `<path berkas yang dibuat/diubah>`: <isi>
+
+## Kriteria selesai
+- [ ] <kriteria terukur>
+- [ ] HANDOFF diperbarui
+
+---
+
+## Hasil (diisi Codex)
+- Ringkasan:
+- Berkas berubah:
+- OPEN QUESTION:
+- Asumsi:
+- Hal yang belum selesai / risiko:
