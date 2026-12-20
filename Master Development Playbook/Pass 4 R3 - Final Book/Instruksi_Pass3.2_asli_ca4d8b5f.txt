@@ -1,0 +1,76 @@
+# ONEE-SAMA MASTER DEVELOPMENT PLAYBOOK
+# PASS 3.2 — TARGETED REMEDIATION AFTER PASS 4 RE-VERIFICATION v2.2
+
+## Peran dan tujuan
+
+Bertindak sebagai SDLC governance lead, software architect, game systems reviewer, technical documentation controller, dan configuration management reviewer.
+
+Lakukan remediasi tertarget terhadap **OS-PLAYBOOK-001 v2.2 Final Baseline Candidate** berdasarkan **Onee-sama Playbook v2.2 — Pass 4 Re-Verification Report**. Hasil yang diminta adalah kandidat versi berikutnya dan laporan remediasi yang dapat diuji secara independen. Ini bukan persetujuan baseline dan bukan audit baru dari nol.
+
+## Dokumen masukan
+
+Wajib baca dan gunakan:
+1. Playbook v2.2 Final Baseline Candidate.
+2. Pass 4 Re-Verification Report v2.2.
+3. Pass 3.1 Remediation Report v2.2.
+4. Pass 4 Baseline Verification Report v2.1.
+
+Gunakan Playbook v2.1, Pass 3 Report, dan Pass 2 Critical Audit bila diperlukan untuk memeriksa asal keputusan, CR-001, atau perubahan lintas versi. Bedakan keputusan Product Owner yang terdokumentasi, usulan verifier, dan interpretasi Anda. Jangan memperlakukan saran dalam laporan audit sebagai keputusan produk.
+
+## Batas perubahan
+
+Pertahankan lifecycle 19 fase, struktur A–Q, Gate 0–10, Source of Truth, keputusan PD-01/PD-02 dan OQ-005/006/007, serta tenggat OQ-008, OQ-009a/b, dan OQ-010. Jangan menetapkan angka ekonomi, kewajiban hukum, atau keputusan produk baru. Jangan menyatakan OQ yang masih terbuka sebagai selesai.
+
+Gunakan CR baru yang terpisah dari CR-001 dan CR-002 untuk perubahan Pass 3.2. Pertahankan v2.0 sebagai baseline terakhir yang disetujui sampai Product Owner mengambil keputusan formal. Versi hasil Pass 3.2 tetap **Final Baseline Candidate**.
+
+## Pekerjaan wajib
+
+### 1. Tutup pemblokir N-01–N-04
+
+**N-01 — Gate 6.** Terapkan keputusan Q6(a) yang tercatat dalam laporan, setelah memastikan bukti keputusannya: seluruh deliverable Phase 8–9 tetap dalam jendela desain bersama §3.2. Selaraskan §3.2, §4.3, Phase 8–9 §L/§O/§P, baris Gate 6, dan aturan Gate Log. Saat Gate 6 **dinilai**, dokumen jendela berada pada Review 0.9; Approved 1.0 berlaku **saat Gate 6 ditutup** sesuai mekanisme yang dinyatakan. Jelaskan urutan penilaian, keputusan GO/GO WITH CONDITIONS/NO-GO, persetujuan, dan pencatatan versinya tanpa prasyarat yang sirkular. Periksa juga dokumen Phase 6–7 dan seluruh baris berstatus 1.0 yang terkait.
+
+**N-02 — Gate 5.** Selaraskan status *Rebalancing Procedure* di Phase 7 §L dengan OS-ECO-001: Review 0.9 saat Gate 5 dinilai dan Approved 1.0 saat Gate 6 ditutup. Periksa semua deliverable yang dinyatakan “bagian dari” dokumen lain agar statusnya tidak bertentangan dengan dokumen induk.
+
+**N-03 — gambling dan housing.** Terapkan keputusan Q5(a) yang tercatat dalam laporan, setelah memastikan bukti keputusannya. Nyatakan secara eksplisit perbedaan antara draf atau rujukan persiapan Post-MVP dan dimulainya pekerjaan desain/implementasi fitur yang memicu tenggat OQ-003 serta kondisi Gate 5. Selaraskan OQ-003/OQ-006, Phase 1–2, 6–7, 10, 14, §9, §11, §12, dan Phase 18. Draf tidak boleh diam-diam menjadi aturan atau angka final. Pertahankan kewajiban menutup OQ-003 dan menjalankan simulasi sebelum pekerjaan yang benar-benar dipicu dimulai. Terapkan aturan setara untuk housing bila kondisi Gate 5 mencakupnya.
+
+**N-04 — web admin.** Selaraskan Phase 3 §E/§J/§K/§O, Requirement Traceability Matrix, DoR/DoD §11.1, dan pemakai requirement pada fase berikutnya. FR web admin harus dapat memakai keputusan OQ-005/OQ-007 sebagai sumber sah; fitur yang kelak ditambah lewat CR harus memakai CR yang disetujui sebagai sumber. Jangan memaksa GAME-### untuk requirement yang tidak berasal dari aturan permainan. Uji bahwa setiap FR web admin dapat mencapai status Ready dan ditelusuri sampai implementasi dan Gate 8.
+
+### 2. Tutup N-05 dan kendalikan CR
+
+Buat matriks **CR-001.01–CR-001.15** dengan status tiap child menurut nilai yang sah pada §7.3, tanggal dan bukti keputusan, serta tautan ke CR-002.xx bila ada penyelesaian lanjutan. Jangan mengubah *Proposed* menjadi *Approved* tanpa bukti persetujuan. Tetapkan lokasi arsip CR playbook di §5.1 dan selaraskan rujukan CR di dokumen.
+
+### 3. Nilai seluruh N-06–N-23
+
+Untuk setiap ID, tulis keputusan **remediasi sekarang / tunda dengan alasan / tidak terbukti**, disertai bukti teks dan dampak pada kelayakan baseline. Beri perhatian khusus pada:
+
+- **N-06–N-09:** pemeriksaan ulang dokumen Phase 6–7 yang berubah setelah Gate 5, peran approver, penomoran revisi 0.9, dan batas kapan revisi memerlukan CR.
+- **N-11:** titik periksa kondisi dan OQ sebelum desain Post-MVP dimulai, termasuk setelah Gate 10 ketika tidak ada Gate Log berikutnya.
+- **N-17, N-20, N-21:** rantai requirement dan fondasi web admin, kriteria Gate 8, serta keselarasan prompt §J dengan Lampiran A.
+- **N-18:** larangan mengubah angka ekonomi melalui web admin tanpa CR yang disetujui, sesuai keputusan OQ-007.
+- **N-12 dan N-15:** syarat sebelum rilis publik serta pengendalian kredensial deploy.
+
+Jika suatu butir tetap ditunda, buktikan bahwa penundaan itu tidak menyisakan kontradiksi normatif atau membuka jalan untuk meloloskan gate secara keliru. Jangan memperluas perubahan ke desain produk baru.
+
+## Verifikasi internal yang wajib disertakan
+
+1. **Walk-through Gate 5–6:** tampilkan versi dokumen saat dinilai, kriteria yang diperiksa, aktor yang memutuskan, kapan versi 1.0 berlaku, dan isi Gate Log. Simulasikan GO, GO WITH CONDITIONS, dan NO-GO. Tidak boleh ada status 1.0 yang diwajibkan sebelum proses yang memberikan status itu.
+2. **Simulasi OQ:** jalankan Gate 0–10 serta awal pekerjaan Post-MVP. Uji OQ-003 masih terbuka di Gate 1 dan Gate 5; OQ-008 terbuka di Gate 5; OQ-009a terbuka di Gate 6; OQ-010 terbuka di Gate 7; dan OQ-009b terbuka menjelang rilis publik. Tunjukkan hasil gate atau aktivitas untuk setiap skenario.
+3. **Uji web admin:** telusuri satu FR yang bersumber dari OQ-005/OQ-007 dan satu perubahan fitur yang bersumber dari CR yang disetujui, mulai dari Phase 3 sampai DoR, implementasi, dan Gate 8.
+4. **Sapuan konflik:** periksa §1–§15, Phase 0–18, tabel §4.2, Lampiran A/C/F, register OQ, semua §J/§K/§L/§O/§P yang terdampak, serta rujukan silang. Cari aturan lama yang masih bertentangan.
+5. **Diff dua arah:** cocokkan setiap perubahan v2.2 → kandidat baru dengan log perubahan, termasuk tabel, header, metadata, Daftar Isi, dan format. Laporkan perubahan di luar log sebagai cacat.
+6. **Klaim keputusan:** kutip sumber, tanggal, dan lokasi bukti Q5/Q6. Jika bukti keputusan hanya berupa pernyataan sekunder dalam laporan, tandai batas kepastiannya; jangan menciptakan persetujuan baru.
+
+## Keluaran
+
+A. **OS-PLAYBOOK-001 versi berikutnya — Final Baseline Candidate** dalam DOCX, dengan version control dan metadata yang konsisten.
+
+B. **Pass 3.2 Targeted Remediation Report** yang memuat:
+- matriks N-01–N-23, masing-masing tepat satu baris status dan bukti;
+- pemetaan ke P4-01–P4-13 dan AUD-SOT-002 yang terdampak;
+- CR Pass 3.2 lengkap sesuai §7.3 dan status tiap child;
+- matriks CR-001.01–.15 serta hubungan yang relevan ke CR-002;
+- daftar perubahan bernomor, lokasi sebelum/sesudah, dan alasan;
+- hasil keenam verifikasi internal di atas;
+- residual risk yang spesifik, termasuk apa yang belum dapat diperiksa di Microsoft Word atau pada artefak proyek nyata.
+
+Akhiri dengan salah satu keputusan yang didukung bukti: **READY FOR INDEPENDENT PASS 4 RE-VERIFICATION** atau **NOT READY**. Jangan menulis “baseline approved”. Bila masih ada konflik gate, keputusan yang belum terbukti, atau perubahan tanpa traceability, pilih NOT READY dan jelaskan penghambatnya.
