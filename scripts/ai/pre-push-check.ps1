@@ -27,7 +27,7 @@ Write-Check (-not $secretFiles) "Tidak ada berkas rahasia ($($secretFiles -join 
 # 4. Pola token di isi berkas teks yang berubah
 $patterns = @(
     '[MNO][A-Za-z\d_-]{23,25}\.[A-Za-z\d_-]{6}\.[A-Za-z\d_-]{27,}',  # token bot Discord
-    'sk-[A-Za-z0-9_-]{20,}',                                          # API key OpenAI/Anthropic
+    '(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}',                          # API key OpenAI/Anthropic
     'AKIA[0-9A-Z]{16}',                                               # AWS access key
     '-----BEGIN [A-Z ]*PRIVATE KEY-----',
     '(?i)(password|secret|token)\s*[:=]\s*["''][^"'']{8,}["'']'
@@ -38,7 +38,8 @@ foreach ($f in $files) {
     if (-not (Test-Path $p -PathType Leaf)) { continue }
     if ($f -match '\.(docx|pdf|png|jpg|zip)$' -or (Get-Item $p).Length -gt 2MB) { continue }
     foreach ($pat in $patterns) {
-        if (Select-String -Path $p -Pattern $pat -Quiet) { $hits += "$f ~ $pat" }
+        # -CaseSensitive: tanpa ini 'TASK-001-...' cocok dengan pola 'sk-'.
+        if (Select-String -Path $p -Pattern $pat -CaseSensitive -Quiet) { $hits += "$f ~ $pat" }
     }
 }
 Write-Check (-not $hits) "Tidak ada pola token/secret ($($hits -join '; '))"
