@@ -29,7 +29,7 @@ Sesi yang tidak memperbarui HANDOFF dianggap belum selesai. Ini yang membuat AI 
 - Produk: Discord Game Bot dengan ekonomi berbasis pemain dan profesi saling bergantung: Miner, Blacksmith, Jewelcraft, Alchemy, Builder.
 - Stack terkunci: Node.js, JavaScript (JSDoc + pemeriksaan tipe, bukan TypeScript), discord.js v14 slash command, PostgreSQL 16 + Drizzle ORM, Redis 7 + BullMQ, Next.js web admin (proses terpisah), monorepo npm workspaces (`apps/bot`, `apps/web`, `packages/db`, nanti `packages/game-core`).
 - Lingkungan: WSL2 Ubuntu, Docker Compose untuk PostgreSQL dan Redis. Produksi: satu EC2 ARM/Graviton tanpa managed database.
-- Pengembang tunggal (Product Owner: Vivaldi) dibantu AI. Tujuan sekunder: belajar JavaScript dan operasi AWS.
+- Pengembang tunggal (Product Owner: Vivaldi) dibantu AI, dengan vibecode penuh. Belajar JavaScript/AWS bukan target (keputusan PO 2026-12-20, OQ-018); target utama MVP ter-deliver dengan baik.
 - Dilarang mengusulkan pergantian stack atau bahasa kecuali sebagai Change Request terpisah dengan alasan kuat.
 
 ## 2. Hierarki Source of Truth (§4.1, §10.2)

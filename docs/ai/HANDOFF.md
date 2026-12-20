@@ -9,20 +9,93 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Keadaan saat ini
 
 - Terakhir diperbarui: 2026-12-20 oleh Claude
-- Fase aktif: Phase 0 — Project Initiation & Product Vision (belum dimulai secara formal)
+- Fase aktif: Phase 0 — Project Initiation & Product Vision (dimulai 2026-12-20)
 - Gate terakhir: belum ada gate yang ditutup
 - Acuan proses: Playbook v2.3 (`docs/00-project/OS-PLAYBOOK-001_v2.3.md`), status Final Baseline Candidate, dipakai sebagai acuan kerja
-- Repositori git: branch `main`, belum ada commit. Remote `origin` = https://github.com/vivaldi82/onee-sama-thegame (kosong). Identitas git global: Artoria Kana. Commit/push lewat "Do the git thing" (`docs/ai/GIT_WORKFLOW.md`).
+- Repositori git: branch `main`, sudah di-push (commit awal 2026-12-20). Repo GitHub memakai object format SHA-256, jadi repo lokal juga SHA-256; clone baru otomatis mengikuti. Remote `origin` = https://github.com/vivaldi82/onee-sama-thegame (kosong). Identitas git global: Artoria Kana. Commit/push lewat "Do the git thing" (`docs/ai/GIT_WORKFLOW.md`).
 - Arahan PO 2026-12-20: render dan pembuatan aset dijalankan lokal di Windows (PowerShell/cmd), bukan di cloud. Lihat RULEBOOK §10.5.
 - Keputusan PO 2026-12-20: start fresh. Kode lama yang disebut Playbook §1.5 diabaikan (RULEBOOK §3).
-- Tugas aktif: tidak ada
+- Jawaban PO: `docs/00-project/phase0-po-input.md`. OQ-001 diputuskan global dengan bonus kecil di server PO (rincian OQ-012). Operasi awal lokal, portabel ke AWS. Prioritas rilis MVP.
+- Tugas aktif: Phase 0, menunggu penilaian G0. OS-CHT-001 dan OS-VIS-001 Draft 0.1 (isi disetujui PO). OS-OQ-001 aktif. OS-RSK-001 Working Draft 0.5.
+- Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
 - Langkah berikutnya yang disarankan:
-  1. Phase 0: susun Project Charter (OS-CHT-001) dan Product Vision (OS-VIS-001); buka Open Questions Register (OS-OQ-001) dan Risk Register (OS-RSK-001) dari isi awal playbook §13 dan §15.
-  2. Putuskan OQ-001 (ekonomi global vs per-guild) sebelum Gate 0.
+  1. Seluruh isi Phase 0 sudah ditinjau PO 2026-12-20: OQ blocking G0 terjawab, Non-Goals dan isi Vision disetujui, OS-RSK-001 0.5 (17 risiko).
+  2. Penilaian G0 pada sesi terpisah, paling cepat 2026-12-21 (§12.2): Claude menyiapkan checklist Phase 0 §O dengan bukti; PO menyatakan GO / GO WITH CONDITIONS / NO-GO dan menyetujui OS-CHT-001 dan OS-VIS-001 ke 1.0; Gate Log (OS-GATE di `docs/00-project/`) dibuat saat itu.
+  3. Sebelum itu PO dapat menjalankan "Do the git thing" untuk menyimpan hasil Phase 0.
 
 ---
 
 ## Log
+
+### 2026-12-20 14:52 — Claude — Commit dan push hasil Phase 0
+- Instruksi PO: "Do the git thing"
+- Dikerjakan: alur `docs/ai/GIT_WORKFLOW.md`; commit register Phase 0, draft Charter dan Vision, penyesuaian RULEBOOK §1, lalu push ke `origin/main`. `pre-push-check.ps1` diperbaiki: pola `sk-` kini case-sensitive (sebelumnya false positive pada `TASK-001-...`).
+- Berkas berubah: seluruh berkas Phase 0 di atas
+- Keputusan / OQ baru: tidak ada
+- Berikutnya: penilaian G0 di sesi terpisah, paling cepat 2026-12-21
+
+### 2026-12-20 14:50 — Claude — Risk Register 0.5
+- Instruksi PO: "oke dan tambah 2 resiko baru tersebut"
+- Dikerjakan: OS-RSK-001 naik ke 0.5; RSK-016 (laptop sebagai server) dan RSK-017 (eksploit bonus pada ekonomi global) ditambahkan.
+- Berkas berubah: `docs/00-project/OS-RSK-001_Risk-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: tidak ada OQ baru
+- Berikutnya: penilaian G0 di sesi terpisah, paling cepat 2026-12-21
+
+### 2026-12-20 14:47 — Claude — Isi Vision disetujui
+- Instruksi PO: "ok visinya saya sepakat, lanjut ke risk register"
+- Dikerjakan: mencatat persetujuan isi OS-VIS-001 (status formal tetap 0.1 sampai penilaian G0); ringkasan Risk Register dan usulan dua risiko baru dikirim ke PO.
+- Berkas berubah: `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: isi Vision disetujui
+- Berikutnya: PO meninjau Risk Register
+
+### 2026-12-20 14:45 — Claude — Non-Goals disetujui
+- Instruksi PO: "Ok saya setuju semuanya, lalu jabarkan hal selanjutnya yang perlu persetujuan saya"
+- Dikerjakan: Non-Goals OS-CHT-001 ditandai disetujui; bagian "Batas visi" OS-VIS-001 diselaraskan dengan OQ-013/OQ-016; ringkasan Vision dikirim ke PO untuk ditinjau.
+- Berkas berubah: `docs/00-project/OS-CHT-001_Project-Charter.md`, `docs/01-product/OS-VIS-001_Product-Vision.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: Non-Goals disetujui
+- Berikutnya: PO meninjau Vision, lalu Risk Register
+
+### 2026-12-20 14:25 — Claude — OQ-015 ditutup
+- Instruksi PO: "Periode pengujian adalah 4 minggu / Bug yang dihitung semuanya, dari yang critical hingga yang receh seperti salah ketik di fitur. / Yang dihitung sebagai progress merupakan perkembangan sebuah fitur secara utuh ... bila fitur website itu selesai dan lolos uji, baru dianggap progress / Tanda produk ini berhasil adalah minimal transaksi keseluruhan ekonomi di game merupakan 10% perputaran ekonomi antar profesi atau antar user"
+- Dikerjakan: OQ-015 ditutup; OQ-022 dibuka (basis ukur 10%); Success Criteria Charter ditulis ulang.
+- Berkas berubah: `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/00-project/OS-CHT-001_Project-Charter.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-022 (tidak blocking G0)
+- Berikutnya: PO meninjau Non-Goals, Vision, Risk Register
+
+### 2026-12-20 14:20 — Claude — Jawaban PO atas OQ-014 dan OQ-015
+- Instruksi PO: "OQ-014: Di Hari sabtu dan minggu mungkin bisa 3 atau 4 jam, bila hari kerja saya terlalu sibuk, maka hari weekend itu saja yang bisa digunakan. OQ-015: Saya rasa MVP Bisa dianggap berhasil bila seluruh fitur MVP sudah tidak ada bug selama periode pengujian, project dianggap berhanti bila dalam 6 bulan berturut turut tidak ada progress"
+- Dikerjakan: OQ-014 ditutup; OQ-015 sebagian; Charter bagian Success Criteria dan constraint waktu diperbarui.
+- Berkas berubah: `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/00-project/OS-CHT-001_Project-Charter.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: tidak ada OQ baru
+- Berikutnya: PO melengkapi sisa OQ-015
+
+### 2026-12-20 14:15 — Claude — Jawaban PO atas OQ-012 s.d. OQ-018
+- Instruksi PO: jawaban OQ-012 s.d. OQ-018 (dicatat di kolom Decision OS-OQ-001, sumber 2026-12-20 14:08)
+- Dikerjakan: memperbarui OS-OQ-001 (OQ-013/016/017/018 diputuskan, OQ-012 ditunda ke Gate 5, OQ-014 sebagian), membuka OQ-021 (transaksi web, kosmetik); memperbarui Charter (objektif pembelajaran, situs pemain, constraint waktu/biaya/keterampilan, konflik cakupan); RULEBOOK §1 disesuaikan dengan OQ-018.
+- Berkas berubah: `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/00-project/OS-CHT-001_Project-Charter.md`, `RULEBOOK.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-021
+- Berikutnya: PO melengkapi OQ-014 dan OQ-015
+
+### 2026-12-20 14:10 — Claude — Review TASK-001
+- Instruksi PO: jawaban 10 pertanyaan Phase 0 (dicatat di `docs/00-project/phase0-po-input.md`)
+- Dikerjakan: menutup OQ-001 (global + bonus server PO), membuka OQ-012 s.d. OQ-020; menjalankan TASK-001 di Codex; review draft: memindahkan C1/C2/V1/V2 ke OQ-017 s.d. OQ-020, menambah prinsip keseimbangan profesi (Q9) di OS-VIS-001.
+- Berkas berubah: `docs/00-project/phase0-po-input.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/00-project/OS-CHT-001_Project-Charter.md`, `docs/01-product/OS-VIS-001_Product-Vision.md`, `docs/ai/tasks/TASK-001-draft-charter-vision.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-001 diputuskan; OQ-012 s.d. OQ-020 baru
+- Berikutnya: PO menjawab OQ blocking G0 dan meninjau non-goal
+
+### 2026-12-20 14:01 — Codex — TASK-001 Draft Charter dan Vision
+- Instruksi: brief TASK-001 dari Claude
+- Dikerjakan: menyusun kedua draft 0.1 dari jawaban PO, memeriksa Phase 0 §K dan mencatat konflik visi dengan batas proyek di Charter.
+- Berkas berubah: `docs/00-project/OS-CHT-001_Project-Charter.md`, `docs/01-product/OS-VIS-001_Product-Vision.md`, `docs/ai/tasks/TASK-001-draft-charter-vision.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-001 sudah diputuskan PO dalam register. C1, C2, V1, V2 menunggu ID dari Claude. OQ-012 s.d. OQ-016 tetap terbuka.
+- Berikutnya: Claude meninjau draft dan memperbarui register. G0 belum dinilai.
+
+### 2026-12-20 13:40 — Claude — Mulai Phase 0
+- Instruksi PO: "Okay, mari kita mulai Phase 0"
+- Dikerjakan: membaca Phase 0 playbook; membuka OS-OQ-001 dari §15 (OQ-008 ditutup karena keputusan start fresh) dan OS-RSK-001 0.1 dari §13; menulis brief TASK-001; mengirim 10 pertanyaan klarifikasi ke PO (Phase 0 §J).
+- Berkas berubah: `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/00-project/OS-RSK-001_Risk-Register.md`, `docs/ai/tasks/TASK-001-draft-charter-vision.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-008 ditutup (tidak relevan, start fresh)
+- Berikutnya: menunggu jawaban PO, lalu TASK-001
 
 <!--
 Format entri (salin, isi, taruh di paling atas daftar):
