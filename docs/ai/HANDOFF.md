@@ -8,24 +8,67 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Keadaan saat ini
 
-- Terakhir diperbarui: 2026-12-20 oleh Claude
-- Fase aktif: Phase 0 — Project Initiation & Product Vision (dimulai 2026-12-20)
-- Gate terakhir: belum ada gate yang ditutup
+- Terakhir diperbarui: 2026-12-21 oleh Claude
+- Fase aktif: Phase 1 — boleh dimulai (Gate 0 GO WITH CONDITIONS 2026-12-21). Phase 0 selesai.
+- Gate terakhir: G0 — GO WITH CONDITIONS, 2026-12-21 (`docs/00-project/OS-GATE-001_Gate-Log.md`). Kondisi terbuka: OQ-022 (PO, sebelum Gate 5; jawaban sementara: jual beli resource di market). OQ-019 ditutup 2026-12-21 (minimal 2 pemain per profesi per server). Rujukan OQ-019 sebagai OPEN QUESTION di OS-VIS-001 (Target User) kini usang; perbaiki lewat CR Minor saat revisi Vision berikutnya.
 - Acuan proses: Playbook v2.3 (`docs/00-project/OS-PLAYBOOK-001_v2.3.md`), status Final Baseline Candidate, dipakai sebagai acuan kerja
 - Repositori git: branch `main`, sudah di-push (commit awal 2026-12-20). Repo GitHub memakai object format SHA-256, jadi repo lokal juga SHA-256; clone baru otomatis mengikuti. Remote `origin` = https://github.com/vivaldi82/onee-sama-thegame (kosong). Identitas git global: Artoria Kana. Commit/push lewat "Do the git thing" (`docs/ai/GIT_WORKFLOW.md`).
 - Arahan PO 2026-12-20: render dan pembuatan aset dijalankan lokal di Windows (PowerShell/cmd), bukan di cloud. Lihat RULEBOOK §10.5.
 - Keputusan PO 2026-12-20: start fresh. Kode lama yang disebut Playbook §1.5 diabaikan (RULEBOOK §3).
 - Jawaban PO: `docs/00-project/phase0-po-input.md`. OQ-001 diputuskan global dengan bonus kecil di server PO (rincian OQ-012). Operasi awal lokal, portabel ke AWS. Prioritas rilis MVP.
-- Tugas aktif: Phase 0, menunggu penilaian G0. OS-CHT-001 dan OS-VIS-001 Draft 0.1 (isi disetujui PO). OS-OQ-001 aktif. OS-RSK-001 Working Draft 0.5.
+- Tugas aktif: belum ada. OS-CHT-001 dan OS-VIS-001 Approved 1.0 (2026-12-21); perubahan berikutnya wajib CR Major. OS-OQ-001 aktif (OQ-023, OQ-024 baru). OS-RSK-001 Working Draft 0.5.
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
 - Langkah berikutnya yang disarankan:
+  0. (2026-12-21) Mulai Phase 1 memakai `docs/01-product/phase1-exploration-notes.md` sebagai input (OQ-019 sudah dijawab). Butir 1–3 di bawah sudah selesai.
   1. Seluruh isi Phase 0 sudah ditinjau PO 2026-12-20: OQ blocking G0 terjawab, Non-Goals dan isi Vision disetujui, OS-RSK-001 0.5 (17 risiko).
   2. Penilaian G0 pada sesi terpisah, paling cepat 2026-12-21 (§12.2): Claude menyiapkan checklist Phase 0 §O dengan bukti; PO menyatakan GO / GO WITH CONDITIONS / NO-GO dan menyetujui OS-CHT-001 dan OS-VIS-001 ke 1.0; Gate Log (OS-GATE di `docs/00-project/`) dibuat saat itu.
-  3. Sebelum itu PO dapat menjalankan "Do the git thing" untuk menyimpan hasil Phase 0.
+  3. Bukti Exit Criteria objektif sudah disiapkan di `docs/00-project/phase0-gate0-prep.md`. Sambil menunggu G0, PO memberi pendapat mentah untuk keputusan Phase 1 §F; dicatat sebagai bahan eksplorasi, tidak dikunci sebelum G0 GO.
 
 ---
 
 ## Log
+
+### 2026-12-21 19:40 — Claude — OQ-019 ditutup, OQ-022 jawaban sementara, commit
+- Instruksi PO: "Untuk berapa banyak pemain per server target percobaan paling tidak ada 2 player per profesi, Terkait menghitung target 10% transaksi antar profesi, mungkin transaksi jual beli resource di market ya, nanti detailnya perlu kita breakdown lagi, and do the git thing"
+- Dikerjakan: OQ-019 diputuskan; OQ-022 diberi jawaban sementara (tetap terbuka); entri penutupan kondisi G0 di Gate Log; rujukan OQ-019 di OS-VIS-001 dicatat usang (tidak diubah, Vision 1.0); commit dan push lewat `docs/ai/GIT_WORKFLOW.md`.
+- Berkas berubah: `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/00-project/OS-GATE-001_Gate-Log.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-019 diputuskan; tidak ada OQ baru
+- Berikutnya: mulai Phase 1; breakdown OQ-022 sebelum Gate 5
+
+### 2026-12-21 18:47 — Claude — Gate 0: GO WITH CONDITIONS
+- Instruksi PO: "Saatnya melakukan penilaian Gate 0"; keputusan PO lewat kartu: "GO bersyarat"
+- Dikerjakan: menilai artefak Phase 0 terhadap §K, §O, §P, §12 di sesi terpisah; memperbaiki 6 ketidaksinkronan (Charter, RSK); mencatat OQ-023 dan OQ-024; membuat Gate Log; menaikkan OS-CHT-001 dan OS-VIS-001 ke Approved 1.0.
+- Berkas berubah: `docs/00-project/OS-GATE-001_Gate-Log.md` (baru), `docs/00-project/OS-CHT-001_Project-Charter.md`, `docs/01-product/OS-VIS-001_Product-Vision.md`, `docs/00-project/OS-RSK-001_Risk-Register.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/00-project/phase0-gate0-prep.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: G0 GO WITH CONDITIONS (kondisi OQ-019, OQ-022); OQ-023, OQ-024
+- Berikutnya: commit lewat "Do the git thing"; mulai Phase 1
+
+### 2026-12-20 15:08 — Claude — OQ-020 ditutup, syarat pindah profesi
+- Instruksi PO: "Bahasa onee sama utamanya bahasa Indonesia, namun bila player mau, bisa dirubah ke bahasa Inggris dengan memberikan option pada settings personal mereka / terkait pindah profesi vs bonus profesi yang sepi, sesuaikan jeda pindahnya dan buat agar tidak terlalu menguntungkan bagi player bila player ganti ganti profesi secara terus menerus"
+- Dikerjakan: OQ-020 ditutup; Product Identity di OS-VIS-001 dilengkapi (administrator, batas nada, bahasa); catatan eksplorasi Phase 1 diperbarui dengan syarat anti pindah-pindah profesi.
+- Berkas berubah: `docs/01-product/OS-VIS-001_Product-Vision.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/01-product/phase1-exploration-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-020 diputuskan
+- Berikutnya: G0 paling cepat 2026-12-21 (jeda §12.2 dihitung dari revisi Vision ini)
+
+### 2026-12-20 15:03 — Claude — Arah PO: hanya profesi aktif yang bisa dipakai
+- Instruksi PO: "Pemain End game yang semua profesinya sudah mentok belum tentu bisa mandiri karena hanya profesi yang saat itu aktif saja yang bisa dipakai, untuk mengaktifkan atau switch profesi selanjutnya memiliki jeda beberapa hari"
+- Dikerjakan: catatan eksplorasi Phase 1 dan OQ-002 (jawaban awal) diperbarui; OQ-020 peran administrator dicatat dari jawaban Phase 0 Q4.
+- Berkas berubah: `docs/01-product/phase1-exploration-notes.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: tidak ada (belum dikunci sebelum G0)
+- Berikutnya: PO menjawab bahasa Onee-sama (OQ-020); G0 paling cepat 2026-12-21
+
+### 2026-12-20 15:05 — Claude — Catatan eksplorasi Phase 1
+- Instruksi PO: jawaban lima keputusan Phase 1 §F dan batas nada OQ-020 (verbatim di `docs/01-product/phase1-exploration-notes.md`)
+- Dikerjakan: mencatat jawaban sebagai bahan eksplorasi; OS-OQ-001 diperbarui (OQ-002, OQ-004 jawaban awal; OQ-020 sebagian); menandai dua ketegangan: multi-profesi di endgame vs Non-Goal ke-3, dan pindah profesi vs bonus profesi sepi.
+- Berkas berubah: `docs/01-product/phase1-exploration-notes.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: tidak ada (semua belum dikunci sebelum G0)
+- Berikutnya: penilaian G0 paling cepat 2026-12-21; setelah GO, Phase 1 memakai catatan ini
+
+### 2026-12-20 14:55 — Claude — Persiapan G0, eksplorasi Phase 1
+- Instruksi PO: "Saya rasa, saya masih oke untuk terus melanjutkan pengerjaan project ini, mari kita lanjut"
+- Dikerjakan: menyiapkan bukti Exit Criteria Phase 0 (`docs/00-project/phase0-gate0-prep.md`); menjelaskan ke PO bahwa G0 tetap paling cepat 2026-12-21 (§12.2) dan Phase 1 hanya boleh eksplorasi; mengirim 5 pertanyaan eksplorasi Phase 1 §F.
+- Berkas berubah: `docs/00-project/phase0-gate0-prep.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: tidak ada
+- Berikutnya: catat jawaban eksplorasi PO di `docs/01-product/phase1-exploration-notes.md`
 
 ### 2026-12-20 14:52 — Claude — Commit dan push hasil Phase 0
 - Instruksi PO: "Do the git thing"
