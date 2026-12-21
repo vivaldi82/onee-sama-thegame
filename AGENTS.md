@@ -6,6 +6,7 @@
 2. Baca `docs/ai/HANDOFF.md`: bagian "Keadaan saat ini" dan minimal tiga entri log teratas. Itu adalah arahan dan konteks terakhir dari Product Owner, termasuk yang diberikan lewat Claude Code.
 3. Bila diberi brief `docs/ai/tasks/TASK-###-*.md`, baca brief itu dan kerjakan hanya isinya.
 4. Nyatakan dalam satu baris: fase aktif, tugas, dan dokumen yang dipakai.
+5. Muat skill sesuai RULEBOOK §10.6: selalu `karpathy-guidelines` dan `antislop`; tambahan hanya yang tertulis di baris "Skill" brief atau yang cocok dengan jenis tugas. Jangan memuat skill yang dilarang di §10.6.
 
 Jangan mulai bekerja sebelum langkah 1–2 selesai, walaupun instruksi pengguna terlihat sederhana.
 

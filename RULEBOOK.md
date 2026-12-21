@@ -197,6 +197,25 @@ Codex wajib menjalankan ritual awal (§0) lebih dulu, terutama membaca entri ter
 - Hemat token: jangan membaca ulang aset hasil render kecuali perlu diperiksa, dan jangan menempelkan keluaran terminal panjang. Cukup baris yang menentukan, misalnya error atau path hasil.
 - Bila alat yang dibutuhkan belum terpasang, minta persetujuan Product Owner sebelum memasang. Ini berlaku juga untuk dependensi (§5.12).
 
+### 10.6 Skill (keputusan PO 2026-12-21)
+
+Muat skill hanya bila jenis tugas cocok. Satu skill per kebutuhan; jangan memuat beberapa skill yang tumpang tindih. Rulebook ini menang bila skill bertentangan dengannya.
+
+| Jenis tugas | Skill |
+|---|---|
+| Semua tugas (wajib) | `karpathy-guidelines`, `antislop` (inti) |
+| Menulis atau menyunting dokumen, register, brief, teks dialog Onee-sama | + `antislop-copywriting` |
+| Kode (Phase 13+), termasuk komentar kode | + `antislop-code` |
+| UI web Next.js (Phase 13+) | + `antislop-ui`, `antislop-human`, `antislop-layoutmobile`, `frontend-design`, `react-best-practices`. Skill gaya visual (taste-*, brutalist, minimalist, soft, impeccable, stitch) baru dipakai setelah arah visual diputuskan PO, satu saja |
+| Debugging, pengujian (Phase 13+) | Claude: `superpowers:systematic-debugging`, `superpowers:test-driven-development`. Codex: cukup skill wajib |
+
+Dilarang untuk proyek ini:
+- `imagegen` dan pembuat gambar daring lain: melanggar §10.5.
+- `caveman` dan turunannya untuk dokumen proyek: bertentangan dengan §11 (Bahasa Indonesia baku).
+- `taste-copywriting`: diganti `antislop-copywriting`.
+- `stripe-*`, `supabase-*`, `shadcn-*`: tidak ada di stack §1.
+- `skill-creator`, `skill-installer`, `openai-docs`, `antislop-pixel`: hanya atas permintaan PO.
+
 ## 11. Gaya keluaran (anti-slop)
 
 - Jawab sesuai tugas. Tanpa pembuka basa-basi, rangkuman berulang, atau tawaran tambahan yang tidak diminta.

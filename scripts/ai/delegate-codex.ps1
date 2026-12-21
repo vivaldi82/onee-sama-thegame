@@ -31,6 +31,7 @@ $outFile = Join-Path $logDir (([IO.Path]::GetFileNameWithoutExtension($taskPath)
 $relTask = $Task -replace '\\', '/'
 $prompt = @"
 Ikuti AGENTS.md di root repositori ini: baca RULEBOOK.md dan docs/ai/HANDOFF.md lebih dulu.
+Muat skill sesuai RULEBOOK.md 10.6 dan baris "Skill" di brief; jangan memuat skill lain.
 Lalu kerjakan brief tugas di $relTask, hanya isinya.
 Setelah selesai, isi bagian "Hasil" di brief itu dan tambahkan entri log di docs/ai/HANDOFF.md.
 "@

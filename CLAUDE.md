@@ -14,5 +14,6 @@ Rulebook dan konteks bersama dimuat otomatis di bawah. Patuhi seluruhnya.
   `powershell -ExecutionPolicy Bypass -File scripts/ai/delegate-codex.ps1 -Task docs/ai/tasks/TASK-###-slug.md [-Effort medium]`
   Jalankan di background untuk tugas panjang. Setelah selesai, review hasilnya di sesi ini terhadap RULEBOOK sebelum melapor ke Product Owner.
 - Jangan menjalankan Codex dan menulis berkas yang sama secara bersamaan.
+- Skill: ikuti RULEBOOK §10.6. Wajib `andrej-karpathy-skills:karpathy-guidelines` dan `antislop:antislop`; tambahan hanya bila jenis tugas cocok. Skill superpowers tidak wajib di setiap sesi; pakai hanya yang tercantum di §10.6. Isi baris "Skill" di setiap brief Codex.
 - Bila Product Owner menulis "Do the git thing", jalankan `docs/ai/GIT_WORKFLOW.md` langkah demi langkah. Kalimat itu sudah merupakan persetujuan commit dan push sesuai dokumen tersebut.
 - Ubah konfigurasi Codex, inisialisasi atau push git, atau tambah dependensi hanya dengan persetujuan Product Owner.

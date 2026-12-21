@@ -4,6 +4,7 @@
 - Tanggal: YYYY-MM-DD
 - Dikerjakan oleh: Codex (GPT-6.3-Astra)
 - Reasoning effort: low | medium | high | xhigh (lihat RULEBOOK §10.4)
+- Skill: karpathy-guidelines, antislop + <tambahan sesuai RULEBOOK §10.6, mis. antislop-copywriting>
 - Status: Open | In Progress | Done | Blocked
 
 ## Fase dan batas

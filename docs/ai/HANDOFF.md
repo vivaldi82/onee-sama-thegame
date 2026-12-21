@@ -8,7 +8,8 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Keadaan saat ini
 
-- Terakhir diperbarui: 2026-12-21 oleh Codex
+- Terakhir diperbarui: 2026-12-21 oleh Claude
+- Skill wajib (keputusan PO 2026-12-21): `karpathy-guidelines` + `antislop` di setiap tugas; tambahan per jenis tugas di RULEBOOK §10.6.
 - Fase aktif: Phase 1 — Game Concept & Core Gameplay berjalan (Gate 0 GO WITH CONDITIONS 2026-12-21). Phase 0 selesai.
 - Gate terakhir: G0 — GO WITH CONDITIONS, 2026-12-21 (`docs/00-project/OS-GATE-001_Gate-Log.md`). Kondisi terbuka: OQ-022 (PO, sebelum Gate 5; jawaban sementara: jual beli resource di market). OQ-019 ditutup 2026-12-21 (minimal 2 pemain per profesi per server). Rujukan OQ-019 sebagai OPEN QUESTION di OS-VIS-001 (Target User) kini usang; perbaiki lewat CR Minor saat revisi Vision berikutnya.
 - Acuan proses: Playbook v2.3 (`docs/00-project/OS-PLAYBOOK-001_v2.3.md`), status Final Baseline Candidate, dipakai sebagai acuan kerja
@@ -24,6 +25,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ---
 
 ## Log
+
+### 2026-12-21 23:15 — Claude — Aturan skill Claude dan Codex
+- Instruksi PO: "saya rasa untuk skill utama yang wajib digunakan adalah karpathy dan antislop untuk penulisan dan perangkaian dokumen kalau kamu kurang sepakat silahkan berikan argumen penggunaan skill apa yang terbaik, untuk skill lainnya mungkin kamu bisa memberikan arahan penggunaan skillnya kepada codex berdasarkan skill yang sudah terinstall disana, buat seefisien mungkin dan tetap hemat token"
+- Dikerjakan: mendata nama skill Codex (`~/.codex/skills` dan plugin anti-slop, karpathy-skills, caveman; hanya nama folder, tidak membuka berkas). Menambah RULEBOOK §10.6: skill wajib, tambahan per jenis tugas, daftar larangan (imagegen, caveman untuk dokumen, taste-copywriting, stripe/supabase/shadcn). Baris "Skill" di template brief; prompt delegate-codex.ps1 dan AGENTS.md merujuk §10.6.
+- Berkas berubah: `RULEBOOK.md`, `CLAUDE.md`, `AGENTS.md`, `docs/ai/tasks/_TEMPLATE.md`, `scripts/ai/delegate-codex.ps1`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: skill wajib karpathy-guidelines + antislop. Tidak ada OQ baru.
+- Berikutnya: tetap penilaian Exit Criteria Phase 1 (paling cepat 2026-12-22).
 
 ### 2026-12-21 22:50 — Claude — Graf 0.2 disetujui, produk spesialti, draft ke 0.9
 - Instruksi PO: "ok saya sepakat untuk graf 0.2, tapi saya mau setiap profesi memiliki produk specialty yang bisa dijual dan digunakan oleh seluruh pemain ... Misalnya alchemy bisa membuat potion yang bisa diminum untuk seluruh profesi dengan efek efek bonus tertentu dan seterusnya"
