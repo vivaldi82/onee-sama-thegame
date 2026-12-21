@@ -42,5 +42,5 @@ Owner: PO = Product Owner, GD = Game Designer, ARC = Architect, ENG = Engineer, 
 ## Catatan peninjauan
 
 - RSK-014 berasal dari lingkungan lama yang diabaikan (keputusan start fresh 2026-12-20). Risikonya tetap mungkin muncul di lingkungan baru; P perlu dinilai ulang saat Phase 12.
-- Cakupan kategori saat ini: Scope, Economy, Database, Security, Game design, Architecture, AI-generated code, Infrastructure, Operational, Product (10 kategori, 17 entri). Syarat Phase 0 (≥10 entri, ≥5 kategori) terpenuhi secara jumlah; penilaian P/I menunggu PO.
+- Cakupan kategori saat ini: Scope, Economy, Database, Security, Game design, Architecture, AI-generated code, Infrastructure, Operational, Product (10 kategori, 17 entri). Syarat Phase 0 (≥10 entri, ≥5 kategori) terpenuhi; penilaian P/I disetujui PO 2026-12-20.
 - RSK-010, RSK-011, RSK-012 (AWS) belum aktif selama operasi lokal; ditinjau ulang sebelum perpindahan ke AWS.

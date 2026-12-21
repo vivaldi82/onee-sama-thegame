@@ -2,13 +2,13 @@
 |---|---|
 | Document ID | OS-CHT-001 |
 | Title | Onee-sama Project Charter |
-| Version | 0.1 |
-| Status | Draft |
+| Version | 1.0 |
+| Status | Approved (Baseline) |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-20 |
-| Last Updated | 2026-12-20 |
-| Approved By | — |
-| Approval Date | — |
+| Last Updated | 2026-12-21 |
+| Approved By | Vivaldi (Product Owner), Gate 0 |
+| Approval Date | 2026-12-21 |
 | Related ADR | — |
 | Related CR | — |
 | Supersedes | — |
@@ -28,7 +28,7 @@ Dasar rumusan ini adalah [jawaban PO](phase0-po-input.md) Q1 dan Q9. Menurut PO,
 
 ## Lingkup ekonomi dan produk
 
-**OQ-001 diputuskan PO pada 2026-12-20 (Q3).** Semua server Discord berbagi satu ekonomi agar pemain lintas server berpartisipasi dalam sirkulasi yang sama. PO menginginkan bonus kecil di server miliknya untuk menarik pemain ke sana. Nilai tambahan yang diperoleh di satu server dapat memengaruhi pemain di semua server. Bentuk dan pencegahan penyalahgunaan tetap terbuka sebelum G1, besaran dibahas di Phase 7 (OQ-012).
+**OQ-001 diputuskan PO pada 2026-12-20 (Q3).** Semua server Discord berbagi satu ekonomi agar pemain lintas server berpartisipasi dalam sirkulasi yang sama. PO menginginkan bonus kecil di server miliknya untuk menarik pemain ke sana. Nilai tambahan yang diperoleh di satu server dapat memengaruhi pemain di semua server. Bentuk, besaran, dan pencegahan penyalahgunaan bonus ditunda PO dan wajib diputuskan sebelum Gate 5 (OQ-012).
 
 Web admin masuk MVP sebatas OQ-005 dan OQ-007. Situs pemain juga masuk MVP (OQ-013, diputuskan PO 2026-12-20): pemain melihat profil sendiri, store, lelang, dan profil pemain lain; situs yang sama menjadi admin panel bila akun admin login. **OPEN QUESTION OQ-021** (sebelum G3): apakah store dan lelang di web bisa bertransaksi, dan apakah kosmetik profil masuk MVP.
 
@@ -55,15 +55,15 @@ Diputuskan PO 2026-12-20 (OQ-015).
 | Produk berhasil | Minimal 10% transaksi ekonomi keseluruhan berupa perputaran antarprofesi atau antarpemain. | Telemetry ekonomi (Phase 7). Basis ukur (jumlah atau nilai, total pembanding, jendela waktu): OQ-022. |
 | Proyek dihentikan | 6 bulan berturut-turut tanpa progres. Progres berarti satu fitur selesai utuh dan lolos uji; fitur setengah jadi tidak dihitung. | Tanggal fitur terakhir yang lolos uji, dicatat di Change Log (`docs/16-releases/`) atau RTM. |
 
-Catatan: kriteria MVP berhasil menuntut nol bug di semua tingkat. Bila satu bug ringan ditemukan di akhir periode, MVP belum dinyatakan berhasil sampai diperbaiki; apakah periode uji diulang penuh setelah perbaikan belum ditetapkan dan dibahas di Test Strategy (Phase 15).
+Catatan: kriteria MVP berhasil menuntut nol bug di semua tingkat. Bila satu bug ringan ditemukan di akhir periode, MVP belum dinyatakan berhasil sampai diperbaiki; apakah periode uji diulang penuh setelah perbaikan belum ditetapkan (**OPEN QUESTION OQ-023**, dibahas di Test Strategy Phase 15).
 
 ## Initial Constraints
 
 | Batas | Nilai dan sumber |
 |---|---|
 | Tenaga dan waktu | 1 pengembang dibantu AI (Playbook Phase 0 §J). Hari kerja: sekitar 2 jam per hari bila tidak lelah. Sabtu dan Minggu: 3–4 jam per hari. Minggu tersibuk: 6–8 jam per minggu (akhir pekan saja). Minggu normal: sekitar 16–18 jam (OQ-014). |
-| Operasi dan biaya | Rp0 per bulan selama tahap lokal: bot berjalan di laptop PO, 0 instance AWS (OQ-017, Q8). Anggaran AWS ditetapkan sebelum perpindahan. |
-| Keterampilan | Vibecode penuh: seluruh kode ditulis AI, PO tidak dibebani target keterampilan JavaScript (OQ-018). Konsekuensi: review AI lintas model dan pengujian wajib (RULEBOOK §5, §8) menjadi pengaman utama (RSK-008). |
+| Operasi dan biaya | Rp0 per bulan selama tahap lokal: bot berjalan di laptop PO, 0 instance AWS (OQ-017, Q8). Anggaran AWS ditetapkan sebelum perpindahan (OQ-024). |
+| Keterampilan | Vibecode penuh: 100% kode ditulis AI; 0 jam per minggu dialokasikan untuk belajar JavaScript/AWS (OQ-018). Konsekuensi: review AI lintas model dan pengujian wajib (RULEBOOK §5, §8) menjadi pengaman utama (RSK-008). |
 | Discord | Sekitar 5 server pada tahun pertama (perkiraan Q2). Interaksi melalui slash command dengan discord.js v14. Skala MVP diperkirakan di bawah ambang sharding (Playbook §1.4). |
 | Portabilitas | Target saat beralih ke AWS adalah 1 EC2 ARM/Graviton dan 0 basis data terkelola pada tahap awal (Playbook §1.4). Kegagalan instance dapat menghentikan seluruh layanan (RSK-010). |
 
@@ -75,7 +75,7 @@ Catatan: kriteria MVP berhasil menuntut nol bug di semua tingkat. Bila satu bug 
 
 ## Risiko teratas
 
-[OS-RSK-001](OS-RSK-001_Risk-Register.md) versi 0.1 menilai empat risiko berikut berpeluang tinggi dan berdampak tinggi. PO masih perlu meninjau penilaian tersebut.
+[OS-RSK-001](OS-RSK-001_Risk-Register.md) versi 0.5 (penilaian ditinjau dan disetujui PO 2026-12-20) menilai empat risiko berikut berpeluang tinggi dan berdampak tinggi.
 
 | Risiko | Mitigasi dalam register |
 |---|---|

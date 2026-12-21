@@ -2,13 +2,13 @@
 |---|---|
 | Document ID | OS-VIS-001 |
 | Title | Onee-sama Product Vision |
-| Version | 0.1 |
-| Status | Draft |
+| Version | 1.0 |
+| Status | Approved (Baseline) |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-20 |
-| Last Updated | 2026-12-20 |
-| Approved By | — |
-| Approval Date | — |
+| Last Updated | 2026-12-21 |
+| Approved By | Vivaldi (Product Owner), Gate 0 |
+| Approval Date | 2026-12-21 |
 | Related ADR | — |
 | Related CR | — |
 | Supersedes | — |
@@ -27,7 +27,7 @@ Sasaran awalnya adalah kelompok teman yang bermain di server Discord dan menikma
 
 ## Product Identity
 
-**Onee-sama** hadir sebagai kakak perempuan yang anggun dan elegan. Ia membimbing pemain dengan lembut dan menegur dengan tegas ketika mereka melanggar aturan. PO membuka kemungkinan nada yang lebih tajam untuk pelanggaran berat dan mempertimbangkan peran administrator permainan. **OPEN QUESTION OQ-020** mencakup bahasa, peran administrator, serta batas ucapan saat menegur pemain.
+**Onee-sama** hadir sebagai kakak perempuan yang anggun dan elegan, sekaligus administrator permainan. Ia membimbing pemain dengan lembut dan menegur dengan tegas ketika mereka melanggar aturan. Untuk pelanggaran berat, nadanya boleh tajam dalam batas "kakak perempuan galak yang memarahi kebodohan adiknya". Bahasa utama Indonesia; pemain dapat memilih bahasa Inggris lewat pengaturan pribadi (OQ-020, diputuskan PO 2026-12-20).
 
 ## Design Philosophy
 

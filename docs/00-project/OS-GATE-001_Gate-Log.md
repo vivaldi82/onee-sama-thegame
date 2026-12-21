@@ -1,0 +1,49 @@
+| Field | Nilai |
+|---|---|
+| Document ID | OS-GATE-001 |
+| Title | Onee-sama Gate Log |
+| Version | Aktif (log hidup) |
+| Status | Aktif |
+| Owner | Vivaldi (Product Owner) |
+| Created | 2026-12-21 |
+| Last Updated | 2026-12-21 |
+| Approved By | — |
+| Related ADR | — |
+| Related CR | — |
+| Supersedes | — |
+
+# Gate Log
+
+Format mengikuti OS-PLAYBOOK-001 v2.3 §12.1. Entri hanya ditambah, terbaru di paling atas.
+
+## G0 — penutupan kondisi (2026-12-21)
+
+| Field | Nilai |
+|---|---|
+| Gate | G0 |
+| Tanggal | 2026-12-21 |
+| Status kondisi | OQ-019 DITUTUP 2026-12-21; OQ-022 tetap terbuka (pemilik PO, tenggat sebelum Gate 5) |
+
+Catatan:
+- OQ-019: target masa percobaan minimal 2 pemain per profesi di tiap server (turunan: minimal 10 pemain aktif per server). Sumber: jawaban PO 2026-12-21 19:34 (UTC+9).
+- OQ-022: jawaban sementara, yang dihitung adalah jual beli resource antarpemain di market. Basis ukur (jumlah vs nilai, total pembanding, jendela waktu) belum di-breakdown.
+
+## G0 — Vision Approved
+
+| Field | Nilai |
+|---|---|
+| Gate | G0 |
+| Tanggal | 2026-12-21 |
+| Fase Tercakup | Phase 0 |
+| Status | GO WITH CONDITIONS |
+| Deliverables | OS-CHT-001 1.0 (Approved), OS-VIS-001 1.0 (Approved), OS-RSK-001 0.5 (Working Draft), OS-OQ-001 (Aktif) |
+| Conditions | OQ-019 (kisaran anggota dan pemain aktif per server) — PO — sebelum Gate 1; OQ-022 (basis ukur kriteria produk 10%) — PO — sebelum Gate 5 |
+| Open Questions | blocking jatuh tempo: 0 / blocking terjadwal: 7 (OQ-002, OQ-003, OQ-009a, OQ-009b, OQ-010, OQ-012, OQ-021) / non-blocking: 6 (OQ-004, OQ-011, OQ-019, OQ-022, OQ-023, OQ-024) |
+| Jeda Tinjau | revisi isi terakhir 2026-12-20 / tinjau 2026-12-21 (§12.2) |
+| Approved By | Vivaldi (Product Owner), 2026-12-21 |
+
+Catatan:
+- Vision dapat dipahami tanpa penjelasan: OS-VIS-001 dibaca ulang; paragraf visi menyebut apa (permainan Discord), siapa (kelompok teman), dan alasan kembali (saling membutuhkan antarprofesi) tanpa merujuk playbook, dan berupa pengalaman pemain, bukan daftar fitur.
+- Success criteria terukur: tiga tingkat di OS-CHT-001 punya angka dan sumber data (Defect Log, telemetry, Change Log/RTM); basis hitung 10% menjadi kondisi OQ-022.
+- OQ blocking jatuh tempo: OS-OQ-001 dibaca ulang; OQ-001, OQ-014, OQ-015, OQ-017, OQ-018 sudah diputuskan, tidak ada blocking bertenggat Gate 0 yang terbuka.
+- Sebelum persetujuan, 6 ketidaksinkronan non-substantif diperbaiki dan OQ-023, OQ-024 didaftarkan (rincian: `phase0-gate0-prep.md`). Review oleh Claude sebagai masukan; keputusan oleh PO.
