@@ -8,25 +8,113 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Keadaan saat ini
 
-- Terakhir diperbarui: 2026-12-21 oleh Claude
-- Fase aktif: Phase 1 — boleh dimulai (Gate 0 GO WITH CONDITIONS 2026-12-21). Phase 0 selesai.
+- Terakhir diperbarui: 2026-12-21 oleh Codex
+- Fase aktif: Phase 1 — Game Concept & Core Gameplay berjalan (Gate 0 GO WITH CONDITIONS 2026-12-21). Phase 0 selesai.
 - Gate terakhir: G0 — GO WITH CONDITIONS, 2026-12-21 (`docs/00-project/OS-GATE-001_Gate-Log.md`). Kondisi terbuka: OQ-022 (PO, sebelum Gate 5; jawaban sementara: jual beli resource di market). OQ-019 ditutup 2026-12-21 (minimal 2 pemain per profesi per server). Rujukan OQ-019 sebagai OPEN QUESTION di OS-VIS-001 (Target User) kini usang; perbaiki lewat CR Minor saat revisi Vision berikutnya.
 - Acuan proses: Playbook v2.3 (`docs/00-project/OS-PLAYBOOK-001_v2.3.md`), status Final Baseline Candidate, dipakai sebagai acuan kerja
 - Repositori git: branch `main`, sudah di-push (commit awal 2026-12-20). Repo GitHub memakai object format SHA-256, jadi repo lokal juga SHA-256; clone baru otomatis mengikuti. Remote `origin` = https://github.com/vivaldi82/onee-sama-thegame (kosong). Identitas git global: Artoria Kana. Commit/push lewat "Do the git thing" (`docs/ai/GIT_WORKFLOW.md`).
 - Arahan PO 2026-12-20: render dan pembuatan aset dijalankan lokal di Windows (PowerShell/cmd), bukan di cloud. Lihat RULEBOOK §10.5.
 - Keputusan PO 2026-12-20: start fresh. Kode lama yang disebut Playbook §1.5 diabaikan (RULEBOOK §3).
 - Jawaban PO: `docs/00-project/phase0-po-input.md`. OQ-001 diputuskan global dengan bonus kecil di server PO (rincian OQ-012). Operasi awal lokal, portabel ke AWS. Prioritas rilis MVP.
-- Tugas aktif: belum ada. OS-CHT-001 dan OS-VIS-001 Approved 1.0 (2026-12-21); perubahan berikutnya wajib CR Major. OS-OQ-001 aktif (OQ-023, OQ-024 baru). OS-RSK-001 Working Draft 0.5.
+- Tugas aktif: Phase 1. OS-LOOP-001 dan OS-LOOP-002 versi 0.9 Review (2026-12-21). Keputusan PO: 4 Game Pillars, Session Model Bersambung, satu profesi aktif (OQ-002), batas pencurian/kompetisi (OQ-026), graf 0.2 (OQ-027), dua sub-profesi dipakai keduanya (OQ-031/032), keausan bisa diperbaiki (OQ-028), wajib pakai bahan buatan pemain lain (OQ-029), produk spesialti tiap profesi. Tidak ada OQ blocking Phase 1 yang terbuka. Terbuka untuk GDD: OQ-025 (sisa), OQ-035, OQ-036. OS-CHT-001 dan OS-VIS-001 Approved 1.0. OS-RSK-001 0.5 (RSK-018 s.d. RSK-022).
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
 - Langkah berikutnya yang disarankan:
-  0. (2026-12-21) Mulai Phase 1 memakai `docs/01-product/phase1-exploration-notes.md` sebagai input (OQ-019 sudah dijawab). Butir 1–3 di bawah sudah selesai.
-  1. Seluruh isi Phase 0 sudah ditinjau PO 2026-12-20: OQ blocking G0 terjawab, Non-Goals dan isi Vision disetujui, OS-RSK-001 0.5 (17 risiko).
-  2. Penilaian G0 pada sesi terpisah, paling cepat 2026-12-21 (§12.2): Claude menyiapkan checklist Phase 0 §O dengan bukti; PO menyatakan GO / GO WITH CONDITIONS / NO-GO dan menyetujui OS-CHT-001 dan OS-VIS-001 ke 1.0; Gate Log (OS-GATE di `docs/00-project/`) dibuat saat itu.
-  3. Bukti Exit Criteria objektif sudah disiapkan di `docs/00-project/phase0-gate0-prep.md`. Sambil menunggu G0, PO memberi pendapat mentah untuk keputusan Phase 1 §F; dicatat sebagai bahan eksplorasi, tidak dikunci sebelum G0 GO.
-
+  1. Sesi terpisah, paling cepat 2026-12-22 (§12.2): Claude menilai Exit Criteria Phase 1 §O dan checklist §K dengan bukti; PO menyetujui OS-LOOP-001 dan OS-LOOP-002 ke 1.0; catat di Gate Log sebagai bagian pertama Gate 1 (Gate 1 baru ditutup setelah Phase 2).
+  2. Setelah itu Phase 2 (GDD), termasuk OQ-025 (sisa), OQ-035, OQ-036.
 ---
 
 ## Log
+
+### 2026-12-21 22:50 — Claude — Graf 0.2 disetujui, produk spesialti, draft ke 0.9
+- Instruksi PO: "ok saya sepakat untuk graf 0.2, tapi saya mau setiap profesi memiliki produk specialty yang bisa dijual dan digunakan oleh seluruh pemain ... Misalnya alchemy bisa membuat potion yang bisa diminum untuk seluruh profesi dengan efek efek bonus tertentu dan seterusnya"
+- Dikerjakan: OQ-027 ditutup; bagian Produk spesialti di OS-LOOP-002 (syarat konsep: setara, sink saat dipakai, efek disimulasikan Phase 7); OQ-036 dan RSK-022 dibuka; OS-LOOP-001 dan OS-LOOP-002 naik ke 0.9 Review. Semua OQ blocking Phase 1 tertutup.
+- Berkas berubah: `docs/01-product/OS-LOOP-001_Core-Loop-Document.md`, `docs/01-product/OS-LOOP-002_Job-Ecosystem-Map.md`, `docs/01-product/phase1-exploration-notes.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/00-project/OS-RSK-001_Risk-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-027 diputuskan; produk spesialti; OQ-036; RSK-022
+- Berikutnya: penilaian Exit Criteria Phase 1 dan persetujuan 1.0 di sesi terpisah, paling cepat 2026-12-22 (§12.2)
+
+### 2026-12-21 22:40 — Claude — OQ-029 direvisi PO
+- Instruksi PO: "Revisi, saya mau yang A. Wajib pakai bahan orang lain"
+- Dikerjakan: OQ-029 diubah ke satu syarat (pakai masukan buatan pemain lain); RSK-021 diturunkan ke R/S; OS-LOOP-002 diselaraskan.
+- Berkas berubah: `docs/01-product/OS-LOOP-002_Job-Ecosystem-Map.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/00-project/OS-RSK-001_Risk-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-029 direvisi
+- Berikutnya: PO mengonfirmasi graf final (OQ-027)
+
+### 2026-12-21 22:38 — Claude — OQ-029 diputuskan, OQ-025 sebagian
+- Instruksi PO: kartu keputusan syarat endgame, PO memilih "Keduanya sekaligus"
+- Dikerjakan: OQ-029 ditutup (pakai masukan pemain lain + hasil sendiri dipakai pemain lain); OQ-025 sebagian (EXP dasar tidak cukup), sisanya ke GDD; RSK-021 (progres macet di server kecil) ditambahkan.
+- Berkas berubah: `docs/01-product/OS-LOOP-002_Job-Ecosystem-Map.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/00-project/OS-RSK-001_Risk-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-029 diputuskan; OQ-025 sebagian; RSK-021
+- Berikutnya: PO mengonfirmasi graf final (OQ-027)
+
+### 2026-12-21 22:35 — Claude — OQ-028 diputuskan
+- Instruksi PO: kartu keputusan keausan barang, PO memilih "Keausan bisa diperbaiki"
+- Dikerjakan: OQ-028 ditutup; OS-LOOP-002 memuat keputusan; OQ-035 dibuka (rincian perbaikan, untuk GDD).
+- Berkas berubah: `docs/01-product/OS-LOOP-002_Job-Ecosystem-Map.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-028 diputuskan; OQ-035
+- Berikutnya: PO menjawab OQ-029 (syarat endgame)
+
+### 2026-12-21 22:34 — Claude — OQ-031, OQ-032 diputuskan
+- Instruksi PO: kartu keputusan bentuk sub-profesi, PO memilih "Dua, keduanya bisa dipakai"
+- Dikerjakan: OQ-031 dan OQ-032 ditutup, OQ-033 gugur; OS-LOOP-002 memuat keputusan.
+- Berkas berubah: `docs/01-product/OS-LOOP-002_Job-Ecosystem-Map.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-031, OQ-032 diputuskan; OQ-033 ditutup
+- Berikutnya: PO menjawab OQ-028 (keausan barang)
+
+### 2026-12-21 22:32 — Claude — Review TASK-003
+- Instruksi PO: (lanjutan arahan sub-profesi 22:21)
+- Dikerjakan: review OS-LOOP-001/002 0.2: setiap profesi memasok dan membutuhkan dua profesi lain, uji hapus simetris, Builder → Miner tetap, tanpa angka/item spesifik. Usulan keausan (OQ-028) dan syarat pemakaian hasil pemain lain (OQ-029) menunggu PO. OQ-NEW-7..10 menjadi OQ-031 s.d. OQ-034; RSK-018 diperluas (sub-profesi sepi).
+- Berkas berubah: `docs/01-product/OS-LOOP-001_Core-Loop-Document.md`, `docs/01-product/OS-LOOP-002_Job-Ecosystem-Map.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/00-project/OS-RSK-001_Risk-Register.md`, `docs/ai/tasks/TASK-003-revisi-graf-subprofesi.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-031 s.d. OQ-034
+- Berikutnya: PO menjawab OQ-031/OQ-032 (struktur sub-profesi), lalu OQ-028, OQ-029, OQ-027 final
+
+### 2026-12-21 22:27 — Codex — TASK-003 Revisi graf sub-profesi
+- Instruksi: brief TASK-003 dari Claude
+- Dikerjakan: merevisi kedua draf ke 0.2, menguji pasar kosong dan penghapusan tiap profesi. Tabel dan panah konsisten, dampak penghapusan simetris. Game Pillars, Session Model dan Social Interaction tidak berubah.
+- Berkas berubah: `docs/01-product/OS-LOOP-001_Core-Loop-Document.md`, `docs/01-product/OS-LOOP-002_Job-Ecosystem-Map.md`, `docs/ai/tasks/TASK-003-revisi-graf-subprofesi.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: tidak ada keputusan PO baru. OQ-NEW-7 s.d. OQ-NEW-10 sementara. Keausan barang dan syarat pemakaian hasil pemain lain masih usulan (OQ-028, OQ-029).
+- Berikutnya: Claude meninjau draf dan register. PO dan GD menilai usulan, termasuk cara memperoleh pasokan pertama.
+
+### 2026-12-21 22:25 — Claude — OQ-027 sebagian, arahan sub-profesi, TASK-003
+- Instruksi PO: "Ok saya setuju Builder untuk Miner, bahkan baiknya setiap profesi bunya sub profesi lagi untuk menjaga infinite loop ekonomi yang berkelanjutan, saya mau seluruh profesi saling bergantung satu sama lain, namun tidak ada yang memiliki posisi lebih diantara profesi lainnya"
+- Dikerjakan: OQ-027 diputuskan sebagian; arahan dicatat di phase1-exploration-notes; brief TASK-003 (revisi graf: sub-profesi, tanpa profesi pusat) dijalankan di Codex.
+- Berkas berubah: `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/01-product/phase1-exploration-notes.md`, `docs/ai/tasks/TASK-003-revisi-graf-subprofesi.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-027 sebagian
+- Berikutnya: Codex mengerjakan TASK-003; Claude review
+
+### 2026-12-21 22:17 — Claude — OQ-026 diputuskan
+- Instruksi PO: kartu keputusan "Tentukan imbalan bagi pemain yang ikut pencurian dan kompetisi", PO memilih "Boleh untung materi, ada batas"
+- Dikerjakan: OQ-026 ditutup; OS-LOOP-001 §Social Interaction memuat keputusan menggantikan blok OPEN QUESTION.
+- Berkas berubah: `docs/01-product/OS-LOOP-001_Core-Loop-Document.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-026 diputuskan
+- Berikutnya: PO menjawab OQ-027 (graf profesi)
+
+### 2026-12-21 21:29 — Claude — Session Model ditetapkan, OQ-002 dikunci
+- Instruksi PO: kartu keputusan "Pilih ritme sesi pemain", PO memilih "Bersambung"
+- Dikerjakan: OS-LOOP-001 §Session Model ditetapkan (2–3 sesi/hari, 5–8 menit, 3–5 aksi); OQ-002 ditandai diputuskan dari arah PO 2026-12-20 yang kini terkunci (satu profesi aktif, pindah berjeda).
+- Berkas berubah: `docs/01-product/OS-LOOP-001_Core-Loop-Document.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: Session Model Bersambung; OQ-002 diputuskan
+- Berikutnya: PO menjawab OQ-026 (batas tekanan sosial), lalu OQ-027
+
+### 2026-12-21 21:27 — Claude — Game Pillars ditetapkan
+- Instruksi PO: kartu keputusan "Pilih Game Pillars", PO memilih "Pakai keempat pilar"
+- Dikerjakan: OS-LOOP-001 §Game Pillars ditandai ditetapkan PO; gambling tetap tanpa pilar (kandidat Post-MVP/ditolak).
+- Berkas berubah: `docs/01-product/OS-LOOP-001_Core-Loop-Document.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: Game Pillars ditetapkan (4 pilar)
+- Berikutnya: PO memilih Session Model
+
+### 2026-12-21 19:55 — Claude — Mulai Phase 1, review TASK-002
+- Instruksi PO: "Allright, begin phase 1"
+- Dikerjakan: menulis brief TASK-002 dan menjalankannya di Codex (effort high); review OS-LOOP-001 dan OS-LOOP-002 terhadap Phase 1 §K: tidak ada angka selain Session Model, tidak ada item spesifik, empat kandidat pilar ditandai usulan, lima tahap lifecycle, tiga Session Model kuantitatif, semua profesi punya konsumen. Ketertutupan terhadap bypass belum terbukti (OQ-025, OQ-027 s.d. OQ-029). OQ-NEW-1..6 diberi ID OQ-025 s.d. OQ-030; usulan risiko dicatat sebagai RSK-018 s.d. RSK-020. Line ending HANDOFF dikembalikan ke LF (Codex menulis CRLF).
+- Berkas berubah: `docs/ai/tasks/TASK-002-draft-core-loop.md`, `docs/01-product/OS-LOOP-001_Core-Loop-Document.md`, `docs/01-product/OS-LOOP-002_Job-Ecosystem-Map.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/00-project/OS-RSK-001_Risk-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-025 s.d. OQ-030; RSK-018 s.d. RSK-020
+- Berikutnya: PO memilih Game Pillars
+
+### 2026-12-21 19:46 — Codex — TASK-002 Draft Core Loop dan Job Ecosystem Map
+- Instruksi: brief TASK-002 dari Claude
+- Dikerjakan: menyusun kedua Draft 0.1, memetakan sistem ke kandidat pilar, membandingkan model sesi dan menelusuri aliran hasil sampai sink. Pemeriksaan graf menunjukkan semua profesi terhubung, bukan bukti bahwa pemain berbeda wajib terlibat.
+- Berkas berubah: `docs/01-product/OS-LOOP-001_Core-Loop-Document.md`, `docs/01-product/OS-LOOP-002_Job-Ecosystem-Map.md`, `docs/ai/tasks/TASK-002-draft-core-loop.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: tidak ada keputusan PO baru. OQ-NEW-1 s.d. OQ-NEW-6 sementara; usulan risiko tercatat di Hasil. Register tidak diubah.
+- Berikutnya: Claude mereview dan memperbarui register; PO memilih pilar dan ritme sesi serta meninjau celah progresi mandiri.
 
 ### 2026-12-21 19:40 — Claude — OQ-019 ditutup, OQ-022 jawaban sementara, commit
 - Instruksi PO: "Untuk berapa banyak pemain per server target percobaan paling tidak ada 2 player per profesi, Terkait menghitung target 10% transaksi antar profesi, mungkin transaksi jual beli resource di market ya, nanti detailnya perlu kita breakdown lagi, and do the git thing"

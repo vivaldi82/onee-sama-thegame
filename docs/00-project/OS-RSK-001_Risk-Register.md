@@ -6,7 +6,7 @@
 | Status | Working Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-20 |
-| Last Updated | 2026-12-20 |
+| Last Updated | 2026-12-21 |
 | Approved By | — (ditinjau PO 2026-12-20) |
 | Related ADR | — |
 | Related CR | — |
@@ -38,9 +38,14 @@ Owner: PO = Product Owner, GD = Game Designer, ARC = Architect, ENG = Engineer, 
 | RSK-015 | Security | Transfer antar-akun dipakai untuk mencuci nilai dari akun ganda. | S | S | Biaya dan batas transfer, pemantauan pola melingkar. | Pembekuan akun dan koreksi ledger. | ARC | Open |
 | RSK-016 | Operational | Bot berjalan di laptop PO (OQ-017); bila laptop mati atau dipakai untuk keperluan lain, bot berhenti untuk semua server. | T | S | Jadwal online yang diumumkan ke pemain; desain portabel ke AWS (Charter, Initial Constraints). | Pindah ke AWS lebih awal. | OPS | Open |
 | RSK-017 | Economy | Ekonomi global (OQ-001): bonus server PO (OQ-012) atau bonus profesi sepi (OQ-016) dieksploitasi dan merusak ekonomi di semua server. | S | T | Rancang pencegahan eksploit bersamaan dengan desain bonus; simulasi di Phase 7 (RULEBOOK §5.7). | Nonaktifkan bonus dan koreksi berbasis ledger. | GD | Open |
+| RSK-018 | Game design | Rantai produksi macet saat pasar kosong, satu profesi absen, atau satu sub-profesi sepi meski profesinya ramai; pemain menunggu satu sama lain dan berhenti. | S | T | Uji pasar kosong, uji hapus profesi, dan uji hapus satu sub-profesi saat profesi induknya tetap ada (OS-LOOP-002 0.2); tentukan titik mulai (OQ-027) dan akses sub-profesi (OQ-032). | Sumber pasokan awal terbatas yang dirancang di Phase 7. | GD | Open |
+| RSK-019 | Economy | Permintaan terhadap Blacksmith dan Builder berhenti setelah pemain mencapai progresi maksimal karena barang tahan lama menumpuk. | S | T | Rancang sink barang tahan lama (OQ-028); simulasi tanpa pertumbuhan pemain di Phase 7. | Tambah sink lewat CR Major. | GD | Open |
+| RSK-020 | Game design | Pemain menimbun hasil sebelum pindah profesi lalu memproduksi bertahap untuk dirinya sendiri, sehingga kerja sama tidak dibutuhkan. | S | S | Syarat kontribusi lintas pemain (OQ-029); uji pindah profesi dengan stok lama. | Batasi pemakaian hasil sendiri lewat CR Major. | GD | Open |
+| RSK-021 | Game design | Syarat memakai bahan buatan pemain lain untuk naik tahap (OQ-029) membuat progres macet saat pemasok sepi. | R | S | Pasar global lintas server (OQ-001); simulasi progres pada sasaran 2 pemain per profesi (OQ-019) di Phase 7; penyeimbang profesi sepi (OQ-016). | Longgarkan salah satu syarat lewat CR Major. | GD | Open |
+| RSK-022 | Economy | Efek bonus produk spesialti menumpuk menjadi faucet tersembunyi, atau satu spesialti menjadi wajib sehingga profesinya lebih penting dari yang lain. | S | T | Nilai spesialti setara antarprofesi (OQ-036); aturan penumpukan dan durasi efek disimulasikan di Phase 7. | Batasi atau nonaktifkan efek lewat konfigurasi dan CR Major. | GD | Open |
 
 ## Catatan peninjauan
 
 - RSK-014 berasal dari lingkungan lama yang diabaikan (keputusan start fresh 2026-12-20). Risikonya tetap mungkin muncul di lingkungan baru; P perlu dinilai ulang saat Phase 12.
-- Cakupan kategori saat ini: Scope, Economy, Database, Security, Game design, Architecture, AI-generated code, Infrastructure, Operational, Product (10 kategori, 17 entri). Syarat Phase 0 (≥10 entri, ≥5 kategori) terpenuhi; penilaian P/I disetujui PO 2026-12-20.
+- Cakupan kategori saat ini: Scope, Economy, Database, Security, Game design, Architecture, AI-generated code, Infrastructure, Operational, Product (10 kategori, 22 entri; RSK-022 dari keputusan produk spesialti; RSK-021 dari keputusan OQ-029; RSK-018 s.d. RSK-020 ditambahkan 2026-12-21 dari TASK-002, Phase 1). Syarat Phase 0 (≥10 entri, ≥5 kategori) terpenuhi; penilaian P/I disetujui PO 2026-12-20.
 - RSK-010, RSK-011, RSK-012 (AWS) belum aktif selama operasi lokal; ditinjau ulang sebelum perpindahan ke AWS.
