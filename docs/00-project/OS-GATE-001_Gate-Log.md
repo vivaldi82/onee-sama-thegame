@@ -6,7 +6,7 @@
 | Status | Aktif |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-21 |
-| Last Updated | 2026-12-21 |
+| Last Updated | 2026-12-22 |
 | Approved By | — |
 | Related ADR | — |
 | Related CR | — |
@@ -15,6 +15,26 @@
 # Gate Log
 
 Format mengikuti OS-PLAYBOOK-001 v2.3 §12.1. Entri hanya ditambah, terbaru di paling atas.
+
+## G1 — bagian pertama: Phase 1 (Gate 1 belum ditutup)
+
+| Field | Nilai |
+|---|---|
+| Gate | G1, bagian pertama |
+| Tanggal | 2026-12-22 |
+| Fase Tercakup | Phase 1 (Phase 2 belum dinilai) |
+| Status | GO untuk Phase 1; Gate 1 tetap terbuka sampai Phase 2 selesai |
+| Deliverables | OS-LOOP-001 1.0 (Approved; memuat Game Pillars, Player Lifecycle, Session Model), OS-LOOP-002 1.0 (Approved) |
+| Conditions | — (kondisi G0 OQ-022 tetap terbuka, PO, sebelum Gate 5) |
+| Open Questions | blocking jatuh tempo: 0 / blocking terjadwal: 8 (OQ-003, OQ-009a, OQ-009b, OQ-010, OQ-012, OQ-021, OQ-025, OQ-037) / non-blocking: 9 (OQ-004, OQ-011, OQ-022, OQ-023, OQ-024, OQ-030, OQ-034, OQ-035, OQ-036) |
+| Jeda Tinjau | revisi isi terakhir 2026-12-21 / tinjau 2026-12-22 (§12.2) |
+| Approved By | Vivaldi (Product Owner), 2026-12-22 |
+
+Catatan:
+- Sirkulasi tertutup: OS-LOOP-002 dibaca ulang dan grafnya diuji dengan skrip. Diagram sama dengan tabel, dan menghapus satu profesi menghentikan pekerjaan lanjutan di semua profesi lain. Bukti ini berlaku untuk barang; asal mata uang pertama menjadi OQ-037.
+- Endgame tanpa pemain lain: aturan OQ-029 (versi revisi) menutup jalur ini. PO menyetujui tafsir ketat: setiap masukan wajib harus buatan pemain lain. Akun ganda masih OQ-030.
+- OQ-025 dan OQ-037 wajib dijawab sebelum Gate 1 ditutup; OQ-035 dan OQ-036 bertenggat sama.
+- Sebelum persetujuan, teks usang diselaraskan tanpa mengubah keputusan PO. Rincian: `docs/01-product/phase1-exit-review.md`. Review oleh Claude sebagai masukan; keputusan oleh PO.
 
 ## G0 — penutupan kondisi (2026-12-21)
 

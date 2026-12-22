@@ -2,13 +2,13 @@
 |---|---|
 | Document ID | OS-LOOP-002 |
 | Title | Onee-sama Job Ecosystem Map |
-| Version | 0.9 |
-| Status | Review |
+| Version | 1.0 |
+| Status | Approved (Baseline) |
 | Owner | Vivaldi |
 | Created | 2026-12-21 |
-| Last Updated | 2026-12-21 |
-| Approved By | — |
-| Approval Date | — |
+| Last Updated | 2026-12-22 |
+| Approved By | Vivaldi (Product Owner), Phase 1 (Gate 1 bagian pertama) |
+| Approval Date | 2026-12-22 |
 | Related ADR | — |
 | Related CR | — |
 | Supersedes | — |
@@ -58,7 +58,7 @@ flowchart LR
 - **Produksi lintas profesi.** Setiap spesialisasi memakai masukan dari kedua pemasoknya. Hasil dasar boleh dipakai di sini. Contohnya, Jewelcraft mengolah bahan Miner dengan perlengkapan Blacksmith. Hasil olahannya kini dapat dipakai untuk pekerjaan lanjutan.
 - **Pekerjaan lanjutan.** Semua masukan wajib harus berasal dari produksi lintas profesi atau pekerjaan lanjutan pemasok. Hasil dasar saja tidak memenuhi syarat. Hasil pekerjaan lanjutan kembali memenuhi syarat sebagai masukan sehingga produksi bisa diulang tanpa memulai dari awal.
 
-Jika pekerjaan dasar juga menuntut masukan, semua pemain bisa saling menunggu. Jika hasil dasar langsung memenuhi syarat lanjutan, pemasok di belakang produsen bisa dilewati. Uji ini menunjukkan urutan kerja yang mungkin. Daya beli awal, ketersediaan spesialisasi dan kecukupan pasokan untuk mengulangnya belum terbukti (OQ-027, RSK-018).
+Jika pekerjaan dasar juga menuntut masukan, semua pemain bisa saling menunggu. Jika hasil dasar langsung memenuhi syarat lanjutan, pemasok di belakang produsen bisa dilewati. Uji ini menunjukkan urutan kerja yang mungkin. Daya beli awal, ketersediaan spesialisasi dan kecukupan pasokan untuk mengulangnya belum terbukti (OQ-037, RSK-018).
 
 ## Uji hapus profesi
 
@@ -78,7 +78,7 @@ Setiap profesi memiliki dua pemasok dan dua konsumen berbeda. Misalnya, tanpa Bu
 
 ## Permintaan setelah progresi maksimal dan syarat endgame
 
-**Keputusan PO 2026-12-21 (OQ-028): keausan yang bisa diperbaiki.** Perlengkapan dan struktur aus saat dipakai dan dapat diperbaiki oleh profesi pembuatnya (Blacksmith untuk perlengkapan, Builder untuk struktur). Setelah beberapa kali perbaikan, barang rusak total dan keluar permanen. Kecepatan aus, jumlah perbaikan, dan biayanya ditentukan di Phase 7; rincian perbaikan di OQ-035. Uraian usulan awal: Saat dipakai bekerja, perlengkapan dan struktur berangsur aus. Saat tidak layak pakai, barang keluar permanen, tidak dapat dijual atau digunakan kembali. Untuk melanjutkan pekerjaan, konsumen membutuhkan pengganti dari spesialisasi yang sesuai. Misalnya, penggantian struktur tambang memerlukan Konstruksi tambang, yang kembali memakai hasil Pemotongan kristal dan Peracikan pengikat. Pola ini berlaku juga untuk hasil dasar dan tetap berjalan tanpa kenaikan level, pemain baru atau housing. Barang yang hanya disimpan belum mencapai sink. Bila pemain berhenti bekerja, permintaan juga bisa berhenti (RSK-019).
+**Keputusan PO 2026-12-21 (OQ-028): keausan yang bisa diperbaiki.** Perlengkapan dan struktur aus saat dipakai dan dapat diperbaiki oleh profesi pembuatnya (Blacksmith untuk perlengkapan, Builder untuk struktur). Setelah beberapa kali perbaikan, barang rusak total dan keluar permanen. Kecepatan aus, jumlah perbaikan, dan biayanya ditentukan di Phase 7; rincian perbaikan di OQ-035. Setelah rusak total, barang tidak dapat dijual atau digunakan kembali. Untuk melanjutkan pekerjaan, konsumen membutuhkan pengganti dari spesialisasi yang sesuai. Misalnya, penggantian struktur tambang memerlukan Konstruksi tambang, yang kembali memakai hasil Pemotongan kristal dan Peracikan pengikat. Pola ini berlaku juga untuk hasil dasar dan tetap berjalan tanpa kenaikan level, pemain baru atau housing. Barang yang hanya disimpan belum mencapai sink. Bila pemain berhenti bekerja, permintaan juga bisa berhenti (RSK-019).
 
 **Keputusan PO 2026-12-21 (OQ-029, direvisi PO pada hari yang sama): wajib memakai bahan buatan pemain lain.** Untuk naik ke tahap lanjut di profesi mana pun, pemain wajib memakai masukan buatan pemain lain. Hasil kerja sendiri tidak wajib dipakai pemain lain. Asal barang ditentukan dari pembuat, bukan penjual terakhir. EXP dari aksi dasar tetap ada tetapi tidak cukup tanpa syarat ini (OQ-025 sebagian). Risiko progres macet bila pemasok sepi: RSK-021. Uraian: Untuk mencapai endgame di profesi mana pun, pemain harus menyelesaikan pekerjaan lanjutan melalui spesialisasi yang dapat ia gunakan. Setiap masukan wajib harus benar-benar dipakai dan dibuat oleh pemain selain pelaksana, sesuai jalur pada tabel. Contohnya, untuk Tempa presisi, pemain harus memakai bahan Tambang logam dan struktur Konstruksi bengkel buatan pemain lain. Membeli hasil akhir, menjual kembali stok sendiri melalui perantara atau membawa hasil sendiri dari profesi terdahulu tidak memenuhi syarat. Asal ditentukan dari pembuat, bukan penjual terakhir.
 
@@ -88,7 +88,7 @@ Setiap profesi memiliki dua pemasok dan dua konsumen berbeda. Misalnya, tanpa Bu
 
 | Skenario uji | Dampak | Mitigasi konsep yang perlu diuji |
 |---|---|---|
-| Pasar kosong atau daya beli awal tidak cukup | Hasil dasar tersedia tetapi tidak berpindah ke konsumen. | Uji pertukaran pertama tanpa stok atau pendapatan dari penjualan sebelumnya. Perolehan awal masih OQ-027. |
+| Pasar kosong atau daya beli awal tidak cukup | Hasil dasar tersedia tetapi tidak berpindah ke konsumen. | Uji pertukaran pertama tanpa stok atau pendapatan dari penjualan sebelumnya. Perolehan awal masih OQ-037. |
 | Profesi terwakili tetapi spesialisasi sepi | Misalnya, Builder tersedia hanya untuk bengkel. Miner tetap kekurangan struktur. | Uji cakupan spesialisasi pada sasaran OQ-019 dan cari pemasok lintas server (OQ-001). Penyeimbang profesi OQ-016 tidak menjamin pasokan tiap cabang. |
 | Pasar global, store, lelang atau penjualan kembali | Transaksi atau pembelian barang jadi dapat disalahartikan sebagai kerja sama. | Telusuri pembuat dan pemakaian akhir. Jangan mengandalkan transaksi web (OQ-021, OQ-022). |
 | Hadiah, pasokan sistem, pencurian, kompetisi atau gambling | Bahan atau EXP pengganti dapat melewati pemasok. | Uji progresi tanpa hasil pemain lain. Pertahankan keuntungan materi dengan risiko setimpal dan perlindungan nonpeserta sesuai OQ-026. Hadiah saja tidak memenuhi OQ-029. |
@@ -107,6 +107,7 @@ Syarat konsep agar sesuai pilar "Setiap profesi dibutuhkan" dan Design Philosoph
 - Kelima profesi punya produk spesialti dengan nilai yang setara; tidak ada spesialti yang menjadi wajib sehingga satu profesi lebih penting dari yang lain.
 - Produk spesialti keluar dari peredaran saat dipakai atau setelah efeknya berakhir (sink), sehingga permintaannya berulang.
 - Efek bonus adalah pengganda faucet: besaran, durasi, dan aturan penumpukan efek ditentukan di Phase 7 dengan simulasi (RULEBOOK §5.7, RSK-022).
+- Masukan produk spesialti belum ditetapkan. Bila cukup dibuat dari pekerjaan dasar, penjualannya melewati pemasok pada graf (OQ-036).
 - Jenis produk spesialti tiap profesi selain contoh Alchemy belum ditetapkan (OQ-036). Item spesifik ditulis di GDD (Phase 2).
 
 ## OPEN QUESTION
@@ -126,9 +127,15 @@ Blocking: Tidak untuk Phase 1. Keputusan lingkup oleh PO di Phase 4.
 Options : Sertakan seluruh spesialisasi atau tunda sebagian dengan tetap melayani semua kebutuhan melalui profesi induk dan ulangi uji graf.
 Impact  : Cakupan penuh menambah beban MVP (RSK-001). Pemangkasan tanpa uji ulang dapat memutus sirkulasi.
 
-OPEN QUESTION: OQ-036 — Produk spesialti apa yang dibuat masing-masing profesi (selain potion Alchemy), dan jenis efek apa yang diberikannya?
+OPEN QUESTION: OQ-036 — Produk spesialti apa yang dibuat masing-masing profesi (selain potion Alchemy), jenis efek apa yang diberikannya, dan apakah pembuatannya wajib memakai masukan profesi lain?
 Context : Keputusan PO 2026-12-21 tentang produk spesialti untuk semua pemain.
 Blocking: Tidak untuk Phase 1. Wajib dijawab di GDD sebelum Gate 1 ditutup.
 Options : Codex mengusulkan satu kategori spesialti per profesi untuk dipilih PO; atau PO menuliskan sendiri.
 Impact  : Spesialti yang tidak setara membuat satu profesi lebih dibutuhkan dari yang lain.
+
+OPEN QUESTION: OQ-037 — Dari mana mata uang pertama masuk ke ekonomi, dan bagaimana pemain baru membayar pembelian pertamanya?
+Context : Penjual menerima mata uang dari pembeli. Belum ada sumber mata uang yang ditetapkan, sehingga pada pasar kosong tidak ada yang mampu membeli.
+Blocking: Tidak untuk Phase 1. Ya untuk penutupan Gate 1 (Source & Sink Inventory, Phase 2).
+Options : Modal awal; imbalan quest; sistem membeli hasil dasar secara terbatas; atau barter untuk pertukaran pertama. Besaran di Phase 7.
+Impact  : Tanpa sumber, pasar tidak bergerak. Sumber yang terlalu longgar menjadi faucet yang dieksploitasi (RSK-002).
 ```

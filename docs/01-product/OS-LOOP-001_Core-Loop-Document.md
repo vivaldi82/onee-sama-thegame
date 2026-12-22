@@ -2,20 +2,20 @@
 |---|---|
 | Document ID | OS-LOOP-001 |
 | Title | Onee-sama Core Loop Document |
-| Version | 0.9 |
-| Status | Review |
+| Version | 1.0 |
+| Status | Approved (Baseline) |
 | Owner | Vivaldi |
 | Created | 2026-12-21 |
-| Last Updated | 2026-12-21 |
-| Approved By | — |
-| Approval Date | — |
+| Last Updated | 2026-12-22 |
+| Approved By | Vivaldi (Product Owner), Phase 1 (Gate 1 bagian pertama) |
+| Approval Date | 2026-12-22 |
 | Related ADR | — |
 | Related CR | — |
 | Supersedes | — |
 
 # Core Loop Document
 
-Dasar: [Vision](OS-VIS-001_Product-Vision.md), [Charter](../00-project/OS-CHT-001_Project-Charter.md) dan [arah PO](phase1-exploration-notes.md). [OQ-002](../00-project/OS-OQ-001_Open-Questions-Register.md) sudah diputuskan. PO mengarahkan agar setiap profesi memiliki spesialisasi dan kedudukan yang setara (OQ-027). Contoh alur berikut masih berupa usulan.
+Dasar: [Vision](OS-VIS-001_Product-Vision.md), [Charter](../00-project/OS-CHT-001_Project-Charter.md) dan [arah PO](phase1-exploration-notes.md). [OQ-002](../00-project/OS-OQ-001_Open-Questions-Register.md) sudah diputuskan. PO mengarahkan agar setiap profesi memiliki spesialisasi dan kedudukan yang setara (OQ-027). Alur contoh mengikuti graf yang disetujui PO di OS-LOOP-002 (OQ-027).
 
 ## Core Gameplay Loop
 
@@ -33,14 +33,14 @@ Contoh dari [Job Ecosystem Map](OS-LOOP-002_Job-Ecosystem-Map.md). Builder membu
 
 ## Reward Loop dan Resource Ecosystem
 
-| Momen dalam usulan alur | Hasil bagi pemain | Alasan mengulang |
+| Momen | Hasil bagi pemain | Alasan mengulang |
 |---|---|---|
 | Pekerjaan profesi selesai | Material atau barang hasil kerja sesuai profesi | Menentukan siapa yang dapat memakainya atau apa yang masih kurang. |
-| Hasil terjual di marketplace | Penjual menerima mata uang dari pembeli | Membeli masukan yang tidak dapat dibuat sendiri. Memasang penawaran belum menghasilkan uang. |
+| Hasil terjual di marketplace | Penjual menerima mata uang dari pembeli | Membeli masukan yang tidak dapat dibuat sendiri. Memasang penawaran belum menghasilkan uang. Asal mata uang pertama: OQ-037. |
 | Pemain memakai masukan dari seluruh pemasok wajib dalam pekerjaan lanjutan | EXP tahap lanjut bagi pelaksana dalam profesi aktif (OQ-029 diputuskan; OQ-025 sebagian) | Mencari hasil spesialisasi pemain lain untuk pekerjaan berikutnya. |
 | Teman berhasil melanjutkan pekerjaan atau pemain menuntaskan achievement | Pengakuan sosial atas kontribusi atau pencapaian | Kembali membantu, mengejar koleksi atau ikut event berikutnya. |
 
-Dalam usulan OS-LOOP-002, Blacksmith dan Jewelcraft menghabiskan bahan mentah. Alchemy dan Builder menghabiskan bahan olahan. Builder dan Miner mengonsumsi barang habis pakai (*consumable*). Pemakaian berulang mengauskan perlengkapan (*equipment*) dan struktur sampai keduanya keluar permanen dari peredaran (OQ-028). Jual beli hanya memindahkan kepemilikan. Sink barang tidak membuktikan bahwa mata uang keluar dari ekonomi (RSK-002). Ukuran keberhasilan produk mengikuti Charter dan OQ-022.
+Menurut OS-LOOP-002, Blacksmith dan Jewelcraft menghabiskan bahan mentah. Alchemy dan Builder menghabiskan bahan olahan. Builder dan Miner mengonsumsi barang habis pakai (*consumable*). Pemakaian berulang mengauskan perlengkapan (*equipment*) dan struktur sampai keduanya keluar permanen dari peredaran (OQ-028). Jual beli hanya memindahkan kepemilikan. Sink barang tidak membuktikan bahwa mata uang keluar dari ekonomi (RSK-002). Ukuran keberhasilan produk mengikuti Charter dan OQ-022.
 
 Setiap profesi juga membuat **produk spesialti** yang dapat dipakai pemain dari profesi mana pun, misalnya potion Alchemy dengan efek bonus (keputusan PO 2026-12-21, rincian di OS-LOOP-002 §Produk spesialti, OQ-036).
 
@@ -50,7 +50,7 @@ Setiap profesi juga membuat **produk spesialti** yang dapat dipakai pemain dari 
 
 Pada hari pertama, pemain mengenali konsumen hasil dasar profesinya. Pada hari ketiga puluh, pemain diharapkan dapat memperkirakan spesialisasi yang dibutuhkan mitra, mencari pemasok pengganti dan menimbang siapa yang kehilangan pasokan bila ia pindah. Gambaran ini membandingkan keputusan pemain tanpa menetapkan jadwal kenaikan level.
 
-| Tahap | Tujuan pemain | Sistem yang dipakai dalam usulan alur |
+| Tahap | Tujuan pemain | Sistem yang dipakai |
 |---|---|---|
 | Onboarding (menit awal) | Memilih profesi dan mengenali calon pengguna hasil pertama. | Profesi, penyeimbang profesi sepi, profil |
 | Early game | Memakai hasil dasar para pemasok untuk menghasilkan pasokan bagi mitra. | Profesi, marketplace, quest |
@@ -94,7 +94,7 @@ Aksi bermakna mengubah pekerjaan atau pertukaran, misalnya menghasilkan bahan, m
 | Model | Sesi/hari | Menit/sesi | Aksi bermakna/sesi | Ritme, beban sistem dan rasa bermain |
 |---|---:|---:|---:|---|
 | Singgah | 4–6 | 2–3 | 1–2 | Jeda pendek masih bisa menghabiskan satu kunjungan. Energi harian tersebar; akses sering, beban per kunjungan kecil. Mudah menanggapi teman, tetapi terasa wajib memeriksa Discord. |
-| **Bersambung (rekomendasi)** | 2–3 | 5–8 | 3–5 | Jeda pendek memberi ruang untuk bekerja dan bertukar dalam satu sesi. Energi harian terbagi antarkunjungan; beban datang berkelompok. Ada waktu bagi teman untuk membalas sebelum sesi berikutnya. |
+| **Bersambung (ditetapkan PO)** | 2–3 | 5–8 | 3–5 | Jeda pendek memberi ruang untuk bekerja dan bertukar dalam satu sesi. Energi harian terbagi antarkunjungan; beban datang berkelompok. Ada waktu bagi teman untuk membalas sebelum sesi berikutnya. |
 | Terpusat | 1 | 15–25 | 8–12 | Jeda pendek terasa berulang. Batas harian bisa memotong sesi; sisa mingguan bisa habis sekaligus pada akhir pekan. Beban puncak lebih padat, cocok untuk bermain bersama tetapi kurang lentur bila teman absen. |
 
 **Alasan:** Bersambung dipilih karena pemain bisa memulai pekerjaan lalu kembali untuk memakai hasil teman tanpa sering membuka Discord. Bandingkan juga saat jatah mingguan tersisa banyak dan saat sudah habis. Perkiraan beban bersifat kualitatif; besaran energi dan jeda diturunkan di Phase 2 dan Phase 7.
@@ -104,7 +104,7 @@ Aksi bermakna mengubah pekerjaan atau pertukaran, misalnya menghasilkan bahan, m
 | Uji terhadap Design Philosophy dan Non-Goals | Hasil analisis dan tindak lanjut |
 |---|---|
 | Kesempatan menanggapi vs pasar global dan sesi singkat | Pembelian anonim memenuhi kebutuhan tetapi bisa menghilangkan percakapan. Uji apakah teman masih punya alasan melanjutkan pekerjaan kemarin; jangan menilai dari jumlah server atau transaksi saja. |
-| Kerja sama dan kegunaan setiap profesi vs kemandirian | Graf usulan menghubungkan semua profesi. Progres solo lewat stok, hadiah atau akun ganda belum tersingkir. Lihat OS-LOOP-002. |
+| Kerja sama dan kegunaan setiap profesi vs kemandirian | Graf menghubungkan semua profesi. OQ-029 menutup progres solo lewat stok sendiri dan hadiah; akun ganda masih terbuka (OQ-030). Lihat OS-LOOP-002. |
 | Keseimbangan profesi vs bonus | Sistem otomatis mengenali profesi sepi dan memberi bonus kepada pemain baru yang memilihnya. Pindah berulang tidak boleh memperbarui hak atau menguntungkan. Uji bersama bonus server PO (OQ-012, RSK-017) lewat simulasi sebelum menetapkan besaran. |
 | Kerja sama lebih utama daripada kompetisi | Pencurian berulang dapat membuat pemain kasual pergi (RSK-005). Tinjau batas sosial bersama PO dan bawa skenario penargetan ke analisis ancaman. Jangan jadikan partisipasi syarat progresi. |
 | Profesi tetap berguna vs dominasi gambling | Jika gambling lebih menarik sebagai sumber nilai, perdagangan kehilangan peran (RSK-006). Jangan menggantungkan progresi atau keseimbangan pada gambling. OQ-003 harus ditutup sebelum desain rinci atau implementasinya. |

@@ -8,23 +8,37 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Keadaan saat ini
 
-- Terakhir diperbarui: 2026-12-21 oleh Claude
+- Terakhir diperbarui: 2026-12-22 oleh Claude
 - Skill wajib (keputusan PO 2026-12-21): `karpathy-guidelines` + `antislop` di setiap tugas; tambahan per jenis tugas di RULEBOOK §10.6.
-- Fase aktif: Phase 1 — Game Concept & Core Gameplay berjalan (Gate 0 GO WITH CONDITIONS 2026-12-21). Phase 0 selesai.
+- Fase aktif: Phase 2 — Game Design Document, belum dimulai. Phase 0 dan Phase 1 selesai (Phase 1 GO 2026-12-22).
 - Gate terakhir: G0 — GO WITH CONDITIONS, 2026-12-21 (`docs/00-project/OS-GATE-001_Gate-Log.md`). Kondisi terbuka: OQ-022 (PO, sebelum Gate 5; jawaban sementara: jual beli resource di market). OQ-019 ditutup 2026-12-21 (minimal 2 pemain per profesi per server). Rujukan OQ-019 sebagai OPEN QUESTION di OS-VIS-001 (Target User) kini usang; perbaiki lewat CR Minor saat revisi Vision berikutnya.
+- Gate 1: bagian pertama (Phase 1) GO 2026-12-22. Gate 1 baru ditutup setelah Phase 2; OQ-025 (sisa), OQ-035, OQ-036, OQ-037 wajib dijawab sebelum itu.
 - Acuan proses: Playbook v2.3 (`docs/00-project/OS-PLAYBOOK-001_v2.3.md`), status Final Baseline Candidate, dipakai sebagai acuan kerja
 - Repositori git: branch `main`, sudah di-push (commit awal 2026-12-20). Repo GitHub memakai object format SHA-256, jadi repo lokal juga SHA-256; clone baru otomatis mengikuti. Remote `origin` = https://github.com/vivaldi82/onee-sama-thegame (kosong). Identitas git global: Artoria Kana. Commit/push lewat "Do the git thing" (`docs/ai/GIT_WORKFLOW.md`).
 - Arahan PO 2026-12-20: render dan pembuatan aset dijalankan lokal di Windows (PowerShell/cmd), bukan di cloud. Lihat RULEBOOK §10.5.
 - Keputusan PO 2026-12-20: start fresh. Kode lama yang disebut Playbook §1.5 diabaikan (RULEBOOK §3).
 - Jawaban PO: `docs/00-project/phase0-po-input.md`. OQ-001 diputuskan global dengan bonus kecil di server PO (rincian OQ-012). Operasi awal lokal, portabel ke AWS. Prioritas rilis MVP.
-- Tugas aktif: Phase 1. OS-LOOP-001 dan OS-LOOP-002 versi 0.9 Review (2026-12-21). Keputusan PO: 4 Game Pillars, Session Model Bersambung, satu profesi aktif (OQ-002), batas pencurian/kompetisi (OQ-026), graf 0.2 (OQ-027), dua sub-profesi dipakai keduanya (OQ-031/032), keausan bisa diperbaiki (OQ-028), wajib pakai bahan buatan pemain lain (OQ-029), produk spesialti tiap profesi. Tidak ada OQ blocking Phase 1 yang terbuka. Terbuka untuk GDD: OQ-025 (sisa), OQ-035, OQ-036. OS-CHT-001 dan OS-VIS-001 Approved 1.0. OS-RSK-001 0.5 (RSK-018 s.d. RSK-022).
+- Hasil Phase 1: OS-LOOP-001 dan OS-LOOP-002 Approved 1.0 (2026-12-22); perubahan berikutnya lewat CR. Keputusan PO: 4 Game Pillars, Session Model Bersambung, satu profesi aktif (OQ-002), batas pencurian/kompetisi (OQ-026), graf 0.2 (OQ-027), dua sub-profesi dipakai keduanya (OQ-031/032), keausan bisa diperbaiki (OQ-028), wajib pakai bahan buatan pemain lain (OQ-029), produk spesialti tiap profesi. Tidak ada OQ blocking Phase 1 yang terbuka. Terbuka untuk GDD: OQ-025 (sisa), OQ-035, OQ-036, OQ-037. OS-CHT-001 dan OS-VIS-001 Approved 1.0. OS-RSK-001 0.5 (RSK-018 s.d. RSK-022).
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
 - Langkah berikutnya yang disarankan:
-  1. Sesi terpisah, paling cepat 2026-12-22 (§12.2): Claude menilai Exit Criteria Phase 1 §O dan checklist §K dengan bukti; PO menyetujui OS-LOOP-001 dan OS-LOOP-002 ke 1.0; catat di Gate Log sebagai bagian pertama Gate 1 (Gate 1 baru ditutup setelah Phase 2).
-  2. Setelah itu Phase 2 (GDD), termasuk OQ-025 (sisa), OQ-035, OQ-036.
+  1. Mulai Phase 2 (GDD), termasuk OQ-025 (sisa), OQ-035, OQ-036, OQ-037.
 ---
 
 ## Log
+
+### 2026-12-22 21:15 — Claude — Phase 1 GO, dokumen loop ke 1.0
+- Instruksi PO: kartu keputusan "Luluskan Phase 1 dan setujui kedua dokumennya ke versi 1.0?", PO memilih "Lulus, naikkan ke 1.0"
+- Dikerjakan: OS-LOOP-001 dan OS-LOOP-002 naik ke Approved 1.0; entri Gate 1 bagian pertama di Gate Log; tafsir ketat OQ-029 dicatat di register.
+- Berkas berubah: `docs/01-product/OS-LOOP-001_Core-Loop-Document.md`, `docs/01-product/OS-LOOP-002_Job-Ecosystem-Map.md`, `docs/01-product/phase1-exit-review.md`, `docs/00-project/OS-GATE-001_Gate-Log.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: Phase 1 GO. Tidak ada OQ baru.
+- Berikutnya: commit dan push ("Do the git thing", PO 2026-12-22 21:34 UTC+9), lalu mulai Phase 2 (GDD).
+
+### 2026-12-22 20:50 — Claude — Penilaian akhir Phase 1
+- Instruksi PO: "Saatnya melakukan penilaian Phase 1"
+- Dikerjakan: menilai OS-LOOP-001 dan OS-LOOP-002 terhadap Phase 1 §K, §O, §P di sesi terpisah; menguji ulang graf dengan skrip sementara (utuh, hapus profesi, hapus sub-profesi); memastikan OQ-029 memakai versi revisi; memperbaiki teks usang tanpa mengubah keputusan PO. Kedua dokumen tetap 0.9 Review. Rekomendasi GO; keputusan di tangan PO.
+- Berkas berubah: `docs/01-product/phase1-exit-review.md` (baru), `docs/01-product/OS-LOOP-001_Core-Loop-Document.md`, `docs/01-product/OS-LOOP-002_Job-Ecosystem-Map.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/00-project/OS-RSK-001_Risk-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-037 (asal mata uang pertama); OQ-036 diperluas (masukan produk spesialti)
+- Berikutnya: PO memutuskan kelulusan Phase 1; bila GO, naikkan kedua dokumen ke 1.0 dan catat di Gate Log.
 
 ### 2026-12-21 23:15 — Claude — Aturan skill Claude dan Codex
 - Instruksi PO: "saya rasa untuk skill utama yang wajib digunakan adalah karpathy dan antislop untuk penulisan dan perangkaian dokumen kalau kamu kurang sepakat silahkan berikan argumen penggunaan skill apa yang terbaik, untuk skill lainnya mungkin kamu bisa memberikan arahan penggunaan skillnya kepada codex berdasarkan skill yang sudah terinstall disana, buat seefisien mungkin dan tetap hemat token"
