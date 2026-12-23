@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-LOOP-001 |
 | Title | Onee-sama Core Loop Document |
-| Version | 1.0 |
-| Status | Approved (Baseline) |
+| Version | 1.2 |
+| Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-21 |
-| Last Updated | 2026-12-22 |
+| Last Updated | 2026-12-23 |
 | Approved By | Vivaldi (Product Owner), Phase 1 (Gate 1 bagian pertama) |
 | Approval Date | 2026-12-22 |
 | Related ADR | — |
-| Related CR | — |
+| Related CR | CR-001, CR-002, CR-003 |
 | Supersedes | — |
 
 # Core Loop Document
@@ -36,8 +36,11 @@ Contoh dari [Job Ecosystem Map](OS-LOOP-002_Job-Ecosystem-Map.md). Builder membu
 | Momen | Hasil bagi pemain | Alasan mengulang |
 |---|---|---|
 | Pekerjaan profesi selesai | Material atau barang hasil kerja sesuai profesi | Menentukan siapa yang dapat memakainya atau apa yang masih kurang. |
-| Hasil terjual di marketplace | Penjual menerima mata uang dari pembeli | Membeli masukan yang tidak dapat dibuat sendiri. Memasang penawaran belum menghasilkan uang. Asal mata uang pertama: OQ-037. |
+| Hasil terjual di marketplace | Penjual menerima mata uang dari pembeli | Membeli masukan yang tidak dapat dibuat sendiri. Memasang penawaran belum menghasilkan uang. Uang pertama berasal dari hadiah quest (OQ-037). |
 | Pemain memakai masukan dari seluruh pemasok wajib dalam pekerjaan lanjutan | EXP tahap lanjut bagi pelaksana dalam profesi aktif (OQ-029 diputuskan; OQ-025 sebagian) | Mencari hasil spesialisasi pemain lain untuk pekerjaan berikutnya. |
+| Command `work` selesai | EXP pemain, EXP profesi aktif dan uang, dengan memakai energi harian dan mingguan (CR-002) | Tersedia saat pasokan mitra belum ada. EXP ini tidak membuka tahap lanjut (OQ-029). |
+| Barang yang dibuat memperoleh mutu dan nomor seri | Perlengkapan, struktur atau Mahakarya dengan mutu yang berbeda-beda (CR-002) | Mengejar mutu lebih tinggi, menggabungkan barang bermutu rendah atau menjual nomor seri yang dicari. |
+| Temuan server, event atau kemenangan melawan boss | Barang langka dengan jatah atau syarat ketat (CR-002) | Melengkapi bahan Mahakarya. Barang ini tidak menggantikan masukan wajib dari profesi lain. |
 | Teman berhasil melanjutkan pekerjaan atau pemain menuntaskan achievement | Pengakuan sosial atas kontribusi atau pencapaian | Kembali membantu, mengejar koleksi atau ikut event berikutnya. |
 
 Menurut OS-LOOP-002, Blacksmith dan Jewelcraft menghabiskan bahan mentah. Alchemy dan Builder menghabiskan bahan olahan. Builder dan Miner mengonsumsi barang habis pakai (*consumable*). Pemakaian berulang mengauskan perlengkapan (*equipment*) dan struktur sampai keduanya keluar permanen dari peredaran (OQ-028). Jual beli hanya memindahkan kepemilikan. Sink barang tidak membuktikan bahwa mata uang keluar dari ekonomi (RSK-002). Ukuran keberhasilan produk mengikuti Charter dan OQ-022.
@@ -56,15 +59,17 @@ Pada hari pertama, pemain mengenali konsumen hasil dasar profesinya. Pada hari k
 | Early game | Memakai hasil dasar para pemasok untuk menghasilkan pasokan bagi mitra. | Profesi, marketplace, quest |
 | Mid game | Menyelaraskan kebutuhan spesialisasi mitra dengan ketersediaan hasil kerja lintas profesi. | Marketplace, leveling, energi harian dan mingguan |
 | Late game | Menuntaskan pekerjaan lanjutan dengan masukan buatan pemain lain dari setiap jalur wajib (OQ-029). | Leveling, profesi, marketplace |
-| Endgame | Menguasai profesi lain, memenuhi permintaan berulang dan mengejar pengakuan di komunitas. | Pindah profesi, achievement, kompetisi dan event musiman |
+| Endgame | Membuat Mahakarya yang diakui Onee-sama (CR-002), menguasai profesi lain dan memenuhi permintaan berulang. | Mahakarya, pindah profesi, achievement, boss, kompetisi dan event musiman |
 
-**Long-Term Engagement.** Sesuai OQ-002, hanya satu profesi aktif. Progres profesi lain tersimpan dan baru dapat dipakai saat diaktifkan kembali. Pindah profesi berjeda beberapa hari. Kedua sub-profesi dari profesi aktif dapat dipakai (OQ-031, OQ-032). Setelah semua profesi maksimal, pemain dapat mengejar gengsi, koleksi achievement, kompetisi dan event musiman.
+**Tingkat keahlian (CR-003).** Setiap profesi memiliki tingkat Beginner, Intermediate, Advance, Master dan Legendary. Ujian lisensi Onee-sama di level profesi 25, 50, 75 dan 100 menjadi gerbangnya, dengan bahan buatan pemain lain. Tanpa lulus, level berhenti dan EXP tertahan sampai pemain lulus. Late game dimulai dari Intermediate dan endgame dari Legendary. Sasaran untuk pemain biasa adalah 16 minggu menuju level 100 pada satu profesi.
 
-**Keputusan PO OQ-028 dan OQ-029.** Selama pemain terus bekerja, bahan habis dan barang yang aus perlu diperbaiki atau diganti oleh spesialisasi pemasoknya. Kebutuhan ini tetap ada tanpa kenaikan level atau kewajiban berkompetisi. Untuk mencapai endgame, pemain harus menggunakan hasil kerja lintas profesi buatan pemain lain sebagaimana diuji di OS-LOOP-002. Menimbun hasil sendiri sebelum pindah atau mengumpulkan EXP dari hadiah saja tidak memenuhi syarat tersebut.
+**Long-Term Engagement.** Sesuai OQ-002, hanya satu profesi aktif. Progres profesi lain tersimpan dan baru dapat dipakai saat diaktifkan kembali. Pindah profesi berjeda beberapa hari. Kedua sub-profesi dari profesi aktif dapat dipakai (OQ-031, OQ-032). Setelah semua profesi maksimal, pemain dapat mengejar Mahakarya bermutu lebih tinggi (CR-002), gengsi, koleksi achievement, kompetisi dan event musiman.
+
+**Keputusan PO OQ-028 dan OQ-029.** Selama pemain terus bekerja, bahan habis dan barang yang aus perlu diperbaiki atau diganti oleh spesialisasi pemasoknya. Pemilik dapat memperbaiki sendiri hingga batas tertentu (CR-001). Kebutuhan ini tetap ada tanpa kenaikan level atau kewajiban berkompetisi. Untuk mencapai endgame, pemain harus menggunakan hasil kerja lintas profesi buatan pemain lain sebagaimana diuji di OS-LOOP-002. Menimbun hasil sendiri sebelum pindah atau mengumpulkan EXP dari hadiah saja tidak memenuhi syarat tersebut.
 
 ## Social Interaction
 
-Kebutuhan hasil pemain lain merupakan titik interaksi inti yang harus dibuktikan. Permintaan bantuan lewat perintah interaktif Discord memberi teman kesempatan menanggapi. Marketplace global memungkinkan pertukaran lintas server tetapi tidak menjamin percakapan. Sasaran uji OQ-019 adalah minimal dua pemain per profesi di tiap server, bukan jaminan setiap profesi selalu hadir bersamaan.
+Kebutuhan hasil pemain lain merupakan titik interaksi inti yang harus dibuktikan. Permintaan bantuan lewat perintah interaktif Discord memberi teman kesempatan menanggapi. Marketplace global memungkinkan pertukaran lintas server tetapi tidak menjamin percakapan. Obrolan dan voice chat yang ramai dapat memunculkan temuan langka dari satu jatah harian bersama, dinilai menurut kebiasaan server itu sendiri (CR-002, OQ-054). Sasaran uji OQ-019 adalah minimal dua pemain per profesi di tiap server, bukan jaminan setiap profesi selalu hadir bersamaan.
 
 Marriage mempertemukan pasangan; manfaatnya bagi kerja sama belum ditentukan. Housing memberi konteks bagi pencurian, bukan syarat bekerja sama. Menurut arahan PO, pencurian bersifat sukarela (*opt-in*), pemain baru terlindungi, dan rentang target mempertimbangkan level **serta** tingkat peningkatan rumah. Imbalan harus sepadan dengan risiko. Perlindungan korban setelah kejadian masih OQ-004.
 
@@ -79,7 +84,7 @@ Ditetapkan PO 2026-12-21 (kartu keputusan Phase 1 §H): keempat pilar di bawah d
 | **Bantuan yang bisa dibalas** | Vision mengutamakan kesempatan teman untuk menanggapi. | Marketplace serta situs pemain (profil sendiri dan pemain lain, store, lelang) membantu menemukan mitra atau hasil kerja. Marriage hanya mendukung bila memberi alasan untuk berinteraksi. |
 | **Setiap profesi dibutuhkan** | Vision menilai profesi dari manfaatnya bagi orang lain; Charter menolak kemandirian penuh. | Miner, Blacksmith, Jewelcraft, Alchemy, Builder, aturan pindah profesi dan penyeimbang otomatis harus menjaga kebutuhan lintas profesi. Housing mendukung bila memakai hasil profesi tanpa mewajibkan pencurian. |
 | **Pekerjaan berlanjut antarsesi** | Charter menilai apakah interaksi berlanjut ketika teman kembali. | Leveling, quest, cooldown pendek dan energi harian serta mingguan mendukung bila pemain dapat melanjutkan pekerjaan tanpa wajib terus memantau Discord. |
-| **Gengsi yang tetap memberi ruang bagi bantuan** | Vision mengizinkan persaingan selama membantu masih bermanfaat. | Achievement, kompetisi dan event musiman memberi tujuan setelah level maksimal. Pencurian hanya cocok bila peserta sukarela tetap diuntungkan oleh kerja sama. |
+| **Gengsi yang tetap memberi ruang bagi bantuan** | Vision mengizinkan persaingan selama membantu masih bermanfaat. | Achievement, kompetisi dan event musiman memberi tujuan setelah level maksimal. Mahakarya memerlukan hasil kerja pemain lain (CR-002, rincian OQ-050). Pencurian hanya cocok bila peserta sukarela tetap diuntungkan oleh kerja sama. |
 
 **Tanpa dukungan pilar yang jelas: gambling.** Arah PO adalah hiburan sampingan, bukan jalur progresi. Gambling tetap Post-MVP (OQ-006) dan menjadi kandidat ditolak bila tidak mendukung pilar yang dipilih. Posisi ekonominya tetap OQ-003.
 
@@ -109,3 +114,10 @@ Aksi bermakna mengubah pekerjaan atau pertukaran, misalnya menghasilkan bahan, m
 | Kerja sama lebih utama daripada kompetisi | Pencurian berulang dapat membuat pemain kasual pergi (RSK-005). Tinjau batas sosial bersama PO dan bawa skenario penargetan ke analisis ancaman. Jangan jadikan partisipasi syarat progresi. |
 | Profesi tetap berguna vs dominasi gambling | Jika gambling lebih menarik sebagai sumber nilai, perdagangan kehilangan peran (RSK-006). Jangan menggantungkan progresi atau keseimbangan pada gambling. OQ-003 harus ditutup sebelum desain rinci atau implementasinya. |
 | Batas proyek dalam Charter | Alur tidak mensyaratkan monetisasi, ekspansi server, perpindahan ke AWS atau kemahiran JavaScript. Rilis cepat tetap berisiko bila alur bergantung pada transaksi web atau sistem yang lingkupnya belum diputuskan. |
+
+## Change Log
+
+| Versi | Tanggal | Perubahan |
+|---|---|---|
+| 1.2 | 2026-12-23 | Tingkat keahlian profesi dan ujian lisensi (CR-003). |
+| 1.1 | 2026-12-22 | Perbaikan mandiri (CR-001). Mahakarya, mutu dan nomor seri, temuan server, boss dan `work` (CR-002). Empat Game Pillars dan Session Model tidak berubah. |
