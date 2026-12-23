@@ -1,0 +1,93 @@
+# Bab 02 · Currency
+
+[OS-GDD-001](OS-GDD-001_Game-Design-Document.md)
+
+## Tujuan
+
+Pemain menggunakan saldo global untuk membeli hasil kerja pemain lain. Bab ini membedakan pembayaran antarpemain dari penciptaan dan pengeluaran uang dari ekonomi.
+
+## Aturan inti
+
+GAME-041 Semua saldo, harga, biaya dan pembayaran dinyatakan dalam bilangan bulat pada satuan mata uang terkecil (Playbook Phase 2 §J).
+
+GAME-042 Dalam jual beli yang selesai, pembeli membayar harga yang disepakati dan penjual menerima harga itu setelah memperhitungkan biaya yang berlaku pada masing-masing pihak.
+
+GAME-043 Memasang penawaran tidak menghasilkan pendapatan bagi penjual (OS-LOOP-001 §Reward Loop).
+
+GAME-055 Quest pemula menjadi sumber uang pertama bagi pemain baru (OQ-037).
+
+GAME-056 Command `work` yang berhasil menambah uang baru ke saldo pelaksana sebesar `UPAH_PER_ENERGI` dikali energi yang terpakai (OQ-037. Rumus: USULAN).
+
+GAME-057 `UPAH_PER_ENERGI` sama untuk semua profesi, level pemain dan level profesi (USULAN).
+
+GAME-059 Uang keluar dari ekonomi melalui potongan penjualan di pasar dan jual beli langsung, biaya perbaikan mandiri, biaya pindah profesi dan biaya peningkatan rumah (PO 2026-12-22 23:06).
+
+GAME-060 Pemain dapat membeli kosmetik untuk menghias profil dengan uang permainan, dan seluruh pembayarannya keluar dari ekonomi (PO 2026-12-22 23:06. Tempat pembelian: OQ-021).
+
+GAME-061 Kosmetik hanya mengubah tampilan profil tanpa memengaruhi hasil kerja, EXP, energi, jeda atau harga (USULAN).
+
+## Aturan tepi
+
+GAME-044 Jika saldo tersedia tepat sebesar seluruh kewajiban pembeli, pembayaran dapat menghabiskan saldo hingga nol.
+
+GAME-045 Saldo nol tidak dapat membiayai pembayaran positif.
+
+GAME-046 Jika `SALDO_MAKSIMUM` berlaku, penerimaan tepat hingga batas diperbolehkan dan penerimaan yang melampauinya ditolak seluruhnya.
+
+## Kondisi kegagalan
+
+GAME-047 Sistem menolak jumlah pembayaran negatif atau pecahan tanpa membulatkan masukan pemain.
+
+GAME-048 Jika saldo tersedia tidak mencukupi, kedua pihak mempertahankan uang dan barang semula.
+
+## Interaksi dengan sistem lain
+
+GAME-049 Bab 14 dan 15 menyelesaikan pembayaran bersama penyerahan barang. Jika penerima tidak dapat menampung barang menurut Bab 03, pembayaran tidak terjadi.
+
+GAME-050 Habisnya bahan atau rusaknya perlengkapan di Bab 04–05 tidak dengan sendirinya mengurangi saldo.
+
+## Anti-exploit
+
+GAME-051 Klik ganda pada pembayaran yang sama hanya menghasilkan satu debit dan satu pelunasan.
+
+GAME-052 Jika pembelian serentak memakai saldo yang sama, total pembayaran yang berhasil tidak melampaui saldo tersedia.
+
+GAME-053 Peredaran uang kembali ke akun asal melalui akun lain tidak menghasilkan tambahan uang atau hak hadiah baru (OQ-030).
+
+GAME-054 Pengulangan klaim imbalan uang yang sama, termasuk lintas server dalam periode yang sama, tidak menambah saldo lagi.
+
+GAME-058 Hadiah uang quest pemula cair per langkah yang selesai, bukan sekaligus saat profil dibuat (USULAN).
+
+## Source dan sink
+
+| Sumber daya | Source | Sink |
+|---|---|---|
+| Mata uang | Hadiah quest dan upah `work` (OQ-037). Imbalan materi OQ-026 perlu dibedakan menurut asalnya | Biaya pada GAME-059, kosmetik GAME-060 dan barang umum dari sistem GAME-537 |
+| Pembayaran antarpemain | Penerimaan penjual berasal dari pembeli | Bagian yang berpindah ke penjual tetap beredar |
+
+## Balancing assumption
+
+Bandingkan perubahan total saldo sebelum dan sesudah perdagangan dengan biaya yang keluar. Uji daya beli saat pasar kosong serta akumulasi uang pemain intensif secara terpisah (RSK-002, RSK-018).
+
+Uang baru dari `work` per pemain per minggu paling banyak `JATAH_MINGGUAN` dikali `UPAH_PER_ENERGI`. Uji agar batas itu, ditambah hadiah quest, dapat diserap sink. Uji juga agar upah lebih rendah daripada pendapatan menjual hasil produksi dengan energi yang sama, supaya berdagang tetap menarik.
+
+## Parameter terbuka
+
+| Parameter | Satuan | Dasar penurunan |
+|---|---|---|
+| `UPAH_PER_ENERGI` | Satuan mata uang terkecil per poin energi | Di bawah pendapatan bersih produksi per energi, simulasi Phase 7 |
+| `HADIAH_QUEST` | Satuan mata uang terkecil per quest | Biaya pembelian pertama pemain baru dan risiko akun ganda, Bab 18 dan Phase 7 |
+| `HARGA_KOSMETIK` | Satuan mata uang terkecil per kosmetik | Tabungan pemain setelah biaya kerja, simulasi Phase 7 |
+| `SALDO_MAKSIMUM` (jika disetujui) | Satuan mata uang terkecil per pemain | Simulasi akumulasi saldo dan transaksi terbesar di Phase 7 |
+
+## OPEN QUESTION
+
+OPEN QUESTION: Nilai parameter bersyarat belum ditetapkan. OQ-037 sudah diputuskan pada tingkat sumber, besarannya di Phase 7. OQ-012 belum menentukan bentuk bonus server.
+
+```text
+DIPUTUSKAN PO 2026-12-23: OQ-040 Apakah saldo pemain perlu dibatasi?
+Context : Batas saldo dapat menggagalkan penjualan yang sudah ditawarkan.
+Blocking: Selesai.
+Putusan : Uji ekonomi tanpa plafon permainan terlebih dahulu dan ukur konsentrasi uang di Phase 7.
+Impact  : Plafon terlalu rendah menghambat pemasok aktif.
+```

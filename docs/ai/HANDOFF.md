@@ -8,23 +8,138 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Keadaan saat ini
 
-- Terakhir diperbarui: 2026-12-22 oleh Claude
+- Terakhir diperbarui: 2026-12-23 oleh Claude
 - Skill wajib (keputusan PO 2026-12-21): `karpathy-guidelines` + `antislop` di setiap tugas; tambahan per jenis tugas di RULEBOOK §10.6.
-- Fase aktif: Phase 2 — Game Design Document, belum dimulai. Phase 0 dan Phase 1 selesai (Phase 1 GO 2026-12-22).
+- Fase aktif: Phase 2 — Game Design Document, berjalan sejak 2026-12-22. Seluruh 25 bab OS-GDD-001 sudah Draf 0.1. Semua sudah ditinjau Claude dan diterima sebagai draf. OS-GDD-002 dan OS-GDD-003 Draf 0.1. Phase 0 dan Phase 1 selesai (Phase 1 GO 2026-12-22).
 - Gate terakhir: G0 — GO WITH CONDITIONS, 2026-12-21 (`docs/00-project/OS-GATE-001_Gate-Log.md`). Kondisi terbuka: OQ-022 (PO, sebelum Gate 5; jawaban sementara: jual beli resource di market). OQ-019 ditutup 2026-12-21 (minimal 2 pemain per profesi per server). Rujukan OQ-019 sebagai OPEN QUESTION di OS-VIS-001 (Target User) kini usang; perbaiki lewat CR Minor saat revisi Vision berikutnya.
-- Gate 1: bagian pertama (Phase 1) GO 2026-12-22. Gate 1 baru ditutup setelah Phase 2; OQ-025 (sisa), OQ-035, OQ-036, OQ-037 wajib dijawab sebelum itu.
+- Gate 1: bagian pertama (Phase 1) GO 2026-12-22. Gate 1 baru ditutup setelah Phase 2; OQ-025, OQ-035, OQ-036 dan OQ-037 sudah diputuskan. Pertanyaan GDD OQ-038 s.d. OQ-069 dijawab PO 2026-12-22 dan 2026-12-23; sisa cakupan MVP (OQ-051) di Phase 4.
 - Acuan proses: Playbook v2.3 (`docs/00-project/OS-PLAYBOOK-001_v2.3.md`), status Final Baseline Candidate, dipakai sebagai acuan kerja
 - Repositori git: branch `main`, sudah di-push (commit awal 2026-12-20). Repo GitHub memakai object format SHA-256, jadi repo lokal juga SHA-256; clone baru otomatis mengikuti. Remote `origin` = https://github.com/vivaldi82/onee-sama-thegame (kosong). Identitas git global: Artoria Kana. Commit/push lewat "Do the git thing" (`docs/ai/GIT_WORKFLOW.md`).
 - Arahan PO 2026-12-20: render dan pembuatan aset dijalankan lokal di Windows (PowerShell/cmd), bukan di cloud. Lihat RULEBOOK §10.5.
 - Keputusan PO 2026-12-20: start fresh. Kode lama yang disebut Playbook §1.5 diabaikan (RULEBOOK §3).
 - Jawaban PO: `docs/00-project/phase0-po-input.md`. OQ-001 diputuskan global dengan bonus kecil di server PO (rincian OQ-012). Operasi awal lokal, portabel ke AWS. Prioritas rilis MVP.
-- Hasil Phase 1: OS-LOOP-001 dan OS-LOOP-002 Approved 1.0 (2026-12-22); perubahan berikutnya lewat CR. Keputusan PO: 4 Game Pillars, Session Model Bersambung, satu profesi aktif (OQ-002), batas pencurian/kompetisi (OQ-026), graf 0.2 (OQ-027), dua sub-profesi dipakai keduanya (OQ-031/032), keausan bisa diperbaiki (OQ-028), wajib pakai bahan buatan pemain lain (OQ-029), produk spesialti tiap profesi. Tidak ada OQ blocking Phase 1 yang terbuka. Terbuka untuk GDD: OQ-025 (sisa), OQ-035, OQ-036, OQ-037. OS-CHT-001 dan OS-VIS-001 Approved 1.0. OS-RSK-001 0.5 (RSK-018 s.d. RSK-022).
+- Hasil Phase 1: OS-LOOP-001 dan OS-LOOP-002 Approved 1.0, lalu 1.1 lewat CR-001 dan CR-002 (2026-12-22) dan 1.2 lewat CR-003 (2026-12-23). Keputusan PO: 4 Game Pillars, Session Model Bersambung, satu profesi aktif (OQ-002), batas pencurian/kompetisi (OQ-026), graf 0.2 (OQ-027), dua sub-profesi dipakai keduanya (OQ-031/032), keausan bisa diperbaiki (OQ-028), wajib pakai bahan buatan pemain lain (OQ-029), produk spesialti tiap profesi. Tidak ada OQ blocking Phase 1 yang terbuka. OS-CHT-001 dan OS-VIS-001 Approved 1.0. OS-RSK-001 0.5 (RSK-018 s.d. RSK-022).
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
 - Langkah berikutnya yang disarankan:
-  1. Mulai Phase 2 (GDD), termasuk OQ-025 (sisa), OQ-035, OQ-036, OQ-037.
+  1. Review akhir GDD di sesi terpisah, paling cepat satu hari setelah perubahan terakhir, lalu PO menilai 1.0 dan penutupan Gate 1.
 ---
 
 ## Log
+
+### 2026-12-23 18:05 — Claude — PO menyetujui batas efek hemat bahan
+- Instruksi PO (18:01): "Ok saya setuju dengan keputusan GDD yang terbaru itu, bisa dilanjut"
+- Dikerjakan: label GAME-154 menjadi PO 2026-12-23. Persetujuan ini dibaca hanya untuk usulan terbaru; 214 aturan lain yang memuat USULAN tetap menunggu review akhir.
+- Berkas berubah: `docs/02-gdd/04-item.md`, `docs/02-gdd/OS-GDD-002*`, `docs/ai/HANDOFF.md`
+- Berikutnya: review akhir GDD di sesi terpisah, paling cepat 2026-12-24.
+
+### 2026-12-23 18:03 — Claude — Efek barang langka diputuskan
+- Instruksi PO: memilih "Efek khas tiap sumber" pada kartu keputusan (17:57)
+- Dikerjakan: GAME-153 dan GAME-154 ditambahkan, OQ-043 ditutup. Semua OQ yang jatuh tempo sebelum Gate 1 di OQ-038 s.d. OQ-069 sudah dijawab.
+- Berkas berubah: `docs/02-gdd/`, `docs/00-project/OS-OQ-001*`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-043 diputuskan.
+- Berikutnya: review akhir GDD di sesi terpisah, paling cepat 2026-12-24. Belum di-commit.
+
+### 2026-12-23 18:00 — Claude — CR-003 disetujui dan diterapkan
+- Instruksi PO: memilih "16 minggu ke level 100" pada kartu rancangan tingkat keahlian (17:56)
+- Dikerjakan: CR-003 Approved. OS-LOOP-001 dan OS-LOOP-002 menjadi 1.2. Label aturan terkait dan OQ-060 diperbarui.
+- Berkas berubah: `docs/01-product/`, `docs/02-gdd/`, `docs/15-change-requests/CR-003-tingkat-keahlian.md`, `docs/00-project/OS-OQ-001*`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-060 diputuskan.
+- Berikutnya: PO memilih jenis efek barang langka (OQ-043), lalu review akhir GDD.
+
+### 2026-12-23 17:58 — Claude — Jawaban PO atas 31 usulan
+- Instruksi PO (17:49, ringkas): semua usulan disetujui kecuali tiga. Poin 1: hadiah gratis hanya pada tanggal ulang tahun pemain, terbatas 2 item, soulbound tetap tidak bisa. Poin 2: pernikahan memiliki EXP dan tier sendiri sebagai gengsi, EXP dari `work`. Poin 10: ujian Onee-sama di level 25, 50, 75 dan 100 sebagai gerbang world level, dengan EXP overflow yang langsung dipakai setelah lulus; PO meminta rancangan laju EXP. Tambahan 17:52: gerbang itu lebih tepat menjadi tingkat keahlian per profesi (Beginner, Intermediate, Advance, Master, Legendary) dengan ujian seperti lisensi, menggantikan konsep world level.
+- Dikerjakan: Bab 01, 04, 11, 12, 15, 16, 18, 19, 24 dan 25 disesuaikan. Blok OQ di bab dan register ditutup. CR-003 ditulis.
+- Berkas berubah: `docs/02-gdd/`, `docs/15-change-requests/CR-003-tingkat-keahlian.md`, `docs/00-project/OS-OQ-001*`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-038 s.d. 042, 044 s.d. 050, 052 dan 055 s.d. 069 diputuskan, kecuali OQ-060 (sebagian, CR-003). OQ-043 tinggal jenis efek.
+- Berikutnya: PO menilai CR-003.
+
+### 2026-12-22 23:14 — Claude — Cara melawan boss diputuskan
+- Instruksi PO: "Sendiri bisa kalah, namun perlu disediakan juga opsi untuk party dengan player lain dengan tingkat kesulitan dan jumlah hadiah yang disesuaikan, normalnya party play menghasilkan hadiah lebih banyak, ini mendorong agar tidak semua orang berlama lama solo play, solo play tetap bisa berprogress namun sedikit lebih lambat"
+- Dikerjakan: Bab 24 diubah (GAME-932–934, GAME-936) dan ditambah GAME-945–952.
+- Berkas berubah: `docs/02-gdd/`, `docs/00-project/OS-OQ-001*`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-051 bertambah sebagian. Rincian peluang dan party masih USULAN.
+- Berikutnya: PO menjawab daftar usulan.
+
+### 2026-12-22 23:12 — Claude — Penjualan barang langka diputuskan
+- Instruksi PO: "Bebas dijual namun melewati proses lelang, untuk beberapa item yang hanya bisa di dapatkan dari situasi tertentu (misalnya event), sifatnya soulbound dan tidak dapat dijual"
+- Dikerjakan: GAME-150–152, GAME-541–546 dan GAME-575 ditambahkan, GAME-774 diperbarui.
+- Berkas berubah: `docs/02-gdd/`, `docs/00-project/OS-OQ-001*`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-043 dan OQ-048 bertambah sebagian. Tata cara lelang masih USULAN.
+- Berikutnya: PO menjawab kartu boss dan daftar usulan.
+
+### 2026-12-22 23:10 — Claude — Sink uang diputuskan
+- Instruksi PO: "Saya sepakat A, selain uang digunakan untuk core item di gameplay, uang juga bisa digunakan untuk beli cosmetic untuk menghias profile user juga, bisa beli barang generic di market yang di suplai oleh bot, dan sejenisnya mungkin."
+- Dikerjakan: GAME-059–061 dan GAME-537–540 ditambahkan, status biaya diperbarui, OS-GDD-002 dan OS-GDD-003 disesuaikan.
+- Berkas berubah: `docs/02-gdd/`, `docs/00-project/OS-OQ-001*`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: jenis sink uang diputuskan. OQ-048, OQ-049 dan OQ-065 sebagian. OQ-069 dibuka.
+- Berikutnya: PO menjawab kartu barang langka, boss dan daftar usulan.
+
+### 2026-12-22 22:58 — Claude — Tinjauan 16 bab, CR-001 dan CR-002 diterapkan
+- Instruksi PO: "Setujui semua" (kartu CR, 22:32). "Ok sepakat dengan jatah chat dan voice, selama minimal terdapat 2 orang di dalam voice chat dengan keadaan tidak deafen atau tidak mute/server mute, mungkin hal itu bisa dikategorikan mereka mengobrol" (22:34)
+- Dikerjakan: TASK-005 dan TASK-006 ditinjau, diterima sebagai Draf 0.1 dengan koreksi (catatan di brief). OS-LOOP-001 dan OS-LOOP-002 menjadi 1.1. Syarat voice diterapkan di GAME-905. OQ-NEW-23 s.d. 36 menjadi OQ-055 s.d. OQ-068. OS-GDD-002 dan OS-GDD-003 disusun. Skrip memeriksa 413 ID unik dalam rentang dan tidak ada rujukan GAME yang tidak terdefinisi.
+- Berkas berubah: `docs/01-product/OS-LOOP-001*`, `docs/01-product/OS-LOOP-002*`, `docs/02-gdd/`, `docs/15-change-requests/`, `docs/00-project/OS-OQ-001*`, brief TASK-005 dan TASK-006, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: CR-001 dan CR-002 Approved. OQ-055 s.d. OQ-068 dibuka. Belum ada sink uang yang disetujui.
+- Berikutnya: PO memutuskan OQ terbuka. Belum di-commit.
+
+### 2026-12-22 22:46 — Codex — TASK-006, sosial, temuan, boss dan anti-exploit
+- Instruksi: brief TASK-006 dari Claude
+- Dikerjakan: delapan bab Draf 0.1 dan pemeriksaan silang di Hasil TASK-006. PowerShell memeriksa 403 ID unik dalam rentang, termasuk 107 aturan baru. Bab 22 merujuk 24 bab lain dan mencakup tujuh kelas eksploit.
+- Berkas berubah: `docs/02-gdd/` (Bab 13, 16–17, 20–24 dan status di OS-GDD-001), `docs/ai/tasks/TASK-006-gdd-bab-sosial-antiexploit.md`, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: OQ-NEW-31 s.d. OQ-NEW-36 sementara. Belum ada keputusan PO baru. OQ-003 tetap terbuka. CR-001 dan CR-002 masih Proposed.
+- Berikutnya: Claude meninjau terutama asal dan kegunaan barang langka, sink uang yang belum disetujui, serta celah akun ganda. PO menilai usulan, termasuk perceraian dan tingkat sanksi.
+
+### 2026-12-22 22:36 — Codex — TASK-005, produksi, progres dan Mahakarya
+- Instruksi: brief TASK-005 dari Claude
+- Dikerjakan: delapan bab Draf 0.1. PowerShell memeriksa 296 ID unik dalam rentang, termasuk 128 aturan baru, sepuluh bagian tiap bab baru, 24 parameter berbeda dan sepuluh jalur resep. Pemeriksaan konflik ada di Hasil TASK-005.
+- Berkas berubah: `docs/02-gdd/` (Bab 07–09, 11–12, 18–19, 25 dan induk OS-GDD-001), `docs/ai/tasks/TASK-005-gdd-bab-produksi-progres.md`, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: OQ-NEW-23 s.d. OQ-NEW-30 sementara. Belum ada keputusan PO baru. CR-001 dan CR-002 tetap Proposed.
+- Berikutnya: Claude meninjau usulan dan memindahkan pertanyaan ke register. TASK-006 mulai dari OQ-NEW-31.
+
+### 2026-12-22 22:32 — Claude — Temuan server, CR-002, TASK-005 dan TASK-006
+- Instruksi PO (22:28): "Saya suka A, kemunculan barang tetap harus di restrict dengan ketat tanpa menghukum server yang sepi, namun sebagian server ada yang perilakunya unik (jarang chat namun sangat aktif masuk ke dalam voice chat), untuk perilaku user yang seperti itu apakah dapat di perhitungkan juga?"
+- Dikerjakan: OQ-054 diputuskan; CR-002 (Proposed) untuk perubahan OS-LOOP-001; Bab 23 s.d. 25 ditambahkan ke daftar bab; brief untuk enam belas bab sisanya.
+- Berkas berubah: `docs/15-change-requests/CR-002-mahakarya-kelangkaan-temuan-boss.md`, `docs/02-gdd/OS-GDD-001_Game-Design-Document.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/ai/tasks/TASK-005-gdd-bab-produksi-progres.md`, `docs/ai/tasks/TASK-006-gdd-bab-sosial-antiexploit.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-054 diputuskan.
+- Berikutnya: Codex mengerjakan TASK-005 lalu TASK-006; Claude mereview; PO menyetujui CR-001 dan CR-002.
+
+### 2026-12-22 22:25 — Claude — Arah Mahakarya dan referensi Shoob
+- Instruksi PO (22:22, di chat proyek): "Saya rasa konsep mahakarya yang diakui onee-sama ini bisa menjadi tujuan tersendiri dan ada rasa fun nya", dengan referensi bot Shoob (kartu muncul dari obrolan ramai, kelangkaan, penggabungan kartu, nomor seri, kosmetik profil di situs, lelang, jual beli antarpemain) dan "kita juga harus menemukan core loop yang terus membuat player bersemangat, dan mungkin rarity base tersebut bisa kita tiru sedikit untuk membuat player excited dan pasar tetap ramai, negatifnya kita harus sering update item baru dengan efek baru di setiap patch update season"
+- Dikerjakan: OQ-050 diputuskan sebagian; OQ-053 dan OQ-054 dibuka; kartu keputusan untuk keduanya dikirim ke PO.
+- Berkas berubah: `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-050 sebagian; OQ-053, OQ-054.
+- Instruksi PO (22:26): "Saya sepakat dengan A, namun barang rarity langka dari quest, event dan boss tetap harus diperhatikan, agar sumber barang rarity tinggi tidak hanya dari 1 pintu". OQ-053 diputuskan, OQ-051 sebagian; aturan mutu di Bab 04 (GAME-141 s.d. GAME-146).
+- Berikutnya: PO menjawab OQ-054, lalu CR untuk OS-LOOP-001 dan brief bab sisanya.
+
+### 2026-12-22 21:58 — Claude — OQ-035 diputuskan, CR-001 dibuat
+- Instruksi PO (21:56): "Saya setuju A, dengan catatan barang bisa diperbaiki sendiri oleh player hingga batas tertentu sebelum akhirnya dia harus minta bantuan player dengan profesi terkait."
+- Dikerjakan: aturan perbaikan di Bab 05; CR-001 karena perbaikan mandiri mengubah OS-LOOP-002 1.0. Kedua dokumen loop belum diubah.
+- Berkas berubah: `docs/02-gdd/05-equipment.md`, `docs/15-change-requests/CR-001-perbaikan-mandiri.md`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-035 diputuskan.
+- Tambahan 21:57: kartu keputusan EXP, PO memilih "Ya, ikut memberi EXP" untuk achievement dan event. OQ-025 ditutup.
+- Berikutnya: PO membahas OQ-050; CR-001 disetujui bersama perubahan loop lain yang mungkin muncul dari OQ-050 dan OQ-051.
+
+### 2026-12-22 21:55 — Claude — Tinjauan TASK-004, keputusan uang, spesialti, item langka
+- Instruksi PO (21:46): "Hadiah quest saya sepakat, dan mainly progression user juga harus mengerjakan quest, namun saya mau player bisa menghasilkan uang juga dari sebuah pekerjaan, yang ada dipikiran saya kira kira player mengetik command work, dan dari work itu player mendapat sejumlah exp player, exp keahlian profesi dan sejumlah uang, command work ini mungkin perlu dibatasi dengan energi harian dan weekly, tolong bantu rangkai juga agar sistemnya tetap seimbang"
+- Instruksi PO (21:51): "Saya sepakat A dengan catatan, terdapat beberapa item juga yang hanya muncul dari hadiah quest atau farming dengan aksi tertentu (boss fight contohnya) yang mana ini akan menjadi item dengan rarity tinggi dengan efek dan kualitas yang sangat bagus, disamping itu saya masih cukup bingung dengan tujuan akhir untuk konsep game ini, terutama goals untuk playernya, saya mau ada goals driven yang kuat bagi player, supaya mereka termotivasi untuk mencapai sesuatu tersebut dan berprogress, itu perlu kita bahas juga nanti"
+- Instruksi PO (21:53): "Saya setuju A, saya ingin melihat hal ini membuat orang memilih kelebihan dan menerima kekurangan sebuah profesi, tidak ada yang paling di untungkan maupun dirugikan, semua punya keunggulannya masing masing"
+- Dikerjakan: meninjau sembilan bab; menambah aturan `work`, quest sebagai sumber uang, masukan spesialti dan item langka; memindahkan OQ sementara ke register.
+- Berkas berubah: `docs/02-gdd/` (Bab 01, 02, 04, 06, 10 dan ID OQ di semua bab), `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/ai/tasks/TASK-004-gdd-bab-fondasi.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-036 dan OQ-037 diputuskan; OQ-025, OQ-043 sebagian; OQ-038 s.d. OQ-052 dibuka.
+- Berikutnya: PO membahas tujuan akhir pemain (OQ-050), lalu brief bab sisanya.
+
+### 2026-12-22 21:47 — Codex — TASK-004, draf sembilan bab fondasi
+- Instruksi: brief TASK-004 dari Claude
+- Dikerjakan: Bab 01–06, 10, 14 dan 15 OS-GDD-001 menjadi Draf 0.1. Pemeriksaan PowerShell menemukan 143 ID unik dalam rentang, sepuluh bagian per bab dan 19 parameter terdaftar. Hasil pemeriksaan antarbab ada di brief.
+- Berkas berubah: sembilan bab dan induk di `docs/02-gdd/`, `docs/ai/tasks/TASK-004-gdd-bab-fondasi.md`, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: belum ada keputusan PO. OQ-NEW-11 s.d. OQ-NEW-22 bersifat sementara. Register tidak diubah.
+- Berikutnya: Claude meninjau draf dan OQ sementara. PO menjawab OQ-025 (sisa), OQ-035, OQ-036 dan OQ-037 sebelum brief bab berikutnya.
+
+### 2026-12-22 21:40 — Claude — Phase 2 dimulai, kerangka GDD dan TASK-004
+- Instruksi PO: "Oke, mari kita mulai fase 2."
+- Dikerjakan: kerangka OS-GDD-001 (22 bab, rentang ID per bab); brief TASK-004 untuk sembilan bab yang tidak bergantung pada OQ terbuka; lima kartu keputusan dikirim ke PO untuk OQ-025, OQ-035, OQ-036 (dua kartu), OQ-037.
+- Berkas berubah: `docs/02-gdd/OS-GDD-001_Game-Design-Document.md`, `docs/ai/tasks/TASK-004-gdd-bab-fondasi.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: tidak ada.
+- Berikutnya: Codex mengerjakan TASK-004; PO menjawab kartu keputusan.
 
 ### 2026-12-22 21:15 — Claude — Phase 1 GO, dokumen loop ke 1.0
 - Instruksi PO: kartu keputusan "Luluskan Phase 1 dan setujui kedua dokumennya ke versi 1.0?", PO memilih "Lulus, naikkan ke 1.0"

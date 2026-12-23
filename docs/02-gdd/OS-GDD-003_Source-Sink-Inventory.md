@@ -1,0 +1,65 @@
+| Field | Nilai |
+|---|---|
+| Document ID | OS-GDD-003 |
+| Title | Onee-sama Source & Sink Inventory |
+| Version | 0.1 |
+| Status | Draft |
+| Owner | Vivaldi |
+| Created | 2026-12-22 |
+| Last Updated | 2026-12-22 |
+| Approved By | — |
+| Related ADR | — |
+| Related CR | CR-001, CR-002 |
+| Supersedes | — |
+
+# Source & Sink Inventory
+
+Daftar asal dan jalan keluar uang serta barang menurut [OS-GDD-001](OS-GDD-001_Game-Design-Document.md). Dokumen ini menjadi masukan model ekonomi Phase 7. Belum ada angka di sini.
+
+## Uang
+
+| Arus | Jenis | Aturan | Status |
+|---|---|---|---|
+| Hadiah quest pemula | Source, sekali per pemain | GAME-055, GAME-058, GAME-682, GAME-683 | Sumber diputuskan (OQ-037). Pencairan per langkah USULAN |
+| Upah `work` | Source, berulang, dibatasi energi | GAME-056, GAME-057, GAME-377 | Diputuskan (OQ-037). Rumus USULAN |
+| Biaya pasar | Sink, berulang | GAME-059, `BIAYA_PASAR` | Diputuskan. Rincian OQ-048 |
+| Potongan lelang | Sink, setiap barang langka laku | GAME-545 | Diputuskan. Tata cara lelang OQ-048 |
+| Biaya pertukaran langsung | Sink, berulang | GAME-059, `BIAYA_TRANSFER` | Diputuskan. Tersedianya jual beli langsung OQ-049 |
+| Biaya perbaikan mandiri | Sink, berulang | GAME-178 | Diputuskan |
+| Biaya pindah profesi | Sink, sesekali | GAME-226, GAME-227 | Diputuskan |
+| Biaya peningkatan rumah | Sink, berhenti pada tingkat maksimal | GAME-642 | Biaya diputuskan. Rincian OQ-065 |
+| Kosmetik profil | Sink, berulang selama ada kosmetik baru | GAME-060 | Diputuskan. Tempat pembelian OQ-021 |
+| Barang umum dari sistem | Sink, berulang | GAME-537–540 | Diputuskan. Batas USULAN, OQ-069 |
+| Harga jual beli | Perpindahan antarpemain | GAME-042, GAME-524 | Tidak mengubah jumlah uang beredar |
+| Cadangan pencurian | Perpindahan antarpeserta | GAME-645, GAME-646 | USULAN, OQ-066 |
+| Koreksi staf | Penyesuaian terukur | GAME-811 | Bukan sumber atau sink permainan |
+| Gambling | Belum ditentukan, Post-MVP | GAME-483 | OQ-003 |
+
+Kedua sumber uang dan jenis sink sudah diputuskan PO. Kecukupan sink belum terbukti sampai simulasi Phase 7 (RSK-002).
+
+## Barang
+
+| Barang | Source | Pemakaian | Sink | Aturan |
+|---|---|---|---|---|
+| Bahan mentah | Miner | Blacksmith, Jewelcraft, perbaikan perlengkapan, boss, Mahakarya | Habis dipakai | GAME-322–327, GAME-335, GAME-934, GAME-970 |
+| Perlengkapan | Blacksmith | Jewelcraft, Alchemy, boss, Mahakarya | Rusak total atau digabung | GAME-163, GAME-168, GAME-285 |
+| Bahan olahan | Jewelcraft | Alchemy, Builder, perbaikan struktur, rumah, boss, Mahakarya | Habis dipakai | GAME-328–331, GAME-335, GAME-642 |
+| Barang habis pakai | Alchemy | Builder, Miner, perbaikan struktur, rumah, boss, Mahakarya | Habis dipakai | GAME-322, GAME-323, GAME-330, GAME-331, GAME-335 |
+| Struktur | Builder | Miner, Blacksmith, boss, Mahakarya | Rusak total atau digabung | GAME-163, GAME-168, GAME-285 |
+| Produk spesialti | Kelima profesi | Semua pemain | Habis saat diaktifkan | GAME-334, GAME-401 |
+| Bahan langka | Quest mingguan, event, boss, temuan | Mahakarya | Habis saat pembuatan | GAME-697, GAME-764, GAME-907, GAME-935, GAME-970 |
+| Barang langka berefek | Quest mingguan, event, boss | Dipasang pemiliknya, dilelang bila tidak soulbound | Rusak total | GAME-147–154, GAME-541, GAME-698, GAME-774, GAME-944 |
+| Mahakarya | Pemain endgame | Profil dan pengakuan | Hanya digabung. Karya pada mutu tertinggi tidak pernah keluar | GAME-967–975 |
+
+Sistem juga dapat memasok bahan mentah, bahan olahan dan barang habis pakai setara hasil dasar (GAME-537–540, USULAN jenis barangnya).
+
+## Bukan barang
+
+EXP, gelar dan tampilan tidak dapat dipindahkan dan tidak memiliki sink. Energi terpakai saat bekerja dan diganti pada periode berikutnya (Bab 10).
+
+## Celah yang diteruskan
+
+- Barang umum dari sistem menambah barang tanpa pekerjaan pemain. Jumlahnya perlu dibatasi (OQ-069).
+- Efek hemat bahan dari barang langka quest mengurangi pemakaian bahan. Dampaknya diuji di Phase 7 (GAME-153).
+- Barang yang dibuat pemain dan hanya disimpan tidak pernah mencapai sink (RSK-019).
+- Penumpukan Mahakarya pada mutu tertinggi hanya memengaruhi koleksi karena karya itu tidak dapat dijual atau dipakai bekerja (GAME-977).

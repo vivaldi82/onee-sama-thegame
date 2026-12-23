@@ -1,0 +1,90 @@
+# Bab 05 · Equipment
+
+[OS-GDD-001](OS-GDD-001_Game-Design-Document.md)
+
+## Tujuan
+
+Perlengkapan dan struktur memungkinkan pekerjaan berulang. Keausan menjaga kebutuhan akan Blacksmith dan Builder setelah progres pemain mencapai batasnya.
+
+## Aturan inti
+
+GAME-161 Jewelcraft menggunakan perlengkapan Tempa presisi dan Alchemy menggunakan perlengkapan Tempa industri (OS-LOOP-002).
+
+GAME-162 Miner menggunakan struktur Konstruksi tambang tanpa memerlukan housing dan Blacksmith menggunakan struktur Konstruksi bengkel.
+
+GAME-163 Setiap pemakaian untuk pekerjaan yang selesai mengurangi daya tahan sebesar `AUS_PER_PAKAI` hingga paling rendah nol, termasuk pada hasil dasar.
+
+GAME-164 Perbaikan oleh profesi dilakukan pemain mana pun dengan profesi aktif Blacksmith untuk perlengkapan atau Builder untuk struktur, tanpa harus pembuat aslinya (OQ-028, OQ-035).
+
+GAME-176 Perbaikan oleh profesi menghabiskan bahan dari profesi lain (OQ-035).
+
+GAME-177 Pemilik dengan profesi aktif apa pun dapat memperbaiki barangnya sendiri paling banyak `BATAS_PERBAIKAN_MANDIRI` kali sebelum barang itu memerlukan perbaikan oleh profesi (OQ-035, CR-001).
+
+GAME-178 Perbaikan mandiri mengeluarkan `BIAYA_PERBAIKAN_MANDIRI` dari saldo pemilik ke luar ekonomi (PO 2026-12-22 23:06) dan memulihkan daya tahan lebih sedikit daripada perbaikan oleh profesi (USULAN).
+
+GAME-179 Perbaikan oleh profesi mengembalikan jatah perbaikan mandiri barang itu ke `BATAS_PERBAIKAN_MANDIRI` (USULAN).
+
+GAME-165 Perbaikan oleh profesi yang berhasil mengurangi sisa kesempatan perbaikan tanpa mengubah pembuat asli.
+
+## Aturan tepi
+
+GAME-166 Menyimpan barang tanpa memakainya tidak menambah keausan.
+
+GAME-167 Daya tahan setelah perbaikan tidak melampaui `DAYA_TAHAN_MAKSIMUM` dan jumlah perbaikan oleh profesi tidak melampaui `BATAS_PERBAIKAN`.
+
+GAME-168 Kerusakan total mengeluarkan barang secara permanen, termasuk saat pemilik sudah mencapai level maksimal.
+
+## Kondisi kegagalan
+
+GAME-180 Perbaikan mandiri setelah jatahnya habis ditolak tanpa mengurangi uang, bahan atau daya tahan.
+
+GAME-169 Barang dengan daya tahan habis tidak dapat dipakai untuk pekerjaan berikutnya tanpa perbaikan.
+
+GAME-170 Barang rusak total tidak dapat diperbaiki, dijual atau digunakan kembali.
+
+## Interaksi dengan sistem lain
+
+GAME-171 Bab 06 memerlukan pengganti dari jalur yang sama setelah kerusakan total. Bab 03 mengeluarkan unit yang rusak total dari stok tersedia.
+
+## Anti-exploit
+
+GAME-172 Klik ganda pada perbaikan yang sama hanya memakai satu kesempatan perbaikan.
+
+GAME-173 Jika dua pekerjaan bersamaan membutuhkan pemakaian terakhir, hanya satu yang dapat memakai barang tersebut.
+
+GAME-174 Perpindahan antar-akun tidak memulihkan daya tahan atau jatah perbaikan (OQ-030).
+
+GAME-175 Memperbaiki barang tidak menerbitkan salinan baru atau mengulang hadiah pembuatan.
+
+## Source dan sink
+
+| Sumber daya | Source | Sink |
+|---|---|---|
+| Perlengkapan dan struktur | Hasil Blacksmith dan Builder | Kerusakan total sesuai OQ-028 |
+| Daya tahan | Pembuatan dan perbaikan | Pemakaian. Perbaikan oleh profesi menghabiskan bahan. Perbaikan mandiri mengeluarkan uang |
+
+## Balancing assumption
+
+Uji jarak antarpermintaan pengganti saat semua pemain telah mencapai level maksimal. Bandingkan frekuensi kerja konsumen dengan kebutuhan pengganti tanpa pemain baru (RSK-019).
+
+## Parameter terbuka
+
+| Parameter | Satuan | Dasar penurunan |
+|---|---|---|
+| `DAYA_TAHAN_MAKSIMUM` | Poin per barang | Target umur pakai per kategori di Phase 7 |
+| `AUS_PER_PAKAI` | Poin per pemakaian | Frekuensi pekerjaan konsumen per sesi dan umur pakai |
+| `BATAS_PERBAIKAN` | Perbaikan oleh profesi per barang | Simulasi permintaan pengganti dan biaya perbaikan di Phase 7 |
+| `BATAS_PERBAIKAN_MANDIRI` | Perbaikan mandiri per siklus | Jarak antarkunjungan ke Blacksmith atau Builder yang menjaga permintaan keduanya |
+| `BIAYA_PERBAIKAN_MANDIRI` | Satuan mata uang terkecil per perbaikan | Dibandingkan dengan harga perbaikan oleh profesi di Phase 7 |
+
+## OPEN QUESTION
+
+OPEN QUESTION: Nilai parameter dan biaya belum ditetapkan. OQ-035 sudah diputuskan; daftar bahan perbaikan ditulis di Bab 09.
+
+```text
+DIPUTUSKAN PO 2026-12-23: OQ-044 Kapan barang rusak total dan seberapa jauh perbaikan memulihkan daya tahan?
+Context : OQ-028 membatasi perbaikan tanpa menetapkan saat barang keluar.
+Blocking: Selesai.
+Putusan : Mulai dengan daya tahan penuh, perbaiki saat habis hingga penuh, lalu keluarkan barang ketika daya tahannya habis lagi setelah perbaikan terakhir.
+Impact  : Mengeluarkan barang tepat saat diperbaiki menghilangkan manfaat perbaikan terakhir.
+```

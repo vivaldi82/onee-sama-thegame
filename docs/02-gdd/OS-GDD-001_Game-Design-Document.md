@@ -1,0 +1,61 @@
+| Field | Nilai |
+|---|---|
+| Document ID | OS-GDD-001 |
+| Title | Onee-sama Game Design Document |
+| Version | 0.1 |
+| Status | Draft |
+| Owner | Vivaldi |
+| Created | 2026-12-22 |
+| Last Updated | 2026-12-22 |
+| Approved By | — |
+| Related ADR | — |
+| Related CR | CR-001, CR-002, CR-003 |
+| Supersedes | — |
+
+# Game Design Document
+
+Berkas ini adalah induk GDD. Isi aturan ada di berkas per bab di direktori yang sama. Header metadata ini berlaku untuk semua bab; berkas bab hanya mencantumkan nomor bab dan tautan ke sini.
+
+Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md), [Vision](../01-product/OS-VIS-001_Product-Vision.md), [Charter](../00-project/OS-CHT-001_Project-Charter.md), [Open Questions Register](../00-project/OS-OQ-001_Open-Questions-Register.md).
+
+## Aturan penulisan
+
+- Setiap aturan satu baris, diawali `GAME-###`, dan dapat dijawab benar atau salah oleh sebuah uji.
+- ID diambil dari rentang bab pada tabel di bawah. ID yang dihapus ditandai DEPRECATED dan tidak dipakai ulang.
+- Angka yang belum diputuskan ditulis sebagai nama parameter, misalnya `MARKET_FEE`, dan didaftarkan di bagian "Parameter terbuka" pada bab itu. Angka ditetapkan PO, lalu diuji di Phase 7.
+- Label USULAN menandai rincian yang disusun AI. Pokok rancangannya disetujui PO 2026-12-23, dan rinciannya dinilai saat PO menilai GDD 1.0.
+- Setiap bab berisi: tujuan, aturan inti, aturan tepi, kondisi kegagalan, interaksi dengan sistem lain, anti-exploit, source dan sink, balancing assumption, parameter terbuka, OPEN QUESTION.
+
+## Bab dan rentang ID
+
+| Bab | Berkas | Rentang ID | Status |
+|---|---|---|---|
+| 01 Player | `01-player.md` | GAME-001 s.d. 040 | Draf 0.1 |
+| 02 Currency | `02-currency.md` | GAME-041 s.d. 080 | Draf 0.1 |
+| 03 Inventory | `03-inventory.md` | GAME-081 s.d. 120 | Draf 0.1 |
+| 04 Item | `04-item.md` | GAME-121 s.d. 160 | Draf 0.1 |
+| 05 Equipment | `05-equipment.md` | GAME-161 s.d. 200 | Draf 0.1 |
+| 06 Job | `06-job.md` | GAME-201 s.d. 240 | Draf 0.1 |
+| 07 Gathering | `07-gathering.md` | GAME-241 s.d. 280 | Draf 0.1 |
+| 08 Crafting | `08-crafting.md` | GAME-281 s.d. 320 | Draf 0.1 |
+| 09 Recipe | `09-recipe.md` | GAME-321 s.d. 360 | Draf 0.1 |
+| 10 Cooldown dan energi | `10-cooldown.md` | GAME-361 s.d. 400 | Draf 0.1 |
+| 11 Buff/Debuff | `11-buff-debuff.md` | GAME-401 s.d. 440 | Draf 0.1 |
+| 12 Progression | `12-progression.md` | GAME-441 s.d. 480 | Draf 0.1 |
+| 13 Gambling (draf Post-MVP) | `13-gambling.md` | GAME-481 s.d. 520 | Draf 0.1 |
+| 14 Marketplace | `14-marketplace.md` | GAME-521 s.d. 560 | Draf 0.1 |
+| 15 Trading | `15-trading.md` | GAME-561 s.d. 600 | Draf 0.1 |
+| 16 Marriage | `16-marriage.md` | GAME-601 s.d. 640 | Draf 0.1 |
+| 17 Housing | `17-housing.md` | GAME-641 s.d. 680 | Draf 0.1 |
+| 18 Quest | `18-quest.md` | GAME-681 s.d. 720 | Draf 0.1 |
+| 19 Achievement | `19-achievement.md` | GAME-721 s.d. 760 | Draf 0.1 |
+| 20 Event | `20-event.md` | GAME-761 s.d. 800 | Draf 0.1 |
+| 21 Moderation | `21-moderation.md` | GAME-801 s.d. 840 | Draf 0.1 |
+| 22 Anti-Exploit Rules | `22-anti-exploit.md` | GAME-841 s.d. 900 | Draf 0.1 |
+| 23 Temuan server (CR-002) | `23-temuan.md` | GAME-901 s.d. 930 | Draf 0.1 |
+| 24 Boss (CR-002) | `24-boss.md` | GAME-931 s.d. 965 | Draf 0.1 |
+| 25 Mahakarya (CR-002) | `25-mahakarya.md` | GAME-966 s.d. 999 | Draf 0.1 |
+
+Gambling tetap Post-MVP (OQ-006); babnya hanya draf berlabel dan tidak menutup OQ-003.
+
+Dokumen pendamping: [Rule Index](OS-GDD-002_Rule-Index.md) dan [Source & Sink Inventory](OS-GDD-003_Source-Sink-Inventory.md).

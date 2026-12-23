@@ -1,0 +1,88 @@
+# Bab 18 · Quest
+
+[OS-GDD-001](OS-GDD-001_Game-Design-Document.md)
+
+## Tujuan
+
+Quest pemula membiayai pembelian pertama. Quest harian memberi tujuan antarsesi dan ujian Onee-sama mengukur kemampuan memakai pasokan mitra.
+
+## Aturan inti
+
+GAME-681 Quest pemula menjadi sumber uang pertama dan quest menjadi jalur progres utama (OQ-037, OQ-025).
+
+GAME-682 Pemilihan profesi pertama dan penyelesaian pekerjaan dasar pertama menjadi langkah berurutan tanpa pembelian. Setiap langkah mencairkan `BAGIAN_LANGKAH` dari `HADIAH_QUEST` saat selesai (USULAN, GAME-058).
+
+GAME-683 Total pembayaran seluruh langkah sama dengan hadiah quest pemula. Langkah terakhir membuka produksi lintas profesi dan memberi EXP quest Bab 12 (USULAN).
+
+GAME-684 Quest harian meminta penyelesaian `TARGET_HARIAN` pekerjaan graf yang sudah terbuka. Pemain menerima EXP sekali per hari ketika target hari itu tercapai (USULAN).
+
+GAME-685 Onee-sama membuka ujian lisensi saat level profesi aktif mencapai gerbang 25, 50, 75 atau 100 (PO 2026-12-23, OQ-060, CR-003). Peserta dapat menjalankan resep yang diuji sebelum resep itu terbuka untuk umum (USULAN).
+
+GAME-686 Setiap unit wajib dalam ujian berasal dari produksi lintas profesi atau lanjutan pemain lain sesuai cabang (OQ-029). Ujian level 25 meminta satu pekerjaan lanjutan. Level 50 meminta pekerjaan lanjutan pada kedua cabang profesi aktif. Level 75 meminta pekerjaan lanjutan tingkat 2 dengan masukan dari sedikitnya dua pembuat berbeda. Level 100 meminta satu pekerjaan lanjutan tingkat 3 dan hasil lanjutan kelima profesi buatan pemain lain (PO 2026-12-23, CR-003).
+
+GAME-687 Kelulusan memberi lisensi tingkat keahlian berikutnya pada profesi yang diuji. Ujian yang belum terpenuhi dapat dicoba lagi tanpa batas waktu dan tanpa hukuman (USULAN, CR-003).
+
+GAME-697 Quest mingguan meminta penyelesaian `TARGET_MINGGUAN` pekerjaan lintas profesi atau lanjutan yang memakai masukan buatan pemain lain. Saat target tercapai, pemain menerima EXP pemain dan `HASIL_LANGKA` unit bahan langka sekali per minggu (USULAN, OQ-050, GAME-693).
+
+GAME-698 Quest mingguan juga dapat memberi satu barang langka berefek khas quest menurut `PELUANG_LANGKA` (USULAN, GAME-147, OQ-043).
+
+## Aturan tepi
+
+GAME-688 Saat hari atau minggu berganti menurut Bab 10, hitungan periode itu yang belum selesai tidak dibawa atau dibayar. Langkah pemula dan ujian tidak kedaluwarsa bersama quest harian (USULAN, OQ-047).
+
+GAME-689 Jika pemasok sepi, pemain tetap dapat menyelesaikan target harian melalui pekerjaan dasar tanpa memperoleh kelulusan ujian (USULAN).
+
+## Kondisi kegagalan
+
+GAME-690 Masukan dasar, hadiah tanpa pembuat, hasil gabungan tanpa tahap atau satu unit buatan peserta menggagalkan ujian sebelum pemakaian (GAME-208, GAME-139, hasil gabungan USULAN).
+
+GAME-691 Jika hadiah tidak muat pada batas yang berlaku, langkah dan pembayarannya tidak diselesaikan sebagian. Pemain dapat mencoba kembali setelah tersedia ruang (USULAN, OQ-040, OQ-041).
+
+## Interaksi dengan sistem lain
+
+GAME-692 Pembayaran langkah pertama menyertai pilihan profesi pertama sebelum `work` tersedia. Pembuatan profil saja tidak mencairkan uang (USULAN, GAME-055, GAME-223, CR-002).
+
+GAME-693 Quest dapat memberi barang bermutu tinggi (OQ-053, CR-002). Bahan langka untuk Mahakarya dari quest hanya mengisi kebutuhan tambahan Bab 25 (USULAN).
+
+GAME-694 Pekerjaan ujian mengikuti energi dan jeda pekerjaan biasa. Pencairan hadiah tidak memotong energi kedua kali (USULAN, OQ-046).
+
+## Anti-exploit
+
+GAME-695 Pindah profesi atau server tidak mengulang langkah pemula. Dua permintaan bersamaan untuk langkah atau target harian yang sama hanya memberi satu pembayaran atau hadiah (GAME-014, GAME-054).
+
+GAME-696 Sistem menghitung satu pekerjaan sekali per target meskipun hasilnya bertambah karena spesialti. Pekerjaan yang sudah meluluskan ujian tidak berlaku bagi ujian berikutnya (USULAN).
+
+## Source dan sink
+
+| Sumber daya | Source | Sink |
+|---|---|---|
+| Uang | Bagian hadiah pemula | Pembelian memindahkan uang. Sink mengikuti Bab 02 |
+| EXP dan barang langka | Penyelesaian quest yang memenuhi syarat | EXP mengikuti Bab 12. Bahan langka dapat habis di Bab 25 (USULAN) |
+| Bahan dan daya tahan | Pasokan pemain lain | Pekerjaan ujian Bab 07–09 |
+
+## Balancing assumption
+
+Uji pemain bersaldo nol saat pasar kosong hingga pembelian pertama. Bandingkan harga kedua masukan dengan hadiah total dan ukur uang baru dari akun berulang (RSK-002, RSK-015, RSK-018).
+
+## Parameter terbuka
+
+| Parameter | Satuan | Dasar penurunan |
+|---|---|---|
+| `HADIAH_QUEST` | Satuan mata uang terkecil per quest | Bab 02, daya beli pertama |
+| `BAGIAN_LANGKAH` | Satuan mata uang terkecil per langkah | Pembagian hadiah utuh tanpa pecahan |
+| `TARGET_HARIAN` | Pekerjaan per hari | Sesi Bersambung dan energi tersisa |
+| `TARGET_MINGGUAN` | Pekerjaan per minggu | Energi mingguan dan ketersediaan pemasok, dapat dicapai pemain yang hanya bermain akhir pekan |
+| `HASIL_LANGKA` | Unit per pemberian menurut sumber | Bab 20, kebutuhan Mahakarya |
+| `PELUANG_LANGKA` | Persen per pemberian dan sumber | Bab 04, laju barang langka berefek dari semua sumber |
+
+## OPEN QUESTION
+
+OPEN QUESTION: Besaran hadiah dan target belum ditetapkan. OQ-050 mencakup tujuan harian hingga musiman.
+
+```text
+DIPUTUSKAN PO 2026-12-23: OQ-061 Bagaimana urutan pencairan quest pemula dan akses awal ke `work`?
+Context : GAME-055 menetapkan uang pertama, sedangkan GAME-223 hanya menyebut profesi aktif.
+Blocking: Selesai.
+Putusan : Cairkan `BAGIAN_LANGKAH` pertama bersama pemilihan profesi dan sisanya setelah pekerjaan dasar pertama.
+Impact  : Jika pembayaran tertunda, upah dapat mendahului quest atau pembelian awal menghambat progres.
+```
