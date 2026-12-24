@@ -18,7 +18,9 @@ GAME-055 Quest pemula menjadi sumber uang pertama bagi pemain baru (OQ-037).
 
 GAME-056 Command `work` yang berhasil menambah uang baru ke saldo pelaksana sebesar `UPAH_PER_ENERGI` dikali energi yang terpakai (OQ-037. Rumus: USULAN).
 
-GAME-057 `UPAH_PER_ENERGI` sama untuk semua profesi, level pemain dan level profesi (USULAN).
+GAME-057 `UPAH_PER_ENERGI` naik pada setiap tingkat keahlian profesi aktif pelaksana menurut GAME-448 (PO 2026-12-24).
+
+GAME-062 Semua profesi pada tingkat keahlian yang sama menerima `UPAH_PER_ENERGI` yang sama. Upah tiap tingkat lebih rendah daripada pendapatan bersih dari produksi pada tingkat itu dengan energi yang sama, menurut simulasi Phase 7 (PO 2026-12-24, RSK-002).
 
 GAME-059 Uang keluar dari ekonomi melalui potongan penjualan di pasar, lelang dan jual beli langsung, biaya perbaikan mandiri, biaya pindah profesi, biaya peningkatan rumah, pembelian kosmetik dan pembelian barang umum dari sistem (PO 2026-12-22 23:06).
 
@@ -69,13 +71,13 @@ GAME-058 Hadiah uang quest pemula cair per langkah yang selesai, bukan sekaligus
 
 Bandingkan perubahan total saldo sebelum dan sesudah perdagangan dengan biaya yang keluar. Uji daya beli saat pasar kosong serta akumulasi uang pemain intensif secara terpisah (RSK-002, RSK-018).
 
-Uang baru dari `work` per pemain per minggu paling banyak `JATAH_MINGGUAN` dikali `UPAH_PER_ENERGI`. Uji agar batas itu, ditambah hadiah quest, dapat diserap sink. Uji juga agar upah lebih rendah daripada pendapatan menjual hasil produksi dengan energi yang sama, supaya berdagang tetap menarik.
+Uang baru dari `work` per pemain per minggu paling banyak `JATAH_MINGGUAN` dikali `UPAH_PER_ENERGI` pada tingkat keahliannya. Hitung juga saat sebagian besar pemain sudah Legendary, karena uang baru per pemain ikut naik. Uji agar batas itu, ditambah hadiah quest, dapat diserap sink. Uji juga agar upah lebih rendah daripada pendapatan menjual hasil produksi dengan energi yang sama, supaya berdagang tetap menarik.
 
 ## Parameter terbuka
 
 | Parameter | Satuan | Dasar penurunan |
 |---|---|---|
-| `UPAH_PER_ENERGI` | Satuan mata uang terkecil per poin energi | Di bawah pendapatan bersih produksi per energi, simulasi Phase 7 |
+| `UPAH_PER_ENERGI` | Satuan mata uang terkecil per poin energi per tingkat keahlian | Di bawah pendapatan bersih produksi per energi pada tingkat yang sama, simulasi Phase 7 |
 | `HADIAH_QUEST` | Satuan mata uang terkecil per quest | Biaya pembelian pertama pemain baru dan risiko akun ganda, Bab 18 dan Phase 7 |
 | `HARGA_KOSMETIK` | Satuan mata uang terkecil per kosmetik | Tabungan pemain setelah biaya kerja, simulasi Phase 7 |
 | `SALDO_MAKSIMUM` (jika disetujui) | Satuan mata uang terkecil per pemain | Simulasi akumulasi saldo dan transaksi terbesar di Phase 7 |

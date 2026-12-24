@@ -21,7 +21,7 @@ Daftar asal dan jalan keluar uang serta barang menurut [OS-GDD-001](OS-GDD-001_G
 | Arus | Jenis | Aturan | Status |
 |---|---|---|---|
 | Hadiah quest pemula | Source, sekali per pemain | GAME-055, GAME-058, GAME-682, GAME-683 | Sumber diputuskan (OQ-037). Pencairan per langkah USULAN |
-| Upah `work` | Source, berulang, dibatasi energi | GAME-056, GAME-057, GAME-377 | Diputuskan (OQ-037). Rumus USULAN |
+| Upah `work` | Source, berulang, dibatasi energi | GAME-056, GAME-057, GAME-062, GAME-377 | Diputuskan (OQ-037), naik menurut tingkat keahlian (PO 2026-12-24). Rumus USULAN |
 | Hadiah tujuh hari | Source, sekali per akun | GAME-699, GAME-701 | Diputuskan (PO 2026-12-24). Isi USULAN |
 | Hadiah permintaan Onee-sama | Source, dibatasi anggaran mingguan pemilik bot serta jeda dan batas pengelola event | GAME-552, GAME-555, GAME-820 | Diputuskan (PO 2026-12-24, OQ-070) |
 | Biaya pasar | Sink, berulang | GAME-059, `BIAYA_PASAR` | Diputuskan. Rincian diputuskan (OQ-048) |

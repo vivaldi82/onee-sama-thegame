@@ -44,7 +44,7 @@ GAME-610 Pasangan tetap memerlukan persetujuan transaksi Bab 15 dan memenuhi sya
 
 ## Anti-exploit
 
-GAME-617 Perceraian mengakhiri EXP dan tier pernikahan itu. Menikah lagi, termasuk dengan orang yang sama, mulai dari tier awal (USULAN, OQ-064).
+GAME-617 Perceraian mengakhiri EXP dan tier pernikahan itu. Menikah lagi, termasuk dengan orang yang sama, mulai dari tier awal (PO 2026-12-24, OQ-064).
 
 GAME-611 Jika beberapa persetujuan memperebutkan pemain yang sama, hanya hubungan pertama yang sah terbentuk. Semua permintaan lain yang melibatkan salah satu pasangan gugur (USULAN).
 

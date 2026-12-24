@@ -26,7 +26,7 @@ GAME-579 Barang hadiah mempertahankan pembuat asli dan tetap mengikuti syarat pa
 
 GAME-564 Usulan tanpa barang atau tanpa pembayaran ditolak, kecuali hadiah ulang tahun GAME-576 (USULAN).
 
-GAME-565 Jual beli langsung selalu menukar barang dengan uang dalam jumlah bulat positif. Barter barang dengan barang tidak tersedia (USULAN, OQ-049). Saldo yang kurang menggagalkan pertukaran.
+GAME-565 Jual beli langsung selalu menukar barang dengan uang dalam jumlah bulat positif. Barter barang dengan barang tidak tersedia (PO 2026-12-24, OQ-049). Saldo yang kurang menggagalkan pertukaran.
 
 GAME-566 Penyerahan tepat pada sisa `BATAS_TRANSFER` diperbolehkan, dan penyerahan yang melebihi sisanya gagal seluruhnya.
 

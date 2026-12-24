@@ -28,7 +28,7 @@ GAME-408 Jeda singkat hanya berlaku bila efek Miner yang sama aktif saat pekerja
 
 ## Kondisi kegagalan
 
-GAME-409 Selama spesialti masih aktif, sistem menolak spesialti berikutnya tanpa konsumsi, penggantian atau perpanjangan, termasuk untuk jenis berbeda (USULAN).
+GAME-409 Selama spesialti masih aktif, sistem menolak spesialti berikutnya tanpa konsumsi, penggantian atau perpanjangan, termasuk untuk jenis berbeda (PO 2026-12-24).
 
 GAME-410 Jika syarat energi atau masukan gagal, efek tidak memberi hasil dan durasinya tetap berjalan (USULAN).
 

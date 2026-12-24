@@ -25,7 +25,7 @@ Perbaikan sebaiknya dilakukan sebelum 1.0. Selama GDD masih draf, perubahan cuku
 
 ## Tindak lanjut 2026-12-24
 
-T-01 s.d. T-17 sudah ditangani di GDD setelah tinjauan ini. T-13 dan T-15 masih diuji di Phase 7. Status OQ-004 menunggu tinjauan ulang. [CR-004](../15-change-requests/CR-004-permintaan-alat-dan-rilis-pertama.md) disetujui PO, sehingga OS-LOOP-001 dan OS-LOOP-002 menjadi 1.3. Isi temuan di bawah menggambarkan keadaan sebelum perbaikan. Rekomendasi NO-GO berlaku sampai tinjauan ulang di sesi lain, paling cepat 2026-12-25.
+T-01 s.d. T-17 sudah ditangani di GDD setelah tinjauan ini. T-13 dan T-15 masih diuji di Phase 7. Status OQ-004 menunggu tinjauan ulang. [CR-004](../15-change-requests/CR-004-permintaan-alat-dan-rilis-pertama.md) disetujui PO, sehingga OS-LOOP-001 dan OS-LOOP-002 menjadi 1.3. Isi temuan di bawah menggambarkan keadaan sebelum perbaikan. PO sudah menilai aturan USULAN yang paling terasa bagi pemain pada malam yang sama. GAME-057 diubah, GAME-805 diganti, dan sisanya disetujui. Untuk GAME-461 PO menambahkan produksi massal (GAME-464), sehingga labelnya tetap USULAN. Rekomendasi NO-GO berlaku sampai tinjauan ulang di sesi lain, paling cepat 2026-12-25.
 
 ## Temuan yang memerlukan keputusan PO
 

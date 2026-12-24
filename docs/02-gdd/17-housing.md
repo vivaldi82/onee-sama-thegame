@@ -26,7 +26,7 @@ GAME-647 Selisih tepat di kedua batas diperbolehkan. Pemain dapat menyerang samp
 
 GAME-648 Setelah setiap percobaan sah, semua penyerang harus menunggu selama `JEDA_KORBAN` sebelum dapat menyasar pemain itu lagi. Tepat saat jeda berakhir, syarat keikutsertaan dan rentang tetap berlaku (OQ-026, cakupan percobaan gagal USULAN, OQ-004).
 
-GAME-649 Pemain dapat keluar kapan saja dan membebaskan cadangannya. Setelah rugi, pemain otomatis keluar dan sisa cadangannya kembali tersedia. Untuk ikut lagi ia harus menyetujui risiko dengan cadangan penuh (USULAN).
+GAME-649 Pemain dapat keluar kapan saja dan membebaskan cadangannya. Setelah rugi, pemain otomatis keluar dan sisa cadangannya kembali tersedia. Untuk ikut lagi ia harus menyetujui risiko dengan cadangan penuh (PO 2026-12-24. Syarat ikut lagi: USULAN).
 
 ## Kondisi kegagalan
 

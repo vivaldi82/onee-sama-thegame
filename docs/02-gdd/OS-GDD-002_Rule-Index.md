@@ -18,7 +18,7 @@ Daftar seluruh aturan `GAME-###` di [OS-GDD-001](OS-GDD-001_Game-Design-Document
 
 Status "USULAN" berarti seluruh atau sebagian aturan itu adalah rincian susunan AI yang dinilai saat PO menilai GDD 1.0. "Tanpa label" berarti bab tidak menandainya sebagai usulan. Status ini bukan persetujuan. GDD baru disetujui PO saat mencapai versi 1.0.
 
-Jumlah: 506 aturan, 248 di antaranya memuat usulan.
+Jumlah: 509 aturan, 234 di antaranya memuat usulan.
 
 ## Bab 01 · Player
 
@@ -64,11 +64,12 @@ Jumlah: 506 aturan, 248 di antaranya memuat usulan.
 | GAME-054 | Pengulangan klaim imbalan uang yang sama, termasuk lintas server dalam periode yang sama, tidak menambah saldo lagi. | Tanpa label | — |
 | GAME-055 | Quest pemula menjadi sumber uang pertama bagi pemain baru. | Tanpa label | OQ-037 |
 | GAME-056 | Command `work` yang berhasil menambah uang baru ke saldo pelaksana sebesar `UPAH_PER_ENERGI` dikali energi yang terpakai. | USULAN | OQ-037 |
-| GAME-057 | `UPAH_PER_ENERGI` sama untuk semua profesi, level pemain dan level profesi. | USULAN | — |
+| GAME-057 | `UPAH_PER_ENERGI` naik pada setiap tingkat keahlian profesi aktif pelaksana menurut GAME-448. | Tanpa label | — |
 | GAME-058 | Hadiah uang quest pemula cair per langkah yang selesai, bukan sekaligus saat profil dibuat. | USULAN | — |
 | GAME-059 | Uang keluar dari ekonomi melalui potongan penjualan di pasar, lelang dan jual beli langsung, biaya perbaikan mandiri, biaya pindah profesi, biaya peningkatan rumah, pembelian kosmetik dan pembelian barang umum dari sistem. | Tanpa label | — |
 | GAME-060 | Pemain dapat membeli kosmetik untuk menghias profil dengan uang permainan, dan seluruh pembayarannya keluar dari ekonomi. | Tanpa label | OQ-021 |
 | GAME-061 | Kosmetik hanya mengubah tampilan profil tanpa memengaruhi hasil kerja, EXP, energi, jeda atau harga. | USULAN | — |
+| GAME-062 | Semua profesi pada tingkat keahlian yang sama menerima `UPAH_PER_ENERGI` yang sama. | Tanpa label | RSK-002 |
 
 ## Bab 03 · Inventory
 
@@ -129,7 +130,7 @@ Jumlah: 506 aturan, 248 di antaranya memuat usulan.
 | GAME-153 | Selama terpasang, barang langka dari quest memberi `PELUANG_HEMAT` agar bahan tidak terpakai, barang dari boss menaikkan peluang mutu tinggi sebesar `BONUS_MUTU`, dan barang dari event menambah EXP profesi sebesar `BONUS_EXP_LANGKA`. | Tanpa label | OQ-043 |
 | GAME-154 | Efek bahan tidak terpakai tidak berlaku pada ujian, boss dan Mahakarya, karena masukannya harus benar-benar dipakai. | Tanpa label | OQ-029 |
 | GAME-155 | Hasil graf yang masih dapat dipakai dan spesialti yang belum dipakai dapat diperdagangkan. | Tanpa label | OQ-042 |
-| GAME-156 | Barang langka berefek tidak dapat digabung. | USULAN | — |
+| GAME-156 | Barang langka berefek tidak dapat digabung. | Tanpa label | — |
 
 ## Bab 05 · Equipment
 
@@ -195,7 +196,7 @@ Jumlah: 506 aturan, 248 di antaranya memuat usulan.
 | GAME-230 | Bonus penyeimbang berupa tambahan `BONUS_AWAL` pada pekerjaan dasar pertama. | Tanpa label | OQ-029, OQ-045 |
 | GAME-231 | Setiap profesi memiliki kelebihan dan kekurangan sendiri. | USULAN | OQ-052 |
 | GAME-232 | Pekerjaan graf dan `work` yang berhasil sesekali memunculkan cerita pendek menurut `PELUANG_KEJADIAN`, dengan satu pilihan aman dan satu pilihan berisiko. | USULAN | — |
-| GAME-233 | Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul, dan tidak ada pilihan yang menguranginya. | USULAN | — |
+| GAME-233 | Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul, dan tidak ada pilihan yang menguranginya. | Tanpa label | — |
 | GAME-234 | Bonus pekerjaan graf berupa bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar tanpa pembuat pemain. | USULAN | RSK-002 |
 | GAME-235 | Setiap kejadian hanya dapat dijawab sekali oleh pelaksana pekerjaannya. | USULAN | — |
 
@@ -228,7 +229,7 @@ Jumlah: 506 aturan, 248 di antaranya memuat usulan.
 | GAME-284 | Setiap hasil bermutu mendapat nomor berikutnya dalam jenisnya. | Tanpa label | CR-002, OQ-053 |
 | GAME-285 | Penggabungan menghabiskan `JUMLAH_GABUNG` unit sejenis dan semutu untuk menghasilkan satu unit setingkat lebih tinggi tanpa undian ulang. | Tanpa label | CR-002, OQ-053 |
 | GAME-286 | Jika mutu sudah mencapai tingkat tertinggi dari `TINGKAT_MUTU`, sistem menolak penggabungan tanpa menghabiskan barang. | USULAN | CR-002 |
-| GAME-287 | Produksi yang memenuhi seluruh syarat selalu berhasil. | USULAN | CR-002, OQ-055 |
+| GAME-287 | Produksi yang memenuhi seluruh syarat selalu berhasil. | Tanpa label | CR-002, OQ-055 |
 | GAME-288 | Resep yang tidak terpenuhi gagal tanpa konsumsi, keausan, EXP, hasil atau nomor seri. | USULAN | OQ-046 |
 | GAME-289 | Penggabungan gagal bila jumlah kurang, jenis atau mutu berbeda, atau satu unit sudah rusak total. | Tanpa label | CR-002 |
 | GAME-290 | Penggabung tercatat sebagai pembuat seri baru, tetapi hasilnya tetap mencatat semua pembuat barang asal dan mewarisi tahap produksi terendah di antara masukan. | USULAN | CR-004, OQ-056 |
@@ -237,7 +238,7 @@ Jumlah: 506 aturan, 248 di antaranya memuat usulan.
 | GAME-293 | Dua pembuatan serentak yang berhasil untuk jenis yang sama mendapat nomor berbeda. | Tanpa label | CR-002 |
 | GAME-294 | Barang yang telah terpakai untuk penggabungan tidak dapat dijual atau digabung lagi meskipun permintaan datang bersamaan. | Tanpa label | CR-002 |
 | GAME-295 | Penggabungan perlengkapan atau struktur hanya menerima barang dari cabang yang sama dan mewarisi daya tahan serta setiap sisa jatah perbaikan terendah di antara masukan. | USULAN | CR-001, CR-002 |
-| GAME-296 | Pekerjaan dasar dan lintas profesi menghasilkan mutu paling tinggi `MUTU_ALAT_LANJUTAN`. | USULAN | — |
+| GAME-296 | Pekerjaan dasar dan lintas profesi menghasilkan mutu paling tinggi `MUTU_ALAT_LANJUTAN`. | Tanpa label | — |
 
 ## Bab 09 · Recipe
 
@@ -305,7 +306,7 @@ Jumlah: 506 aturan, 248 di antaranya memuat usulan.
 | GAME-406 | Builder mengurangi `BIAYA_PERBAIKAN_MANDIRI` sebesar `POTONGAN_PERBAIKAN` bagi pemilik dari profesi apa pun, dengan biaya akhir tetap positif. | Tanpa label | CR-001, OQ-059 |
 | GAME-407 | Pada saat durasi berakhir, efek sudah tidak berlaku. | USULAN | — |
 | GAME-408 | Jeda singkat hanya berlaku bila efek Miner yang sama aktif saat pekerjaan pemicu dan permintaan berikutnya. | USULAN | — |
-| GAME-409 | Selama spesialti masih aktif, sistem menolak spesialti berikutnya tanpa konsumsi, penggantian atau perpanjangan, termasuk untuk jenis berbeda. | USULAN | — |
+| GAME-409 | Selama spesialti masih aktif, sistem menolak spesialti berikutnya tanpa konsumsi, penggantian atau perpanjangan, termasuk untuk jenis berbeda. | Tanpa label | — |
 | GAME-410 | Jika syarat energi atau masukan gagal, efek tidak memberi hasil dan durasinya tetap berjalan. | USULAN | — |
 | GAME-411 | Jika aksi pemicu atau aksi berikutnya adalah `work` atau perbaikan, gunakan jeda kerja penuh Bab 10. | USULAN | CR-002, OQ-046 |
 | GAME-412 | Jika kelak ada debuff pada atribut yang sama, selama bertumpang tindih hanya debuff yang berlaku. | USULAN | — |
@@ -335,12 +336,14 @@ Jumlah: 506 aturan, 248 di antaranya memuat usulan.
 | GAME-455 | Tingkat Legendary membuka endgame profesi itu dan kesempatan membuat Mahakaryanya, tanpa memberikan karya secara otomatis. | Tanpa label | CR-002, CR-003, OQ-050 |
 | GAME-456 | Klaim ulang hadiah yang sama tidak menambah EXP. Pergantian server tidak membuka jalur progres baru. | Tanpa label | — |
 | GAME-457 | Pemain yang menjual kembali hasil sendiri melalui mitra tidak dapat memakainya untuk lulus. | Tanpa label | OQ-029 |
-| GAME-458 | Setelah pemain lulus, EXP tertahan langsung menaikkan level ke level yang sesuai. | USULAN | CR-003, OQ-060 |
+| GAME-458 | Setelah pemain lulus, EXP tertahan langsung menaikkan level ke level yang sesuai. | Tanpa label | CR-003, OQ-060 |
 | GAME-459 | Tingkat keahlian menentukan bahan tingkat lanjut yang dapat dibuat pemain dalam profesi itu. | Tanpa label | CR-003, OQ-060 |
 | GAME-460 | Pekerjaan di atas tingkat keahlian pemain gagal tanpa konsumsi, kecuali pekerjaan yang sedang diujikan. | USULAN | CR-003 |
 | GAME-461 | Pekerjaan lanjutan tingkat 2 dan 3 memakai masukan tingkat tepat di bawahnya buatan pemain lain, melalui sepuluh jalur yang sama di Bab 09. | USULAN | CR-003 |
 | GAME-462 | `AMBANG_EXP` profesi disusun agar waktu kumulatif menuju level tumbuh menurut kuadrat level. | Tanpa label | CR-003 |
 | GAME-463 | Pekerjaan dengan tingkat lebih tinggi memberi EXP lebih besar per energi, sehingga ambang yang membesar tidak menuntut energi harian tambahan. | USULAN | CR-003 |
+| GAME-464 | Pemain dapat membuat barang pada tingkat keahliannya dan semua tingkat di bawahnya. | Tanpa label | — |
+| GAME-465 | Produksi massal hanya menghemat waktu. | USULAN | RSK-002 |
 
 ## Bab 13 · Gambling (draf Post-MVP)
 
@@ -410,7 +413,7 @@ Jumlah: 506 aturan, 248 di antaranya memuat usulan.
 | GAME-562 | Persetujuan berlaku untuk mitra, jenis barang, kondisi, jumlah dan pembayaran yang sama dengan yang disetujui. | Tanpa label | — |
 | GAME-563 | Pertukaran selesai ketika masing-masing pihak menerima seluruh bagian yang disepakati. | Tanpa label | — |
 | GAME-564 | Usulan tanpa barang atau tanpa pembayaran ditolak, kecuali hadiah ulang tahun GAME-576. | USULAN | — |
-| GAME-565 | Jual beli langsung selalu menukar barang dengan uang dalam jumlah bulat positif. | USULAN | OQ-049 |
+| GAME-565 | Jual beli langsung selalu menukar barang dengan uang dalam jumlah bulat positif. | Tanpa label | OQ-049 |
 | GAME-566 | Penyerahan tepat pada sisa `BATAS_TRANSFER` diperbolehkan, dan penyerahan yang melebihi sisanya gagal seluruhnya. | Tanpa label | — |
 | GAME-567 | Penolakan atau perubahan isi setelah persetujuan membatalkan persetujuan lama tanpa memindahkan nilai. | Tanpa label | — |
 | GAME-568 | Jika salah satu pihak kekurangan barang, saldo atau ruang yang diperlukan, keduanya mempertahankan kepemilikan semula. | Tanpa label | — |
@@ -446,7 +449,7 @@ Jumlah: 506 aturan, 248 di antaranya memuat usulan.
 | GAME-614 | `work` yang dijalankan salah satu pasangan menambah EXP pernikahan, tanpa mengurangi hasil `work` untuk dirinya, sampai `JATAH_EXP_NIKAH` per orang per hari. | USULAN | OQ-063 |
 | GAME-615 | Tier pernikahan naik ketika EXP pernikahan mencapai `AMBANG_TIER` dan usia pernikahan mencapai `USIA_TIER`, sehingga tier tinggi menandakan pasangan yang awet. | USULAN | OQ-063 |
 | GAME-616 | Kedua profil menampilkan tier dan tanggal menikah. | USULAN | OQ-026 |
-| GAME-617 | Perceraian mengakhiri EXP dan tier pernikahan itu. | USULAN | OQ-064 |
+| GAME-617 | Perceraian mengakhiri EXP dan tier pernikahan itu. | Tanpa label | OQ-064 |
 
 ## Bab 17 · Housing
 
@@ -482,8 +485,8 @@ Jumlah: 506 aturan, 248 di antaranya memuat usulan.
 | GAME-685 | Onee-sama membuka ujian lisensi saat level profesi aktif mencapai gerbang 25, 50, 75 atau 100. | USULAN | CR-003, OQ-060 |
 | GAME-686 | Setiap unit wajib dalam ujian berasal dari produksi lintas profesi atau lanjutan pemain lain sesuai cabang. | Tanpa label | CR-003, OQ-029 |
 | GAME-687 | Kelulusan memberi lisensi tingkat keahlian berikutnya pada profesi yang diuji. | USULAN | CR-003 |
-| GAME-688 | Saat hari atau minggu berganti menurut Bab 10, hitungan periode itu yang belum selesai tidak dibawa atau dibayar. | USULAN | OQ-047 |
-| GAME-689 | Jika pemasok sepi, pemain tetap dapat menyelesaikan target harian melalui pekerjaan dasar tanpa memperoleh kelulusan ujian. | USULAN | — |
+| GAME-688 | Saat hari atau minggu berganti menurut Bab 10, hitungan periode itu yang belum selesai tidak dibawa atau dibayar. | Tanpa label | OQ-047 |
+| GAME-689 | Jika pemasok sepi, pemain tetap dapat menyelesaikan target harian melalui pekerjaan dasar tanpa memperoleh kelulusan ujian. | Tanpa label | — |
 | GAME-690 | Masukan dasar, hadiah tanpa pembuat, hasil gabungan tanpa tahap, atau satu unit yang salah satu pembuat asalnya adalah peserta menggagalkan ujian sebelum pemakaian. | USULAN | — |
 | GAME-691 | Jika hadiah tidak muat pada batas yang berlaku, langkah dan pembayarannya tidak diselesaikan sebagian. | USULAN | OQ-040, OQ-041 |
 | GAME-692 | Pembayaran langkah pertama menyertai pilihan profesi pertama sebelum `work` tersedia. | USULAN | CR-002 |
@@ -494,9 +497,9 @@ Jumlah: 506 aturan, 248 di antaranya memuat usulan.
 | GAME-697 | Quest mingguan meminta penyelesaian `TARGET_MINGGUAN` pekerjaan lintas profesi atau lanjutan yang memakai masukan buatan pemain lain. | USULAN | OQ-050 |
 | GAME-698 | Quest mingguan juga dapat memberi satu barang langka berefek khas quest menurut `PELUANG_LANGKA`. | USULAN | OQ-043 |
 | GAME-699 | Pemain baru memperoleh hadiah pada tujuh hari yang berbeda, sekali per akun. | Tanpa label | — |
-| GAME-700 | Hadiah satu hari dapat diklaim setelah pemain menyelesaikan satu pekerjaan graf atau `work` pada hari itu, paling banyak satu hadiah per hari menurut GAME-381. | USULAN | — |
+| GAME-700 | Hadiah satu hari dapat diklaim setelah pemain menyelesaikan satu pekerjaan graf atau `work` pada hari itu, paling banyak satu hadiah per hari menurut GAME-381. | Tanpa label | — |
 | GAME-701 | Isi hadiah mengikuti `HADIAH_TUJUH_HARI` dan terdiri atas uang serta barang setara hasil dasar. | USULAN | — |
-| GAME-702 | Hadiah hari pertama memuat satu alat sederhana sesuai profesi aktif: penyangga untuk Miner, tungku untuk Blacksmith, dan perlengkapan untuk Jewelcraft serta Alchemy. | USULAN | — |
+| GAME-702 | Hadiah hari pertama memuat satu alat sederhana sesuai profesi aktif: penyangga untuk Miner, tungku untuk Blacksmith, dan perlengkapan untuk Jewelcraft serta Alchemy. | Tanpa label | — |
 | GAME-703 | Alat sederhana setara hasil dasar bermutu terendah dan terikat pada penerimanya. | USULAN | — |
 | GAME-704 | Pindah profesi, berganti server atau memulai ulang tidak mengulang hadiah tujuh hari dan tidak memberi alat sederhana kedua. | USULAN | RSK-015 |
 
@@ -621,7 +624,7 @@ Jumlah: 506 aturan, 248 di antaranya memuat usulan.
 | GAME-943 | Menjual kembali stok sendiri melalui perantara, memperbaiki barang atau mengganti profesi tidak mengubah kelayakan pembuat asal. | USULAN | — |
 | GAME-944 | Kemenangan juga dapat memberi satu barang langka berefek khas boss menurut `PELUANG_LANGKA`, terpisah dari bahan langka yang selalu diterima. | USULAN | OQ-043 |
 | GAME-945 | Pemain dapat kalah melawan boss, baik sendiri maupun dalam party. | USULAN | OQ-051 |
-| GAME-946 | Setiap kekalahan berturut-turut menaikkan peluang menang pertarungan pemain itu berikutnya sebesar `TAMBAHAN_PELUANG`, dan tambahan itu kembali nol setelah menang. | USULAN | — |
+| GAME-946 | Setiap kekalahan berturut-turut menaikkan peluang menang pertarungan pemain itu berikutnya sebesar `TAMBAHAN_PELUANG`, dan tambahan itu kembali nol setelah menang. | Tanpa label | — |
 | GAME-947 | Tingkat kesulitan dan jumlah hadiah boss menyesuaikan jumlah anggota party. | Tanpa label | OQ-051 |
 | GAME-948 | Rata-rata hadiah per peserta untuk energi dan pasokan yang sama lebih tinggi dalam party daripada saat bertarung sendiri. | USULAN | — |
 | GAME-949 | Party terdiri dari dua sampai `UKURAN_PARTY` pemain, termasuk dari server berbeda. | USULAN | — |
@@ -636,7 +639,7 @@ Jumlah: 506 aturan, 248 di antaranya memuat usulan.
 |---|---|---|---|
 | GAME-966 | Onee-sama memberi pengakuan atas Mahakarya yang selesai dibuat. | Tanpa label | CR-002, OQ-050 |
 | GAME-967 | Setiap profesi mempunyai satu jenis Mahakarya. | Tanpa label | CR-003 |
-| GAME-968 | Pembuat memakai `BAHAN_LANGKA` unit bahan langka tambahan dan `JUMLAH_MASUKAN` unit hasil kerja per jalur dari kelima profesi. | USULAN | OQ-029 |
+| GAME-968 | Pembuat memakai `BAHAN_LANGKA` unit bahan langka tambahan dan `JUMLAH_MASUKAN` unit hasil kerja per jalur dari kelima profesi. | Tanpa label | OQ-029 |
 | GAME-969 | Untuk dua pemasok wajib, pembuat memilih satu cabang aktif dan memakai kedua jalur Bab 09 persis seperti pekerjaan lanjutan. | USULAN | — |
 | GAME-970 | Pembuatan menghabiskan bahan langka, bahan mentah, bahan olahan dan barang habis pakai serta mengauskan perlengkapan dan struktur sesuai Bab 05. | USULAN | — |
 | GAME-971 | Mahakarya mendapat mutu dan nomor seri unik per jenis menurut GAME-141–143. | Tanpa label | CR-002, OQ-053 |

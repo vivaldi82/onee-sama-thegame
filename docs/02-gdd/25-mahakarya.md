@@ -12,7 +12,7 @@ GAME-966 Onee-sama memberi pengakuan atas Mahakarya yang selesai dibuat (OQ-050,
 
 GAME-967 Setiap profesi mempunyai satu jenis Mahakarya. Hanya pemain bertingkat Legendary pada profesi aktifnya dapat membuat jenis tersebut (PO 2026-12-23, CR-003).
 
-GAME-968 Pembuat memakai `BAHAN_LANGKA` unit bahan langka tambahan dan `JUMLAH_MASUKAN` unit hasil kerja per jalur dari kelima profesi. Setiap unit hasil profesi harus dibuat pemain selain pembuat Mahakarya pada tahap lintas profesi atau lanjutan, termasuk pasokan dari profesinya sendiri (USULAN, OQ-029).
+GAME-968 Pembuat memakai `BAHAN_LANGKA` unit bahan langka tambahan dan `JUMLAH_MASUKAN` unit hasil kerja per jalur dari kelima profesi. Setiap unit hasil profesi harus dibuat pemain selain pembuat Mahakarya pada tahap lintas profesi atau lanjutan, termasuk pasokan dari profesinya sendiri (PO 2026-12-24, OQ-029).
 
 GAME-969 Untuk dua pemasok wajib, pembuat memilih satu cabang aktif dan memakai kedua jalur Bab 09 persis seperti pekerjaan lanjutan. Untuk profesi selebihnya, hasil salah satu cabang masing-masing memenuhi syarat (USULAN).
 

@@ -50,7 +50,7 @@ GAME-151 Barang langka yang hanya diperoleh dari situasi tertentu, misalnya even
 
 GAME-152 Barang langka berefek dari event bersifat soulbound, sedangkan yang berasal dari quest dan boss dapat dilelang. Sifat ini tertera pada barang sebelum pemain memasangnya (USULAN, OQ-043).
 
-GAME-156 Barang langka berefek tidak dapat digabung (USULAN, GAME-146).
+GAME-156 Barang langka berefek tidak dapat digabung (PO 2026-12-24, GAME-146).
 
 GAME-153 Selama terpasang, barang langka dari quest memberi `PELUANG_HEMAT` agar bahan tidak terpakai, barang dari boss menaikkan peluang mutu tinggi sebesar `BONUS_MUTU`, dan barang dari event menambah EXP profesi sebesar `BONUS_EXP_LANGKA` (PO 2026-12-23, OQ-043).
 

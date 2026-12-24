@@ -40,7 +40,7 @@ GAME-548 Pemain juga dapat memasang permintaan jasa untuk perbaikan oleh profesi
 
 GAME-549 Bayaran disisihkan dari saldo peminta saat permintaan dipasang. Bila permintaan ditarik atau berakhir sebelum dipenuhi, seluruh bayaran kembali (USULAN).
 
-GAME-550 Pemain pertama yang menyerahkan seluruh isi permintaan atau menyelesaikan jasanya menerima bayaran setelah dipotong `BIAYA_PASAR`. Penyerahan sebagian ditolak (USULAN).
+GAME-550 Pemain pertama yang menyerahkan seluruh isi permintaan atau menyelesaikan jasanya menerima bayaran setelah dipotong `BIAYA_PASAR`. Penyerahan sebagian ditolak (PO 2026-12-24. Pemenuh pertama dan potongan: USULAN).
 
 GAME-551 Penjual diberi tahu saat barangnya laku, dan peminta diberi tahu saat permintaannya dipenuhi. Setiap pemain dapat mematikan pemberitahuan untuk dirinya sendiri (USULAN).
 

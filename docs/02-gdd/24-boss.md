@@ -14,7 +14,7 @@ GAME-932 Pemain dengan profesi aktif dapat menghadapi boss sendiri atau dalam pa
 
 GAME-933 Untuk setiap pertarungan, tiap peserta memilih `JUMLAH_MASUKAN` unit per profesi berupa bahan mentah Miner, perlengkapan Blacksmith, bahan olahan Jewelcraft, barang habis pakai Alchemy dan struktur Builder. Hasil salah satu cabang tiap profesi dapat dipilih, asalkan seluruh unit berasal dari produksi lintas profesi atau lanjutan pemain lain (USULAN).
 
-GAME-934 Pertarungan yang dimulai, menang maupun kalah, menghabiskan bahan mentah, bahan olahan dan barang habis pakai, mengauskan perlengkapan serta struktur menurut Bab 05, dan memakai `ENERGI_AKSI` dari jatah kerja Bab 10 setiap peserta (USULAN).
+GAME-934 Pertarungan yang dimulai, menang maupun kalah, menghabiskan bahan mentah, bahan olahan dan barang habis pakai, mengauskan perlengkapan serta struktur menurut Bab 05, dan memakai `ENERGI_AKSI` dari jatah kerja Bab 10 setiap peserta (PO 2026-12-24. Energi peserta: USULAN).
 
 GAME-935 Kemenangan memberi `HASIL_LANGKA` unit bahan langka menurut GAME-773 untuk Mahakarya. Pemain tidak menerima upah, EXP atau hasil produksi profesi dari pertarungan (USULAN, GAME-978, CR-002).
 
@@ -22,7 +22,7 @@ GAME-944 Kemenangan juga dapat memberi satu barang langka berefek khas boss menu
 
 GAME-945 Pemain dapat kalah melawan boss, baik sendiri maupun dalam party (PO 2026-12-22 23:09, OQ-051). Hasil diundi menurut `PELUANG_MENANG_BOSS`, dan mutu perlengkapan serta struktur yang dibawa menaikkan peluang itu (USULAN).
 
-GAME-946 Setiap kekalahan berturut-turut menaikkan peluang menang pertarungan pemain itu berikutnya sebesar `TAMBAHAN_PELUANG`, dan tambahan itu kembali nol setelah menang (USULAN).
+GAME-946 Setiap kekalahan berturut-turut menaikkan peluang menang pertarungan pemain itu berikutnya sebesar `TAMBAHAN_PELUANG`, dan tambahan itu kembali nol setelah menang (PO 2026-12-24).
 
 GAME-947 Tingkat kesulitan dan jumlah hadiah boss menyesuaikan jumlah anggota party (PO 2026-12-22 23:09, OQ-051).
 

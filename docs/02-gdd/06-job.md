@@ -38,7 +38,7 @@ GAME-224 Command `work` tidak menghasilkan barang, berbeda dari pekerjaan dasar 
 
 GAME-232 Pekerjaan graf dan `work` yang berhasil sesekali memunculkan cerita pendek menurut `PELUANG_KEJADIAN`, dengan satu pilihan aman dan satu pilihan berisiko (PO 2026-12-23, PO 2026-12-24). Ujian, boss dan Mahakarya tidak memunculkannya (USULAN).
 
-GAME-233 Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul, dan tidak ada pilihan yang menguranginya. Pilihan aman selalu memberi `BONUS_AMAN`. Pilihan berisiko memberi `BONUS_BERISIKO` yang lebih besar atau tidak memberi apa pun, dan ceritanya memuat petunjuk tentang hasilnya (USULAN).
+GAME-233 Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul, dan tidak ada pilihan yang menguranginya. Pilihan aman selalu memberi `BONUS_AMAN`. Pilihan berisiko memberi `BONUS_BERISIKO` yang lebih besar atau tidak memberi apa pun, dan ceritanya memuat petunjuk tentang hasilnya (PO 2026-12-24).
 
 GAME-234 Bonus pekerjaan graf berupa bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar tanpa pembuat pemain. Bonus `work` hanya berupa EXP pemain. Kejadian tidak memberi uang dan tidak memakai energi (USULAN, GAME-139, RSK-002).
 

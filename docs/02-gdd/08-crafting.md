@@ -18,13 +18,13 @@ GAME-284 Setiap hasil bermutu mendapat nomor berikutnya dalam jenisnya. Sistem t
 
 GAME-285 Penggabungan menghabiskan `JUMLAH_GABUNG` unit sejenis dan semutu untuk menghasilkan satu unit setingkat lebih tinggi tanpa undian ulang (GAME-146, OQ-053, CR-002).
 
-GAME-296 Pekerjaan dasar dan lintas profesi menghasilkan mutu paling tinggi `MUTU_ALAT_LANJUTAN`. Mutu di atasnya hanya berasal dari pekerjaan lanjutan, penggabungan atau hadiah GAME-144, termasuk saat `BONUS_MUTU` aktif. Dengan begitu alat pertama yang memenuhi GAME-228 selalu dapat dibuat tanpa pekerjaan lanjutan (arah PO 2026-12-24. Batas: USULAN).
+GAME-296 Pekerjaan dasar dan lintas profesi menghasilkan mutu paling tinggi `MUTU_ALAT_LANJUTAN`. Mutu di atasnya hanya berasal dari pekerjaan lanjutan, penggabungan atau hadiah GAME-144, termasuk saat `BONUS_MUTU` aktif. Dengan begitu alat pertama yang memenuhi GAME-228 selalu dapat dibuat tanpa pekerjaan lanjutan (PO 2026-12-24).
 
 ## Aturan tepi
 
 GAME-286 Jika mutu sudah mencapai tingkat tertinggi dari `TINGKAT_MUTU`, sistem menolak penggabungan tanpa menghabiskan barang (USULAN, CR-002).
 
-GAME-287 Produksi yang memenuhi seluruh syarat selalu berhasil. Mutu terendah tetap merupakan hasil sah dan seluruh biaya berlaku (USULAN, OQ-055, CR-002).
+GAME-287 Produksi yang memenuhi seluruh syarat selalu berhasil. Mutu terendah tetap merupakan hasil sah dan seluruh biaya berlaku (PO 2026-12-24, OQ-055, CR-002).
 
 ## Kondisi kegagalan
 

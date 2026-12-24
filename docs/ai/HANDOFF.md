@@ -26,6 +26,27 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Log
 
+### 2026-12-24 19:33 — Claude — Daftar usulan dinilai PO, GDD siap ditinjau ulang
+- Instruksi PO (19:30, lewat suara): "4 sampai 18 ini saya yang lainnya setuju ya"
+- Dikerjakan: label 18 aturan diperbarui menjadi keputusan PO. Rincian yang tidak tertera di daftar tetap USULAN. Label indeks diperiksa terhadap seluruh bab.
+- Berkas berubah: `docs/02-gdd/` (Bab 04, 06, 08, 11, 12, 14, 15, 17, 18, 24, OS-GDD-002, `phase2-exit-review.md`), `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: GAME-461 tetap USULAN.
+- Berikutnya: tinjauan ulang GDD di sesi lain paling cepat 2026-12-25. Mulai dari `docs/02-gdd/phase2-exit-review.md`, lalu PO memutuskan GDD 1.0 dan Gate 1.
+
+### 2026-12-24 19:31 — Claude — Upah work naik menurut tingkat keahlian
+- Instruksi PO (19:29, lewat suara): "untuk profesi tier yang tinggi, pendapatannya harus lebih tinggi juga"
+- Dikerjakan: GAME-057 diubah dan GAME-062 ditambahkan. OS-LOOP-001 tidak menyebut upah rata, jadi tidak perlu CR.
+- Berkas berubah: `docs/02-gdd/` (Bab 02, OS-GDD-002, OS-GDD-003), `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: PO (19:29, lewat suara) juga menyetujui GAME-062: upah sama antarprofesi pada tingkat yang sama dan di bawah pendapatan produksi.
+- Berikutnya: PO menilai sisa daftar usulan, lalu tinjauan ulang GDD di sesi lain paling cepat 2026-12-25.
+
+### 2026-12-24 19:27 — Claude — Produksi massal ditulis ke GDD
+- Instruksi PO (19:24, lewat suara): pemain tingkat tinggi tetap dapat membuat barang beberapa tingkat di bawahnya dalam jumlah besar dan menjualnya di pasar. Syarat Mahakarya (GAME-968) dan akibat perceraian (GAME-617) disetujui apa adanya.
+- Dikerjakan: GAME-464 dan GAME-465 ditambahkan. Label GAME-617 dan GAME-968 diperbarui.
+- Berkas berubah: `docs/02-gdd/` (Bab 12, 16, 25, OS-GDD-002), `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: PO (19:26, lewat suara) setuju produksi massal hanya menghemat waktu, dengan bahan dan energi per barang tetap sama (GAME-465). Keausan, EXP dan undian mutu per barang masih USULAN.
+- Berikutnya: PO menilai sisa daftar usulan, lalu tinjauan ulang GDD di sesi lain paling cepat 2026-12-25.
+
 ### 2026-12-24 19:14 — Claude — Lama freeze dicatat
 - Instruksi PO (19:12): "Lama pembekuan akun saya sepakat dengan usulanmu"
 - Dikerjakan: freeze 1, 7 lalu 30 hari, setelah itu naik ke Owner. Pelanggaran paling parah dapat langsung ke Owner. GDD tidak diubah dari sesi ini.

@@ -12,7 +12,7 @@ GAME-681 Quest pemula menjadi sumber uang pertama dan quest menjadi jalur progre
 
 GAME-682 Pemilihan profesi pertama dan penyelesaian pekerjaan dasar pertama menjadi langkah berurutan tanpa pembelian. Setiap langkah mencairkan `BAGIAN_LANGKAH` dari `HADIAH_QUEST` saat selesai (USULAN, GAME-058).
 
-GAME-683 Total pembayaran seluruh langkah sama dengan hadiah quest pemula. Langkah terakhir membuka produksi lintas profesi dan memberi EXP quest Bab 12 (USULAN).
+GAME-683 Total pembayaran seluruh langkah sama dengan hadiah quest pemula. Langkah terakhir membuka produksi lintas profesi dan memberi EXP quest Bab 12 (PO 2026-12-24. Pembagian hadiah: USULAN).
 
 GAME-684 Quest harian meminta penyelesaian `TARGET_HARIAN` pekerjaan graf yang sudah terbuka. Pemain menerima EXP pemain dan EXP profesi aktif sekali per hari ketika target hari itu tercapai (USULAN).
 
@@ -28,19 +28,19 @@ GAME-698 Quest mingguan juga dapat memberi satu barang langka berefek khas quest
 
 GAME-699 Pemain baru memperoleh hadiah pada tujuh hari yang berbeda, sekali per akun. Hari yang terlewat hanya menunda hadiah berikutnya dan tidak menghanguskannya (PO 2026-12-23, PO 2026-12-24).
 
-GAME-700 Hadiah satu hari dapat diklaim setelah pemain menyelesaikan satu pekerjaan graf atau `work` pada hari itu, paling banyak satu hadiah per hari menurut GAME-381 (USULAN).
+GAME-700 Hadiah satu hari dapat diklaim setelah pemain menyelesaikan satu pekerjaan graf atau `work` pada hari itu, paling banyak satu hadiah per hari menurut GAME-381 (PO 2026-12-24).
 
 GAME-701 Isi hadiah mengikuti `HADIAH_TUJUH_HARI` dan terdiri atas uang serta barang setara hasil dasar. Hadiah tidak memberi EXP, kelulusan, bahan langka atau barang langka berefek (USULAN).
 
-GAME-702 Hadiah hari pertama memuat satu alat sederhana sesuai profesi aktif: penyangga untuk Miner, tungku untuk Blacksmith, dan perlengkapan untuk Jewelcraft serta Alchemy. Builder menerima bahan karena resepnya tidak memakai alat (PO 2026-12-24. Hari pertama: USULAN).
+GAME-702 Hadiah hari pertama memuat satu alat sederhana sesuai profesi aktif: penyangga untuk Miner, tungku untuk Blacksmith, dan perlengkapan untuk Jewelcraft serta Alchemy. Builder menerima bahan karena resepnya tidak memakai alat (PO 2026-12-24).
 
 GAME-703 Alat sederhana setara hasil dasar bermutu terendah dan terikat pada penerimanya. Alat itu tidak dapat dijual, dihadiahkan, digabung atau dipakai untuk pekerjaan lanjutan (PO 2026-12-24. Larangan penggabungan: USULAN).
 
 ## Aturan tepi
 
-GAME-688 Saat hari atau minggu berganti menurut Bab 10, hitungan periode itu yang belum selesai tidak dibawa atau dibayar. Langkah pemula dan ujian tidak kedaluwarsa bersama quest harian (USULAN, OQ-047).
+GAME-688 Saat hari atau minggu berganti menurut Bab 10, hitungan periode itu yang belum selesai tidak dibawa atau dibayar. Langkah pemula dan ujian tidak kedaluwarsa bersama quest harian (PO 2026-12-24, OQ-047).
 
-GAME-689 Jika pemasok sepi, pemain tetap dapat menyelesaikan target harian melalui pekerjaan dasar tanpa memperoleh kelulusan ujian (USULAN).
+GAME-689 Jika pemasok sepi, pemain tetap dapat menyelesaikan target harian melalui pekerjaan dasar tanpa memperoleh kelulusan ujian (PO 2026-12-24).
 
 ## Kondisi kegagalan
 
