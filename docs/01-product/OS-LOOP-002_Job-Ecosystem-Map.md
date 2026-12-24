@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-LOOP-002 |
 | Title | Onee-sama Job Ecosystem Map |
-| Version | 1.2 |
+| Version | 1.3 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-21 |
-| Last Updated | 2026-12-23 |
+| Last Updated | 2026-12-24 |
 | Approved By | Vivaldi (Product Owner), Phase 1 (Gate 1 bagian pertama) |
 | Approval Date | 2026-12-22 |
 | Related ADR | — |
-| Related CR | CR-001, CR-003 |
+| Related CR | CR-001, CR-003, CR-004 |
 | Supersedes | — |
 
 # Job Ecosystem Map
@@ -56,7 +56,7 @@ flowchart LR
 
 - **Mulai.** Masing-masing pemasok menyediakan hasil dasar tanpa menunggu profesi lain. Misalnya, Alchemy dan Builder bisa memasok Miner sekalipun Miner belum menghasilkan bahan mentah. Hal yang sama berlaku pada setiap pasangan pemasok di tabel uji hapus.
 - **Produksi lintas profesi.** Setiap spesialisasi memakai masukan dari kedua pemasoknya. Hasil dasar boleh dipakai di sini. Contohnya, Jewelcraft mengolah bahan Miner dengan perlengkapan Blacksmith. Hasil olahannya kini dapat dipakai untuk pekerjaan lanjutan.
-- **Pekerjaan lanjutan.** Semua masukan wajib harus berasal dari produksi lintas profesi atau pekerjaan lanjutan pemasok. Hasil dasar saja tidak memenuhi syarat. Hasil pekerjaan lanjutan kembali memenuhi syarat sebagai masukan sehingga produksi bisa diulang tanpa memulai dari awal. Pekerjaan lanjutan terbagi menjadi tingkat 1 sampai 3 menurut tingkat keahlian, melalui jalur yang sama (CR-003).
+- **Pekerjaan lanjutan.** Semua masukan wajib harus berasal dari produksi lintas profesi atau pekerjaan lanjutan pemasok. Hasil dasar saja tidak memenuhi syarat. Hasil pekerjaan lanjutan kembali memenuhi syarat sebagai masukan sehingga produksi bisa diulang tanpa memulai dari awal. Pekerjaan lanjutan terbagi menjadi tingkat 1 sampai 3 menurut tingkat keahlian, melalui jalur yang sama (CR-003). Perlengkapan atau struktur yang dipakai harus mencapai mutu minimal, dan alat semutu itu dapat dibuat lewat produksi lintas profesi sehingga urutan ini tidak saling menunggu (CR-004).
 
 Jika pekerjaan dasar juga menuntut masukan, semua pemain bisa saling menunggu. Jika hasil dasar langsung memenuhi syarat lanjutan, pemasok di belakang produsen bisa dilewati. Uji ini menunjukkan urutan kerja yang mungkin. Daya beli awal, ketersediaan spesialisasi dan kecukupan pasokan untuk mengulangnya belum terbukti (OQ-037, RSK-018).
 
@@ -80,7 +80,7 @@ Setiap profesi memiliki dua pemasok dan dua konsumen berbeda. Misalnya, tanpa Bu
 
 **Keputusan PO 2026-12-21 (OQ-028): keausan yang bisa diperbaiki.** Perlengkapan dan struktur aus saat dipakai dan dapat diperbaiki oleh profesi pembuatnya (Blacksmith untuk perlengkapan, Builder untuk struktur). Pemilik barang, apa pun profesinya, juga dapat memperbaikinya sendiri hingga batas tertentu. Setelah batas itu habis, ia memerlukan pemain dengan profesi pembuat yang aktif (CR-001). Setelah beberapa kali perbaikan oleh profesi, barang rusak total dan keluar permanen. Kecepatan aus, jumlah perbaikan, dan biayanya ditentukan di Phase 7; rincian perbaikan di OQ-035. Setelah rusak total, barang tidak dapat dijual atau digunakan kembali. Untuk melanjutkan pekerjaan, konsumen membutuhkan pengganti dari spesialisasi yang sesuai. Misalnya, penggantian struktur tambang memerlukan Konstruksi tambang, yang kembali memakai hasil Pemotongan kristal dan Peracikan pengikat. Pola ini berlaku juga untuk hasil dasar dan tetap berjalan tanpa kenaikan level, pemain baru atau housing. Barang yang hanya disimpan belum mencapai sink. Bila pemain berhenti bekerja, permintaan juga bisa berhenti (RSK-019).
 
-**Keputusan PO 2026-12-21 (OQ-029, direvisi PO pada hari yang sama): wajib memakai bahan buatan pemain lain.** Untuk naik ke tahap lanjut di profesi mana pun, pemain wajib memakai masukan buatan pemain lain. Hasil kerja sendiri tidak wajib dipakai pemain lain. Asal barang ditentukan dari pembuat, bukan penjual terakhir. EXP dari aksi dasar tetap ada tetapi tidak cukup tanpa syarat ini (OQ-025 sebagian). Risiko progres macet bila pemasok sepi: RSK-021. Uraian: Untuk mencapai endgame di profesi mana pun, pemain harus menyelesaikan pekerjaan lanjutan melalui spesialisasi yang dapat ia gunakan. Setiap masukan wajib harus benar-benar dipakai dan dibuat oleh pemain selain pelaksana, sesuai jalur pada tabel. Contohnya, untuk Tempa presisi, pemain harus memakai bahan Tambang logam dan struktur Konstruksi bengkel buatan pemain lain. Membeli hasil akhir, menjual kembali stok sendiri melalui perantara atau membawa hasil sendiri dari profesi terdahulu tidak memenuhi syarat. Asal ditentukan dari pembuat, bukan penjual terakhir.
+**Keputusan PO 2026-12-21 (OQ-029, direvisi PO pada hari yang sama): wajib memakai bahan buatan pemain lain.** Untuk naik ke tahap lanjut di profesi mana pun, pemain wajib memakai masukan buatan pemain lain. Hasil kerja sendiri tidak wajib dipakai pemain lain. Asal barang ditentukan dari pembuat, bukan penjual terakhir. EXP dari aksi dasar tetap ada tetapi tidak cukup tanpa syarat ini (OQ-025 sebagian). Risiko progres macet bila pemasok sepi: RSK-021. Uraian: Untuk mencapai endgame di profesi mana pun, pemain harus menyelesaikan pekerjaan lanjutan melalui spesialisasi yang dapat ia gunakan. Setiap masukan wajib harus benar-benar dipakai dan dibuat oleh pemain selain pelaksana, sesuai jalur pada tabel. Contohnya, untuk Tempa presisi, pemain harus memakai bahan Tambang logam dan struktur Konstruksi bengkel buatan pemain lain. Membeli hasil akhir, menjual kembali stok sendiri melalui perantara atau membawa hasil sendiri dari profesi terdahulu tidak memenuhi syarat. Asal ditentukan dari pembuat, bukan penjual terakhir. Barang gabungan memenuhi syarat bila pelaksana bukan salah satu pembuat barang asalnya (CR-004).
 
 **Uji silang OQ-025.** Walaupun EXP dari aksi dasar atau hadiah mencukupi, pemain yang belum memenuhi syarat kerja di atas belum dapat mencapai endgame. Syarat ini tidak mewajibkan pemain menguasai seluruh spesialisasi. Pembuktian bahwa akun berbeda mewakili orang berbeda masih terbuka (OQ-030).
 
@@ -144,5 +144,6 @@ Impact  : Tanpa sumber, pasar tidak bergerak. Sumber yang terlalu longgar menjad
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 1.3 | 2026-12-24 | Mutu minimal alat untuk pekerjaan lanjutan dan syarat barang gabungan (CR-004). Graf tidak berubah. |
 | 1.2 | 2026-12-23 | Pekerjaan lanjutan bertingkat menurut keahlian (CR-003). Graf tidak berubah. |
 | 1.1 | 2026-12-22 | Perbaikan mandiri oleh pemilik hingga batas tertentu (CR-001). Graf tidak berubah. |
