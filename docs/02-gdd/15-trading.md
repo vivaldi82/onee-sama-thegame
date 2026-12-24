@@ -4,11 +4,11 @@
 
 ## Tujuan
 
-Bab ini menilai pertukaran langsung dengan mitra tertentu di luar penawaran pasar. Aturan berikut berlaku jika PO membuka jalur tersebut, tanpa mengandaikan cara pemain membiayai pertukaran pertama.
+Bab ini mengatur jual beli langsung dengan mitra tertentu di luar penawaran pasar, serta hadiah ulang tahun. PO membuka jalur ini pada 2026-12-23 (OQ-049).
 
 ## Aturan inti
 
-GAME-561 Jika perdagangan langsung tersedia, hanya pihak yang menyetujui isi pertukaran yang dapat menyerahkan barang atau uang miliknya.
+GAME-561 Pemain dapat berjual beli langsung (PO 2026-12-23, OQ-049). Hanya pihak yang menyetujui isi pertukaran yang dapat menyerahkan barang atau uang miliknya.
 
 GAME-562 Persetujuan berlaku untuk mitra, jenis barang, kondisi, jumlah dan pembayaran yang sama dengan yang disetujui.
 
@@ -24,11 +24,11 @@ GAME-579 Barang hadiah mempertahankan pembuat asli dan tetap mengikuti syarat pa
 
 ## Aturan tepi
 
-GAME-564 Usulan tanpa barang maupun pembayaran dari kedua pihak tidak memindahkan nilai.
+GAME-564 Usulan tanpa barang atau tanpa pembayaran ditolak, kecuali hadiah ulang tahun GAME-576 (USULAN).
 
-GAME-565 Saldo nol tidak dapat memenuhi janji pembayaran positif. Ketersediaan barter tetap terkait OQ-037.
+GAME-565 Jual beli langsung selalu menukar barang dengan uang dalam jumlah bulat positif. Barter barang dengan barang tidak tersedia (USULAN, OQ-049). Saldo yang kurang menggagalkan pertukaran.
 
-GAME-566 Jika `BATAS_TRANSFER` berlaku, penyerahan tepat pada sisa batas diperbolehkan dan penyerahan melebihi sisanya gagal seluruhnya.
+GAME-566 Penyerahan tepat pada sisa `BATAS_TRANSFER` diperbolehkan, dan penyerahan yang melebihi sisanya gagal seluruhnya.
 
 ## Kondisi kegagalan
 
@@ -59,7 +59,7 @@ GAME-574 Menerima kembali barang yang sama tidak memberi hadiah produksi atau me
 | Sumber daya | Source | Sink |
 |---|---|---|
 | Barang dan uang | Penerimaan dari mitra | Penyerahan ke mitra tanpa penciptaan nilai |
-| Biaya langsung | Tidak berlaku | `BIAYA_TRANSFER` hanya jika disetujui dan keluar dari ekonomi |
+| Biaya langsung | Tidak berlaku | `BIAYA_TRANSFER` keluar dari ekonomi (GAME-059) |
 
 ## Balancing assumption
 
@@ -75,7 +75,7 @@ Bandingkan biaya efektif jalur langsung dan pasar untuk jumlah barang yang sama.
 
 ## OPEN QUESTION
 
-OPEN QUESTION: Nilai parameter bersyarat belum ditetapkan. OQ-030 tetap terbuka untuk independensi akun dan OQ-037 untuk pertukaran pertama.
+OPEN QUESTION: Nilai parameter belum ditetapkan. OQ-030 tetap terbuka untuk independensi akun.
 
 ```text
 DIPUTUSKAN PO 2026-12-23: OQ-049 Apakah pertukaran langsung tersedia dan bentuk pertukaran apa yang diizinkan?

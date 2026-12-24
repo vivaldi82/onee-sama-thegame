@@ -18,15 +18,29 @@ GAME-204 Setelah mengaktifkan profesi, pemain dapat pindah lagi ketika `JEDA_PIN
 
 GAME-205 Sistem menentukan profesi sepi secara otomatis. Hanya pemain baru yang memilih profesi sepi sebagai profesi pertamanya memperoleh hak bonus penyeimbang (OQ-016).
 
+GAME-229 Sebuah profesi dinilai sepi bila, sebelum pilihan itu dihitung, jumlah pemain berbeda yang profesi aktifnya profesi tersebut dan bekerja di dalamnya selama `JENDELA_AKTIF` di semua server berada di bawah `AMBANG_SEPI` (PO 2026-12-23, OQ-045).
+
+GAME-230 Bonus penyeimbang berupa tambahan `BONUS_AWAL` pada pekerjaan dasar pertama. Hasil bonus tetap berstatus hasil dasar (PO 2026-12-23, OQ-045, OQ-029).
+
 GAME-206 Pekerjaan dasar dapat memulai atau memulihkan pasokan tanpa masukan barang, dengan kategori dan konsumen yang sama seperti pada graf OQ-027.
 
 GAME-207 Produksi lintas profesi memakai seluruh masukan pada baris sub-profesinya di [OS-LOOP-002](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md#masukan-hasil-dan-konsumen), termasuk bila pasokan berasal dari pekerjaan dasar.
 
+GAME-231 Setiap profesi memiliki kelebihan dan kekurangan sendiri. Miner cepat laku dengan harga satuan rendah. Blacksmith berharga jual tinggi dan mendapat bayaran perbaikan, tetapi pembelinya jarang kembali. Jewelcraft beruntung besar per barang dengan jeda kerja lebih panjang. Alchemy sering dibeli dengan untung tipis. Builder bernilai per barang tertinggi dengan kebutuhan bahan terbanyak. Selisih pendapatan per energi kelimanya tidak melebihi `TOLERANSI_PENDAPATAN` pada simulasi Phase 7 (PO 2026-12-23, OQ-052. Batas uji: USULAN).
+
 GAME-208 Pekerjaan lanjutan mensyaratkan setiap unit masukan wajib berasal dari produksi lintas profesi atau pekerjaan lanjutan pemasok yang sesuai dan dibuat oleh pemain selain pelaksana (OQ-029).
+
+GAME-228 Pekerjaan lanjutan yang memakai perlengkapan atau struktur mensyaratkan alat bermutu sekurang-kurangnya `MUTU_ALAT_LANJUTAN`. Pekerjaan dasar dan lintas profesi menerima alat bermutu apa pun (PO 2026-12-24, CR-004).
 
 GAME-223 Command `work` memerlukan profesi aktif dan memberi EXP pemain, EXP profesi aktif dan uang (PO 2026-12-22, OQ-037).
 
 GAME-224 Command `work` tidak menghasilkan barang, berbeda dari pekerjaan dasar GAME-206 (USULAN).
+
+GAME-232 Pekerjaan graf dan `work` yang berhasil sesekali memunculkan cerita pendek menurut `PELUANG_KEJADIAN`, dengan satu pilihan aman dan satu pilihan berisiko (PO 2026-12-23, PO 2026-12-24). Ujian, boss dan Mahakarya tidak memunculkannya (USULAN).
+
+GAME-233 Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul, dan tidak ada pilihan yang menguranginya. Pilihan aman selalu memberi `BONUS_AMAN`. Pilihan berisiko memberi `BONUS_BERISIKO` yang lebih besar atau tidak memberi apa pun, dan ceritanya memuat petunjuk tentang hasilnya (USULAN).
+
+GAME-234 Bonus pekerjaan graf berupa bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar tanpa pembuat pemain. Bonus `work` hanya berupa EXP pemain. Kejadian tidak memberi uang dan tidak memakai energi (USULAN, GAME-139, RSK-002).
 
 GAME-226 Pindah profesi mengeluarkan `BIAYA_PINDAH` dari saldo pemain ke luar ekonomi. Pemilihan profesi pertama gratis (PO 2026-12-22 23:06).
 
@@ -64,6 +78,8 @@ GAME-218 Pindah ke profesi sepi, kembali ke profesi pertama atau mengganti serve
 
 GAME-219 Jika beberapa permintaan pindah bersamaan, hanya satu perubahan dapat berhasil sebelum jeda berikutnya.
 
+GAME-235 Setiap kejadian hanya dapat dijawab sekali oleh pelaksana pekerjaannya. Kejadian yang belum dijawab setelah `MASA_KEJADIAN` dianggap memilih aman (USULAN).
+
 GAME-220 Pekerjaan yang bersamaan dengan perpindahan hanya dapat memberi hasil dan EXP untuk profesi yang aktif ketika pekerjaan itu dilakukan.
 
 GAME-221 Stok sendiri tetap gagal memenuhi OQ-029 setelah pindah profesi atau dijual kembali melalui akun perantara. Independensi akun masih OQ-030.
@@ -91,6 +107,12 @@ Bandingkan pemain menetap dengan pemain yang pindah setiap kali jeda berakhir, t
 | `AMBANG_SEPI` (usulan) | Pemain aktif per profesi | Bandingkan cakupan pemasok dan waktu tunggu di pasar global |
 | `JENDELA_AKTIF` (usulan) | Hari | Pola kembali bekerja menurut Session Model dan pasokan aktual |
 | `BONUS_AWAL` (usulan) | EXP dasar per pemain baru yang memenuhi syarat | Simulasi manfaat bagi pemain baru dan risiko RSK-017 di Phase 7 |
+| `MUTU_ALAT_LANJUTAN` | Tingkat mutu | Bab 08, peluang dan harga alat yang memenuhi syarat ketika pemain lulus ujian pertama |
+| `PELUANG_KEJADIAN` | Persen per pekerjaan | Beberapa cerita per minggu tanpa terasa berulang, sesi Bersambung |
+| `BONUS_AMAN` | Unit atau EXP pemain | Porsi kecil dari satu pekerjaan dasar |
+| `BONUS_BERISIKO` | Unit atau EXP pemain | Nilai harapan sedikit di atas pilihan aman bila petunjuk dibaca |
+| `MASA_KEJADIAN` | Jam | Jarak antarsesi Bersambung |
+| `TOLERANSI_PENDAPATAN` | Persen | Simulasi pendapatan per energi di Phase 7 |
 
 ## OPEN QUESTION
 

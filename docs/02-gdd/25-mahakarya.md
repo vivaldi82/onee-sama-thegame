@@ -44,7 +44,7 @@ GAME-979 Seri yang telah digabung keluar dari koleksi barang aktif. Pengakuan pe
 
 ## Anti-exploit
 
-GAME-980 Pemeriksaan memakai pembuat asli setiap unit, termasuk setelah perdagangan melingkar, perbaikan dan pindah profesi. Hasil gabungan tanpa tahap produksi gagal sebagai pasokan (OQ-029, OQ-056, USULAN).
+GAME-980 Pemeriksaan memakai pembuat asli setiap unit, termasuk setelah perdagangan melingkar, perbaikan dan pindah profesi. Hasil gabungan dinilai menurut GAME-290, dan yang tanpa tahap gagal sebagai pasokan (OQ-029, OQ-056, USULAN).
 
 GAME-981 Jika dua pembuatan memerlukan bahan langka terakhir, hanya satu yang berhasil. Pengulangan permintaan yang berhasil tidak membuat seri atau pengakuan kedua (USULAN).
 

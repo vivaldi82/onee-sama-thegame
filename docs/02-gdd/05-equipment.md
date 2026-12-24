@@ -12,11 +12,15 @@ GAME-161 Jewelcraft menggunakan perlengkapan Tempa presisi dan Alchemy menggunak
 
 GAME-162 Miner menggunakan struktur Konstruksi tambang tanpa memerlukan housing dan Blacksmith menggunakan struktur Konstruksi bengkel.
 
+GAME-183 Setiap Miner memiliki tambang permanen dan setiap Blacksmith memiliki bengkel permanen. Struktur buatan Builder berupa penyangga tambang dan tungku bengkel di dalamnya. Yang aus dan diganti adalah penyangga atau tungku itu, bukan tempatnya (PO 2026-12-24).
+
 GAME-163 Setiap pemakaian untuk pekerjaan yang selesai mengurangi daya tahan sebesar `AUS_PER_PAKAI` hingga paling rendah nol, termasuk pada hasil dasar.
+
+GAME-181 Perlengkapan dan struktur bermutu lebih tinggi lebih awet: setiap tingkat mutu memiliki `AUS_PER_PAKAI` yang lebih rendah daripada tingkat di bawahnya (PO 2026-12-24).
 
 GAME-164 Perbaikan oleh profesi dilakukan pemain mana pun dengan profesi aktif Blacksmith untuk perlengkapan atau Builder untuk struktur, tanpa harus pembuat aslinya (OQ-028, OQ-035).
 
-GAME-176 Perbaikan oleh profesi menghabiskan bahan dari profesi lain (OQ-035).
+GAME-176 Perbaikan oleh profesi menghabiskan bahan dari profesi lain (OQ-035). Untuk barang milik pemain lain, perbaikan dilakukan lewat permintaan jasa GAME-548 (PO 2026-12-24).
 
 GAME-177 Pemilik dengan profesi aktif apa pun dapat memperbaiki barangnya sendiri paling banyak `BATAS_PERBAIKAN_MANDIRI` kali sebelum barang itu memerlukan perbaikan oleh profesi (OQ-035, CR-001).
 
@@ -33,6 +37,8 @@ GAME-166 Menyimpan barang tanpa memakainya tidak menambah keausan.
 GAME-167 Daya tahan setelah perbaikan tidak melampaui `DAYA_TAHAN_MAKSIMUM` dan jumlah perbaikan oleh profesi tidak melampaui `BATAS_PERBAIKAN`.
 
 GAME-168 Kerusakan total mengeluarkan barang secara permanen, termasuk saat pemilik sudah mencapai level maksimal.
+
+GAME-182 Barang rusak total ketika daya tahannya habis sedangkan jatah perbaikan mandiri dan `BATAS_PERBAIKAN` sudah habis (PO 2026-12-23, OQ-044. Penggabungan dengan GAME-179: USULAN).
 
 ## Kondisi kegagalan
 
@@ -65,14 +71,14 @@ GAME-175 Memperbaiki barang tidak menerbitkan salinan baru atau mengulang hadiah
 
 ## Balancing assumption
 
-Uji jarak antarpermintaan pengganti saat semua pemain telah mencapai level maksimal. Bandingkan frekuensi kerja konsumen dengan kebutuhan pengganti tanpa pemain baru (RSK-019).
+Uji jarak antarpermintaan pengganti saat semua pemain telah mencapai level maksimal. Bandingkan frekuensi kerja konsumen dengan kebutuhan pengganti tanpa pemain baru (RSK-019). Ulangi uji ini saat sebagian besar pemain memakai mutu tertinggi, karena barang awet mengurangi permintaan Blacksmith dan Builder.
 
 ## Parameter terbuka
 
 | Parameter | Satuan | Dasar penurunan |
 |---|---|---|
 | `DAYA_TAHAN_MAKSIMUM` | Poin per barang | Target umur pakai per kategori di Phase 7 |
-| `AUS_PER_PAKAI` | Poin per pemakaian | Frekuensi pekerjaan konsumen per sesi dan umur pakai |
+| `AUS_PER_PAKAI` | Poin per pemakaian per tingkat mutu | Frekuensi pekerjaan konsumen per sesi dan umur pakai |
 | `BATAS_PERBAIKAN` | Perbaikan oleh profesi per barang | Simulasi permintaan pengganti dan biaya perbaikan di Phase 7 |
 | `BATAS_PERBAIKAN_MANDIRI` | Perbaikan mandiri per siklus | Jarak antarkunjungan ke Blacksmith atau Builder yang menjaga permintaan keduanya |
 | `BIAYA_PERBAIKAN_MANDIRI` | Satuan mata uang terkecil per perbaikan | Dibandingkan dengan harga perbaikan oleh profesi di Phase 7 |

@@ -28,7 +28,7 @@ GAME-486 Taruhan yang tidak positif, melampaui batas atau tidak dapat dibayar se
 
 GAME-487 Hasil undian pada model uji tidak dapat dipakai untuk membeli pasokan, membayar biaya profesi atau membuka quest, resep dan ujian (USULAN, GAME-454).
 
-GAME-488 Perhitungan kecukupan uang awal dan keseimbangan MVP di Bab 02 tidak memasukkan taruhan maupun pembayaran gambling (OQ-006).
+GAME-488 DEPRECATED 2026-12-24. Catatan ini bukan aturan yang dapat diuji dan dipindahkan ke Balancing assumption.
 
 ## Anti-exploit
 
@@ -45,6 +45,8 @@ GAME-490 Taruhan serentak lintas server berbagi saldo dan batas harian. Hanya ta
 ## Balancing assumption
 
 Bandingkan pembayaran bruto rata-rata per satuan taruhan, yaitu `PELUANG_MENANG` sebagai proporsi dikali `PENGALI_BAYAR`, dengan taruhan pokok. Jika lebih kecil, uang keluar bersih. Jika sama, hasilnya netral secara rata-rata. Jika lebih besar, sistem menciptakan uang bersih (RSK-006). Peluang menang saja tidak menentukan hasilnya. Uji juga kerugian beruntun dan pengaruh saldo terhadap daya beli bahan. Dampak tidak langsung pada progres melalui saldo masih perlu dinilai sebelum memilih model.
+
+Perhitungan kecukupan uang awal dan keseimbangan MVP di Bab 02 tidak memasukkan taruhan maupun pembayaran gambling (OQ-006).
 
 ## Parameter terbuka
 

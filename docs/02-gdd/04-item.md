@@ -8,7 +8,7 @@ Barang membawa informasi tentang siapa yang membuatnya dan pekerjaan yang mengha
 
 ## Aturan inti
 
-GAME-121 Setiap barang hasil kerja mempertahankan identitas pembuat asli dan kategori. Hasil pada graf OS-LOOP-002 juga mencatat sub-profesi asal dan tahap produksi.
+GAME-121 Setiap barang hasil kerja mempertahankan identitas pembuat asli dan kategori. Hasil pada graf OS-LOOP-002 juga mencatat sub-profesi asal, tahap produksi dan, untuk hasil lanjutan, tingkat 1 sampai 3 (GAME-461).
 
 GAME-122 Barang hasil pekerjaan baru mencatat pelaksana sebagai pembuat hasil tersebut, terpisah dari pembuat masukannya.
 
@@ -17,6 +17,8 @@ GAME-123 Pergantian pemilik, penjualan kembali dan perbaikan mempertahankan pemb
 GAME-124 Hasil untuk konsumen berbeda pada graf tidak saling menggantikan meskipun kategorinya sama.
 
 GAME-125 Setiap profesi menghasilkan produk spesialti yang dapat dibeli dan dipakai pemain dari profesi mana pun (OQ-036).
+
+GAME-155 Hasil graf yang masih dapat dipakai dan spesialti yang belum dipakai dapat diperdagangkan. Hanya bahan dan barang habis pakai beratribut sama yang dapat ditumpuk, sedangkan perlengkapan dan struktur dicatat satu per satu (PO 2026-12-23, OQ-042).
 
 GAME-137 Pembuatan produk spesialti memakai masukan dari kedua pemasok profesi pembuatnya pada graf OS-LOOP-002 (OQ-036).
 
@@ -47,6 +49,8 @@ GAME-150 Barang langka berefek dapat dijual berulang kali, tetapi hanya melalui 
 GAME-151 Barang langka yang hanya diperoleh dari situasi tertentu, misalnya event, bersifat soulbound: terikat pada penerimanya dan tidak dapat dijual, dilelang atau dipindahkan (PO 2026-12-22 23:07, OQ-043).
 
 GAME-152 Barang langka berefek dari event bersifat soulbound, sedangkan yang berasal dari quest dan boss dapat dilelang. Sifat ini tertera pada barang sebelum pemain memasangnya (USULAN, OQ-043).
+
+GAME-156 Barang langka berefek tidak dapat digabung (USULAN, GAME-146).
 
 GAME-153 Selama terpasang, barang langka dari quest memberi `PELUANG_HEMAT` agar bahan tidak terpakai, barang dari boss menaikkan peluang mutu tinggi sebesar `BONUS_MUTU`, dan barang dari event menambah EXP profesi sebesar `BONUS_EXP_LANGKA` (PO 2026-12-23, OQ-043).
 
@@ -93,7 +97,7 @@ GAME-136 Memecah tumpukan barang hadiah tidak menciptakan klaim hadiah baru atau
 | Barang habis pakai | Alchemy | Pembangunan Builder atau penambangan Miner |
 | Perlengkapan | Blacksmith | Rusak total setelah pemakaian oleh Jewelcraft atau Alchemy |
 | Struktur | Builder | Rusak total setelah pemakaian oleh Miner atau Blacksmith |
-| Item langka | Hadiah quest, event, boss atau temuan | Bahan langka habis di Bab 25. Barang langka berefek keluar saat rusak total (USULAN, OQ-043) |
+| Item langka | Hadiah quest, event atau boss | Bahan langka habis di Bab 25. Barang langka berefek keluar saat rusak total (USULAN, OQ-043) |
 | Produk spesialti | Setiap profesi, dengan masukan kedua pemasoknya | Saat dipakai atau saat efek berakhir menurut jenisnya, tanpa pengeluaran ganda |
 
 ## Balancing assumption

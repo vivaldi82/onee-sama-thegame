@@ -10,7 +10,7 @@ Pemain dapat meningkatkan rumah tanpa mengaktifkan pencurian. Batas sasaran meng
 
 GAME-641 Pemain dapat memakai rumah dasar tanpa biaya. Setiap peningkatan sampai `TINGKAT_RUMAH_MAKSIMUM` mengubah tampilan rumah dan tingkat yang dipakai untuk mencocokkan lawan (USULAN).
 
-GAME-642 Builder aktif mengerjakan peningkatan atas permintaan pemilik. Pekerjaan memakai bahan Pemotongan kristal dan Peracikan pengikat milik Builder sebanyak `JUMLAH_MASUKAN` per jalur serta mengeluarkan `BIAYA_RUMAH` dari saldo pemilik ke luar ekonomi (USULAN).
+GAME-642 Builder aktif mengerjakan peningkatan atas permintaan pemilik. Pekerjaan memakai bahan Pemotongan kristal dan Peracikan pengikat milik Builder sebanyak `JUMLAH_MASUKAN` per jalur serta mengeluarkan `BIAYA_RUMAH` dari saldo pemilik ke luar ekonomi (USULAN). Bayaran untuk Builder terpisah dari biaya itu dan mengikuti GAME-548 (PO 2026-12-24).
 
 GAME-643 Pencurian awalnya nonaktif. Hanya pemain yang sama-sama memilih ikut dan sudah melewati perlindungan pemain baru yang dapat saling menyerang (OQ-026, GAME-007, pembatasan penyerang USULAN).
 

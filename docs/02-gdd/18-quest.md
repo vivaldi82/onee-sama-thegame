@@ -14,7 +14,7 @@ GAME-682 Pemilihan profesi pertama dan penyelesaian pekerjaan dasar pertama menj
 
 GAME-683 Total pembayaran seluruh langkah sama dengan hadiah quest pemula. Langkah terakhir membuka produksi lintas profesi dan memberi EXP quest Bab 12 (USULAN).
 
-GAME-684 Quest harian meminta penyelesaian `TARGET_HARIAN` pekerjaan graf yang sudah terbuka. Pemain menerima EXP sekali per hari ketika target hari itu tercapai (USULAN).
+GAME-684 Quest harian meminta penyelesaian `TARGET_HARIAN` pekerjaan graf yang sudah terbuka. Pemain menerima EXP pemain dan EXP profesi aktif sekali per hari ketika target hari itu tercapai (USULAN).
 
 GAME-685 Onee-sama membuka ujian lisensi saat level profesi aktif mencapai gerbang 25, 50, 75 atau 100 (PO 2026-12-23, OQ-060, CR-003). Peserta dapat menjalankan resep yang diuji sebelum resep itu terbuka untuk umum (USULAN).
 
@@ -22,9 +22,19 @@ GAME-686 Setiap unit wajib dalam ujian berasal dari produksi lintas profesi atau
 
 GAME-687 Kelulusan memberi lisensi tingkat keahlian berikutnya pada profesi yang diuji. Ujian yang belum terpenuhi dapat dicoba lagi tanpa batas waktu dan tanpa hukuman (USULAN, CR-003).
 
-GAME-697 Quest mingguan meminta penyelesaian `TARGET_MINGGUAN` pekerjaan lintas profesi atau lanjutan yang memakai masukan buatan pemain lain. Saat target tercapai, pemain menerima EXP pemain dan `HASIL_LANGKA` unit bahan langka sekali per minggu (USULAN, OQ-050, GAME-693).
+GAME-697 Quest mingguan meminta penyelesaian `TARGET_MINGGUAN` pekerjaan lintas profesi atau lanjutan yang memakai masukan buatan pemain lain. Saat target tercapai, pemain menerima EXP pemain, EXP profesi aktif dan `HASIL_LANGKA` unit bahan langka sekali per minggu (USULAN, OQ-050, GAME-693).
 
 GAME-698 Quest mingguan juga dapat memberi satu barang langka berefek khas quest menurut `PELUANG_LANGKA` (USULAN, GAME-147, OQ-043).
+
+GAME-699 Pemain baru memperoleh hadiah pada tujuh hari yang berbeda, sekali per akun. Hari yang terlewat hanya menunda hadiah berikutnya dan tidak menghanguskannya (PO 2026-12-23, PO 2026-12-24).
+
+GAME-700 Hadiah satu hari dapat diklaim setelah pemain menyelesaikan satu pekerjaan graf atau `work` pada hari itu, paling banyak satu hadiah per hari menurut GAME-381 (USULAN).
+
+GAME-701 Isi hadiah mengikuti `HADIAH_TUJUH_HARI` dan terdiri atas uang serta barang setara hasil dasar. Hadiah tidak memberi EXP, kelulusan, bahan langka atau barang langka berefek (USULAN).
+
+GAME-702 Hadiah hari pertama memuat satu alat sederhana sesuai profesi aktif: penyangga untuk Miner, tungku untuk Blacksmith, dan perlengkapan untuk Jewelcraft serta Alchemy. Builder menerima bahan karena resepnya tidak memakai alat (PO 2026-12-24. Hari pertama: USULAN).
+
+GAME-703 Alat sederhana setara hasil dasar bermutu terendah dan terikat pada penerimanya. Alat itu tidak dapat dijual, dihadiahkan, digabung atau dipakai untuk pekerjaan lanjutan (PO 2026-12-24. Larangan penggabungan: USULAN).
 
 ## Aturan tepi
 
@@ -34,7 +44,7 @@ GAME-689 Jika pemasok sepi, pemain tetap dapat menyelesaikan target harian melal
 
 ## Kondisi kegagalan
 
-GAME-690 Masukan dasar, hadiah tanpa pembuat, hasil gabungan tanpa tahap atau satu unit buatan peserta menggagalkan ujian sebelum pemakaian (GAME-208, GAME-139, hasil gabungan USULAN).
+GAME-690 Masukan dasar, hadiah tanpa pembuat, hasil gabungan tanpa tahap, atau satu unit yang salah satu pembuat asalnya adalah peserta menggagalkan ujian sebelum pemakaian (GAME-208, GAME-139, hasil gabungan USULAN).
 
 GAME-691 Jika hadiah tidak muat pada batas yang berlaku, langkah dan pembayarannya tidak diselesaikan sebagian. Pemain dapat mencoba kembali setelah tersedia ruang (USULAN, OQ-040, OQ-041).
 
@@ -49,6 +59,8 @@ GAME-694 Pekerjaan ujian mengikuti energi dan jeda pekerjaan biasa. Pencairan ha
 ## Anti-exploit
 
 GAME-695 Pindah profesi atau server tidak mengulang langkah pemula. Dua permintaan bersamaan untuk langkah atau target harian yang sama hanya memberi satu pembayaran atau hadiah (GAME-014, GAME-054).
+
+GAME-704 Pindah profesi, berganti server atau memulai ulang tidak mengulang hadiah tujuh hari dan tidak memberi alat sederhana kedua (USULAN, GAME-014, RSK-015).
 
 GAME-696 Sistem menghitung satu pekerjaan sekali per target meskipun hasilnya bertambah karena spesialti. Pekerjaan yang sudah meluluskan ujian tidak berlaku bagi ujian berikutnya (USULAN).
 
@@ -74,6 +86,7 @@ Uji pemain bersaldo nol saat pasar kosong hingga pembelian pertama. Bandingkan h
 | `TARGET_MINGGUAN` | Pekerjaan per minggu | Energi mingguan dan ketersediaan pemasok, dapat dicapai pemain yang hanya bermain akhir pekan |
 | `HASIL_LANGKA` | Unit per pemberian menurut sumber | Bab 20, kebutuhan Mahakarya |
 | `PELUANG_LANGKA` | Persen per pemberian dan sumber | Bab 04, laju barang langka berefek dari semua sumber |
+| `HADIAH_TUJUH_HARI` | Satuan mata uang terkecil dan unit per hari | Modal pembelian pertama tanpa membuat akun ganda menguntungkan, Phase 7 |
 
 ## OPEN QUESTION
 

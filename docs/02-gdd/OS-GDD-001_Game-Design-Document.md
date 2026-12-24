@@ -6,10 +6,10 @@
 | Status | Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2026-12-22 |
+| Last Updated | 2026-12-24 |
 | Approved By | — |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003 |
+| Related CR | CR-001, CR-002, CR-003, CR-004 |
 | Supersedes | — |
 
 # Game Design Document

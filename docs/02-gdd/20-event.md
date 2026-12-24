@@ -16,7 +16,7 @@ GAME-763 Pemain menyelesaikan event dengan menuntaskan `TARGET_EVENT` pekerjaan 
 
 GAME-764 Saat target tercapai, pemain memperoleh tampilan dan gelar musim itu, `EXP_SUMBER` pada jalur pemain serta `HASIL_LANGKA` unit bahan langka tambahan untuk Mahakarya (USULAN, GAME-444, GAME-978, CR-002).
 
-GAME-773 Bahan langka dari quest, event, boss dan temuan merupakan kategori tambahan, terpisah dari bahan mentah dan olahan graf. Setiap unit mencatat sumber hadiah tanpa pembuat pemain, tidak memiliki mutu atau nomor seri, terikat pada penerima dan habis saat dipakai (USULAN, GAME-141, OQ-043).
+GAME-773 Bahan langka dari quest, event dan boss merupakan kategori tambahan, terpisah dari bahan mentah dan olahan graf. Setiap unit mencatat sumber hadiah tanpa pembuat pemain, tidak memiliki mutu atau nomor seri, terikat pada penerima dan habis saat dipakai (USULAN, GAME-141, OQ-043).
 
 GAME-774 Penyelesaian event juga dapat memberi satu barang langka berefek khas musim itu menurut `PELUANG_LANGKA` (USULAN, GAME-147, OQ-043). Barang itu soulbound (GAME-151).
 

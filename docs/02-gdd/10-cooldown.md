@@ -20,6 +20,12 @@ GAME-377 Command `work` memakai energi harian dan mingguan menurut GAME-362 samp
 
 GAME-378 `work` dan pekerjaan yang menghasilkan barang memakai jatah energi yang sama (USULAN).
 
+GAME-379 Energi dan satu jeda kerja bersama dikenakan pada pekerjaan dasar, produksi lintas profesi, pekerjaan lanjutan, `work` dan perbaikan oleh profesi yang berhasil (PO 2026-12-23, OQ-046). Pembuatan spesialti juga dikenai keduanya (USULAN).
+
+GAME-380 Profil, pemilihan profesi, pemasangan penawaran atau permintaan, pembelian dan pertukaran bebas dari energi dan jeda kerja (PO 2026-12-23, OQ-046). Perbaikan mandiri, penggabungan, jawaban kejadian dan klaim hadiah juga bebas (USULAN).
+
+GAME-381 Hari berganti pukul 00.00 WIB untuk semua pemain dan minggu dimulai pada Senin. Sisa jatah lama diganti jatah baru tanpa akumulasi, dan waktu penerimaan aksi menentukan periodenya (PO 2026-12-23, OQ-047).
+
 ## Aturan tepi
 
 GAME-365 Jika sisa jatah yang berlaku tepat sama dengan biaya, aksi dapat menghabiskannya hingga nol.

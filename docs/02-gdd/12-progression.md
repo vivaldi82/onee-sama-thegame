@@ -18,11 +18,11 @@ GAME-444 Quest harian dan mingguan memberi EXP pemain dan EXP profesi aktif, aga
 
 GAME-445 Setiap sumber memberi `EXP_SUMBER` pada jalur yang dituju. Level naik saat EXP kumulatif mencapai `AMBANG_EXP` berikutnya, dengan selisih ambang yang meningkat hingga `LEVEL_MAKSIMUM` tiap jalur (USULAN).
 
-GAME-446 Saat level pemain mencapai `LEVEL_QUEST`, syarat level quest terpenuhi. Saat level profesi mencapai `LEVEL_RESEP`, resep tersedia bila tahapnya juga terbuka. Level tanpa ambang baru tidak membuka aksi tambahan (USULAN).
+GAME-446 Saat level profesi mencapai `LEVEL_RESEP`, resep tersedia bila tahapnya juga terbuka. Level pemain tampil di profil sebagai gengsi dan hanya dipakai untuk mencocokkan lawan pencurian GAME-644 (USULAN).
 
 GAME-447 Setelah memilih profesi, pemain memulai early game dengan pekerjaan dasar. Quest pemula tersedia sejak awal dan membukakan produksi lintas profesi setelah selesai. Keberhasilan produksi itu untuk pertama kali membuka mid game (USULAN).
 
-GAME-448 Setiap profesi memiliki tingkat keahlian menurut level profesinya: Beginner, Intermediate, Advance, Master lalu Legendary (PO 2026-12-23, OQ-060, CR-003). Gerbangnya berada di level profesi 25, 50, 75 dan 100 (PO 2026-12-23).
+GAME-448 Setiap profesi memiliki tingkat keahlian Beginner, Intermediate, Advance, Master lalu Legendary (PO 2026-12-23, OQ-060, CR-003). Gerbangnya berada di level profesi 25, 50, 75 dan 100 (PO 2026-12-23). Tingkat ditentukan oleh ujian terakhir yang lulus, bukan oleh level (USULAN, GAME-449).
 
 GAME-449 Naik ke tingkat keahlian berikutnya memerlukan kelulusan ujian lisensi dari Onee-sama (PO 2026-12-23, CR-003). Setiap ujian memuat pekerjaan lanjutan dengan semua masukan wajib buatan pemain lain (OQ-029, GAME-208).
 
@@ -38,7 +38,7 @@ GAME-462 `AMBANG_EXP` profesi disusun agar waktu kumulatif menuju level tumbuh m
 
 GAME-463 Pekerjaan dengan tingkat lebih tinggi memberi EXP lebih besar per energi, sehingga ambang yang membesar tidak menuntut energi harian tambahan (USULAN, CR-003).
 
-| Tingkat keahlian | Level profesi | Ujian untuk masuk | Yang terbuka |
+| Tingkat keahlian | Rentang level yang lazim | Ujian untuk masuk | Yang terbuka |
 |---|---|---|---|
 | Beginner | 0–25 | Tidak ada | Pekerjaan dasar dan lintas profesi |
 | Intermediate | 26–50 | Level 25 | Pekerjaan lanjutan tingkat 1 |
@@ -82,6 +82,8 @@ GAME-457 Pemain yang menjual kembali hasil sendiri melalui mitra tidak dapat mem
 
 Bandingkan waktu ke tiap ujian antara pemain yang mengikuti quest dan pemain yang hanya mengejar EXP. Uji juga saat pemasok sepi dan seluruh profesi sudah maksimal (RSK-020, RSK-021).
 
+Hasil pekerjaan lanjutan tingkat 3 tidak menjadi masukan pekerjaan yang lebih tinggi. Uji permintaannya dari ujian, boss, Mahakarya dan pekerjaan lain (GAME-461).
+
 ## Parameter terbuka
 
 | Parameter | Satuan | Dasar penurunan |
@@ -90,7 +92,6 @@ Bandingkan waktu ke tiap ujian antara pemain yang mengikuti quest dan pemain yan
 | `AMBANG_EXP` | EXP kumulatif per level dan jalur | Jumlah sesi menuju level berikutnya |
 | `LEVEL_MAKSIMUM` | Level per jalur | Level profesi 100 (CR-003). Level pemain menunggu Phase 7 |
 | `WAKTU_GERBANG` | Hari dengan ritme Bersambung | 7 hari (PO 2026-12-23, CR-003), diuji di Phase 7 |
-| `LEVEL_QUEST` | Level pemain per quest | Urutan quest, tanpa mengunci quest awal |
 | `LEVEL_RESEP` | Level profesi per resep | Bab 09, akses resep ujian |
 
 ## OPEN QUESTION

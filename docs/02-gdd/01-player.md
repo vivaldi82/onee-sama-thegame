@@ -50,7 +50,9 @@ GAME-013 Jika pilihan profesi pertama tiba bersamaan dari beberapa server, hanya
 
 GAME-014 Masuk kembali atau berganti server tidak memperbarui hak pemain baru maupun hadiah periode berjalan yang sudah diambil.
 
-GAME-015 Perbedaan akun saja tidak membuktikan bahwa pemasok dan pemakai adalah orang berbeda (OQ-030, RSK-015).
+GAME-019 Keluar dari server terakhir tidak menghapus progres, dan penawaran serta permintaan yang terbuka tetap mengikuti syarat semula. Permintaan keluar permanen diproses terpisah (PO 2026-12-23, OQ-038, OQ-009a).
+
+GAME-015 DEPRECATED 2026-12-24. Catatan ini bukan aturan yang dapat diuji dan dipindahkan ke Balancing assumption.
 
 ## Source dan sink
 
@@ -62,6 +64,8 @@ GAME-015 Perbedaan akun saja tidak membuktikan bahwa pemasok dan pemakai adalah 
 ## Balancing assumption
 
 Uji pemain yang mengikuti beberapa server terhadap pemain yang menetap. Pisahkan pengaruh bonus server PO (OQ-012) dari bonus pemilihan profesi (RSK-017).
+
+Perbedaan akun saja tidak membuktikan bahwa pemasok dan pemakai adalah orang berbeda (OQ-030, RSK-015).
 
 ## Parameter terbuka
 

@@ -10,11 +10,11 @@ Pasar global mempertemukan pemasok dengan pembeli lintas server. Pemain dapat me
 
 GAME-521 Pemain dapat menemukan penawaran dari server lain dalam ekonomi yang sama (OQ-001).
 
-GAME-522 Penawaran mengidentifikasi barang, jumlah, asal produksi dan harga yang harus dibayar sebelum pembeli menyetujui transaksi.
+GAME-522 Penawaran menampilkan barang, jumlah, asal produksi dan satu harga bulat positif untuk seluruh paket. Paket hanya dapat dibeli utuh, dan harganya harus di atas biaya tetap pasar (PO 2026-12-23, OQ-048).
 
-GAME-523 Penjual tetap memiliki barang yang belum terjual dan belum menerima hasil penjualan.
+GAME-523 Barang yang ditawarkan disisihkan dari stok penjual sampai laku, ditarik atau berakhir, lalu yang belum laku kembali tersedia. Penjual belum menerima uang sebelum barang laku (PO 2026-12-23, OQ-048).
 
-GAME-524 Saat pembelian selesai, pembeli memperoleh jumlah yang disepakati dan penjual menerima pembayaran menurut Bab 02.
+GAME-524 Saat pembelian selesai, pembeli memperoleh jumlah yang disepakati dan penjual menerima pembayaran menurut Bab 02 setelah dipotong `BIAYA_PASAR`. Potongan itu hanya berlaku saat laku (PO 2026-12-23, OQ-048).
 
 GAME-537 Pasar juga menyediakan barang umum yang dipasok sistem. Pembayarannya keluar dari ekonomi (PO 2026-12-22 23:06).
 
@@ -22,7 +22,7 @@ GAME-538 Barang umum dari sistem setara hasil dasar dan tidak memiliki pembuat p
 
 GAME-539 Sistem menjual barang umum pada `HARGA_SISTEM` yang lebih tinggi daripada harga wajar barang pemain, paling banyak `JATAH_BELI_SISTEM` unit per pemain per hari (USULAN, OQ-069).
 
-GAME-540 Sistem tidak membeli barang dari pemain (USULAN, OQ-069).
+GAME-540 Sistem tidak membeli barang dari pemain, kecuali lewat permintaan Onee-sama GAME-552 (USULAN, OQ-069).
 
 GAME-541 Lelang menerima barang langka berefek yang tidak soulbound, dan barang itu tidak dapat dipasang sebagai penawaran biasa (PO 2026-12-22 23:07, GAME-150).
 
@@ -34,15 +34,37 @@ GAME-544 Penawaran yang masuk dalam `PERPANJANGAN_LELANG` terakhir memperpanjang
 
 GAME-545 Potongan lelang dibayar penjual dari harga akhir dan keluar dari ekonomi (PO 2026-12-22 23:06 untuk potongan penjualan. Pihak pembayar: USULAN).
 
+GAME-547 Pemain dapat memasang permintaan barang yang terlihat dari semua server dengan menyebut jenis, tahap, jumlah dan bayaran (PO 2026-12-24. Isi permintaan: USULAN).
+
+GAME-548 Pemain juga dapat memasang permintaan jasa untuk perbaikan oleh profesi dan peningkatan rumah. Pekerja memakai energi dan bahannya sendiri, lalu menerima bayaran dari pemilik (PO 2026-12-24. Pembagian biaya: USULAN).
+
+GAME-549 Bayaran disisihkan dari saldo peminta saat permintaan dipasang. Bila permintaan ditarik atau berakhir sebelum dipenuhi, seluruh bayaran kembali (USULAN).
+
+GAME-550 Pemain pertama yang menyerahkan seluruh isi permintaan atau menyelesaikan jasanya menerima bayaran setelah dipotong `BIAYA_PASAR`. Penyerahan sebagian ditolak (USULAN).
+
+GAME-551 Penjual diberi tahu saat barangnya laku, dan peminta diberi tahu saat permintaannya dipenuhi. Setiap pemain dapat mematikan pemberitahuan untuk dirinya sendiri (USULAN).
+
+GAME-552 Pemilik bot dapat memasang permintaan atas nama Onee-sama dan menentukan sendiri isi serta hadiahnya (PO 2026-12-24). Pengelola event dapat melakukannya dalam batas GAME-820.
+
+GAME-553 Permintaan Onee-sama meminta penyerahan barang buatan pemain atau penyelesaian sejumlah pekerjaan graf. Barang yang dibeli dari sistem ditolak (USULAN).
+
+GAME-554 Hadiah permintaan Onee-sama dapat berupa uang, barang setara hasil dasar, alat bermutu tinggi, atau gelar dan kosmetik khusus yang tidak dijual di tempat lain. Nilai uangnya tidak boleh di bawah harga pasar barang yang diminta. Hadiah itu tidak memberi EXP profesi, kelulusan, bahan langka atau barang langka berefek (arah PO 2026-12-24. Rincian: USULAN).
+
+GAME-555 Barang yang diserahkan untuk permintaan Onee-sama keluar dari peredaran. Uang hadiahnya adalah uang baru, dan jumlah hadiah uang yang dipasang pemilik bot per minggu tidak boleh melampaui `ANGGARAN_ONEE_SAMA`. Jatah pengelola event mengikuti GAME-820 (PO 2026-12-24, RSK-002).
+
 ## Aturan tepi
 
 GAME-525 Tanpa penawaran pemain, pasar hanya menyediakan barang umum GAME-537 dan tidak menghasilkan uang bagi penjual (OQ-037).
 
-GAME-526 Jika `BATAS_PENAWARAN` berlaku, penawaran yang mencapai batas diterima dan tambahan di atas batas ditolak.
+GAME-526 Penawaran aktif seorang pemain di semua server paling banyak `BATAS_PENAWARAN`. Penawaran yang tepat mencapai batas diterima dan tambahannya ditolak (PO 2026-12-23, OQ-048).
 
-GAME-527 Jika `MASA_PENAWARAN` diterapkan, penawaran tidak dapat dibeli sejak waktu berakhirnya.
+GAME-527 Penawaran tidak dapat dibeli sejak `MASA_PENAWARAN` berakhir (PO 2026-12-23, OQ-048).
 
 GAME-546 Penjual tidak dapat menawar lelangnya sendiri atau menariknya setelah ada penawaran. Lelang tanpa penawar mengembalikan barang kepada penjual (USULAN, OQ-048).
+
+GAME-556 Permintaan pemain dibatasi `BATAS_PERMINTAAN` per pemain dan berakhir setelah `MASA_PERMINTAAN` (USULAN).
+
+GAME-557 Permintaan Onee-sama dapat dipenuhi oleh sebanyak `KUOTA_PEMENUH` pemain, masing-masing sekali. Seluruh hadiah uangnya dihitung saat pemasangan ke dalam anggaran atau batas yang berlaku (USULAN).
 
 ## Kondisi kegagalan
 
@@ -51,6 +73,8 @@ GAME-528 Pembelian gagal tanpa pembayaran jika barang sudah terjual, tidak memen
 GAME-529 Jika harga atau barang berubah sejak pembeli menyetujuinya, transaksi dengan syarat lama gagal tanpa memindahkan nilai.
 
 GAME-530 Saldo yang kurang untuk total pembayaran atau persediaan yang tidak muat menggagalkan pembelian bagi kedua pihak.
+
+GAME-558 Selama permintaan perbaikan terbuka, barang tetap milik peminta tetapi tidak dapat dipakai atau dijual. Jasa gagal tanpa biaya bila profesi aktif, bahan atau energi pekerja tidak memenuhi syarat (USULAN).
 
 ## Interaksi dengan sistem lain
 
@@ -68,16 +92,23 @@ GAME-535 Perdagangan melingkar melalui akun perantara tidak mengubah pembuat ata
 
 GAME-536 Memasang ulang atau menjual kembali barang tidak menerbitkan ulang hadiah produksi.
 
+GAME-559 Peminta tidak dapat memenuhi permintaannya sendiri. Akun pemilik bot dan staf tidak dapat memenuhi permintaan Onee-sama. Jika beberapa pemain memenuhi permintaan yang sama bersamaan, hanya sebanyak kuota yang berhasil (USULAN).
+
+GAME-560 Pemasangan dan pembatalan permintaan Onee-sama mengikuti GAME-803. Isi dan hadiahnya tidak dapat diubah setelah dipasang, dan pembatalan tidak menarik hadiah yang sudah diterima (USULAN).
+
 ## Source dan sink
 
 | Sumber daya | Source | Sink |
 |---|---|---|
 | Barang dan uang | Penerimaan dari pihak lawan | Penyerahan ke pihak lawan, tanpa perubahan total dari transfer itu sendiri |
 | Biaya pasar | Tidak berlaku | `BIAYA_PASAR` hanya menjadi sink jika dikeluarkan dari ekonomi |
+| Hadiah permintaan Onee-sama | Uang baru, barang atau kosmetik dari sistem | Barang yang diserahkan keluar dari peredaran |
 
 ## Balancing assumption
 
 Uji apakah pemasok masih dapat menjual hasil bernilai rendah setelah biaya dan apakah batas penawaran menyisakan ruang untuk kedua cabang. Bandingkan penjualan wajar dengan jual beli melingkar dan pemecahan transaksi (RSK-002, RSK-015).
+
+Uji apakah hadiah Onee-sama pada minggu awal membantu pemain baru tanpa membuat harga pasar mengikuti hadiahnya. Bandingkan pekan dengan dan tanpa permintaan Onee-sama (RSK-002).
 
 ## Parameter terbuka
 
@@ -90,6 +121,10 @@ Uji apakah pemasok masih dapat menjual hasil bernilai rendah setelah biaya dan a
 | `JATAH_BELI_SISTEM` | Unit per pemain per hari | Kebutuhan saat pasokan pemain kosong tanpa menggantikan pemasok |
 | `DURASI_LELANG` | Jam per lelang | Kesempatan pemain Bersambung melihat dan menawar |
 | `PERPANJANGAN_LELANG` | Menit | Waktu bagi penawar lain untuk membalas penawaran terakhir |
+| `BATAS_PERMINTAAN` | Permintaan aktif per pemain | Ragam kebutuhan bahan dalam satu sesi |
+| `MASA_PERMINTAAN` | Jam per permintaan | Jarak antarsesi peminta dan pemasok |
+| `ANGGARAN_ONEE_SAMA` | Satuan mata uang terkecil per minggu | Porsi dari uang baru mingguan `work` dan quest yang terasa menarik tanpa menaikkan harga pasar, simulasi Phase 7 |
+| `KUOTA_PEMENUH` | Pemain per permintaan Onee-sama | Ditentukan pemilik bot setiap memasang |
 
 ## OPEN QUESTION
 

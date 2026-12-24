@@ -18,6 +18,8 @@ GAME-284 Setiap hasil bermutu mendapat nomor berikutnya dalam jenisnya. Sistem t
 
 GAME-285 Penggabungan menghabiskan `JUMLAH_GABUNG` unit sejenis dan semutu untuk menghasilkan satu unit setingkat lebih tinggi tanpa undian ulang (GAME-146, OQ-053, CR-002).
 
+GAME-296 Pekerjaan dasar dan lintas profesi menghasilkan mutu paling tinggi `MUTU_ALAT_LANJUTAN`. Mutu di atasnya hanya berasal dari pekerjaan lanjutan, penggabungan atau hadiah GAME-144, termasuk saat `BONUS_MUTU` aktif. Dengan begitu alat pertama yang memenuhi GAME-228 selalu dapat dibuat tanpa pekerjaan lanjutan (arah PO 2026-12-24. Batas: USULAN).
+
 ## Aturan tepi
 
 GAME-286 Jika mutu sudah mencapai tingkat tertinggi dari `TINGKAT_MUTU`, sistem menolak penggabungan tanpa menghabiskan barang (USULAN, CR-002).
@@ -32,7 +34,7 @@ GAME-289 Penggabungan gagal bila jumlah kurang, jenis atau mutu berbeda, atau sa
 
 ## Interaksi dengan sistem lain
 
-GAME-290 Penggabung tercatat sebagai pembuat seri baru. Hasil gabungan tidak memiliki tahap produksi yang sah untuk GAME-208 dan tidak membuktikan pekerjaan ujian (USULAN, OQ-056, CR-002).
+GAME-290 Penggabung tercatat sebagai pembuat seri baru, tetapi hasilnya tetap mencatat semua pembuat barang asal dan mewarisi tahap produksi terendah di antara masukan. Hasil itu sah untuk GAME-208 bila pelaksana bukan salah satu pembuat barang asal (PO 2026-12-24, mengubah OQ-056). Penggabungan sendiri tidak membuktikan pekerjaan ujian, dan masukan tanpa pembuat pemain membuat hasilnya tidak bertahap (USULAN, CR-004).
 
 GAME-291 Penggabungan Mahakarya mengikuti syarat tambahan Bab 25 (USULAN). Penggabungan tumpukan Bab 03 hanya menyatukan stok dan tidak mengubah mutu (CR-002).
 
@@ -64,6 +66,7 @@ Bandingkan permintaan bahan jika semua produksi sah berhasil dengan skenario keh
 | `PELUANG_MUTU` | Persen per tingkat dan sumber | Bab 04, bandingkan hasil kerja dengan hadiah |
 | `TINGKAT_MUTU` | Jumlah tingkat | Bab 04, batas peningkatan |
 | `JUMLAH_GABUNG` | Barang per penggabungan | Bab 04, uji penyusutan stok di Phase 7 |
+| `MUTU_ALAT_LANJUTAN` | Tingkat mutu | Bab 06, batas mutu tanpa pekerjaan lanjutan |
 
 ## OPEN QUESTION
 
@@ -81,6 +84,6 @@ Impact  : Kehilangan masukan langka dapat menghentikan rantai pasokan.
 DIPUTUSKAN PO 2026-12-23: OQ-056 Apakah hasil penggabungan dapat memasok pekerjaan lanjutan?
 Context : GAME-146 mengusulkan penggabung sebagai pembuat baru, termasuk bila ia menggabungkan stok pemain lain.
 Blocking: Selesai.
-Putusan : Pertahankan kegunaan biasa tetapi tolak hasil gabungan sebagai bukti produksi lintas profesi atau lanjutan.
+Putusan : Pertahankan kegunaan biasa tetapi tolak hasil gabungan sebagai bukti produksi lintas profesi atau lanjutan. Diubah PO 2026-12-24: hasil gabungan sah menurut GAME-290.
 Impact  : Perantara dapat menyamarkan stok sendiri atau hadiah sebagai hasil pemasok.
 ```

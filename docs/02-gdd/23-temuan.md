@@ -4,7 +4,7 @@
 
 ## Tujuan
 
-Anggota server memperebutkan temuan langka yang muncul saat obrolan atau voice ramai menurut kebiasaan server itu sendiri. Seluruh bab bergantung pada [CR-002](../15-change-requests/CR-002-mahakarya-kelangkaan-temuan-boss.md) (disetujui PO 2026-12-22). Lingkup MVP menunggu Phase 4.
+Anggota server memperebutkan temuan yang muncul saat obrolan atau voice ramai menurut kebiasaan server itu sendiri. Seluruh bab bergantung pada [CR-002](../15-change-requests/CR-002-mahakarya-kelangkaan-temuan-boss.md) (disetujui PO 2026-12-22). Lingkup MVP menunggu Phase 4.
 
 ## Aturan inti
 
@@ -20,7 +20,9 @@ GAME-905 Satu menit voice dihitung jika sedikitnya dua orang hadir bersama dalam
 
 GAME-906 Untuk tiap jalur, bandingkan hitungan jendela yang baru selesai dengan rata-rata jalur itu pada `RIWAYAT_RAMAI` jendela sebelumnya di server yang sama. Jalur dengan aktivitas positif memenuhi syarat bila rasionya mencapai `AMBANG_RAMAI` (USULAN).
 
-GAME-907 Jika salah satu jalur memenuhi syarat, jatah server masih ada dan tidak ada temuan terbuka, sistem membuka satu temuan bagi anggota server tersebut. Pemain pertama yang berhasil mengambilnya melalui slash command selama `MASA_TEMUAN` memperoleh `HASIL_LANGKA` unit bahan langka tambahan Mahakarya (USULAN, GAME-001, GAME-978, CR-002).
+GAME-907 Jika salah satu jalur memenuhi syarat, jatah server masih ada dan tidak ada temuan terbuka, sistem membuka satu temuan bagi anggota server tersebut. Pemain pertama yang berhasil mengambilnya melalui slash command selama `MASA_TEMUAN` memperoleh `HASIL_TEMUAN` unit bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar yang boleh dijual (PO 2026-12-24, CR-002, CR-004. Tata cara: USULAN).
+
+GAME-919 Pengambilan yang berhasil juga dapat memberi satu potret Onee-sama menurut `PELUANG_POTRET` yang sangat kecil. Potret hanya menjadi pajangan di profil, tanpa pengaruh pada kerja, dan tidak dapat dijual, dilelang atau dipindahkan (PO 2026-12-23, PO 2026-12-24. Larangan pemindahan: USULAN).
 
 ## Aturan tepi
 
@@ -50,7 +52,7 @@ GAME-916 Pengiriman berulang oleh akun yang sama dalam satu jendela tidak menamb
 
 GAME-917 Saat anggota berebut temuan yang sama, hanya pemenang memakai jatah dan mendapat barang. Jika pemain berebut di beberapa server dengan satu sisa jatah, hanya klaim sah pertama yang berhasil (USULAN).
 
-GAME-918 Membuat server, pindah kanal atau masuk kembali tidak memperbarui jatah pemain. Server baru tetap harus membentuk riwayat sendiri. Hasil temuan terikat pada penerima dan tidak dapat dijual atau dipindahkan (USULAN, OQ-043).
+GAME-918 Membuat server, pindah kanal atau masuk kembali tidak memperbarui jatah pemain. Server baru tetap harus membentuk riwayat sendiri. Barang temuan tidak memiliki pembuat pemain, termasuk setelah dijual (USULAN, GAME-139).
 
 ## Source dan sink
 
@@ -58,7 +60,8 @@ GAME-918 Membuat server, pindah kanal atau masuk kembali tidak memperbarui jatah
 |---|---|---|
 | Kesempatan server | Jatah harian bersama | Kemunculan, termasuk yang tidak diambil |
 | Jatah pemain | Jatah harian global | Pengambilan yang berhasil |
-| Bahan langka | Klaim pemenang | Pemakaian tambahan Bab 25, tanpa mengganti hasil profesi |
+| Barang setara hasil dasar | Klaim pemenang | Dipakai bekerja atau dijual kepada pemain lain |
+| Potret Onee-sama | Klaim pemenang yang beruntung | Tidak ada, hanya pajangan |
 
 ## Balancing assumption
 
@@ -74,7 +77,8 @@ Bandingkan server sepi yang sesekali ramai dengan server besar pada kenaikan rel
 | `RIWAYAT_RAMAI` | Jendela terdahulu per server | Waktu tunggu server baru dan variasi keramaian lokal |
 | `AMBANG_RAMAI` | Rasio terhadap rata-rata jalur setempat | Bandingkan lonjakan dengan aktivitas tetap, termasuk voice pasif |
 | `MASA_TEMUAN` | Menit sejak kemunculan | Kesempatan anggota menanggapi dan frekuensi kedaluwarsa |
-| `HASIL_LANGKA` | Unit per klaim menurut sumber | Bab 20, pasokan dibanding kebutuhan Mahakarya |
+| `HASIL_TEMUAN` | Unit per klaim | Porsi kecil dari satu sesi pekerjaan dasar |
+| `PELUANG_POTRET` | Persen per klaim | Sangat langka, dihitung dari jumlah temuan seluruh server per bulan |
 
 ## OPEN QUESTION
 

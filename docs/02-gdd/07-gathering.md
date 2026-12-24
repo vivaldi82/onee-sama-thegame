@@ -61,4 +61,4 @@ Jumlah mengikuti Bab 09, keausan Bab 05, energi dan jeda Bab 10. Tidak ada param
 
 ## OPEN QUESTION
 
-OPEN QUESTION: Nilai parameter mengikuti bab rujukan. OQ-041 dan OQ-046 menentukan akibat stok penuh dan biaya aksi. OQ-052 masih membahas perbedaan pendapatan.
+OPEN QUESTION: Nilai parameter mengikuti bab rujukan. OQ-041 dan OQ-046 sudah menentukan akibat stok penuh dan biaya aksi, dan OQ-052 menentukan perbedaan antarprofesi (GAME-231).

@@ -32,7 +32,7 @@ GAME-331 Konstruksi bengkel memakai bahan olahan Pemotongan kristal dan barang h
 
 GAME-332 Tahap hasil mengikuti pekerjaan yang diselesaikan. Memakai masukan lanjutan pada resep lintas profesi tetap menghasilkan tahap lintas profesi (GAME-121, GAME-126–127).
 
-GAME-333 Resep memerlukan `JUMLAH_MASUKAN` per jalur dan menghasilkan `JUMLAH_HASIL` sesuai cabang tanpa hasil sampingan. Barang tahan lama hanya aus sesuai Bab 05 (USULAN, OQ-055).
+GAME-333 Resep memerlukan `JUMLAH_MASUKAN` per jalur dan menghasilkan `JUMLAH_HASIL` sesuai cabang. Satu-satunya hasil tambahan adalah bonus kejadian GAME-232. Barang tahan lama hanya aus sesuai Bab 05 (USULAN, OQ-055).
 
 GAME-334 Setiap profesi membuat spesialti dengan kedua pemasoknya (OQ-036). Resep memakai pasangan masukan lintas profesi di atas dan menghasilkan spesialti sebagai satu-satunya jenis keluaran (USULAN).
 

@@ -58,7 +58,7 @@ GAME-941 Kemenangan tidak dihitung sebagai pekerjaan graf untuk target harian, e
 
 GAME-942 Pengulangan perintah yang sama tidak memberi kemenangan kedua. Jika dua pertarungan atau satu pertarungan dan satu pekerjaan memerlukan sisa energi atau unit terakhir yang sama, hanya aksi sah pertama yang dapat menggunakannya (USULAN).
 
-GAME-943 Menjual kembali stok sendiri melalui perantara, memperbaiki barang atau mengganti profesi tidak mengubah kelayakan pembuat asal. Hasil penggabungan tanpa tahap gagal memenuhi GAME-933 (USULAN, GAME-123, GAME-290).
+GAME-943 Menjual kembali stok sendiri melalui perantara, memperbaiki barang atau mengganti profesi tidak mengubah kelayakan pembuat asal. Hasil penggabungan dinilai menurut GAME-290 terhadap semua pembuat barang asal (USULAN, GAME-123, GAME-290).
 
 GAME-952 Satu akun hanya dapat mengikuti satu party pada satu waktu. Setiap anggota membawa pasokan dan energinya sendiri, sehingga akun tambahan tidak mengurangi biaya anggota lain (USULAN, OQ-030).
 

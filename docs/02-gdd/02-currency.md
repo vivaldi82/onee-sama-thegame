@@ -20,7 +20,7 @@ GAME-056 Command `work` yang berhasil menambah uang baru ke saldo pelaksana sebe
 
 GAME-057 `UPAH_PER_ENERGI` sama untuk semua profesi, level pemain dan level profesi (USULAN).
 
-GAME-059 Uang keluar dari ekonomi melalui potongan penjualan di pasar dan jual beli langsung, biaya perbaikan mandiri, biaya pindah profesi dan biaya peningkatan rumah (PO 2026-12-22 23:06).
+GAME-059 Uang keluar dari ekonomi melalui potongan penjualan di pasar, lelang dan jual beli langsung, biaya perbaikan mandiri, biaya pindah profesi, biaya peningkatan rumah, pembelian kosmetik dan pembelian barang umum dari sistem (PO 2026-12-22 23:06).
 
 GAME-060 Pemain dapat membeli kosmetik untuk menghias profil dengan uang permainan, dan seluruh pembayarannya keluar dari ekonomi (PO 2026-12-22 23:06. Tempat pembelian: OQ-021).
 
