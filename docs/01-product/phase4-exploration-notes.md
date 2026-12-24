@@ -115,7 +115,7 @@ Bahan untuk OQ-023 dan Test Strategy (Phase 15).
 - Usulan susunan: minggu 1 pemain baru, minggu 2 ujian level 25 (GAME-462), minggu 3 mencari celah, minggu 4 bermain bebas. Sekitar 10 pemain, minimal 2 per profesi (OQ-019). Tidak ada fitur baru selama uji.
 - Belum dibahas: apakah data pemain dihapus setelah uji, dan cara mengukur keseruan.
 
-Tampilan website: PO menunda pembahasannya (transkrip panggilan 22:40).
+Tampilan website: mulai dibahas PO 2026-12-24, lihat `docs/01-product/website-layout-notes.md`.
 
 ## Admin panel (arah PO 2026-12-23 22:44–22:45)
 

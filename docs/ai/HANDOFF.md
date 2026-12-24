@@ -26,6 +26,69 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Log
 
+### 2026-12-24 21:35 — Claude — Landing page dicatat
+- Instruksi PO (21:31, lewat suara): "Saya juga mau Onesama tuh masuk ke landing page juga."
+- Dikerjakan: landing page ditambahkan ke catatan layout website. GDD tidak diubah.
+- Berkas berubah: `docs/01-product/website-layout-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: sosok Onee-sama masih terbuka, PO memikirkannya dulu.
+- Berikutnya: PO menyetujui penyimpanan ke GitHub (21:32, lewat suara). Tinjauan ulang GDD 2026-12-25 membaca W1–W11.
+
+### 2026-12-24 21:34 — Claude — Gaya visual website dicatat
+- Instruksi PO (21:30, lewat suara): "Saya rasa merah anggur oke, mungkin ada aksen ke burgundi boleh."
+- Dikerjakan: warna aksen dan kemunculan Onee-sama dicatat sebagai bahan mentah Phase 10. GDD tidak diubah.
+- Berkas berubah: `docs/01-product/website-layout-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: Onee-sama hanya muncul di Beranda dan momen penting. Warna pasti belum dipilih.
+- Berikutnya: sosok Onee-sama dibahas di chat proyek. PO menunda push (21:30: "GitHub-nya nanti").
+
+### 2026-12-24 21:32 — Claude — Banner dipisah menjadi dua kelompok
+- Instruksi PO (21:29, lewat suara): "untuk saat ini kita pisahin dulu antara art yang kita bikin sendiri dengan banner art yang menggunakan karakter-karakter anime."
+- Dikerjakan: dicatat di catatan layout website, W5 diperbarui. GDD tidak diubah.
+- Berkas berubah: `docs/01-product/website-layout-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: perilisan kelompok anime dan risiko hak cipta masih terbuka. Pendapat ahli hukum diperlukan sebelum menerima donasi.
+- Berikutnya: commit menunggu jawaban PO.
+
+### 2026-12-24 21:30 — Claude — Arah tampilan ponsel dicatat
+- Instruksi PO (21:27, lewat suara): "Oke, setuju. Untuk panel admin memang diutamakan untuk device laptop ya atau PC."
+- Dikerjakan: halaman pemain nyaman di ponsel sejak awal, admin panel untuk laptop atau PC lebih dulu. GDD tidak diubah.
+- Berkas berubah: `docs/01-product/website-layout-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: seluruh halaman utama website sudah dibahas. Masih terbuka: daftar akhir kategori peringkat.
+- Berikutnya: tinjauan ulang GDD 2026-12-25 membaca W1–W11. Commit menunggu jawaban PO.
+
+### 2026-12-24 21:29 — Claude — Pengaman papan peringkat disetujui
+- Instruksi PO (21:26, lewat suara): "oke, saya setuju" untuk papan terkaya tanpa jumlah uang dan peringkat membantu yang hanya menghitung barang terpakai.
+- Dikerjakan: ditandai disetujui di catatan layout website (W8). GDD tidak diubah.
+- Berkas berubah: `docs/01-product/website-layout-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: batas untuk pasangan pemain yang sama masih usulan.
+- Berikutnya: tampilan ponsel dibahas di chat proyek. Perubahan malam ini belum di-commit.
+
+### 2026-12-24 21:28 — Claude — Kunci barang dan tempat barang bot dicatat
+- Instruksi PO (21:25–21:26, lewat suara): barang di tas dapat dikunci dan dihancurkan. Barang dasar dari bot hanya dijual di Toko.
+- Dikerjakan: ditambahkan ke catatan layout website. GDD tidak diubah.
+- Berkas berubah: `docs/01-product/website-layout-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: W6 diputuskan. GAME-525 dan GAME-537 masuk daftar CR bersama GAME-001 dan GAME-532. W11: aturan kunci dan hancurkan belum ada di Bab 03.
+- Berikutnya: PO menilai pengaman papan peringkat (W8) di chat proyek. Perubahan malam ini belum di-commit.
+
+### 2026-12-24 21:27 — Claude — Halaman Pemain lain dan Tas dicatat
+- Instruksi PO (21:23–21:25, lewat suara): papan peringkat berisi banyak kategori, mingguan dan season. Tas dibagi menjadi bahan, alat, koleksi dan kosmetik dengan peringatan barang hampir rusak.
+- Dikerjakan: ditambahkan ke catatan layout website sebagai bahan mentah Phase 10. GDD tidak diubah.
+- Berkas berubah: `docs/01-product/website-layout-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: season tiga bulan dengan hadiah gelar dan bingkai, tanpa uang. Daftar akhir kategori peringkat masih terbuka. Catatan W8–W10.
+- Berikutnya: PO memilih tempat barang dasar dari bot (W6) di chat proyek. Perubahan malam ini belum di-commit.
+
+### 2026-12-24 21:23 — Claude — Halaman Toko dan admin panel dicatat
+- Instruksi PO (21:18–21:21, lewat suara): kosmetik biasa selalu tersedia dan edisi terbatas hanya dijual pada musimnya. Menu admin panel di atas, sisanya masuk tombol titik tiga.
+- Dikerjakan: ditambahkan ke catatan layout website sebagai bahan mentah Phase 10. GDD tidak diubah.
+- Berkas berubah: `docs/01-product/website-layout-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: tidak ada OQ baru. Catatan W6 (barang bot di Pasar atau Toko) dan W7 (ukuran peringatan ekonomi).
+- Berikutnya: halaman tas dan tampilan ponsel belum dibahas. Perubahan malam ini belum di-commit.
+
+### 2026-12-24 21:20 — Claude — Layout website mulai dicatat
+- Instruksi PO (21:15, lewat suara): "Saya pengennya web itu dipakai untuk bisa melihat, bisa ngejual juga, dan bisa nge-accept quest."
+- Dikerjakan: arah profil, pasar dan beranda dicatat sebagai bahan mentah Phase 10. GDD tidak diubah.
+- Berkas berubah: `docs/01-product/website-layout-notes.md` (baru), `docs/01-product/phase4-exploration-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: arah PO menjawab OQ-021 (transaksi di web), register belum diperbarui. Bertentangan dengan GAME-001 dan GAME-532, lihat W1–W5. Usulan: ubah lewat CR di Phase 4.
+- Berikutnya: halaman Toko dan admin panel belum dibahas. Tinjauan ulang GDD 2026-12-25 membaca W1–W5.
+
 ### 2026-12-24 19:33 — Claude — Daftar usulan dinilai PO, GDD siap ditinjau ulang
 - Instruksi PO (19:30, lewat suara): "4 sampai 18 ini saya yang lainnya setuju ya"
 - Dikerjakan: label 18 aturan diperbarui menjadi keputusan PO. Rincian yang tidak tertera di daftar tetap USULAN. Label indeks diperiksa terhadap seluruh bab.
