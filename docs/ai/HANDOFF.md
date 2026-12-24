@@ -8,7 +8,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Keadaan saat ini
 
-- Terakhir diperbarui: 2026-12-23 oleh Claude
+- Terakhir diperbarui: 2026-12-24 oleh Claude
 - Skill wajib (keputusan PO 2026-12-21): `karpathy-guidelines` + `antislop` di setiap tugas; tambahan per jenis tugas di RULEBOOK §10.6.
 - Fase aktif: Phase 2 — Game Design Document, berjalan sejak 2026-12-22. Seluruh 25 bab OS-GDD-001 sudah Draf 0.1. Semua sudah ditinjau Claude dan diterima sebagai draf. OS-GDD-002 dan OS-GDD-003 Draf 0.1. Phase 0 dan Phase 1 selesai (Phase 1 GO 2026-12-22).
 - Gate terakhir: G0 — GO WITH CONDITIONS, 2026-12-21 (`docs/00-project/OS-GATE-001_Gate-Log.md`). Kondisi terbuka: OQ-022 (PO, sebelum Gate 5; jawaban sementara: jual beli resource di market). OQ-019 ditutup 2026-12-21 (minimal 2 pemain per profesi per server). Rujukan OQ-019 sebagai OPEN QUESTION di OS-VIS-001 (Target User) kini usang; perbaiki lewat CR Minor saat revisi Vision berikutnya.
@@ -18,13 +18,127 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Arahan PO 2026-12-20: render dan pembuatan aset dijalankan lokal di Windows (PowerShell/cmd), bukan di cloud. Lihat RULEBOOK §10.5.
 - Keputusan PO 2026-12-20: start fresh. Kode lama yang disebut Playbook §1.5 diabaikan (RULEBOOK §3).
 - Jawaban PO: `docs/00-project/phase0-po-input.md`. OQ-001 diputuskan global dengan bonus kecil di server PO (rincian OQ-012). Operasi awal lokal, portabel ke AWS. Prioritas rilis MVP.
-- Hasil Phase 1: OS-LOOP-001 dan OS-LOOP-002 Approved 1.0, lalu 1.1 lewat CR-001 dan CR-002 (2026-12-22) dan 1.2 lewat CR-003 (2026-12-23). Keputusan PO: 4 Game Pillars, Session Model Bersambung, satu profesi aktif (OQ-002), batas pencurian/kompetisi (OQ-026), graf 0.2 (OQ-027), dua sub-profesi dipakai keduanya (OQ-031/032), keausan bisa diperbaiki (OQ-028), wajib pakai bahan buatan pemain lain (OQ-029), produk spesialti tiap profesi. Tidak ada OQ blocking Phase 1 yang terbuka. OS-CHT-001 dan OS-VIS-001 Approved 1.0. OS-RSK-001 0.5 (RSK-018 s.d. RSK-022).
+- Hasil Phase 1: OS-LOOP-001 dan OS-LOOP-002 Approved 1.0, lalu 1.1 lewat CR-001 dan CR-002 (2026-12-22) dan 1.2 lewat CR-003 (2026-12-23), dan 1.3 lewat CR-004 (2026-12-24). Keputusan PO: 4 Game Pillars, Session Model Bersambung, satu profesi aktif (OQ-002), batas pencurian/kompetisi (OQ-026), graf 0.2 (OQ-027), dua sub-profesi dipakai keduanya (OQ-031/032), keausan bisa diperbaiki (OQ-028), wajib pakai bahan buatan pemain lain (OQ-029), produk spesialti tiap profesi. Tidak ada OQ blocking Phase 1 yang terbuka. OS-CHT-001 dan OS-VIS-001 Approved 1.0. OS-RSK-001 0.5 (RSK-018 s.d. RSK-022).
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
 - Langkah berikutnya yang disarankan:
-  1. Review akhir GDD di sesi terpisah, paling cepat satu hari setelah perubahan terakhir, lalu PO menilai 1.0 dan penutupan Gate 1.
+  1. Review akhir GDD 2026-12-24 merekomendasikan NO-GO (`docs/02-gdd/phase2-exit-review.md`). Semua temuan sudah ditulis ke GDD pada 2026-12-24. CR-004 disetujui. GDD ditinjau ulang di sesi lain paling cepat 2026-12-25, lalu PO memutuskan GDD 1.0 dan Gate 1.
 ---
 
 ## Log
+
+### 2026-12-24 19:14 — Claude — Lama freeze dicatat
+- Instruksi PO (19:12): "Lama pembekuan akun saya sepakat dengan usulanmu"
+- Dikerjakan: freeze 1, 7 lalu 30 hari, setelah itu naik ke Owner. Pelanggaran paling parah dapat langsung ke Owner. GDD tidak diubah dari sesi ini.
+- Berkas berubah: `docs/01-product/phase4-exploration-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: tidak ada yang terbuka lagi dari pembahasan sanksi.
+- Berikutnya: tinjauan ulang GDD di sesi lain paling cepat 2026-12-25.
+
+### 2026-12-24 19:14 — Claude — Jeda event dan banding ditulis ke GDD
+- Instruksi PO (19:10): jeda event 2 minggu dan dapat diatur manual oleh PO, batas total hadiah per event disetujui, aturan banding akun beku disetujui.
+- Dikerjakan: GAME-820 dan GAME-822 disesuaikan, OQ-070 ditutup. GAME-823 menyatakan jeda event sebagai pengecualian OQ-007, yang ikut CR OQ-007 di Phase 4.
+- Berkas berubah: `docs/02-gdd/` (Bab 21, OS-GDD-002, OS-GDD-003), OS-OQ-001, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: PO (19:12) menyetujui lama pembekuan 1, 7 lalu 30 hari, setelah itu kasusnya naik ke PO (GAME-805, GAME-824).
+- Berikutnya: tinjauan ulang GDD di sesi lain paling cepat 2026-12-25.
+
+### 2026-12-24 19:12 — Claude — Jeda event, batas hadiah dan banding dicatat
+- Instruksi PO (19:10): jeda event 2 minggu sekali dan dapat diatur manual oleh Owner, batas total hadiah per event disetujui, aturan banding akun beku disetujui.
+- Dikerjakan: dicatat di catatan rilis pertama sebagai masukan mentah untuk Phase 4. GDD tidak diubah dari sesi ini.
+- Berkas berubah: `docs/01-product/phase4-exploration-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: lama freeze masih terbuka. Catatan A10: OQ-007 menyatakan angka ekonomi hanya berubah lewat CR, jadi status pengaturan jeda event perlu ditegaskan.
+- Berikutnya: PO menjawab lama freeze di chat proyek.
+
+### 2026-12-24 19:10 — Claude — Keluhan, sanksi dan jatah event disesuaikan di GDD
+- Instruksi PO (19:07): keluhan masuk lewat perintah bot, ditinjau moderator, lalu disetujui PO. Jatah pengelola event dipisah dari anggaran mingguan PO dan perlu jeda. Ban permanen adalah hukuman terberat. Sanksi normalnya freeze berjangka yang bisa dibanding.
+- Dikerjakan: GAME-805, GAME-818 s.d. GAME-821, GAME-555 dan GAME-557 disesuaikan. GAME-822 (banding) ditambahkan.
+- Berkas berubah: `docs/02-gdd/` (Bab 14, 21, OS-GDD-002, OS-GDD-003), OS-OQ-001 (OQ-067, OQ-070), `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: OQ-070, jeda antarevent dan batas hadiah per event.
+- Berikutnya: PO menjawab OQ-070, lalu tinjauan ulang GDD di sesi lain paling cepat 2026-12-25.
+
+### 2026-12-24 19:10 — Claude — Jalur keluhan, jatah event dan sanksi dicatat
+- Instruksi PO (19:07): keluhan pemain lewat perintah bot ke Moderator, lalu dinaikkan ke Owner. Jatah hadiah pengelola event dibedakan dari jatah mingguan Owner, dengan jeda event yang perlu diatur. Ban permanen untuk pelanggaran paling parah, normalnya freeze berjangka yang dapat di-appeal.
+- Dikerjakan: dicatat di catatan rilis pertama sebagai masukan mentah untuk Phase 4. GDD tidak diubah dari sesi ini.
+- Berkas berubah: `docs/01-product/phase4-exploration-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: masih terbuka jeda antar-event, lama freeze dan siapa yang memutuskan banding.
+- Berikutnya: PO menjawab jeda antar-event di chat proyek.
+
+### 2026-12-24 19:05 — Claude — Alur keluhan dan pengaturan notifikasi dicatat
+- Instruksi PO (19:03): "Untuk fitur form keluhan saya setuju, sedangkan notifikasi, saya rasa utamanya tetap di web saja, notifikasi lewat dm discord tetap bisa namun opsional, [...] jadi buat seting agar hal tersebut bisa di on off sesuka saya"
+- Dikerjakan: alur formulir keluhan dan pengaturan notifikasi dicatat sebagai masukan mentah untuk Phase 4. GDD tidak diubah.
+- Berkas berubah: `docs/01-product/phase4-exploration-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: notifikasi utama di panel web, DM Discord opsional dengan tombol nyala/mati. Cara pemain menyampaikan keluhan belum dibahas.
+- Berikutnya: cakupan MVP diputuskan di Phase 4.
+
+### 2026-12-24 19:05 — Claude — CR-004 disetujui dan diterapkan
+- Instruksi PO (19:01): "Saya setuju dengan CR-004"
+- Dikerjakan: CR-004 Approved. OS-LOOP-001 dan OS-LOOP-002 menjadi 1.3. Label GAME-228 diperbarui.
+- Berkas berubah: `docs/15-change-requests/CR-004-permintaan-alat-dan-rilis-pertama.md`, `docs/01-product/OS-LOOP-001`, `docs/01-product/OS-LOOP-002`, `docs/02-gdd/` (Bab 06, OS-GDD-002, `phase2-exit-review.md`), `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: rincian GDD di luar CR tetap USULAN.
+- Berikutnya: tinjauan ulang GDD di sesi lain paling cepat 2026-12-25. Cakupan: aturan yang berubah, aturan yang merujuknya, dan skrip atas seluruh GDD.
+
+### 2026-12-24 19:15 — Claude — Aturan peran staf ditulis ke GDD
+- Instruksi PO (18:58): "Ok untuk saat ini saya setuju dengan hak akses stafnya, halamannya perlu dicatat untuk ditambahkan ke dalam administrator panel di webnya nanti"
+- Dikerjakan: GAME-816 s.d. GAME-821 ditambahkan. GAME-802, 805, 808, 847 dan 552 disesuaikan sehingga koreksi saldo memerlukan persetujuan pemilik bot. Menjawab A7 s.d. A9.
+- Berkas berubah: `docs/02-gdd/` (Bab 14, 21, 22, OS-GDD-002, OS-GDD-003), `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: penggantian barang hilang disetujui PO (18:59). Jatah pengelola event dari anggaran mingguan dan nasib penawaran akun yang diblokir masih USULAN. Peran staf mempersempit OQ-007, jadi ikut CR OQ-007 di Phase 4. Izin rinci di Phase 9.
+- Berikutnya: PO menilai CR-004, lalu tinjauan ulang di sesi lain paling cepat 2026-12-25.
+
+### 2026-12-24 19:02 — Claude — Keluhan pemain dan persetujuan penggantian dicatat
+- Instruksi PO (18:59): "Terkait keluhan player, staf hanya mengajukan, approval terakhir tetap dari saya, perlu juga menu untuk staff isi keluhannya apa, dan di saya ada notifikasi approval request dari staff terkait penggantian barang hilang milik player tersebut"
+- Dikerjakan: menu keluhan untuk staf dan notifikasi persetujuan untuk Owner dicatat sebagai masukan mentah untuk Phase 4. GDD tidak diubah.
+- Berkas berubah: `docs/01-product/phase4-exploration-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: PO menyetujui bahwa penggantian barang diajukan staf dan disetujui Owner. Cara pemain menyampaikan keluhan belum dibahas.
+- Berikutnya: cakupan MVP diputuskan di Phase 4.
+
+### 2026-12-24 19:00 — Claude — Halaman hak akses staf dicatat
+- Instruksi PO (18:58): "Ok untuk saat ini saya setuju dengan hak akses stafnya, halamannya perlu dicatat untuk ditambahkan ke dalam administrator panel di webnya nanti"
+- Dikerjakan: peran Owner, Pengelola event dan Moderator beserta batasnya dicatat sebagai masukan mentah untuk Phase 4. Rincian izin dikunci di Phase 9. GDD tidak diubah.
+- Berkas berubah: `docs/01-product/phase4-exploration-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: tidak ada OQ baru. Catatan A7–A9 untuk tinjauan ulang, terutama A7: GAME-802 dan OQ-007 masih mengizinkan staf mengoreksi saldo. Usulan penggantian barang lewat persetujuan Owner belum ditanggapi PO.
+- Berikutnya: tinjauan ulang GDD membaca A7–A9.
+
+### 2026-12-24 19:10 — Claude — Perbaikan GDD setelah tinjauan akhir ditulis
+- Instruksi PO (18:54): "Saya setuju A, Selain lebih awet mungkin tools tingkat atas juga dijadikan requirement untuk membuat material atau barang dengan kualitas lebih tinggi". PO juga memilih "Tulis semuanya sekarang" untuk ide rilis pertama, dan (18:56) menyetujui anggaran mingguan permintaan Onee-sama dengan hadiah yang tetap menarik.
+- Dikerjakan: T-02 s.d. T-17 ditulis ke GDD, termasuk 25 aturan baru. Skrip pemeriksaan: tidak ada ID ganda, rujukan putus atau aturan yang hilang dari indeks.
+- Berkas berubah: `docs/02-gdd/` (bab dan OS-GDD-001 s.d. 003, `phase2-exit-review.md`), CR-004 (baru), OS-OQ-001 (OQ-056), `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: CR-004 menunggu persetujuan PO. OS-LOOP-001 dan OS-LOOP-002 belum diubah. Hak akses staf dibahas terpisah di chat proyek.
+- Berikutnya: PO menilai CR-004, lalu tinjauan ulang di sesi lain paling cepat 2026-12-25.
+
+### 2026-12-24 19:00 — Claude — Papan permintaan ditulis ke GDD
+- Instruksi PO (18:51): "Saya setuju Poin A, lalu sebagai awal, saya sebagai owner bot, sepertinya bagus bila memiliki kemampuan untuk membuat quest di papan permintaan tersebut dengan hadiahnya bisa saya seting juga, saya rasa ini bisa menggugah excitement player, karna efeknya kejutan, di awal awal juga ini bisa membantu player karena papan permintaan kosong, dan bisa saya isi sendiri"
+- Dikerjakan: GAME-547 s.d. GAME-560 ditambahkan (rentang Bab 14 kini habis). GAME-176, GAME-540 dan GAME-642 disesuaikan, indeks dan Source & Sink diperbarui.
+- Berkas berubah: `docs/02-gdd/` (Bab 05, 14, 17, OS-GDD-001 s.d. 003, `phase2-exit-review.md`), `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: T-01 diputuskan, termasuk permintaan atas nama Onee-sama. Batas hadiah dan anggaran mingguan masih USULAN. Membuat permintaan lewat panel admin menambah cakupan OQ-007, perlu CR saat Phase 4.
+- Berikutnya: PO menjawab T-02 dan T-09, lalu sisa perbaikan ditulis.
+
+### 2026-12-24 18:15 — Claude — Tinjauan akhir GDD: belum lulus
+- Instruksi PO (2026-12-23 22:31): review akhir GDD tetap 2026-12-24 18:05.
+- Dikerjakan: seluruh GDD dinilai terhadap Phase 2 §K, §O, §P di sesi terpisah. Rekomendasi NO-GO karena ada konflik aturan dan putusan PO yang belum ber-ID. GDD tidak diubah.
+- Berkas berubah: `docs/02-gdd/phase2-exit-review.md` (baru), `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: belum ada. Tiga keputusan diajukan ke PO: papan permintaan (T-01), kegunaan mutu (T-02), ide rilis pertama yang masuk GDD (T-09).
+- Berikutnya: setelah PO menjawab, tulis perbaikan ke GDD dan CR terkait, lalu tinjau ulang di sesi lain minimal satu hari kalender kemudian.
+
+### 2026-12-23 22:48 — Claude — Aturan uji dan kebutuhan admin panel dicatat
+- Instruksi PO (22:41–22:45, lewat suara): bug dicatat dulu dan diperbaiki setelah uji 4 minggu, dengan pengecualian bug darurat dan uji ulang 2 minggu. Admin panel dapat mematikan fitur satu per satu dan mencatat semua angka serta semua langkah pemain dan admin.
+- Dikerjakan: dicatat sebagai bahan mentah. GDD, Charter dan register tidak diubah.
+- Berkas berubah: `docs/01-product/phase4-exploration-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: jawaban OQ-023 tersedia, register belum diperbarui. Perlu CR: kriteria MVP di Charter dan kill switch per fitur (OQ-007).
+- Berikutnya: review akhir GDD 2026-12-24 18:05 membaca G1–G6 dan A1–A6.
+
+### 2026-12-23 22:40 — Claude — Gaya bicara Onee-sama dipilih
+- Instruksi PO (22:39): "Gaya A oke, gaya C untuk pelanggaran berat juga saya sepakat."
+- Dikerjakan: tiga gaya ditawarkan. Pilihan dan contoh kalimat dicatat sebagai bahan mentah untuk Message Catalogue Phase 10.
+- Berkas berubah: `docs/01-product/onee-sama-voice-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: tidak ada OQ baru.
+- Berikutnya: review akhir GDD 2026-12-24 18:05.
+
+### 2026-12-23 22:20 — Claude — Eksplorasi fitur rilis pertama dimulai
+- Instruksi PO (22:09): "Ok mari kita bahas fitur wajib untuk rilis pertama terlebih dahulu", cepat tetapi tidak tergesa-gesa, mekanisme dibahas spesifik bila perlu
+- Dikerjakan: membaca GDD terhadap masa uji 4 minggu. Temuan dan tiga catatan untuk review akhir GDD (G1–G3) ditulis sebagai bahan mentah. GDD, Core Loop dan CR tidak diubah.
+- Berkas berubah: `docs/01-product/phase4-exploration-notes.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: tidak ada.
+- Lanjutan 22:27: PO membahas hadiah harian, rebutan ala Shoob, barang bot dan bengkel permanen. Belum ada yang diputuskan untuk GDD. Catatan review bertambah menjadi G1–G6.
+- Keputusan PO 22:31: review akhir GDD tetap 2026-12-24 18:05 dengan GDD apa adanya. Arahan 22:29: gameplay sederhana tetapi tetap fun. 22:31–22:33: produk spesialti, perbaikan alat, quest mingguan dan lelang menyusul, pasar antarpemain masuk rilis pertama. 22:37: hadiah tujuh hari yang tidak hangus masuk rilis pertama, kalender login 31 hari menyusul.
+- Berikutnya: review akhir GDD membaca G1–G6 dan usulan di `docs/01-product/phase4-exploration-notes.md`, lalu PO menilai mana yang menjadi CR. Bagian yang berubah direview lagi setelahnya.
 
 ### 2026-12-23 18:05 — Claude — PO menyetujui batas efek hemat bahan
 - Instruksi PO (18:01): "Ok saya setuju dengan keputusan GDD yang terbaru itu, bisa dilanjut"
