@@ -68,4 +68,4 @@ Uji pencapaian target lewat sesi Bersambung tanpa boss, temuan atau kompetisi. B
 
 ## OPEN QUESTION
 
-OQ-050 mencakup sasaran musiman GAME-763–764. OQ-043 membedakan bahan yang habis dari barang langka yang aus. OQ-021 masih menentukan cakupan kosmetik di situs. Besaran menunggu Phase 7.
+OQ-050 mencakup sasaran musiman GAME-763–764. OQ-043 membedakan bahan yang habis dari barang langka yang aus. Kosmetik dibeli di Toko (GAME-060), dan cakupan rilisnya diputuskan di Phase 4 (OQ-021). Besaran menunggu Phase 7.

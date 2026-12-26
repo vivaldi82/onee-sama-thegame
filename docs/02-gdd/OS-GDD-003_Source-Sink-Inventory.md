@@ -6,7 +6,7 @@
 | Status | Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2026-12-24 |
+| Last Updated | 2026-12-25 |
 | Approved By | — |
 | Related ADR | — |
 | Related CR | CR-001, CR-002, CR-004 |
@@ -30,8 +30,8 @@ Daftar asal dan jalan keluar uang serta barang menurut [OS-GDD-001](OS-GDD-001_G
 | Biaya perbaikan mandiri | Sink, berulang | GAME-178 | Diputuskan |
 | Biaya pindah profesi | Sink, sesekali | GAME-226, GAME-227 | Diputuskan |
 | Biaya peningkatan rumah | Sink, berhenti pada tingkat maksimal | GAME-642 | Biaya diputuskan. Rincian diputuskan (OQ-065) |
-| Kosmetik profil | Sink, berulang selama ada kosmetik baru | GAME-060 | Diputuskan. Tempat pembelian OQ-021 |
-| Barang umum dari sistem | Sink, berulang | GAME-537–540 | Diputuskan. Batas USULAN |
+| Kosmetik profil | Sink, berulang selama ada kosmetik baru | GAME-060 | Diputuskan. Dibeli di Toko (OQ-021) |
+| Barang umum dari sistem, dijual di Toko | Sink, berulang | GAME-537–540 | Diputuskan. Batas USULAN |
 | Harga jual beli dan bayaran permintaan | Perpindahan antarpemain | GAME-042, GAME-524, GAME-550 | Tidak mengubah jumlah uang beredar |
 | Cadangan pencurian | Perpindahan antarpeserta | GAME-645, GAME-646 | Diputuskan (OQ-066), rincian USULAN |
 | Koreksi yang disetujui pemilik bot | Penyesuaian terukur | GAME-802, GAME-811, GAME-818 | Bukan sumber atau sink permainan |
@@ -44,10 +44,10 @@ Keempat sumber uang dan jenis sink sudah diputuskan PO. Kecukupan sink belum ter
 | Barang | Source | Pemakaian | Sink | Aturan |
 |---|---|---|---|---|
 | Bahan mentah | Miner | Blacksmith, Jewelcraft, perbaikan perlengkapan, boss, Mahakarya | Habis dipakai | GAME-322–327, GAME-335, GAME-934, GAME-970 |
-| Perlengkapan | Blacksmith | Jewelcraft, Alchemy, boss, Mahakarya | Rusak total atau digabung | GAME-163, GAME-168, GAME-285 |
+| Perlengkapan | Blacksmith, alat sederhana hari pertama, hadiah permintaan Onee-sama | Jewelcraft, Alchemy, boss, Mahakarya | Rusak total atau digabung | GAME-163, GAME-168, GAME-285, GAME-554, GAME-702 |
 | Bahan olahan | Jewelcraft | Alchemy, Builder, perbaikan struktur, rumah, boss, Mahakarya | Habis dipakai | GAME-328–331, GAME-335, GAME-642 |
 | Barang habis pakai | Alchemy | Builder, Miner, perbaikan struktur, rumah, boss, Mahakarya | Habis dipakai | GAME-322, GAME-323, GAME-330, GAME-331, GAME-335 |
-| Struktur | Builder | Miner, Blacksmith, boss, Mahakarya | Rusak total atau digabung | GAME-163, GAME-168, GAME-285 |
+| Struktur | Builder, alat sederhana hari pertama, hadiah permintaan Onee-sama | Miner, Blacksmith, boss, Mahakarya | Rusak total atau digabung | GAME-163, GAME-168, GAME-285, GAME-554, GAME-702 |
 | Produk spesialti | Kelima profesi | Semua pemain | Habis saat diaktifkan | GAME-334, GAME-401 |
 | Bahan langka | Quest mingguan, event, boss | Mahakarya | Habis saat pembuatan | GAME-697, GAME-764, GAME-935, GAME-970 |
 | Barang langka berefek | Quest mingguan, event, boss | Dipasang pemiliknya, dilelang bila tidak soulbound | Rusak total | GAME-147–154, GAME-541, GAME-698, GAME-774, GAME-944 |

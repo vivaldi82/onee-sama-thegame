@@ -134,7 +134,7 @@ Usulan Claude, belum ditanggapi PO: alat yang dikunci tetap dapat dipakai bekerj
 
 ## Catatan untuk tinjauan ulang GDD (Claude)
 
-- **W1. Transaksi di web bertentangan dengan GDD.** GAME-532 menyatakan transaksi pasar memakai slash command dan situs hanya menampilkan. GAME-001 menyatakan semua aksi permainan lewat slash command. Arah PO menjawab OQ-021, yang tenggatnya sebelum Gate 3. Usulan: ubah kedua aturan lewat CR saat cakupan MVP ditetapkan di Phase 4, supaya tinjauan ulang 2026-12-25 tidak tertunda.
+- **W1. Transaksi di web bertentangan dengan GDD.** Selesai: ditulis ke GAME-001 dan GAME-532 pada 2026-12-25 atas persetujuan PO. Catatan semula: GAME-532 menyatakan transaksi pasar memakai slash command dan situs hanya menampilkan. GAME-001 menyatakan semua aksi permainan lewat slash command. Arah PO menjawab OQ-021, yang tenggatnya sebelum Gate 3. Usulan: ubah kedua aturan lewat CR saat cakupan MVP ditetapkan di Phase 4, supaya tinjauan ulang 2026-12-25 tidak tertunda.
 - **W2. Cakupan MVP membesar.** Situs yang dapat bertransaksi memerlukan login pemain, keamanan sesi dan perintah ke bot lewat antrian (RULEBOOK §5.4). Ini menaikkan RSK-001 dan RSK-013. Pembagian versi pertama dan menyusul diputuskan di Phase 4.
 - **W3. Pertemanan dan dinding aktivitas belum ada di GDD.** Aturan pertemanan, batas spam dan sanksi untuk pesan kasar belum tertulis. Bab 21 baru mengatur kecurangan ekonomi.
 - **W4. Tulisan dinding adalah data pemain.** GAME-902 tetap berlaku untuk obrolan Discord. Tulisan dinding disimpan di situs, jadi masa simpan dan penghapusannya mengikuti OQ-009a (Phase 9).
@@ -143,7 +143,7 @@ Usulan Claude, belum ditanggapi PO: alat yang dikunci tetap dapat dipakai bekerj
   - Status nonkomersial tidak otomatis membuat pemakaian aman, dan donasi dapat melemahkan alasan itu. Izin pembuat fan art saja belum tentu cukup. Ini bukan nasihat hukum: minta pendapat ahli hukum sebelum menerima donasi. Charter mencatat donasi sebagai gagasan masa depan.
   - Usulan Claude: kelompok anime dapat dimatikan sekaligus bila ada keluhan, dan pemain yang sudah membelinya mendapat uang permainannya kembali.
   - OPEN QUESTION: apakah kelompok anime dirilis, dan mulai kapan.
-- **W6. Barang dasar dari bot pindah ke Toko.** Diputuskan PO (21:26). GAME-537 dan GAME-525 masih menaruhnya di Pasar, jadi keduanya masuk daftar CR bersama W1. Batas harga dan jatah harian (GAME-538, GAME-539) tetap berlaku.
+- **W6. Barang dasar dari bot pindah ke Toko.** Selesai: ditulis ke GAME-525 dan GAME-537 pada 2026-12-25 atas persetujuan PO. Catatan semula: Diputuskan PO (21:26). GAME-537 dan GAME-525 masih menaruhnya di Pasar, jadi keduanya masuk daftar CR bersama W1. Batas harga dan jatah harian (GAME-538, GAME-539) tetap berlaku.
 - **W7. Angka dan peringatan di Ringkasan.** "Pemain online" mengikuti catatan A3: usulan memakai pemain aktif dari aksi terakhirnya. Batas "lonjakan uang" dan "transaksi mencurigakan" belum punya ukuran, dirancang bersama Telemetry Spec (Phase 7).
 - **W8. Papan peringkat belum ada di GDD.** Perlu ukuran tiap kategori dan aturan pengaman yang disetujui PO (21:26). Batas untuk pasangan pemain yang sama masih usulan. Akun ganda tetap menjadi risiko (RSK-015).
 - **W9. Kata "musim" punya dua arti.** Bab 20 memakai musim untuk event bertarget, sedangkan season peringkat berlangsung tiga bulan. Tentukan apakah keduanya periode yang sama. Edisi Valentine lebih pendek daripada satu season.

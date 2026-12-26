@@ -32,7 +32,7 @@ GAME-459 Tingkat keahlian menentukan bahan tingkat lanjut yang dapat dibuat pema
 
 GAME-460 Pekerjaan di atas tingkat keahlian pemain gagal tanpa konsumsi, kecuali pekerjaan yang sedang diujikan (USULAN, CR-003).
 
-GAME-461 Pekerjaan lanjutan tingkat 2 dan 3 memakai masukan tingkat tepat di bawahnya buatan pemain lain, melalui sepuluh jalur yang sama di Bab 09 (USULAN, CR-003).
+GAME-461 Pekerjaan lanjutan tingkat 2 dan 3 memakai masukan tingkat tepat di bawahnya buatan pemain lain, melalui sepuluh jalur yang sama di Bab 09. Masukan dengan tingkat lebih rendah atau lebih tinggi ditolak (PO 2026-12-25, CR-003).
 
 GAME-462 `AMBANG_EXP` profesi disusun agar waktu kumulatif menuju level tumbuh menurut kuadrat level. Dengan ritme bermain biasa, level 25 tercapai setelah `WAKTU_GERBANG`, level 50 setelah empat kali waktu itu, level 75 setelah sembilan kali dan level 100 setelah enam belas kali (PO 2026-12-23, CR-003).
 
@@ -40,7 +40,9 @@ GAME-463 Pekerjaan dengan tingkat lebih tinggi memberi EXP lebih besar per energ
 
 GAME-464 Pemain dapat membuat barang pada tingkat keahliannya dan semua tingkat di bawahnya. Barang yang tingkatnya di bawah keahlian pemain dapat dibuat massal, sampai `JUMLAH_MASSAL` dalam satu aksi, dan hasilnya dapat dijual di pasar (PO 2026-12-24).
 
-GAME-465 Produksi massal hanya menghemat waktu. Bahan dan energi tetap dihitung per barang, sedangkan jeda kerja hanya berlaku sekali per aksi (PO 2026-12-24, RSK-002). Keausan, EXP dan undian mutu juga dihitung per barang. Jika bahan atau energi tidak cukup untuk seluruh jumlah yang diminta, aksi ditolak tanpa konsumsi (USULAN).
+GAME-465 Produksi massal hanya menghemat waktu. Bahan dan energi tetap dihitung per barang, sedangkan jeda kerja hanya berlaku sekali per aksi (PO 2026-12-24, RSK-002). Keausan, EXP dan undian mutu juga dihitung per barang. Jika bahan, energi atau daya tahan alat tidak cukup untuk seluruh jumlah yang diminta, aksi ditolak tanpa konsumsi (USULAN. Daya tahan alat: PO 2026-12-25).
+
+GAME-466 Satu aksi produksi massal dihitung sebagai satu pekerjaan untuk target quest harian, quest mingguan, event dan permintaan Onee-sama, serta untuk satu undian kejadian menurut `PELUANG_KEJADIAN`, berapa pun jumlah barangnya (PO 2026-12-25, GAME-232, GAME-553, GAME-684, GAME-697, GAME-763).
 
 | Tingkat keahlian | Rentang level yang lazim | Ujian untuk masuk | Yang terbuka |
 |---|---|---|---|

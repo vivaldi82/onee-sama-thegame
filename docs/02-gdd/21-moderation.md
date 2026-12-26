@@ -26,7 +26,7 @@ GAME-818 Pemain menyampaikan keluhan dengan menceritakannya lewat perintah bot. 
 
 GAME-819 Hanya pemilik bot yang dapat memblokir akun secara permanen, sebagai hukuman terberat untuk pelanggaran paling parah (PO 2026-12-24). Pemblokiran memerlukan pelanggaran yang terbukti dan mengikuti GAME-803 (USULAN).
 
-GAME-820 Hadiah permintaan Onee-sama yang dibuat pengelola event memakai jatah tersendiri, terpisah dari `ANGGARAN_ONEE_SAMA`. Permintaan berikutnya baru dapat dibuat setelah `JEDA_EVENT` berlalu sejak permintaan sebelumnya berakhir, dan pemilik bot dapat mengubah jeda itu. Total hadiah satu permintaan tidak boleh melampaui `BATAS_HADIAH_EVENT` yang ditetapkan pemilik bot (PO 2026-12-24, OQ-070).
+GAME-820 Hadiah permintaan Onee-sama yang dibuat pengelola event memakai jatah tersendiri, terpisah dari `ANGGARAN_ONEE_SAMA`. Permintaan berikutnya baru dapat dibuat setelah `JEDA_EVENT` berlalu sejak permintaan sebelumnya berakhir menurut GAME-557, dan pemilik bot dapat mengubah jeda itu. Total hadiah satu permintaan tidak boleh melampaui `BATAS_HADIAH_EVENT` yang ditetapkan pemilik bot (PO 2026-12-24, OQ-070).
 
 GAME-823 `JEDA_EVENT` dapat diubah langsung oleh pemilik bot tanpa CR, sebagai pengecualian dari batasan angka ekonomi OQ-007 (PO 2026-12-24). Perubahan berlaku mulai event berikutnya dan dicatat menurut GAME-803. Angka ekonomi lain, termasuk `ANGGARAN_ONEE_SAMA` dan `BATAS_HADIAH_EVENT`, tetap berubah lewat CR (USULAN).
 

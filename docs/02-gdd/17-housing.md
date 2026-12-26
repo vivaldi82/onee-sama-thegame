@@ -81,7 +81,7 @@ Uji kerugian beruntun, penyerang yang bergantian mengincar korban serta pasangan
 
 ## OPEN QUESTION
 
-Perlindungan berakhir saat memasuki mid game (OQ-039). OQ-004 masih terbuka untuk cakupan perlindungan setelah kejadian, dengan usulan GAME-648 dan GAME-655. Pergantian hari mengikuti OQ-047. Besaran menunggu simulasi Phase 7.
+Perlindungan berakhir saat memasuki mid game (OQ-039). OQ-004 dijawab oleh GAME-648 dan GAME-655, dan ditutup saat PO menyetujui GDD 1.0. Pergantian hari mengikuti OQ-047. Besaran menunggu simulasi Phase 7.
 
 ```text
 DIPUTUSKAN PO 2026-12-23: OQ-065 Apa syarat dan manfaat peningkatan rumah?

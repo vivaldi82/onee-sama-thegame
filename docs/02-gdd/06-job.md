@@ -20,7 +20,7 @@ GAME-205 Sistem menentukan profesi sepi secara otomatis. Hanya pemain baru yang 
 
 GAME-229 Sebuah profesi dinilai sepi bila, sebelum pilihan itu dihitung, jumlah pemain berbeda yang profesi aktifnya profesi tersebut dan bekerja di dalamnya selama `JENDELA_AKTIF` di semua server berada di bawah `AMBANG_SEPI` (PO 2026-12-23, OQ-045).
 
-GAME-230 Bonus penyeimbang berupa tambahan `BONUS_AWAL` pada pekerjaan dasar pertama. Hasil bonus tetap berstatus hasil dasar (PO 2026-12-23, OQ-045, OQ-029).
+GAME-230 Bonus penyeimbang berupa tambahan EXP profesi sebesar `BONUS_AWAL` pada pekerjaan dasar pertama, tanpa tambahan barang atau uang. EXP itu setara EXP dasar menurut GAME-214 (PO 2026-12-23, OQ-045. Bentuk EXP: PO 2026-12-25).
 
 GAME-206 Pekerjaan dasar dapat memulai atau memulihkan pasokan tanpa masukan barang, dengan kategori dan konsumen yang sama seperti pada graf OQ-027.
 
@@ -92,7 +92,7 @@ GAME-222 Mengulangi klaim bonus untuk pilihan awal yang sama tidak menambah imba
 |---|---|---|
 | Hasil kerja | Pekerjaan pada jalur OS-LOOP-002 | Konsumsi dan keausan di Bab 04–05 |
 | EXP | Aksi dasar dan pekerjaan lanjutan | Pindah profesi mempertahankan progres |
-| Bonus profesi sepi | Pilihan pertama yang memenuhi syarat | Bentuk bonus belum dipilih, sehingga sink belum diketahui |
+| Bonus profesi sepi | Pilihan pertama yang memenuhi syarat | EXP mengikuti Bab 12, tanpa barang atau uang (GAME-230) |
 
 ## Balancing assumption
 
@@ -106,7 +106,7 @@ Bandingkan pemain menetap dengan pemain yang pindah setiap kali jeda berakhir, t
 | `BIAYA_PINDAH` | Satuan mata uang terkecil per perpindahan | Pendapatan `work` per minggu dan daya serap uang di Phase 7 |
 | `AMBANG_SEPI` (usulan) | Pemain aktif per profesi | Bandingkan cakupan pemasok dan waktu tunggu di pasar global |
 | `JENDELA_AKTIF` (usulan) | Hari | Pola kembali bekerja menurut Session Model dan pasokan aktual |
-| `BONUS_AWAL` (usulan) | EXP dasar per pemain baru yang memenuhi syarat | Simulasi manfaat bagi pemain baru dan risiko RSK-017 di Phase 7 |
+| `BONUS_AWAL` (usulan) | EXP profesi per pemain baru yang memenuhi syarat | Simulasi manfaat bagi pemain baru dan risiko RSK-017 di Phase 7 |
 | `MUTU_ALAT_LANJUTAN` | Tingkat mutu | Bab 08, peluang dan harga alat yang memenuhi syarat ketika pemain lulus ujian pertama |
 | `PELUANG_KEJADIAN` | Persen per pekerjaan | Beberapa cerita per minggu tanpa terasa berulang, sesi Bersambung |
 | `BONUS_AMAN` | Unit atau EXP pemain | Porsi kecil dari satu pekerjaan dasar |

@@ -68,7 +68,7 @@ GAME-696 Sistem menghitung satu pekerjaan sekali per target meskipun hasilnya be
 
 | Sumber daya | Source | Sink |
 |---|---|---|
-| Uang | Bagian hadiah pemula | Pembelian memindahkan uang. Sink mengikuti Bab 02 |
+| Uang | Bagian hadiah pemula dan hadiah tujuh hari (GAME-701) | Pembelian memindahkan uang. Sink mengikuti Bab 02 |
 | EXP dan barang langka | Penyelesaian quest yang memenuhi syarat | EXP mengikuti Bab 12. Bahan langka dapat habis di Bab 25 (USULAN) |
 | Bahan dan daya tahan | Pasokan pemain lain | Pekerjaan ujian Bab 07–09 |
 

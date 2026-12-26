@@ -20,11 +20,11 @@ GAME-056 Command `work` yang berhasil menambah uang baru ke saldo pelaksana sebe
 
 GAME-057 `UPAH_PER_ENERGI` naik pada setiap tingkat keahlian profesi aktif pelaksana menurut GAME-448 (PO 2026-12-24).
 
-GAME-062 Semua profesi pada tingkat keahlian yang sama menerima `UPAH_PER_ENERGI` yang sama. Upah tiap tingkat lebih rendah daripada pendapatan bersih dari produksi pada tingkat itu dengan energi yang sama, menurut simulasi Phase 7 (PO 2026-12-24, RSK-002).
+GAME-062 Semua profesi pada tingkat keahlian yang sama menerima `UPAH_PER_ENERGI` yang sama. Upah tiap tingkat lebih rendah daripada pendapatan bersih dari produksi pada tingkat itu dengan energi yang sama, menurut simulasi Phase 7 (PO 2026-12-24, RSK-002). Untuk Legendary, pembandingnya adalah pekerjaan lanjutan tingkat 3, karena Mahakarya tidak dapat dijual (PO 2026-12-25, GAME-977).
 
 GAME-059 Uang keluar dari ekonomi melalui potongan penjualan di pasar, lelang dan jual beli langsung, biaya perbaikan mandiri, biaya pindah profesi, biaya peningkatan rumah, pembelian kosmetik dan pembelian barang umum dari sistem (PO 2026-12-22 23:06).
 
-GAME-060 Pemain dapat membeli kosmetik untuk menghias profil dengan uang permainan, dan seluruh pembayarannya keluar dari ekonomi (PO 2026-12-22 23:06. Tempat pembelian: OQ-021).
+GAME-060 Pemain dapat membeli kosmetik untuk menghias profil dengan uang permainan di Toko, dan seluruh pembayarannya keluar dari ekonomi (PO 2026-12-22 23:06. Tempat pembelian: PO 2026-12-24, OQ-021).
 
 GAME-061 Kosmetik hanya mengubah tampilan profil tanpa memengaruhi hasil kerja, EXP, energi, jeda atau harga (USULAN).
 
@@ -64,7 +64,7 @@ GAME-058 Hadiah uang quest pemula cair per langkah yang selesai, bukan sekaligus
 
 | Sumber daya | Source | Sink |
 |---|---|---|
-| Mata uang | Hadiah quest dan upah `work` (OQ-037). Imbalan materi OQ-026 perlu dibedakan menurut asalnya | Biaya pada GAME-059, kosmetik GAME-060 dan barang umum dari sistem GAME-537 |
+| Mata uang | Hadiah quest dan upah `work` (OQ-037), hadiah tujuh hari GAME-701, dan hadiah permintaan Onee-sama GAME-555. Imbalan materi OQ-026 perlu dibedakan menurut asalnya | Biaya pada GAME-059, kosmetik GAME-060 dan barang umum dari sistem GAME-537 |
 | Pembayaran antarpemain | Penerimaan penjual berasal dari pembeli | Bagian yang berpindah ke penjual tetap beredar |
 
 ## Balancing assumption

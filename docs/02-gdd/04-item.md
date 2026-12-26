@@ -18,7 +18,7 @@ GAME-124 Hasil untuk konsumen berbeda pada graf tidak saling menggantikan meskip
 
 GAME-125 Setiap profesi menghasilkan produk spesialti yang dapat dibeli dan dipakai pemain dari profesi mana pun (OQ-036).
 
-GAME-155 Hasil graf yang masih dapat dipakai dan spesialti yang belum dipakai dapat diperdagangkan. Hanya bahan dan barang habis pakai beratribut sama yang dapat ditumpuk, sedangkan perlengkapan dan struktur dicatat satu per satu (PO 2026-12-23, OQ-042).
+GAME-155 Hasil graf yang masih dapat dipakai dan spesialti yang belum dipakai dapat diperdagangkan. Hanya bahan dan barang habis pakai beratribut sama yang dapat ditumpuk, sedangkan perlengkapan dan struktur dicatat satu per satu (PO 2026-12-23, OQ-042). Barang hadiah dari sistem juga dapat diperdagangkan, kecuali terikat menurut GAME-151, GAME-703 atau GAME-773 (PO 2026-12-25).
 
 GAME-137 Pembuatan produk spesialti memakai masukan dari kedua pemasok profesi pembuatnya pada graf OS-LOOP-002 (OQ-036).
 
@@ -28,11 +28,11 @@ GAME-138 Item langka tertentu hanya dapat diperoleh dari hadiah quest atau aksi 
 
 GAME-141 Setiap perlengkapan, struktur dan Mahakarya memperoleh satu tingkat mutu saat dibuat menurut `PELUANG_MUTU` (OQ-053). Bahan mentah, bahan olahan dan barang habis pakai tidak memiliki mutu.
 
-GAME-142 Setiap barang bermutu memiliki nomor seri yang unik dalam jenisnya, berurutan menurut waktu pembuatan, dan tidak pernah dipakai ulang meskipun barangnya rusak total (OQ-053).
+GAME-142 Setiap barang bermutu buatan pemain memiliki nomor seri yang unik dalam jenisnya, berurutan menurut waktu pembuatan, dan tidak pernah dipakai ulang meskipun barangnya rusak total (OQ-053). Barang tanpa pembuat pemain tidak mendapat nomor seri (PO 2026-12-25).
 
 GAME-143 Nomor seri 1 setiap jenis barang tetap tercatat bersama nama pembuatnya setelah barang itu rusak total (OQ-053).
 
-GAME-144 Barang bermutu tinggi dapat diperoleh dari pekerjaan profesi, quest, event dan boss, tidak hanya dari satu sumber (PO 2026-12-22 22:26, OQ-053).
+GAME-144 Barang bermutu tinggi dapat diperoleh dari pekerjaan profesi, quest, event, boss dan permintaan Onee-sama, tidak hanya dari satu sumber (PO 2026-12-22 22:26, OQ-053. Permintaan Onee-sama: PO 2026-12-25, GAME-554).
 
 GAME-145 Quest, event dan boss masing-masing memiliki barang langka yang tidak tersedia dari sumber lain (USULAN).
 
