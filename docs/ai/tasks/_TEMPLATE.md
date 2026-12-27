@@ -1,8 +1,8 @@
 # TASK-###: <judul singkat>
 
-- Dibuat oleh: Claude | PO
+- Dibuat oleh: Claude | Codex | PO
 - Tanggal: YYYY-MM-DD
-- Dikerjakan oleh: Codex (GPT-6.3-Astra)
+- Dikerjakan oleh: Codex (GPT-6.3-Astra) | Claude
 - Reasoning effort: low | medium | high | xhigh (lihat RULEBOOK §10.4)
 - Skill: karpathy-guidelines, antislop + <tambahan sesuai RULEBOOK §10.6, mis. antislop-copywriting>
 - Status: Open | In Progress | Done | Blocked
@@ -29,7 +29,7 @@ Fase aktif: Phase <n>. Batas yang berlaku: <kutip baris relevan dari RULEBOOK §
 
 ---
 
-## Hasil (diisi Codex)
+## Hasil (diisi pelaksana)
 - Ringkasan:
 - Berkas berubah:
 - OPEN QUESTION:

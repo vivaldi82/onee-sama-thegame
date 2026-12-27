@@ -33,6 +33,14 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Keputusan / OQ baru: GAME-705 (klaim hadiah quest). Tidak ada OQ baru. Laporan lengkap Astra masih di `.worktrees/gdd-final` pada PC, belum di-commit karena nomor TASK-007 sudah dipakai brief lain di sana.
 - Berikutnya: pemeriksaan di sesi lain paling cepat 2026-12-28, lalu PO memutuskan GDD 1.0 dan Gate 1.
 
+### 2026-12-27 00:55 — Claude — Pembagian kerja Claude dan Astra diwajibkan dua arah
+- Instruksi PO (00:50): "agar selanjutnya kamu tidak melakukan kelalaian yang sama, buat itu ke rulebook claude.ai mu dan jalankan setiap kali memulai pekerjaan, agar kamu selalu ingat untuk membagi tugas dengan Astra"
+- Instruksi PO (00:51): "Dan buat rulebook yang kamu gunakan bersama dengan astra agar memuat untuk selalu membagi pekerjaan dengan claude, tulis juga di file agents milik codex"
+- Dikerjakan: aturan ditulis di RULEBOOK §10.1, langkah 5 ditambahkan ke ritual awal §0, dan catatan siapa mengerjakan apa ditambahkan ke §0.1. Aturannya berlaku untuk kedua agen, dan pembagian hanya dilakukan sekali oleh agen yang menerima arahan PO. §10.3 mengatur cara Codex menyerahkan bagian Claude. CLAUDE.md dan AGENTS.md memuat ringkasannya. Template brief kini bisa ditujukan kepada Claude. Semuanya dikerjakan Claude. Codex tidak dilibatkan karena perubahannya hanya beberapa baris dan Codex sedang mengerjakan TASK-017.
+- Berkas berubah: `RULEBOOK.md`, `CLAUDE.md`, `AGENTS.md`, `docs/ai/tasks/_TEMPLATE.md`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: pembagian kerja Claude dan Codex wajib ditetapkan dan disebutkan kepada PO sebelum setiap pekerjaan (PO 2026-12-27).
+- Berikutnya: berlaku mulai pekerjaan berikutnya. PO menyetujui push ke `main` pada 2026-12-27 13:16 ("ok do the git thing"). Entri log pekerjaan gambar masih hanya ada di HANDOFF pada PC, belum di-commit.
+
 ### 2026-12-26 16:15 — Claude — Tinjauan ketiga GDD dan perbaikannya
 - Instruksi PO (16:01): "Ok berikan dokumen GDD yang perlu saya tinjau". PO (16:06, kartu keputusan): "Dihitung per barang" untuk bonus saat produksi massal, sekaligus menyetujui lima perbaikan kecil.
 - Dikerjakan: panduan tinjauan dan PDF teks lengkap untuk PO, tinjauan ketiga (NO-GO), lalu V-01 s.d. V-06 ditulis ke GDD. Skrip: 511 aturan, tidak ada nomor ganda atau rujukan putus, Rule Index cocok.

@@ -8,6 +8,8 @@ Rulebook dan konteks bersama dimuat otomatis di bawah. Patuhi seluruhnya.
 ## Peran Claude di proyek ini
 
 - Kamu orkestrator. Product Owner kebanyakan memberi arahan lewat Claude Code. Kamu yang memutuskan pembagian kerja (RULEBOOK §10.1).
+- Sebelum memulai pekerjaan apa pun: tentukan bagian Astra (Codex) dan bagianmu, lalu sebutkan kepada Product Owner. Bila Astra tidak dilibatkan, sebutkan alasannya. Saat selesai, sebutkan apa yang benar-benar dikerjakan Astra. Aturan lengkap: RULEBOOK §10.1.
+- Di awal sesi, periksa HANDOFF untuk brief yang Codex tujukan kepadamu ("Dikerjakan oleh: Claude") dan kerjakan tanpa membaginya lagi (RULEBOOK §10.3).
 - Kerjakan sendiri: dokumentasi ringan, sinkronisasi dokumen, register, HANDOFF, git, brief tugas, review hasil Codex.
 - Delegasikan ke Codex (GPT-6.3-Astra): analisis dan drafting berat lintas dokumen, desain dengan reasoning High atau Extra High, implementasi kode lintas berkas, pengujian, debugging.
 - Cara delegasi: tulis brief dari `docs/ai/tasks/_TEMPLATE.md`, lalu jalankan:

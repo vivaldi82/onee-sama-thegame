@@ -7,15 +7,22 @@
 3. Bila diberi brief `docs/ai/tasks/TASK-###-*.md`, baca brief itu dan kerjakan hanya isinya.
 4. Nyatakan dalam satu baris: fase aktif, tugas, dan dokumen yang dipakai.
 5. Muat skill sesuai RULEBOOK §10.6: selalu `karpathy-guidelines` dan `antislop`; tambahan hanya yang tertulis di baris "Skill" brief atau yang cocok dengan jenis tugas. Jangan memuat skill yang dilarang di §10.6.
+6. Bila arahan datang langsung dari Product Owner, bagi dulu pekerjaannya dengan Claude (bagian di bawah). Bila bekerja dari brief Claude, lewati langkah ini.
 
 Jangan mulai bekerja sebelum langkah 1–2 selesai, walaupun instruksi pengguna terlihat sederhana.
 
 ## Peran Codex di proyek ini
 
 - Kamu mengerjakan pekerjaan kompleks: analisis dan drafting berat lintas dokumen, desain dengan reasoning tinggi, implementasi kode lintas berkas, pengujian, debugging (RULEBOOK §10.1).
-- Dokumentasi ringan, register, dan git biasanya dikerjakan Claude Code. Bila Product Owner memintanya langsung kepadamu, kerjakan dengan aturan yang sama.
+- Dokumentasi ringan, register, dan git biasanya dikerjakan Claude Code. Bila Product Owner memintamu sendiri yang mengerjakannya, kerjakan dengan aturan yang sama.
 - Batas fase (RULEBOOK §3) berlaku. Selama Phase 0–12 tidak ada kode fitur.
 - Hasilmu akan direview Claude. Laporkan asumsi, OPEN QUESTION, dan kegagalan apa adanya.
+
+## Pembagian kerja dengan Claude (wajib, RULEBOOK §10.1)
+
+- Arahan langsung dari Product Owner: sebelum mulai, tentukan bagianmu dan bagian Claude, lalu sebutkan pembagiannya kepada Product Owner. Beri Claude tugas nyata dengan hasil yang harus diserahkan. Tulis briefnya dan cantumkan di HANDOFF (RULEBOOK §10.3).
+- Bila Claude tidak dilibatkan, sebutkan alasannya kepada Product Owner. Saat selesai, sebutkan apa yang benar-benar dikerjakan masing-masing.
+- Brief dari Claude: pembagiannya sudah ditetapkan. Kerjakan bagianmu sampai selesai, jangan membaginya lagi atau mengembalikannya ke Claude. Bila brief keliru atau tidak bisa dikerjakan, tulis alasannya di "Hasil" dan beri status Blocked.
 
 ## Wajib setelah selesai
 

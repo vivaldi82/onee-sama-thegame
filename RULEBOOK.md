@@ -13,11 +13,12 @@ Bila rulebook ini bertentangan dengan playbook, playbook yang berlaku dan rulebo
 2. Baca `docs/ai/HANDOFF.md`: fase aktif, instruksi terakhir dari Product Owner, tugas berjalan, langkah berikutnya.
 3. Nyatakan dalam satu baris: fase aktif, tugas yang akan dikerjakan, dan dokumen Source of Truth yang dipakai.
 4. Bila instruksi pengguna tidak cocok dengan fase aktif atau melanggar batas fase (§3 di bawah), berhenti dan katakan, jangan kerjakan diam-diam.
+5. Bila arahan datang langsung dari Product Owner, tetapkan pembagian kerja Claude dan Codex (Astra) menurut §10.1 dan sebutkan kepada Product Owner sebelum mulai. Ulangi untuk setiap pekerjaan baru di sesi yang sama. Bila bekerja dari brief agen lain, pembagiannya sudah ditetapkan.
 
 ## 0.1 Ritual akhir sesi (wajib)
 
 Sebelum mengakhiri sesi atau setelah tugas selesai, perbarui `docs/ai/HANDOFF.md`:
-- tambahkan entri log (format di file itu): siapa (Claude/Codex), instruksi pengguna apa adanya, apa yang dikerjakan, berkas yang berubah, Open Question baru, langkah berikutnya;
+- tambahkan entri log (format di file itu): siapa (Claude/Codex), instruksi pengguna apa adanya, apa yang dikerjakan dan oleh siapa (Claude atau Codex), berkas yang berubah, Open Question baru, langkah berikutnya;
 - perbarui bagian "Keadaan saat ini" bila fase, tugas aktif, atau keputusan berubah.
 
 Sesi yang tidak memperbarui HANDOFF dianggap belum selesai. Ini yang membuat AI lain bisa melanjutkan tanpa bertanya ulang.
@@ -170,6 +171,15 @@ PR: satu tujuan, deskripsi menyebut ID requirement/CR, CI lulus, tanpa rahasia, 
 
 Batas fase tetap berlaku untuk keduanya. Selama Phase 0–12, "pekerjaan kompleks" Codex berarti analisis dan drafting dokumen, bukan kode fitur.
 
+Pembagian kerja wajib (keputusan PO 2026-12-27), supaya pemakaian token keduanya terbagi. Berlaku untuk Claude dan Codex, dan untuk semua jenis pekerjaan, termasuk gambar dan aset. Yang membagi adalah agen yang menerima arahan langsung dari Product Owner:
+1. Sebelum mulai, tentukan bagian Claude dan bagian Codex. Tabel di atas menjadi patokan siapa mengerjakan apa, bukan alasan untuk tidak melibatkan agen lain.
+2. Bagian agen lain berupa tugas nyata dengan hasil yang harus diserahkan, ditulis dalam brief. "Boleh membantu" tidak cukup. Claude menjalankan Codex lewat §10.2. Codex menyerahkan bagian Claude lewat §10.3.
+3. Sebutkan pembagiannya secara singkat kepada Product Owner di awal pekerjaan.
+4. Bila agen lain tidak dilibatkan, misalnya karena tugasnya terlalu kecil atau agen itu tidak bisa dijalankan, sebutkan alasannya. Dilarang mengerjakan semuanya sendiri diam-diam.
+5. Saat selesai, sebutkan apa yang benar-benar dikerjakan masing-masing agen, bukan yang direncanakan.
+
+Pembagian dilakukan satu kali. Agen yang menerima brief dari agen lain mengerjakan bagiannya sampai selesai, tidak membaginya lagi, dan tidak mengembalikannya. Bila brief itu keliru atau tidak bisa dikerjakan, tulis alasannya di bagian "Hasil" dan beri status Blocked. Pembagi yang memutuskan langkah berikutnya. Review hasil oleh agen lain (§8) bukan pembagian ulang.
+
 ### 10.2 Alur delegasi
 
 1. Claude menulis brief di `docs/ai/tasks/TASK-###-<slug>.md` dari template `docs/ai/tasks/_TEMPLATE.md`: fase, tujuan, dokumen input (path, bukan ringkasan), batasan, output yang diharapkan, kriteria selesai.
@@ -179,7 +189,7 @@ Batas fase tetap berlaku untuk keduanya. Selama Phase 0–12, "pekerjaan komplek
 
 ### 10.3 Bila Product Owner memberi arahan langsung di Codex
 
-Codex wajib menjalankan ritual awal (§0) lebih dulu, terutama membaca entri terakhir HANDOFF, supaya tidak bertentangan dengan arahan terakhir yang diberikan lewat Claude. Setelah selesai, Codex mencatat arahan itu apa adanya beserta hasilnya di HANDOFF. Bila arahan langsung bertentangan dengan arahan sebelumnya di HANDOFF, tanyakan ke Product Owner, jangan memilih sendiri.
+Codex wajib menjalankan ritual awal (§0) lebih dulu, terutama membaca entri terakhir HANDOFF, supaya tidak bertentangan dengan arahan terakhir yang diberikan lewat Claude. Codex lalu membagi pekerjaan menurut §10.1. Bagian Claude ditulis sebagai brief dari template yang sama dengan "Dibuat oleh: Codex" dan "Dikerjakan oleh: Claude", lalu dicantumkan di baris "Berikutnya" pada entri HANDOFF. Codex memberi tahu Product Owner bahwa bagian itu menunggu sesi Claude. Setelah selesai, Codex mencatat arahan itu apa adanya beserta hasilnya di HANDOFF. Bila arahan langsung bertentangan dengan arahan sebelumnya di HANDOFF, tanyakan ke Product Owner, jangan memilih sendiri.
 
 ### 10.4 Efisiensi token
 
