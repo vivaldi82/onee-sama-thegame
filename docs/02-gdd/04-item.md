@@ -28,7 +28,7 @@ GAME-138 Item langka tertentu hanya dapat diperoleh dari hadiah quest atau aksi 
 
 GAME-141 Setiap perlengkapan, struktur dan Mahakarya memperoleh satu tingkat mutu saat dibuat menurut `PELUANG_MUTU` (OQ-053). Bahan mentah, bahan olahan dan barang habis pakai tidak memiliki mutu.
 
-GAME-142 Setiap barang bermutu buatan pemain memiliki nomor seri yang unik dalam jenisnya, berurutan menurut waktu pembuatan, dan tidak pernah dipakai ulang meskipun barangnya rusak total (OQ-053). Barang tanpa pembuat pemain tidak mendapat nomor seri (PO 2026-12-25), begitu pula hasil penggabungan yang masukannya memuat barang seperti itu (PO 2026-12-26).
+GAME-142 Setiap barang bermutu buatan pemain memiliki nomor seri yang unik dalam jenisnya, berurutan menurut waktu pembuatan, dan tidak pernah dipakai ulang meskipun barangnya rusak total (OQ-053). Barang tanpa pembuat pemain tidak mendapat nomor seri (PO 2026-12-25), begitu pula hasil penggabungan yang memuat barang seperti itu (PO 2026-12-26), baik sebagai masukan langsung maupun sebagai asal dari penggabungan sebelumnya (PO 2026-12-27).
 
 GAME-143 Nomor seri 1 setiap jenis barang tetap tercatat bersama nama pembuatnya setelah barang itu rusak total (OQ-053).
 

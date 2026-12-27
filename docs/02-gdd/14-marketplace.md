@@ -48,7 +48,7 @@ GAME-552 Pemilik bot dapat memasang permintaan atas nama Onee-sama dan menentuka
 
 GAME-553 Permintaan Onee-sama meminta penyerahan barang buatan pemain atau penyelesaian sejumlah pekerjaan graf. Barang yang dibeli dari sistem ditolak (USULAN).
 
-GAME-554 Hadiah permintaan Onee-sama dapat berupa uang, barang setara hasil dasar, alat bermutu tinggi, atau gelar dan kosmetik khusus yang tidak dijual di tempat lain. Hadiah itu tidak memberi EXP profesi, kelulusan, bahan langka atau barang langka berefek (arah PO 2026-12-24. Rincian: USULAN). Hadiah uang tidak boleh di bawah harga pasar barang yang diminta, yaitu rata-rata harga per unit dari `JUMLAH_ACUAN` penjualan terakhir barang yang sama di pasar. Barang dianggap sama bila jenis, tahap, tingkat 1 sampai 3 dan mutunya sama, sejauh barang itu memilikinya. Selama penjualannya belum sebanyak itu, dipakai `HARGA_SISTEM`, atau `HARGA_ACUAN` untuk barang yang tidak dijual di Toko (PO 2026-12-25. Arti barang yang sama: PO 2026-12-26).
+GAME-554 Hadiah permintaan Onee-sama dapat berupa uang, barang setara hasil dasar, alat bermutu tinggi, atau gelar dan kosmetik khusus yang tidak dijual di tempat lain. Hadiah itu tidak memberi EXP profesi, kelulusan, bahan langka atau barang langka berefek (arah PO 2026-12-24. Rincian: USULAN). Hadiah uang tidak boleh di bawah harga pasar barang yang diminta, yaitu total harga dibagi total unit dari `JUMLAH_ACUAN` penjualan terakhir barang yang sama di pasar. Barang dianggap sama bila jenis, tahap, tingkat 1 sampai 3 dan mutunya sama, sejauh barang itu memilikinya. Selama penjualannya belum sebanyak itu, dipakai `HARGA_SISTEM`, atau `HARGA_ACUAN` untuk barang yang tidak dijual di Toko (PO 2026-12-25. Arti barang yang sama: PO 2026-12-26). Hadiah uang per pemenuh paling sedikit harga itu dikali jumlah unit yang ia serahkan, dibulatkan ke atas. Bila permintaan menyebut mutu minimal, dipakai harga mutu minimal itu. Batas ini dihitung saat permintaan dipasang dan tidak diperiksa lagi sesudahnya (PO 2026-12-27).
 
 GAME-555 Barang yang diserahkan untuk permintaan Onee-sama keluar dari peredaran. Uang hadiahnya adalah uang baru, dan jumlah hadiah uang yang dipasang pemilik bot per minggu tidak boleh melampaui `ANGGARAN_ONEE_SAMA`. Jatah pengelola event mengikuti GAME-820 (PO 2026-12-24, RSK-002). Jumlah hadiah barang dicatat per jenis dan per minggu sebagai masukan simulasi Phase 7 (PO 2026-12-25).
 
@@ -80,7 +80,7 @@ GAME-558 Selama permintaan perbaikan terbuka, barang tetap milik peminta tetapi 
 
 GAME-531 Pembelian mempertahankan pembuat, tahap hasil dan kondisi barang menurut Bab 04–05.
 
-GAME-532 Transaksi bab ini dapat diselesaikan di situs pemain atau lewat slash command Discord, dengan harga, batas dan pemeriksaan yang sama. Melihat halaman saja tidak menyelesaikan transaksi (PO 2026-12-24, PO 2026-12-25, OQ-021).
+GAME-532 Transaksi bab ini dapat diselesaikan di situs pemain atau lewat slash command Discord, dengan harga, batas dan pemeriksaan yang sama. Melihat halaman saja tidak menyelesaikan transaksi (PO 2026-12-24, PO 2026-12-25, OQ-021). Jasa GAME-548 dikerjakan di Discord, sedangkan permintaannya dapat dipasang, dilihat dan ditarik di kedua tempat (PO 2026-12-27).
 
 ## Anti-exploit
 
@@ -124,7 +124,7 @@ Uji apakah hadiah Onee-sama pada minggu awal membantu pemain baru tanpa membuat 
 | `BATAS_PERMINTAAN` | Permintaan aktif per pemain | Ragam kebutuhan bahan dalam satu sesi |
 | `MASA_PERMINTAAN` | Jam per permintaan | Jarak antarsesi peminta dan pemasok |
 | `ANGGARAN_ONEE_SAMA` | Satuan mata uang terkecil per minggu | Porsi dari uang baru mingguan `work` dan quest yang terasa menarik tanpa menaikkan harga pasar, simulasi Phase 7 |
-| `JUMLAH_ACUAN` | Penjualan terakhir per jenis barang | Cukup banyak agar satu penjualan tidak menggeser harga, simulasi Phase 7 |
+| `JUMLAH_ACUAN` | Penjualan terakhir per barang yang sama menurut GAME-554 | Cukup banyak agar satu penjualan tidak menggeser harga, simulasi Phase 7 |
 | `HARGA_ACUAN` | Satuan mata uang terkecil per unit | Perkiraan harga wajar perlengkapan, struktur dan hasil di atas dasar, simulasi Phase 7 |
 | `KUOTA_PEMENUH` | Pemain per permintaan Onee-sama | Ditentukan pemilik bot setiap memasang |
 

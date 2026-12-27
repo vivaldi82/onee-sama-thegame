@@ -10,7 +10,7 @@ Pemain dapat memakai spesialti profesi mana pun. Efek sementara tetap memberi ru
 
 GAME-401 Setiap profesi menyediakan jenis efek sementara yang berbeda (OQ-036). Pemakaian yang berhasil menghabiskan produk dan memulai `DURASI_EFEK` sejak aktivasi (waktu konsumsi USULAN).
 
-GAME-402 Alchemy menambah `BONUS_HASIL` pada jumlah bahan mentah, bahan olahan atau barang habis pakai hasil graf. Untuk Tempa dan Konstruksi, spesialti yang sama mengembalikan `BONUS_HASIL` unit bahan yang terpakai. Bonus tidak berlaku pada spesialti, dan jumlah barang bernomor seri tidak bertambah (USULAN, GAME-140). Pengembalian bahan tidak berlaku pada ujian dan Mahakarya, karena masukannya harus benar-benar dipakai (PO 2026-12-25, OQ-029, GAME-154).
+GAME-402 Alchemy menambah `BONUS_HASIL` pada jumlah bahan mentah, bahan olahan atau barang habis pakai hasil graf. Untuk Tempa dan Konstruksi, spesialti yang sama mengembalikan `BONUS_HASIL` unit bahan yang terpakai. Pengembalian itu tidak melebihi jumlah yang benar-benar terpakai, sehingga bahan yang dihemat `PELUANG_HEMAT` tidak dihitung. Unit yang lebih dulu dipakai kembali lebih dulu dengan pembuat dan tahap semula, mengikuti urutan jalur pada resep Bab 09 lalu urutan pilihan pemain (PO 2026-12-27). Bonus tidak berlaku pada spesialti, dan jumlah barang bernomor seri tidak bertambah (USULAN, GAME-140). Pengembalian bahan tidak berlaku pada ujian dan Mahakarya, karena masukannya harus benar-benar dipakai (PO 2026-12-25, OQ-029, GAME-154).
 
 GAME-403 Miner mengurangi `JEDA_AKSI` sebesar `POTONGAN_JEDA` hanya antara dua pekerjaan penghasil barang, dengan jeda efektif tetap positif (USULAN, OQ-046).
 

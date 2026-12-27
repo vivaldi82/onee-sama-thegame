@@ -6,7 +6,7 @@
 | Status | Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2026-12-26 |
+| Last Updated | 2026-12-27 |
 | Approved By | — |
 | Related ADR | — |
 | Related CR | CR-001, CR-002, CR-003, CR-004 |

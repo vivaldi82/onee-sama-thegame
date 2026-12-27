@@ -38,7 +38,7 @@ GAME-462 `AMBANG_EXP` profesi disusun agar waktu kumulatif menuju level tumbuh m
 
 GAME-463 Pekerjaan dengan tingkat lebih tinggi memberi EXP lebih besar per energi, sehingga ambang yang membesar tidak menuntut energi harian tambahan (USULAN, CR-003).
 
-GAME-464 Pemain dapat membuat barang pada tingkat keahliannya dan semua tingkat di bawahnya. Barang yang tingkatnya di bawah keahlian pemain dapat dibuat massal, sampai `JUMLAH_MASSAL` dalam satu aksi, dan hasilnya dapat dijual di pasar (PO 2026-12-24).
+GAME-464 Pemain dapat membuat barang pada tingkat keahliannya dan semua tingkat di bawahnya. Barang yang tingkatnya di bawah keahlian pemain dapat dibuat massal, sampai `JUMLAH_MASSAL` dalam satu aksi, dan hasilnya dapat dijual di pasar (PO 2026-12-24). Satu barang dalam produksi massal berarti satu kali menjalankan resep dengan keluaran `JUMLAH_HASIL` (PO 2026-12-27).
 
 GAME-465 Produksi massal hanya menghemat waktu. Bahan dan energi tetap dihitung per barang, sedangkan jeda kerja hanya berlaku sekali per aksi (PO 2026-12-24, RSK-002). Keausan, EXP dan undian mutu juga dihitung per barang. Jika bahan, energi atau daya tahan alat tidak cukup untuk seluruh jumlah yang diminta, aksi ditolak tanpa konsumsi (USULAN. Daya tahan alat: PO 2026-12-25). Daya tahan dianggap cukup bila alat masih memiliki sisa di atas nol saat barang terakhir mulai dibuat, sama seperti pemakaian terakhir pada pekerjaan biasa (PO 2026-12-26, GAME-163).
 

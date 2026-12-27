@@ -14,17 +14,19 @@ GAME-682 Pemilihan profesi pertama dan penyelesaian pekerjaan dasar pertama menj
 
 GAME-683 Total pembayaran seluruh langkah sama dengan hadiah quest pemula. Langkah terakhir membuka produksi lintas profesi dan memberi EXP quest Bab 12 (PO 2026-12-24. Pembagian hadiah: USULAN).
 
-GAME-684 Quest harian meminta penyelesaian `TARGET_HARIAN` pekerjaan graf yang sudah terbuka. Pemain menerima EXP pemain dan EXP profesi aktif sekali per hari ketika target hari itu tercapai (USULAN).
+GAME-684 Quest harian meminta penyelesaian `TARGET_HARIAN` pekerjaan graf yang sudah terbuka. Ketika target hari itu tercapai, pemain berhak atas EXP pemain dan EXP profesi aktif sekali per hari, yang cair menurut GAME-705 (USULAN).
 
 GAME-685 Onee-sama membuka ujian lisensi saat level profesi aktif mencapai gerbang 25, 50, 75 atau 100 (PO 2026-12-23, OQ-060, CR-003). Peserta dapat menjalankan resep yang diuji sebelum resep itu terbuka untuk umum (USULAN).
 
-GAME-686 Setiap unit wajib dalam ujian berasal dari produksi lintas profesi atau lanjutan pemain lain sesuai cabang (OQ-029). Ujian level 25 meminta satu pekerjaan lanjutan. Level 50 meminta pekerjaan lanjutan tingkat 1 pada kedua cabang profesi aktif. Level 75 meminta pekerjaan lanjutan tingkat 2 dengan masukan dari sedikitnya dua pembuat berbeda. Level 100 meminta satu pekerjaan lanjutan tingkat 3 dan hasil lanjutan kelima profesi buatan pemain lain (PO 2026-12-23, CR-003. Tingkat pada ujian level 50: PO 2026-12-26).
+GAME-686 Setiap unit wajib dalam ujian berasal dari produksi lintas profesi atau lanjutan pemain lain sesuai cabang (OQ-029). Ujian level 25 meminta satu pekerjaan lanjutan tingkat 1. Level 50 meminta pekerjaan lanjutan tingkat 1 pada kedua cabang profesi aktif. Level 75 meminta pekerjaan lanjutan tingkat 2 dengan masukan dari sedikitnya dua pembuat berbeda. Level 100 meminta satu pekerjaan lanjutan tingkat 3 dan hasil lanjutan kelima profesi buatan pemain lain (PO 2026-12-23, CR-003. Tingkat pada ujian level 50: PO 2026-12-26. Tingkat pada ujian level 25: PO 2026-12-27).
 
 GAME-687 Kelulusan memberi lisensi tingkat keahlian berikutnya pada profesi yang diuji. Ujian yang belum terpenuhi dapat dicoba lagi tanpa batas waktu dan tanpa hukuman (USULAN, CR-003).
 
-GAME-697 Quest mingguan meminta penyelesaian `TARGET_MINGGUAN` pekerjaan lintas profesi atau lanjutan yang memakai masukan buatan pemain lain. Saat target tercapai, pemain menerima EXP pemain, EXP profesi aktif dan `HASIL_LANGKA` unit bahan langka sekali per minggu (USULAN, OQ-050, GAME-693).
+GAME-697 Quest mingguan meminta penyelesaian `TARGET_MINGGUAN` pekerjaan lintas profesi atau lanjutan yang memakai masukan buatan pemain lain. Saat target tercapai, pemain berhak atas EXP pemain, EXP profesi aktif dan `HASIL_LANGKA` unit bahan langka sekali per minggu, yang cair menurut GAME-705 (USULAN, OQ-050, GAME-693).
 
 GAME-698 Quest mingguan juga dapat memberi satu barang langka berefek khas quest menurut `PELUANG_LANGKA` (USULAN, GAME-147, OQ-043).
+
+GAME-705 Hadiah quest harian dan mingguan, termasuk GAME-698, cair saat pemain mengklaimnya di situs atau di Discord, dan hanya klaim sah pertama yang berlaku. Hadiah yang belum diklaim tidak hangus ketika hari atau minggu berganti. EXP profesinya masuk ke profesi yang aktif saat target tercapai. Hadiah quest pemula dan ujian cair otomatis saat langkah atau ujiannya selesai (PO 2026-12-27, GAME-001, GAME-682, GAME-692).
 
 GAME-699 Pemain baru memperoleh hadiah pada tujuh hari yang berbeda, sekali per akun. Hari yang terlewat hanya menunda hadiah berikutnya dan tidak menghanguskannya (PO 2026-12-23, PO 2026-12-24).
 

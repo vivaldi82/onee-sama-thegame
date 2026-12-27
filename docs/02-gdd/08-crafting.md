@@ -14,7 +14,7 @@ GAME-282 Produksi lintas profesi dan lanjutan memakai resep Bab 09. Pekerjaan ya
 
 GAME-283 Setiap perlengkapan, struktur dan Mahakarya baru memperoleh mutu menurut `PELUANG_MUTU` kecuali hasil penggabungan yang mengikuti GAME-146. Bahan dan barang habis pakai tidak memperoleh mutu (OQ-053, CR-002).
 
-GAME-284 Setiap hasil bermutu buatan pemain mendapat nomor berikutnya dalam jenisnya. Sistem tidak memakai ulang nomor lama dan mempertahankan nama pembuat seri pertama setelah kerusakan total (GAME-142–143, OQ-053, CR-002).
+GAME-284 Setiap hasil bermutu yang berhak atas nomor seri menurut GAME-142 mendapat nomor berikutnya dalam jenisnya. Sistem tidak memakai ulang nomor lama dan mempertahankan nama pembuat seri pertama setelah kerusakan total (GAME-142–143, OQ-053, CR-002).
 
 GAME-285 Penggabungan menghabiskan `JUMLAH_GABUNG` unit sejenis dan semutu untuk menghasilkan satu unit setingkat lebih tinggi tanpa undian ulang (GAME-146, OQ-053, CR-002).
 
@@ -34,7 +34,7 @@ GAME-289 Penggabungan gagal bila jumlah kurang, jenis atau mutu berbeda, atau sa
 
 ## Interaksi dengan sistem lain
 
-GAME-290 Penggabung tercatat sebagai pembuat seri baru, tetapi hasilnya tetap mencatat semua pembuat barang asal dan mewarisi tahap produksi terendah di antara masukan. Bila tahap itu lanjutan, hasilnya juga mewarisi tingkat 1 sampai 3 yang terendah (PO 2026-12-25). Hasil itu sah untuk GAME-208 bila pelaksana bukan salah satu pembuat barang asal (PO 2026-12-24, mengubah OQ-056). Penggabungan sendiri tidak membuktikan pekerjaan ujian, dan masukan tanpa pembuat pemain membuat hasilnya tidak bertahap (USULAN, CR-004).
+GAME-290 Penggabung tercatat sebagai pembuat hasil penggabungan, dan nomor serinya mengikuti GAME-142. Hasil itu tetap mencatat semua pembuat barang asal, termasuk keterangan bila ada asal tanpa pembuat pemain, dan mewarisi tahap produksi terendah di antara masukan. Bila tahap itu lanjutan, hasilnya juga mewarisi tingkat 1 sampai 3 yang terendah (PO 2026-12-25). Hasil itu sah untuk GAME-208 bila pelaksana bukan salah satu pembuat barang asal (PO 2026-12-24, mengubah OQ-056). Penggabungan sendiri tidak membuktikan pekerjaan ujian, dan masukan tanpa pembuat pemain membuat hasilnya tidak bertahap (USULAN, CR-004).
 
 GAME-291 Penggabungan Mahakarya mengikuti syarat tambahan Bab 25 (USULAN). Penggabungan tumpukan Bab 03 hanya menyatukan stok dan tidak mengubah mutu (CR-002).
 
@@ -42,7 +42,7 @@ GAME-292 Perbaikan mempertahankan nomor seri dan mutu tanpa undian baru (USULAN,
 
 ## Anti-exploit
 
-GAME-293 Dua pembuatan serentak yang berhasil untuk jenis yang sama mendapat nomor berbeda. Pengiriman ulang satu permintaan hanya mengeluarkan satu hasil sesuai resep (GAME-142, GAME-372, CR-002).
+GAME-293 Dua pembuatan serentak yang berhasil untuk jenis yang sama dan berhak atas nomor seri mendapat nomor berbeda. Pengiriman ulang satu permintaan hanya mengeluarkan satu hasil sesuai resep (GAME-142, GAME-372, CR-002).
 
 GAME-294 Barang yang telah terpakai untuk penggabungan tidak dapat dijual atau digabung lagi meskipun permintaan datang bersamaan (GAME-134, CR-002).
 

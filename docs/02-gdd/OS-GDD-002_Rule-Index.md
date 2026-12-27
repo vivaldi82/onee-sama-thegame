@@ -6,7 +6,7 @@
 | Status | Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2026-12-26 |
+| Last Updated | 2026-12-27 |
 | Approved By | — |
 | Related ADR | — |
 | Related CR | CR-001, CR-002, CR-003, CR-004 |
@@ -18,7 +18,7 @@ Daftar seluruh aturan `GAME-###` di [OS-GDD-001](OS-GDD-001_Game-Design-Document
 
 Status "USULAN" berarti seluruh atau sebagian aturan itu adalah rincian susunan AI yang dinilai saat PO menilai GDD 1.0. "Tanpa label" berarti bab tidak menandainya sebagai usulan. Status ini bukan persetujuan. GDD baru disetujui PO saat mencapai versi 1.0.
 
-Jumlah: 511 aturan, 234 di antaranya memuat usulan.
+Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 
 ## Bab 01 · Player
 
@@ -40,7 +40,7 @@ Jumlah: 511 aturan, 234 di antaranya memuat usulan.
 | GAME-014 | Masuk kembali atau berganti server tidak memperbarui hak pemain baru maupun hadiah periode berjalan yang sudah diambil. | Tanpa label | — |
 | GAME-015 | DEPRECATED. | Tanpa label | — |
 | GAME-016 | Pemain memiliki EXP pemain yang tercatat terpisah dari EXP setiap profesi. | Tanpa label | — |
-| GAME-017 | Pemain dapat mencatat tanggal dan bulan ulang tahunnya tanpa tahun lahir. | USULAN | OQ-009, OQ-049 |
+| GAME-017 | Pemain dapat mencatat tanggal dan bulan ulang tahunnya tanpa tahun lahir. | USULAN | OQ-009a, OQ-049 |
 | GAME-018 | Tanggal ulang tahun baru berlaku untuk hadiah setelah `MASA_TUNGGU_ULTAH` dan hanya dapat diganti sekali setahun, sehingga pemain tidak dapat membuat ulang tahun kapan saja. | USULAN | OQ-049 |
 | GAME-019 | Keluar dari server terakhir tidak menghapus progres, dan penawaran serta permintaan yang terbuka tetap mengikuti syarat semula. | Tanpa label | OQ-009a, OQ-038 |
 
@@ -226,16 +226,16 @@ Jumlah: 511 aturan, 234 di antaranya memuat usulan.
 | GAME-281 | Setiap cabang keempat profesi dapat menghasilkan pasokan dasar tanpa masukan barang untuk memulai atau memulihkan produksi. | Tanpa label | OQ-027 |
 | GAME-282 | Produksi lintas profesi dan lanjutan memakai resep Bab 09. | Tanpa label | OQ-027, OQ-028 |
 | GAME-283 | Setiap perlengkapan, struktur dan Mahakarya baru memperoleh mutu menurut `PELUANG_MUTU` kecuali hasil penggabungan yang mengikuti GAME-146. | Tanpa label | CR-002, OQ-053 |
-| GAME-284 | Setiap hasil bermutu buatan pemain mendapat nomor berikutnya dalam jenisnya. | Tanpa label | CR-002, OQ-053 |
+| GAME-284 | Setiap hasil bermutu yang berhak atas nomor seri menurut GAME-142 mendapat nomor berikutnya dalam jenisnya. | Tanpa label | CR-002, OQ-053 |
 | GAME-285 | Penggabungan menghabiskan `JUMLAH_GABUNG` unit sejenis dan semutu untuk menghasilkan satu unit setingkat lebih tinggi tanpa undian ulang. | Tanpa label | CR-002, OQ-053 |
 | GAME-286 | Jika mutu sudah mencapai tingkat tertinggi dari `TINGKAT_MUTU`, sistem menolak penggabungan tanpa menghabiskan barang. | USULAN | CR-002 |
 | GAME-287 | Produksi yang memenuhi seluruh syarat selalu berhasil. | Tanpa label | CR-002, OQ-055 |
 | GAME-288 | Resep yang tidak terpenuhi gagal tanpa konsumsi, keausan, EXP, hasil atau nomor seri. | USULAN | OQ-046 |
 | GAME-289 | Penggabungan gagal bila jumlah kurang, jenis atau mutu berbeda, atau satu unit sudah rusak total. | Tanpa label | CR-002 |
-| GAME-290 | Penggabung tercatat sebagai pembuat seri baru, tetapi hasilnya tetap mencatat semua pembuat barang asal dan mewarisi tahap produksi terendah di antara masukan. | USULAN | CR-004, OQ-056 |
+| GAME-290 | Penggabung tercatat sebagai pembuat hasil penggabungan, dan nomor serinya mengikuti GAME-142. | USULAN | CR-004, OQ-056 |
 | GAME-291 | Penggabungan Mahakarya mengikuti syarat tambahan Bab 25. | USULAN | CR-002 |
 | GAME-292 | Perbaikan mempertahankan nomor seri dan mutu tanpa undian baru. | USULAN | CR-002, OQ-035 |
-| GAME-293 | Dua pembuatan serentak yang berhasil untuk jenis yang sama mendapat nomor berbeda. | Tanpa label | CR-002 |
+| GAME-293 | Dua pembuatan serentak yang berhasil untuk jenis yang sama dan berhak atas nomor seri mendapat nomor berbeda. | Tanpa label | CR-002 |
 | GAME-294 | Barang yang telah terpakai untuk penggabungan tidak dapat dijual atau digabung lagi meskipun permintaan datang bersamaan. | Tanpa label | CR-002 |
 | GAME-295 | Penggabungan perlengkapan atau struktur hanya menerima barang dari cabang yang sama dan mewarisi daya tahan serta setiap sisa jatah perbaikan terendah di antara masukan. | USULAN | CR-001, CR-002 |
 | GAME-296 | Pekerjaan dasar dan lintas profesi menghasilkan mutu paling tinggi `MUTU_ALAT_LANJUTAN`. | Tanpa label | — |
@@ -504,6 +504,7 @@ Jumlah: 511 aturan, 234 di antaranya memuat usulan.
 | GAME-702 | Hadiah hari pertama memuat satu alat sederhana sesuai profesi aktif: penyangga untuk Miner, tungku untuk Blacksmith, dan perlengkapan untuk Jewelcraft serta Alchemy. | Tanpa label | — |
 | GAME-703 | Alat sederhana setara hasil dasar bermutu terendah dan terikat pada penerimanya. | USULAN | — |
 | GAME-704 | Pindah profesi, berganti server atau memulai ulang tidak mengulang hadiah tujuh hari dan tidak memberi alat sederhana kedua. | USULAN | RSK-015 |
+| GAME-705 | Hadiah quest harian dan mingguan, termasuk GAME-698, cair saat pemain mengklaimnya di situs atau di Discord, dan hanya klaim sah pertama yang berlaku. | Tanpa label | — |
 
 ## Bab 19 · Achievement
 

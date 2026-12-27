@@ -8,7 +8,7 @@ Pemain melanjutkan pekerjaan dengan identitas yang sama di seluruh server Discor
 
 ## Aturan inti
 
-GAME-001 Pemain menjalankan aksi permainan tanpa harus hadir bersamaan dengan mitranya (Playbook Phase 2 §J). Jual beli, permintaan, persediaan dan profil dapat dikelola di situs pemain maupun lewat slash command Discord. Quest dapat dilihat dan hadiahnya dapat diklaim di kedua tempat itu. Semua aksi lain, termasuk pekerjaan, kejadian, temuan, boss dan pernikahan, hanya berjalan di Discord (PO 2026-12-25, OQ-021. Quest di situs: PO 2026-12-26).
+GAME-001 Pemain menjalankan aksi permainan tanpa harus hadir bersamaan dengan mitranya (Playbook Phase 2 §J). Jual beli, permintaan, persediaan dan profil dapat dikelola di situs pemain maupun lewat slash command Discord. Quest dapat dilihat dan hadiahnya dapat diklaim di kedua tempat itu. Semua aksi lain, termasuk pekerjaan, pengerjaan jasa GAME-548, kejadian, temuan, boss dan pernikahan, hanya berjalan di Discord (PO 2026-12-25, OQ-021. Quest di situs: PO 2026-12-26. Jasa: PO 2026-12-27).
 
 GAME-002 Akun Discord yang sama mengakses profil, progres, saldo dan persediaan yang sama dari setiap server tempat ia bermain (OQ-001).
 
