@@ -8,7 +8,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Keadaan saat ini
 
-- Terakhir diperbarui: 2026-12-25 oleh Claude
+- Terakhir diperbarui: 2026-12-27 oleh Claude
 - Skill wajib (keputusan PO 2026-12-21): `karpathy-guidelines` + `antislop` di setiap tugas; tambahan per jenis tugas di RULEBOOK §10.6.
 - Fase aktif: Phase 2 — Game Design Document, berjalan sejak 2026-12-22. Seluruh 25 bab OS-GDD-001 sudah Draf 0.1. Semua sudah ditinjau Claude dan diterima sebagai draf. OS-GDD-002 dan OS-GDD-003 Draf 0.1. Phase 0 dan Phase 1 selesai (Phase 1 GO 2026-12-22).
 - Gate terakhir: G0 — GO WITH CONDITIONS, 2026-12-21 (`docs/00-project/OS-GATE-001_Gate-Log.md`). Kondisi terbuka: OQ-022 (PO, sebelum Gate 5; jawaban sementara: jual beli resource di market). OQ-019 ditutup 2026-12-21 (minimal 2 pemain per profesi per server). Rujukan OQ-019 sebagai OPEN QUESTION di OS-VIS-001 (Target User) kini usang; perbaiki lewat CR Minor saat revisi Vision berikutnya.
@@ -21,10 +21,18 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Hasil Phase 1: OS-LOOP-001 dan OS-LOOP-002 Approved 1.0, lalu 1.1 lewat CR-001 dan CR-002 (2026-12-22) dan 1.2 lewat CR-003 (2026-12-23), dan 1.3 lewat CR-004 (2026-12-24). Keputusan PO: 4 Game Pillars, Session Model Bersambung, satu profesi aktif (OQ-002), batas pencurian/kompetisi (OQ-026), graf 0.2 (OQ-027), dua sub-profesi dipakai keduanya (OQ-031/032), keausan bisa diperbaiki (OQ-028), wajib pakai bahan buatan pemain lain (OQ-029), produk spesialti tiap profesi. Tidak ada OQ blocking Phase 1 yang terbuka. OS-CHT-001 dan OS-VIS-001 Approved 1.0. OS-RSK-001 0.5 (RSK-018 s.d. RSK-022).
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
 - Langkah berikutnya yang disarankan:
-  1. Tinjauan ulang GDD 2026-12-25 merekomendasikan NO-GO (`docs/02-gdd/phase2-re-review-2026-12-25.md`). Semua temuannya sudah ditulis ke GDD pada hari yang sama. Tinjauan berikutnya di sesi lain paling cepat 2026-12-26, hanya atas aturan yang berubah, aturan yang merujuknya dan skrip. Setelah itu PO memutuskan GDD 1.0 dan Gate 1. Saat Gate 1 ditutup, catat OQ-003 sebagai kondisi (PO, sebelum implementasi gambling).
+  1. Tinjauan ketiga GDD 2026-12-26 merekomendasikan NO-GO karena enam celah kecil (`docs/02-gdd/phase2-third-review-2026-12-26.md`), dan semuanya ditulis ke GDD pada hari yang sama. PO sudah membaca GDD lewat panduan tinjauan tanpa komentar (2026-12-27). Pemeriksaan berikutnya di sesi lain, 2026-12-27 atau sesudahnya, atas aturan yang berubah, aturan yang merujuknya dan skrip. Setelah itu PO memutuskan GDD 1.0 dan Gate 1. Saat Gate 1 ditutup, tutup OQ-004 dan catat OQ-003 sebagai kondisi (PO, sebelum implementasi gambling).
 ---
 
 ## Log
+
+### 2026-12-26 16:15 — Claude — Tinjauan ketiga GDD dan perbaikannya
+- Instruksi PO (16:01): "Ok berikan dokumen GDD yang perlu saya tinjau". PO (16:06, kartu keputusan): "Dihitung per barang" untuk bonus saat produksi massal, sekaligus menyetujui lima perbaikan kecil.
+- Dikerjakan: panduan tinjauan dan PDF teks lengkap untuk PO, tinjauan ketiga (NO-GO), lalu V-01 s.d. V-06 ditulis ke GDD. Skrip: 511 aturan, tidak ada nomor ganda atau rujukan putus, Rule Index cocok.
+- Berkas berubah: `docs/02-gdd/` (Bab 01, 04, 11, 12, 14, 18, OS-GDD-001, OS-GDD-002, `phase2-third-review-2026-12-26.md` baru), `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: GAME-467. Tidak ada OQ baru.
+- Lanjutan 2026-12-27 12:46: PO selesai membaca, "untuk saat ini saya tidak ada komentar". Ini belum dibaca sebagai persetujuan 1.0. PO menyetujui push ke `main` pada 12:55 ("Do the git thing").
+- Berikutnya: pemeriksaan akhir di sesi lain, 2026-12-27 atau sesudahnya, lalu PO memutuskan GDD 1.0 dan Gate 1.
 
 ### 2026-12-25 18:10 — Claude — Tinjauan ulang GDD dan perbaikannya
 - Instruksi PO (17:57, kartu keputusan): "Perbaiki dulu" untuk 11 temuan, termasuk jual beli lewat situs dan barang bot di Toko. PO (17:58, kartu keputusan): "Ya, tepat satu tingkat" untuk GAME-461.
