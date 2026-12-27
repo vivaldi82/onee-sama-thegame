@@ -18,7 +18,7 @@ GAME-684 Quest harian meminta penyelesaian `TARGET_HARIAN` pekerjaan graf yang s
 
 GAME-685 Onee-sama membuka ujian lisensi saat level profesi aktif mencapai gerbang 25, 50, 75 atau 100 (PO 2026-12-23, OQ-060, CR-003). Peserta dapat menjalankan resep yang diuji sebelum resep itu terbuka untuk umum (USULAN).
 
-GAME-686 Setiap unit wajib dalam ujian berasal dari produksi lintas profesi atau lanjutan pemain lain sesuai cabang (OQ-029). Ujian level 25 meminta satu pekerjaan lanjutan. Level 50 meminta pekerjaan lanjutan pada kedua cabang profesi aktif. Level 75 meminta pekerjaan lanjutan tingkat 2 dengan masukan dari sedikitnya dua pembuat berbeda. Level 100 meminta satu pekerjaan lanjutan tingkat 3 dan hasil lanjutan kelima profesi buatan pemain lain (PO 2026-12-23, CR-003).
+GAME-686 Setiap unit wajib dalam ujian berasal dari produksi lintas profesi atau lanjutan pemain lain sesuai cabang (OQ-029). Ujian level 25 meminta satu pekerjaan lanjutan. Level 50 meminta pekerjaan lanjutan tingkat 1 pada kedua cabang profesi aktif. Level 75 meminta pekerjaan lanjutan tingkat 2 dengan masukan dari sedikitnya dua pembuat berbeda. Level 100 meminta satu pekerjaan lanjutan tingkat 3 dan hasil lanjutan kelima profesi buatan pemain lain (PO 2026-12-23, CR-003. Tingkat pada ujian level 50: PO 2026-12-26).
 
 GAME-687 Kelulusan memberi lisensi tingkat keahlian berikutnya pada profesi yang diuji. Ujian yang belum terpenuhi dapat dicoba lagi tanpa batas waktu dan tanpa hukuman (USULAN, CR-003).
 

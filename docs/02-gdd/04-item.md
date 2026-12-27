@@ -28,7 +28,7 @@ GAME-138 Item langka tertentu hanya dapat diperoleh dari hadiah quest atau aksi 
 
 GAME-141 Setiap perlengkapan, struktur dan Mahakarya memperoleh satu tingkat mutu saat dibuat menurut `PELUANG_MUTU` (OQ-053). Bahan mentah, bahan olahan dan barang habis pakai tidak memiliki mutu.
 
-GAME-142 Setiap barang bermutu buatan pemain memiliki nomor seri yang unik dalam jenisnya, berurutan menurut waktu pembuatan, dan tidak pernah dipakai ulang meskipun barangnya rusak total (OQ-053). Barang tanpa pembuat pemain tidak mendapat nomor seri (PO 2026-12-25).
+GAME-142 Setiap barang bermutu buatan pemain memiliki nomor seri yang unik dalam jenisnya, berurutan menurut waktu pembuatan, dan tidak pernah dipakai ulang meskipun barangnya rusak total (OQ-053). Barang tanpa pembuat pemain tidak mendapat nomor seri (PO 2026-12-25), begitu pula hasil penggabungan yang masukannya memuat barang seperti itu (PO 2026-12-26).
 
 GAME-143 Nomor seri 1 setiap jenis barang tetap tercatat bersama nama pembuatnya setelah barang itu rusak total (OQ-053).
 
@@ -36,7 +36,7 @@ GAME-144 Barang bermutu tinggi dapat diperoleh dari pekerjaan profesi, quest, ev
 
 GAME-145 Quest, event dan boss masing-masing memiliki barang langka yang tidak tersedia dari sumber lain (USULAN).
 
-GAME-146 Penggabungan mengeluarkan `JUMLAH_GABUNG` barang sejenis dengan mutu sama dari peredaran dan menghasilkan satu barang bermutu satu tingkat lebih tinggi, dengan penggabung sebagai pembuat dan nomor seri baru (OQ-053. Pembuat dan nomor seri: USULAN).
+GAME-146 Penggabungan mengeluarkan `JUMLAH_GABUNG` barang sejenis dengan mutu sama dari peredaran dan menghasilkan satu barang bermutu satu tingkat lebih tinggi, dengan penggabung sebagai pembuat dan nomor seri baru menurut GAME-142 (OQ-053. Pembuat dan nomor seri: USULAN).
 
 GAME-147 Barang langka terbagi menjadi bahan langka yang habis untuk Mahakarya (GAME-773) dan barang langka berefek, yaitu barang tahan lama bermutu tinggi dari quest, event atau boss dengan efek yang tidak dimiliki barang buatan pemain (USULAN, PO 2026-12-22 21:51, OQ-043).
 
@@ -112,9 +112,9 @@ Uji permintaan ulang bahan dibandingkan dengan barang tahan lama. Bandingkan man
 | `PELUANG_MUTU` | Persen per tingkat dan sumber | Laju produksi per minggu dan target kelangkaan, simulasi Phase 7 |
 | `JUMLAH_GABUNG` | Barang per penggabungan | Laju penumpukan barang bermutu rendah di Phase 7 |
 | `PELUANG_LANGKA` | Persen per pemberian dan sumber | Laju barang langka berefek dari quest, event dan boss, simulasi Phase 7 |
-| `PELUANG_HEMAT` | Persen per pekerjaan | Penurunan permintaan pemasok yang masih diterima, Phase 7 |
+| `PELUANG_HEMAT` | Persen per pekerjaan, atau per barang pada produksi massal (GAME-467) | Penurunan permintaan pemasok yang masih diterima, Phase 7 |
 | `BONUS_MUTU` | Persen tambahan pada peluang mutu | Laju barang bermutu tinggi di pasar, Phase 7 |
-| `BONUS_EXP_LANGKA` | EXP profesi per pekerjaan | Tidak memendekkan sasaran 16 minggu secara berarti, Phase 7 |
+| `BONUS_EXP_LANGKA` | EXP profesi per pekerjaan, atau per barang pada produksi massal (GAME-467) | Tidak memendekkan sasaran 16 minggu secara berarti, Phase 7 |
 
 Batas tumpukan ada di Bab 03 dan keausan di Bab 05.
 

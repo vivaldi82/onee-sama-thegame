@@ -6,7 +6,7 @@
 | Status | Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2026-12-25 |
+| Last Updated | 2026-12-26 |
 | Approved By | — |
 | Related ADR | — |
 | Related CR | CR-001, CR-002, CR-003, CR-004 |
@@ -18,7 +18,7 @@ Daftar seluruh aturan `GAME-###` di [OS-GDD-001](OS-GDD-001_Game-Design-Document
 
 Status "USULAN" berarti seluruh atau sebagian aturan itu adalah rincian susunan AI yang dinilai saat PO menilai GDD 1.0. "Tanpa label" berarti bab tidak menandainya sebagai usulan. Status ini bukan persetujuan. GDD baru disetujui PO saat mencapai versi 1.0.
 
-Jumlah: 510 aturan, 233 di antaranya memuat usulan.
+Jumlah: 511 aturan, 234 di antaranya memuat usulan.
 
 ## Bab 01 · Player
 
@@ -120,7 +120,7 @@ Jumlah: 510 aturan, 233 di antaranya memuat usulan.
 | GAME-143 | Nomor seri 1 setiap jenis barang tetap tercatat bersama nama pembuatnya setelah barang itu rusak total. | Tanpa label | OQ-053 |
 | GAME-144 | Barang bermutu tinggi dapat diperoleh dari pekerjaan profesi, quest, event, boss dan permintaan Onee-sama, tidak hanya dari satu sumber. | Tanpa label | OQ-053 |
 | GAME-145 | Quest, event dan boss masing-masing memiliki barang langka yang tidak tersedia dari sumber lain. | USULAN | — |
-| GAME-146 | Penggabungan mengeluarkan `JUMLAH_GABUNG` barang sejenis dengan mutu sama dari peredaran dan menghasilkan satu barang bermutu satu tingkat lebih tinggi, dengan penggabung sebagai pembuat dan nomor seri baru. | USULAN | OQ-053 |
+| GAME-146 | Penggabungan mengeluarkan `JUMLAH_GABUNG` barang sejenis dengan mutu sama dari peredaran dan menghasilkan satu barang bermutu satu tingkat lebih tinggi, dengan penggabung sebagai pembuat dan nomor seri baru menurut GAME-142. | USULAN | OQ-053 |
 | GAME-147 | Barang langka terbagi menjadi bahan langka yang habis untuk Mahakarya dan barang langka berefek, yaitu barang tahan lama bermutu tinggi dari quest, event atau boss dengan efek yang tidak dimiliki barang buatan pemain. | USULAN | OQ-043 |
 | GAME-148 | Pemain memasang paling banyak satu barang langka berefek. | USULAN | OQ-043 |
 | GAME-149 | Barang langka berefek aus pada setiap pekerjaan selama terpasang dan diperbaiki menurut Bab 05, oleh Blacksmith untuk perlengkapan atau Builder untuk struktur. | USULAN | OQ-043 |
@@ -345,6 +345,7 @@ Jumlah: 510 aturan, 233 di antaranya memuat usulan.
 | GAME-464 | Pemain dapat membuat barang pada tingkat keahliannya dan semua tingkat di bawahnya. | Tanpa label | — |
 | GAME-465 | Produksi massal hanya menghemat waktu. | USULAN | RSK-002 |
 | GAME-466 | Satu aksi produksi massal dihitung sebagai satu pekerjaan untuk target quest harian, quest mingguan, event dan permintaan Onee-sama, serta untuk satu undian kejadian menurut `PELUANG_KEJADIAN`, berapa pun jumlah barangnya. | Tanpa label | — |
+| GAME-467 | Pada produksi massal, efek spesialti dan barang langka berefek berlaku per barang, sama seperti bila setiap barang dibuat satu per satu. | USULAN | — |
 
 ## Bab 13 · Gambling (draf Post-MVP)
 

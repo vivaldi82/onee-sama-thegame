@@ -58,19 +58,19 @@ GAME-415 Unit tambahan Alchemy mempertahankan cabang, tahap dan pembuat hasil ya
 
 ## Balancing assumption
 
-Bandingkan hasil bersih per energi, waktu tunggu dan umur barang dengan dan tanpa tiap efek. Uji pergantian efek dalam satu sesi bersama bonus OQ-012 dan OQ-016. Periksa pendapatan tidak langsung dari penjualan tambahan (RSK-022).
+Bandingkan hasil bersih per energi, waktu tunggu dan umur barang dengan dan tanpa tiap efek. Uji pergantian efek dalam satu sesi bersama bonus OQ-012 dan OQ-016. Periksa pendapatan tidak langsung dari penjualan tambahan (RSK-022). Ukur juga permintaan spesialti ketika satu spesialti melayani produksi massal (GAME-467).
 
 ## Parameter terbuka
 
 | Parameter | Satuan | Dasar penurunan |
 |---|---|---|
 | `DURASI_EFEK` | Detik per jenis | Panjang sesi Bersambung |
-| `BONUS_HASIL` | Unit per pekerjaan | Permintaan bahan dan harga jual |
+| `BONUS_HASIL` | Unit per pekerjaan, atau per barang pada produksi massal (GAME-467) | Permintaan bahan dan harga jual |
 | `JEDA_AKSI` | Detik per aksi | Bab 10, jeda penuh |
 | `POTONGAN_JEDA` | Detik per jeda | Sela tunggu antarkerja dalam sesi |
 | `AUS_PER_PAKAI` | Poin per pemakaian | Bab 05, laju dasar |
 | `PENGURANGAN_AUS` | Poin per pemakaian | Permintaan pengganti RSK-019 |
-| `BONUS_EXP` | EXP profesi per pekerjaan | Waktu menuju ujian |
+| `BONUS_EXP` | EXP profesi per pekerjaan, atau per barang pada produksi massal (GAME-467) | Waktu menuju ujian |
 | `POTONGAN_PERBAIKAN` | Satuan mata uang terkecil per perbaikan | Di bawah biaya perbaikan mandiri Bab 05 |
 
 ## OPEN QUESTION

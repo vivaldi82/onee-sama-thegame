@@ -40,9 +40,11 @@ GAME-463 Pekerjaan dengan tingkat lebih tinggi memberi EXP lebih besar per energ
 
 GAME-464 Pemain dapat membuat barang pada tingkat keahliannya dan semua tingkat di bawahnya. Barang yang tingkatnya di bawah keahlian pemain dapat dibuat massal, sampai `JUMLAH_MASSAL` dalam satu aksi, dan hasilnya dapat dijual di pasar (PO 2026-12-24).
 
-GAME-465 Produksi massal hanya menghemat waktu. Bahan dan energi tetap dihitung per barang, sedangkan jeda kerja hanya berlaku sekali per aksi (PO 2026-12-24, RSK-002). Keausan, EXP dan undian mutu juga dihitung per barang. Jika bahan, energi atau daya tahan alat tidak cukup untuk seluruh jumlah yang diminta, aksi ditolak tanpa konsumsi (USULAN. Daya tahan alat: PO 2026-12-25).
+GAME-465 Produksi massal hanya menghemat waktu. Bahan dan energi tetap dihitung per barang, sedangkan jeda kerja hanya berlaku sekali per aksi (PO 2026-12-24, RSK-002). Keausan, EXP dan undian mutu juga dihitung per barang. Jika bahan, energi atau daya tahan alat tidak cukup untuk seluruh jumlah yang diminta, aksi ditolak tanpa konsumsi (USULAN. Daya tahan alat: PO 2026-12-25). Daya tahan dianggap cukup bila alat masih memiliki sisa di atas nol saat barang terakhir mulai dibuat, sama seperti pemakaian terakhir pada pekerjaan biasa (PO 2026-12-26, GAME-163).
 
 GAME-466 Satu aksi produksi massal dihitung sebagai satu pekerjaan untuk target quest harian, quest mingguan, event dan permintaan Onee-sama, serta untuk satu undian kejadian menurut `PELUANG_KEJADIAN`, berapa pun jumlah barangnya (PO 2026-12-25, GAME-232, GAME-553, GAME-684, GAME-697, GAME-763).
+
+GAME-467 Pada produksi massal, efek spesialti dan barang langka berefek berlaku per barang, sama seperti bila setiap barang dibuat satu per satu. `BONUS_HASIL`, `BONUS_EXP` dan `BONUS_EXP_LANGKA` diberikan untuk tiap barang, `PELUANG_HEMAT` diundi untuk tiap barang, dan barang langka berefek aus untuk tiap barang (PO 2026-12-26, GAME-149, GAME-153, GAME-402, GAME-405). Jika barang langka itu kehabisan daya tahan di tengah aksi, efeknya tidak berlaku bagi barang berikutnya dan aksi tetap selesai (USULAN).
 
 | Tingkat keahlian | Rentang level yang lazim | Ujian untuk masuk | Yang terbuka |
 |---|---|---|---|
