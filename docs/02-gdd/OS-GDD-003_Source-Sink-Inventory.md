@@ -2,12 +2,13 @@
 |---|---|
 | Document ID | OS-GDD-003 |
 | Title | Onee-sama Source & Sink Inventory |
-| Version | 0.1 |
-| Status | Draft |
+| Version | 1.0 |
+| Status | Approved |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2026-12-25 |
-| Approved By | — |
+| Last Updated | 2026-12-28 |
+| Approved By | Vivaldi (Product Owner), Phase 2 (Gate 1) |
+| Approval Date | 2026-12-28 |
 | Related ADR | — |
 | Related CR | CR-001, CR-002, CR-004 |
 | Supersedes | — |

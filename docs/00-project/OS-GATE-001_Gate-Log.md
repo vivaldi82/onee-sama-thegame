@@ -6,7 +6,7 @@
 | Status | Aktif |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-21 |
-| Last Updated | 2026-12-22 |
+| Last Updated | 2026-12-28 |
 | Approved By | — |
 | Related ADR | — |
 | Related CR | — |
@@ -15,6 +15,27 @@
 # Gate Log
 
 Format mengikuti OS-PLAYBOOK-001 v2.3 §12.1. Entri hanya ditambah, terbaru di paling atas.
+
+## G1: penutupan (Phase 1 dan Phase 2)
+
+| Field | Nilai |
+|---|---|
+| Gate | G1 |
+| Tanggal | 2026-12-28 |
+| Fase Tercakup | Phase 1 dan Phase 2 |
+| Status | GO WITH CONDITIONS |
+| Deliverables | OS-GDD-001 1.0, OS-GDD-002 1.0, OS-GDD-003 1.0 (Approved), OS-LOOP-001 1.3, OS-LOOP-002 1.3 |
+| Conditions | OQ-003 (tujuan gambling): PO, sebelum desain rinci atau implementasi gambling dimulai. Bab 13 dilengkapi lewat CR. Kondisi G0 OQ-022 tetap terbuka: PO, sebelum Gate 5 |
+| Open Questions | blocking jatuh tempo: 0 / blocking terjadwal: 7 (OQ-003, OQ-009a, OQ-009b, OQ-010, OQ-012, OQ-021, OQ-051 lingkup MVP) / non-blocking: 6 (OQ-011, OQ-022, OQ-023, OQ-024, OQ-030, OQ-034) |
+| Jeda Tinjau | revisi W-01 s.d. W-13 2026-12-27 / tinjau 2026-12-28 (§12.2). GAME-554 diperjelas 2026-12-28 dan disahkan pada hari yang sama atas keputusan PO; jeda satu hari tidak dipenuhi untuk aturan ini |
+| Approved By | Vivaldi (Product Owner), 2026-12-28 20:09 (UTC+9) |
+
+Catatan:
+- Konflik aturan: Astra memeriksa ulang ketiga belas perbaikan. Dua belas bersih, dan W-07 dapat memberi dua hasil karena cara pembulatan. Kalimatnya sudah diperjelas di GAME-554.
+- Kelengkapan: skrip memeriksa 512 aturan dan tidak menemukan ID ganda, rujukan putus, atau selisih dengan Rule Index.
+- Persetujuan 1.0 mencakup 234 aturan yang rinciannya berlabel USULAN. Bab 13 tetap draf Post-MVP.
+- OQ-004 ditutup oleh GAME-648 dan GAME-655.
+- Rincian: `docs/02-gdd/phase2-gate1-check-2026-12-28.md`. Pemeriksaan AI adalah masukan; keputusan oleh PO.
 
 ## G1 — bagian pertama: Phase 1 (Gate 1 belum ditutup)
 

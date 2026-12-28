@@ -8,11 +8,11 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Keadaan saat ini
 
-- Terakhir diperbarui: 2026-12-27 oleh Claude
+- Terakhir diperbarui: 2026-12-28 oleh Claude
 - Skill wajib (keputusan PO 2026-12-21): `karpathy-guidelines` + `antislop` di setiap tugas; tambahan per jenis tugas di RULEBOOK §10.6.
-- Fase aktif: Phase 2 — Game Design Document, berjalan sejak 2026-12-22. Seluruh 25 bab OS-GDD-001 sudah Draf 0.1. Semua sudah ditinjau Claude dan diterima sebagai draf. OS-GDD-002 dan OS-GDD-003 Draf 0.1. Phase 0 dan Phase 1 selesai (Phase 1 GO 2026-12-22).
-- Gate terakhir: G0 — GO WITH CONDITIONS, 2026-12-21 (`docs/00-project/OS-GATE-001_Gate-Log.md`). Kondisi terbuka: OQ-022 (PO, sebelum Gate 5; jawaban sementara: jual beli resource di market). OQ-019 ditutup 2026-12-21 (minimal 2 pemain per profesi per server). Rujukan OQ-019 sebagai OPEN QUESTION di OS-VIS-001 (Target User) kini usang; perbaiki lewat CR Minor saat revisi Vision berikutnya.
-- Gate 1: bagian pertama (Phase 1) GO 2026-12-22. Gate 1 baru ditutup setelah Phase 2; OQ-025, OQ-035, OQ-036 dan OQ-037 sudah diputuskan. Pertanyaan GDD OQ-038 s.d. OQ-069 dijawab PO 2026-12-22 dan 2026-12-23; sisa cakupan MVP (OQ-051) di Phase 4.
+- Fase aktif: Phase 2 selesai 2026-12-28. OS-GDD-001, OS-GDD-002 dan OS-GDD-003 Approved 1.0, jadi perubahan GDD hanya lewat CR. Bab 13 (gambling) tetap draf Post-MVP. Phase 3 (SRS) boleh dimulai.
+- Gate 0: G0 — GO WITH CONDITIONS, 2026-12-21 (`docs/00-project/OS-GATE-001_Gate-Log.md`). Kondisi terbuka: OQ-022 (PO, sebelum Gate 5; jawaban sementara: jual beli resource di market). OQ-019 ditutup 2026-12-21 (minimal 2 pemain per profesi per server). Rujukan OQ-019 sebagai OPEN QUESTION di OS-VIS-001 (Target User) kini usang; perbaiki lewat CR Minor saat revisi Vision berikutnya.
+- Gate terakhir: G1, GO WITH CONDITIONS, 2026-12-28. Kondisi: OQ-003 (tujuan gambling, PO, sebelum gambling dikerjakan). OQ-004 ditutup. Lingkup MVP boss (OQ-051) dan pembagian rilis situs (OQ-021) diputuskan sebelum Gate 3.
 - Acuan proses: Playbook v2.3 (`docs/00-project/OS-PLAYBOOK-001_v2.3.md`), status Final Baseline Candidate, dipakai sebagai acuan kerja
 - Repositori git: branch `main`, sudah di-push (commit awal 2026-12-20). Repo GitHub memakai object format SHA-256, jadi repo lokal juga SHA-256; clone baru otomatis mengikuti. Remote `origin` = https://github.com/vivaldi82/onee-sama-thegame (kosong). Identitas git global: Artoria Kana. Commit/push lewat "Do the git thing" (`docs/ai/GIT_WORKFLOW.md`).
 - Arahan PO 2026-12-20: render dan pembuatan aset dijalankan lokal di Windows (PowerShell/cmd), bukan di cloud. Lihat RULEBOOK §10.5.
@@ -21,10 +21,18 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Hasil Phase 1: OS-LOOP-001 dan OS-LOOP-002 Approved 1.0, lalu 1.1 lewat CR-001 dan CR-002 (2026-12-22) dan 1.2 lewat CR-003 (2026-12-23), dan 1.3 lewat CR-004 (2026-12-24). Keputusan PO: 4 Game Pillars, Session Model Bersambung, satu profesi aktif (OQ-002), batas pencurian/kompetisi (OQ-026), graf 0.2 (OQ-027), dua sub-profesi dipakai keduanya (OQ-031/032), keausan bisa diperbaiki (OQ-028), wajib pakai bahan buatan pemain lain (OQ-029), produk spesialti tiap profesi. Tidak ada OQ blocking Phase 1 yang terbuka. OS-CHT-001 dan OS-VIS-001 Approved 1.0. OS-RSK-001 0.5 (RSK-018 s.d. RSK-022).
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
 - Langkah berikutnya yang disarankan:
-  1. Pemeriksaan akhir GDD 2026-12-27 (Astra dan Claude) merekomendasikan NO-GO karena 13 hal kecil (`docs/02-gdd/phase2-final-check-2026-12-27.md`). PO menyetujui semua perbaikannya dan semuanya sudah ditulis ke GDD. Pemeriksaan berikutnya di sesi lain, paling cepat 2026-12-28, cukup atas ketiga belas perbaikan itu dan skrip. Setelah itu PO memutuskan GDD 1.0 dan Gate 1. Saat Gate 1 ditutup, tutup OQ-004 dan catat OQ-003 sebagai kondisi (PO, sebelum implementasi gambling).
+  1. Mulai Phase 3 (SRS) dengan GDD 1.0 sebagai masukan.
+  2. Latihan dan pameran disetujui PO untuk masuk setelah GDD 1.0 (2026-12-28), jadi ditulis sebagai CR. Perubahan peran Builder masih menunggu pilihan PO.
 ---
 
 ## Log
+
+### 2026-12-28 20:12 — Claude — GDD 1.0 disahkan dan Gate 1 ditutup
+- Instruksi PO (19:32): "Kenapa tidk bisa perbaiki dan putuskan sekarang saja? apakah masih ada hal lain yang perlu diperbaiki lagi? bila ini terjadi terus GDD tidak akan rampung". PO (20:09, kartu keputusan): "Perbaiki dan sahkan sekarang".
+- Dikerjakan: Astra (TASK-030, effort xhigh) memeriksa W-01 s.d. W-13 dan menemukan satu masalah pada GAME-554. Claude memeriksa ulang temuan itu, memperjelas GAME-554, menaikkan tiga dokumen GDD ke 1.0, mengisi Gate Log dan menutup OQ-004. Skrip: 512 aturan, tidak ada nomor ganda atau rujukan putus, Rule Index cocok.
+- Berkas berubah: `docs/02-gdd/` (Bab 14, 17, OS-GDD-001 s.d. 003, `phase2-gate1-check-2026-12-28.md` baru), `docs/00-project/OS-GATE-001`, `docs/00-project/OS-OQ-001`, `docs/ai/HANDOFF.md`
+- Keputusan / OQ baru: Gate 1 GO WITH CONDITIONS (OQ-003). Jeda satu hari dikesampingkan PO hanya untuk GAME-554. OQ-004 ditutup. Tidak ada OQ baru. Laporan TASK-030 masih di `.worktrees/gdd-gate1` pada PC, belum di-commit.
+- Berikutnya: Phase 3 (SRS).
 
 ### 2026-12-27 13:10 — Claude — Pemeriksaan akhir GDD dan perbaikannya
 - Instruksi PO (13:06, kartu keputusan): "Setujui, simpan ke main" untuk perbaikan dari pemeriksaan akhir.

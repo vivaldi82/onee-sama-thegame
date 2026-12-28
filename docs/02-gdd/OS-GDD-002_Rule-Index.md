@@ -2,12 +2,13 @@
 |---|---|
 | Document ID | OS-GDD-002 |
 | Title | Onee-sama Rule Index |
-| Version | 0.1 |
-| Status | Draft |
+| Version | 1.0 |
+| Status | Approved |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2026-12-27 |
-| Approved By | — |
+| Last Updated | 2026-12-28 |
+| Approved By | Vivaldi (Product Owner), Phase 2 (Gate 1) |
+| Approval Date | 2026-12-28 |
 | Related ADR | — |
 | Related CR | CR-001, CR-002, CR-003, CR-004 |
 | Supersedes | — |
@@ -16,7 +17,7 @@
 
 Daftar seluruh aturan `GAME-###` di [OS-GDD-001](OS-GDD-001_Game-Design-Document.md). Teks yang berlaku ada di bab. Kolom ringkasan hanya memuat kalimat pertama dan perlu dibuat ulang setelah bab berubah.
 
-Status "USULAN" berarti seluruh atau sebagian aturan itu adalah rincian susunan AI yang dinilai saat PO menilai GDD 1.0. "Tanpa label" berarti bab tidak menandainya sebagai usulan. Status ini bukan persetujuan. GDD baru disetujui PO saat mencapai versi 1.0.
+Status "USULAN" berarti seluruh atau sebagian aturan itu adalah rincian susunan AI. PO menyetujuinya bersama GDD 1.0 pada 2026-12-28, dan label ini hanya menunjukkan asalnya. "Tanpa label" berarti bab tidak menandainya sebagai usulan. Bab 13 tetap draf Post-MVP dan tidak ikut disetujui sebagai baseline.
 
 Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 
