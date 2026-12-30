@@ -27,7 +27,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Jawaban PO: `docs/00-project/phase0-po-input.md`. OQ-001 diputuskan global dengan bonus kecil di server PO (rincian OQ-012). Operasi awal lokal, portabel ke AWS. Prioritas rilis MVP.
 - Hasil Phase 1: OS-LOOP-001 dan OS-LOOP-002 Approved 1.0, lalu 1.1 lewat CR-001 dan CR-002 (2026-12-22) dan 1.2 lewat CR-003 (2026-12-23), 1.3 lewat CR-004 (2026-12-24) dan 1.4 lewat CR-005 (2026-12-29). Keputusan PO: 4 Game Pillars, Session Model Bersambung, satu profesi aktif (OQ-002), batas pencurian/kompetisi (OQ-026), graf 0.2 (OQ-027), dua sub-profesi dipakai keduanya (OQ-031/032), keausan bisa diperbaiki (OQ-028), wajib pakai bahan buatan pemain lain (OQ-029), produk spesialti tiap profesi. Tidak ada OQ blocking Phase 1 yang terbuka. OS-CHT-001 dan OS-VIS-001 Approved 1.0. OS-RSK-001 0.6 memuat tindak lanjut S0.
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
-- PO mencabut penundaan push pada 2026-12-30 ("do the git thing"). Dokumen, SRS, skrip dan laporan simulasi masuk cabang `claude/project-thread-n03d44`, belum digabung ke `main`. Sebanyak 110 arsip hasil mentah `*.json.gz` (538 MB) sengaja tidak di-commit dan hanya ada di worktree simulasi-ekonomi pada PC. Jangan hapus folder itu. Gunakan GDD dan Rule Index 1.2, inventaris 1.1 serta kedua Loop 1.4 dari cabang ini.
+- PO mencabut penundaan push pada 2026-12-30 ("do the git thing"). Dokumen, SRS, skrip dan laporan simulasi sudah digabung ke `main` di GitHub lewat fast-forward dari cabang `claude/project-thread-n03d44`. Checkout utama di PC masih di `80c60ec` dengan perubahan lokal pekerjaan gambar. Sebanyak 110 arsip hasil mentah `*.json.gz` (538 MB) sengaja tidak di-commit dan hanya ada di worktree simulasi-ekonomi pada PC. Jangan hapus folder itu. Gunakan GDD dan Rule Index 1.2, inventaris 1.1 serta kedua Loop 1.4 dari cabang ini.
 - Langkah berikutnya yang disarankan:
   1. [TASK-037](tasks/TASK-037-review-simulasi-cr-006.md) menunggu sesi Claude untuk menilai FR-001–006 dan simulasi. Gunakan bagian yang sama di draf 0.4 (30 blok, 22 relasi).
   2. [TASK-038](tasks/TASK-038-review-penerapan-cr-006.md) menunggu sesi Claude untuk memeriksa penerapan CR-006, FR-007–008 dan RTM. T3–T6 dari [TASK-034](tasks/TASK-034-review-cr-005.md#hasil) di luar CR-006. Periksa T3 sebelum menetapkan parameter, T4 jika kapasitas dibatasi dan T5–T6 saat revisi Loop.
@@ -38,6 +38,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2026-12-30 11:43 — Claude — Cabang ekonomi dan SRS digabung ke main
+- Instruksi PO: "Gabungkan ke main"
+- Dikerjakan oleh Claude: fast-forward `main` di GitHub ke cabang `claude/project-thread-n03d44`. Codex tidak dilibatkan karena git bagian Claude (RULEBOOK §10.1).
+- Berkas berubah: `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: PO menggabungkan sebelum TASK-037 dan TASK-038 ditinjau. Temuan kedua tinjauan itu ditulis sebagai perbaikan lanjutan.
+- Berikutnya: TASK-037, lalu TASK-038. Checkout utama di PC perlu diselaraskan dengan `main`.
 
 ### 2026-12-30 11:41 — Claude — Commit dan push hasil 29–30 Desember
 - Instruksi PO: "Ok sebelum mulai, do the git thing"
