@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-GDD-002 |
 | Title | Onee-sama Rule Index |
-| Version | 1.2 |
+| Version | 1.3 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
 | Last Updated | 2026-12-30 |
-| Approved By | Vivaldi (Product Owner), CR-006 |
-| Approval Date | 2026-12-29 |
+| Approved By | Vivaldi (Product Owner), CR-007 |
+| Approval Date | 2026-12-30 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006 |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007 |
 | Supersedes | OS-GDD-002 1.1 |
 
 # Rule Index
@@ -21,7 +21,7 @@ Status "USULAN" berarti seluruh atau sebagian aturan itu adalah rincian susunan 
 
 Jumlah: 543 aturan, 283 di antaranya memuat usulan.
 
-[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) mengubah kalimat setelah ringkasan. Lihat [GAME-153](04-item.md) untuk pengecualian EXP resep tambahan Builder dan [GAME-236](06-job.md) untuk syarat konsumsi kit.
+[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) mengubah kalimat setelah ringkasan. Lihat [GAME-153](04-item.md) untuk pengecualian EXP resep tambahan Builder dan [GAME-236](06-job.md) untuk syarat konsumsi kit. [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menambah penahanan bonus pada [GAME-235](06-job.md).
 
 ## Bab 01 · Player
 
@@ -209,7 +209,7 @@ Jumlah: 543 aturan, 283 di antaranya memuat usulan.
 | GAME-232 | Pekerjaan graf biasa dan `work` yang berhasil dapat memunculkan cerita pendek menurut `PELUANG_KEJADIAN`, dengan pilihan aman dan berisiko. | USULAN | CR-005 |
 | GAME-233 | Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul dan tidak berkurang karena pilihan pemain. | USULAN | CR-005 |
 | GAME-234 | Bonus cerita pekerjaan graf berupa bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar tanpa pembuat pemain. | USULAN | CR-005, RSK-002 |
-| GAME-235 | Hanya pelaksana dapat menjawab sekali sebelum `MASA_KEJADIAN` berakhir. | USULAN | CR-005 |
+| GAME-235 | Hanya pelaksana dapat menjawab sekali sebelum `MASA_KEJADIAN` berakhir. | USULAN | CR-005, CR-007, OQ-076 |
 | GAME-236 | Peluang berhasil pada pilihan berisiko cerita `work` adalah `PELUANG_TANPA_KIT`. | USULAN | CR-005, CR-006 |
 | GAME-237 | Hanya pemilik yang boleh menghabiskan bahan GAME-236 untuk resep produksi lintas profesi yang sesuai saat profesi itu aktif. | USULAN | CR-005 |
 | GAME-238 | Jika kit tidak tersedia atau persediaan tidak dapat menampung kemungkinan hadiah setelah konsumsi, pilihan dengan kit ditolak sebelum undian. | USULAN | CR-005 |

@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-GDD-001 |
 | Title | Onee-sama Game Design Document |
-| Version | 1.2 |
+| Version | 1.3 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
 | Last Updated | 2026-12-30 |
-| Approved By | Vivaldi (Product Owner), CR-006 |
-| Approval Date | 2026-12-29 |
+| Approved By | Vivaldi (Product Owner), CR-007 |
+| Approval Date | 2026-12-30 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006 |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007 |
 | Supersedes | OS-GDD-001 1.1 |
 
 # Game Design Document
@@ -19,7 +19,7 @@ Berkas ini adalah induk GDD. Isi aturan ada di berkas per bab di direktori yang 
 
 Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md), [Vision](../01-product/OS-VIS-001_Product-Vision.md), [Charter](../00-project/OS-CHT-001_Project-Charter.md), [Open Questions Register](../00-project/OS-OQ-001_Open-Questions-Register.md).
 
-[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) memperjelas syarat bahan terikat pada cerita `work` (GAME-236) dan pengecualian bonus EXP barang event pada resep tambahan Builder (GAME-153). Versi bab lain tetap.
+[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) memperjelas syarat bahan terikat pada cerita `work` (GAME-236) dan pengecualian bonus EXP barang event pada resep tambahan Builder (GAME-153). [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menahan bonus cerita selama akun dibekukan atau ditangguhkan (GAME-235). Versi bab lain tetap.
 
 ## Aturan penulisan
 
@@ -38,7 +38,7 @@ Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosys
 | 03 Inventory | `03-inventory.md` | GAME-081 s.d. 120 | 1.1 |
 | 04 Item | `04-item.md` | GAME-121 s.d. 160 | 1.2 |
 | 05 Equipment | `05-equipment.md` | GAME-161 s.d. 200 | 1.1 |
-| 06 Job | `06-job.md` | GAME-201 s.d. 240 | 1.2 |
+| 06 Job | `06-job.md` | GAME-201 s.d. 240 | 1.3 |
 | 07 Gathering | `07-gathering.md` | GAME-241 s.d. 280 | 1.1 |
 | 08 Crafting | `08-crafting.md` | GAME-281 s.d. 320 | 1.0 |
 | 09 Recipe | `09-recipe.md` | GAME-321 s.d. 360 | 1.1 |

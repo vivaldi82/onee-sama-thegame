@@ -88,7 +88,7 @@ GAME-218 Pindah ke profesi sepi, kembali ke profesi pertama atau mengganti serve
 
 GAME-219 Jika beberapa permintaan pindah bersamaan, hanya satu perubahan dapat berhasil sebelum jeda berikutnya.
 
-GAME-235 Hanya pelaksana dapat menjawab sekali sebelum `MASA_KEJADIAN` berakhir. Tepat saat batas itu tercapai, cerita tanpa jawaban sah memakai pilihan aman tanpa kit. Klik ulang atau balapan dengan batas waktu tidak mengulang undian, konsumsi atau bonus (USULAN, CR-005).
+GAME-235 Hanya pelaksana dapat menjawab sekali sebelum `MASA_KEJADIAN` berakhir. Tepat saat batas itu tercapai, cerita tanpa jawaban sah memakai pilihan aman tanpa kit. Jika akun pelaksana sedang dibekukan atau ditangguhkan saat itu, `BONUS_AMAN` ditahan dan diberikan sekali setelah seluruh pembekuan dan penangguhan akun berakhir. Klik ulang atau balapan dengan batas waktu tidak mengulang undian, konsumsi atau bonus (USULAN, CR-005, OQ-076, CR-007).
 
 GAME-220 Pekerjaan yang bersamaan dengan perpindahan hanya dapat memberi hasil dan EXP untuk profesi yang aktif ketika pekerjaan itu dilakukan.
 

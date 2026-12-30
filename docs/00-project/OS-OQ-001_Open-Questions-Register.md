@@ -6,7 +6,7 @@
 | Status | Aktif |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-20 |
-| Last Updated | 2026-12-29 |
+| Last Updated | 2026-12-30 |
 | Approved By | — |
 | Related ADR | — |
 | Related CR | CR-005 |
@@ -98,6 +98,7 @@ Entri dengan kolom Decision terisi sudah ditutup. Pertanyaan baru ditambahkan di
 | OQ-073 | Apa acuan pembebasan potongan mingguan? | CR-005, saldo global dapat mulai dari nol. | Ya | PO | Sebelum penerapan CR-005 | DIPUTUSKAN 2026-12-29 (PO, CR-005). Gunakan `ACUAN_UANG` global positif dan tetap per versi ekonomi. Di bawah ambang berlaku pembebasan, tepat di ambang berlaku biaya penuh. Nilai ditentukan lewat simulasi Phase 7 (GAME-063–064, OQ-048). | OS-GDD-001, OS-GDD-003, OS-LOOP-001 |
 | OQ-074 | Ambang dan kondisi pengukuran apa yang disetujui PO untuk performa, ketersediaan, keandalan, skalabilitas, maintainability dan observability? | Playbook Phase 3 §E/F/H/K, SRS §5. Bandingkan target per jenis aksi atau per kelas layanan dengan beban dan jendela ukur yang jelas. Tanpa ambang, hasil uji NFR tidak dapat dinilai pada G2. | Ya | PO | Sebelum Gate 2 | — | OS-SRS-001, OS-RTM-001 |
 | OQ-075 | Peristiwa dan atribut audit apa yang wajib dicatat serta berapa lama setiap kategori disimpan? | Playbook Phase 3 §E/F/H, SRS §6. Pertahankan mutasi nilai dan aktivitas staf/pemilik. Pertimbangkan cakupan tambahan selektif atau menyeluruh dan retensi seragam atau per kategori. Cakupan memengaruhi investigasi dan volume data. Desain kebijakan data pemain tetap OQ-009a. | Ya | PO | Sebelum Gate 2 | — | OS-SRS-001, OS-SEC-001 |
+| OQ-076 | Apa yang terjadi pada cerita yang belum dijawab bila akun dibekukan sampai tenggatnya lewat? | TASK-038, FR-007. GAME-235 menyelesaikan cerita sebagai pilihan aman pada tenggat, sedangkan GAME-807 menggagalkan perubahan nilai selama pembekuan. Pilihan: bonus aman hangus, ditahan sampai pembekuan dicabut seperti GAME-845, atau tenggat berhenti selama pembekuan. | Ya | PO | Sebelum Gate 2 | DIPUTUSKAN 2026-12-30 (PO). Bonus ditahan sampai pembekuan dicabut. Diterapkan lewat CR-007 (GAME-235). | OS-GDD-001, OS-SRS-001 |
 
 ## Catatan
 
