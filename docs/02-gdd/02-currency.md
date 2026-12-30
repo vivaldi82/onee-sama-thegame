@@ -22,11 +22,15 @@ GAME-057 `UPAH_PER_ENERGI` naik pada setiap tingkat keahlian profesi aktif pelak
 
 GAME-062 Semua profesi pada tingkat keahlian yang sama menerima `UPAH_PER_ENERGI` yang sama. Upah tiap tingkat lebih rendah daripada pendapatan bersih dari produksi pada tingkat itu dengan energi yang sama, menurut simulasi Phase 7 (PO 2026-12-24, RSK-002). Untuk Legendary, pembandingnya adalah pekerjaan lanjutan tingkat 3, karena Mahakarya tidak dapat dijual (PO 2026-12-25, GAME-977).
 
-GAME-059 Uang keluar dari ekonomi melalui potongan penjualan di pasar, lelang dan jual beli langsung, biaya perbaikan mandiri, biaya pindah profesi, biaya peningkatan rumah, pembelian kosmetik dan pembelian barang umum dari sistem (PO 2026-12-22 23:06).
+GAME-059 Uang keluar dari ekonomi melalui potongan pasar termasuk permintaan pemain saat berlaku, potongan lelang dan jual beli langsung, biaya perbaikan mandiri, biaya pindah profesi, biaya peningkatan rumah, pembelian kosmetik dan pembelian barang umum dari sistem. Pembebasan GAME-063 tidak mengubah potongan lelang, biaya langsung, harga Toko atau hadiah permintaan Onee-sama (USULAN, CR-005).
 
 GAME-060 Pemain dapat membeli kosmetik untuk menghias profil dengan uang permainan di Toko, dan seluruh pembayarannya keluar dari ekonomi (PO 2026-12-22 23:06. Tempat pembelian: PO 2026-12-24, OQ-021).
 
-GAME-061 Kosmetik hanya mengubah tampilan profil tanpa memengaruhi hasil kerja, EXP, energi, jeda atau harga (USULAN).
+GAME-061 Kosmetik, poin koleksi, pajangan dan perabot hanya mengubah tampilan. Semuanya tidak memengaruhi hasil kerja, EXP, energi, jeda, harga, tingkat rumah atau pencocokan lawan (USULAN, CR-005).
+
+GAME-063 Saat pekan GAME-381 dimulai, sistem membandingkan uang pemain sedunia dengan `AMBANG_BIAYA` persen dari `ACUAN_UANG` yang positif dan tetap selama versi ekonomi berlaku. Jika uang lebih rendah, potongan GAME-524 dan GAME-550 nol untuk seluruh pekan itu. Tepat di ambang atau lebih, potong `BIAYA_PASAR` sekali per transaksi selesai. Bandingkan tanpa pembulatan dan hitung ulang setiap pekan, termasuk bila uang turun (USULAN, CR-005).
+
+GAME-064 Hitung semua saldo pemain pada awal pekan menurut GAME-381 sebelum memproses aksi periode baru, termasuk saldo beku, cadangan rumah dan uang yang disisihkan untuk permintaan atau lelang, masing-masing sekali. Abaikan hadiah yang belum terbit. Gunakan keadaan awal saat ekonomi dibuka di tengah pekan. Tampilkan tarif pekan dan ketentuan pergantian sebelum persetujuan. Penyelesaian menentukan pekan potongan, termasuk untuk penawaran dan permintaan lama. Pengulangan transaksi yang selesai mempertahankan potongan asal (USULAN, CR-005).
 
 ## Aturan tepi
 
@@ -81,6 +85,8 @@ Uang baru dari `work` per pemain per minggu paling banyak `JATAH_MINGGUAN` dikal
 | `HADIAH_QUEST` | Satuan mata uang terkecil per quest | Biaya pembelian pertama pemain baru dan risiko akun ganda, Bab 18 dan Phase 7 |
 | `HARGA_KOSMETIK` | Satuan mata uang terkecil per kosmetik | Tabungan pemain setelah biaya kerja, simulasi Phase 7 |
 | `SALDO_MAKSIMUM` (jika disetujui) | Satuan mata uang terkecil per pemain | Simulasi akumulasi saldo dan transaksi terbesar di Phase 7 |
+| `ACUAN_UANG` | Satuan uang global | Acuan tetap positif per versi ekonomi, uji peluncuran dan pertumbuhan populasi di Phase 7 |
+| `AMBANG_BIAYA` | Persen acuan | Uji batas pembebasan dan perubahan uang per pekan |
 
 ## OPEN QUESTION
 

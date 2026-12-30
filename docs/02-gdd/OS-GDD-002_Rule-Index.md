@@ -2,24 +2,26 @@
 |---|---|
 | Document ID | OS-GDD-002 |
 | Title | Onee-sama Rule Index |
-| Version | 1.0 |
-| Status | Approved |
+| Version | 1.2 |
+| Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2026-12-28 |
-| Approved By | Vivaldi (Product Owner), Phase 2 (Gate 1) |
-| Approval Date | 2026-12-28 |
+| Last Updated | 2026-12-30 |
+| Approved By | Vivaldi (Product Owner), CR-006 |
+| Approval Date | 2026-12-29 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004 |
-| Supersedes | — |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006 |
+| Supersedes | OS-GDD-002 1.1 |
 
 # Rule Index
 
 Daftar seluruh aturan `GAME-###` di [OS-GDD-001](OS-GDD-001_Game-Design-Document.md). Teks yang berlaku ada di bab. Kolom ringkasan hanya memuat kalimat pertama dan perlu dibuat ulang setelah bab berubah.
 
-Status "USULAN" berarti seluruh atau sebagian aturan itu adalah rincian susunan AI. PO menyetujuinya bersama GDD 1.0 pada 2026-12-28, dan label ini hanya menunjukkan asalnya. "Tanpa label" berarti bab tidak menandainya sebagai usulan. Bab 13 tetap draf Post-MVP dan tidak ikut disetujui sebagai baseline.
+Status "USULAN" berarti seluruh atau sebagian aturan itu adalah rincian susunan AI. Label menunjukkan asal rincian. Persetujuan mengikuti GDD 1.0 dan CR yang tercantum pada versi berlaku. "Tanpa label" berarti bab tidak menandainya sebagai usulan. Bab 13 tetap draf Post-MVP dan tidak ikut disetujui sebagai baseline.
 
-Jumlah: 512 aturan, 234 di antaranya memuat usulan.
+Jumlah: 543 aturan, 283 di antaranya memuat usulan.
+
+[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) mengubah kalimat setelah ringkasan. Lihat [GAME-153](04-item.md) untuk pengecualian EXP resep tambahan Builder dan [GAME-236](06-job.md) untuk syarat konsumsi kit.
 
 ## Bab 01 · Player
 
@@ -27,7 +29,7 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 |---|---|---|---|
 | GAME-001 | Pemain menjalankan aksi permainan tanpa harus hadir bersamaan dengan mitranya. | Tanpa label | OQ-021 |
 | GAME-002 | Akun Discord yang sama mengakses profil, progres, saldo dan persediaan yang sama dari setiap server tempat ia bermain. | Tanpa label | OQ-001 |
-| GAME-003 | Pemain dapat melihat profil sendiri dan profil pemain lain. | Tanpa label | OQ-013 |
+| GAME-003 | Pemain dapat melihat profil sendiri dan profil pemain lain, termasuk galeri, poin koleksi dan perabot yang dipajang. | USULAN | CR-005, OQ-013 |
 | GAME-004 | Bahasa awal pemain adalah bahasa Indonesia. | Tanpa label | OQ-020 |
 | GAME-005 | Sebelum memilih profesi, pemain dapat melihat pilihan profesi dan konsumen hasil dasarnya. | Tanpa label | — |
 | GAME-006 | Pemain dengan saldo kosong tetap dapat memilih profesi. | Tanpa label | — |
@@ -67,10 +69,12 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-056 | Command `work` yang berhasil menambah uang baru ke saldo pelaksana sebesar `UPAH_PER_ENERGI` dikali energi yang terpakai. | USULAN | OQ-037 |
 | GAME-057 | `UPAH_PER_ENERGI` naik pada setiap tingkat keahlian profesi aktif pelaksana menurut GAME-448. | Tanpa label | — |
 | GAME-058 | Hadiah uang quest pemula cair per langkah yang selesai, bukan sekaligus saat profil dibuat. | USULAN | — |
-| GAME-059 | Uang keluar dari ekonomi melalui potongan penjualan di pasar, lelang dan jual beli langsung, biaya perbaikan mandiri, biaya pindah profesi, biaya peningkatan rumah, pembelian kosmetik dan pembelian barang umum dari sistem. | Tanpa label | — |
+| GAME-059 | Uang keluar dari ekonomi melalui potongan pasar termasuk permintaan pemain saat berlaku, potongan lelang dan jual beli langsung, biaya perbaikan mandiri, biaya pindah profesi, biaya peningkatan rumah, pembelian kosmetik dan pembelian barang umum dari sistem. | USULAN | CR-005 |
 | GAME-060 | Pemain dapat membeli kosmetik untuk menghias profil dengan uang permainan di Toko, dan seluruh pembayarannya keluar dari ekonomi. | Tanpa label | OQ-021 |
-| GAME-061 | Kosmetik hanya mengubah tampilan profil tanpa memengaruhi hasil kerja, EXP, energi, jeda atau harga. | USULAN | — |
+| GAME-061 | Kosmetik, poin koleksi, pajangan dan perabot hanya mengubah tampilan. | USULAN | CR-005 |
 | GAME-062 | Semua profesi pada tingkat keahlian yang sama menerima `UPAH_PER_ENERGI` yang sama. | Tanpa label | RSK-002 |
+| GAME-063 | Saat pekan GAME-381 dimulai, sistem membandingkan uang pemain sedunia dengan `AMBANG_BIAYA` persen dari `ACUAN_UANG` yang positif dan tetap selama versi ekonomi berlaku. | USULAN | CR-005 |
+| GAME-064 | Hitung semua saldo pemain pada awal pekan menurut GAME-381 sebelum memproses aksi periode baru, termasuk saldo beku, cadangan rumah dan uang yang disisihkan untuk permintaan atau lelang, masing-masing sekali. | USULAN | CR-005 |
 
 ## Bab 03 · Inventory
 
@@ -91,6 +95,8 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-093 | Jika pemakaian dan penjualan memperebutkan unit terakhir, hanya aksi yang berhasil lebih dahulu memperoleh unit itu. | Tanpa label | RSK-003 |
 | GAME-094 | Pemindahan melalui akun perantara tidak menyatukan tumpukan yang berbeda pembuat. | Tanpa label | OQ-030 |
 | GAME-095 | Memindahkan atau menghabiskan barang hadiah tidak membuka kembali klaim yang telah dipakai. | Tanpa label | — |
+| GAME-096 | Alat praktik dan semua pajangan galeri tetap utuh dalam persediaan pemilik dengan asal, kondisi, nomor seri bila ada dan pemakaian kapasitas semula. | USULAN | CR-005 |
+| GAME-097 | Stok terikat dan bebas selalu terpisah, termasuk saat tumpukan dipecah atau disatukan. | USULAN | CR-005 |
 
 ## Bab 04 · Item
 
@@ -102,7 +108,7 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-124 | Hasil untuk konsumen berbeda pada graf tidak saling menggantikan meskipun kategorinya sama. | Tanpa label | — |
 | GAME-125 | Setiap profesi menghasilkan produk spesialti yang dapat dibeli dan dipakai pemain dari profesi mana pun. | Tanpa label | OQ-036 |
 | GAME-126 | Hasil dasar dapat memasok produksi lintas profesi tetapi tidak dapat memasok pekerjaan lanjutan. | Tanpa label | — |
-| GAME-127 | Hasil produksi lintas profesi dan hasil lanjutan sama-sama memenuhi syarat tahap masukan lanjutan, dengan pemeriksaan pembuat terpisah di Bab 06. | Tanpa label | — |
+| GAME-127 | Hanya hasil graf lintas profesi dan hasil graf lanjutan yang memenuhi syarat tahap masukan lanjutan. | USULAN | CR-005 |
 | GAME-128 | Unit yang berbeda pembuat, tahap, kegunaan, kondisi atau riwayat perbaikannya tidak dapat menjadi satu tumpukan yang menghapus perbedaan itu. | Tanpa label | — |
 | GAME-129 | Barang tanpa bukti pembuat atau tahap yang memenuhi syarat tidak dapat meloloskan pekerjaan lanjutan. | Tanpa label | — |
 | GAME-130 | Barang yang sudah habis atau rusak total tidak dapat dipakai atau dijual. | Tanpa label | — |
@@ -128,10 +134,12 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-150 | Barang langka berefek dapat dijual berulang kali, tetapi hanya melalui lelang Bab 14. | Tanpa label | OQ-043 |
 | GAME-151 | Barang langka yang hanya diperoleh dari situasi tertentu, misalnya event, bersifat soulbound: terikat pada penerimanya dan tidak dapat dijual, dilelang atau dipindahkan. | Tanpa label | OQ-043 |
 | GAME-152 | Barang langka berefek dari event bersifat soulbound, sedangkan yang berasal dari quest dan boss dapat dilelang. | USULAN | OQ-043 |
-| GAME-153 | Selama terpasang, barang langka dari quest memberi `PELUANG_HEMAT` agar bahan tidak terpakai, barang dari boss menaikkan peluang mutu tinggi sebesar `BONUS_MUTU`, dan barang dari event menambah EXP profesi sebesar `BONUS_EXP_LANGKA`. | Tanpa label | OQ-043 |
+| GAME-153 | Selama terpasang, barang langka dari quest memberi `PELUANG_HEMAT` agar bahan tidak terpakai, barang dari boss menaikkan peluang mutu tinggi sebesar `BONUS_MUTU`, dan barang dari event menambah EXP profesi sebesar `BONUS_EXP_LANGKA`. | USULAN | CR-006, OQ-043 |
 | GAME-154 | Efek bahan tidak terpakai tidak berlaku pada ujian, boss dan Mahakarya, karena masukannya harus benar-benar dipakai. | Tanpa label | OQ-029 |
-| GAME-155 | Hasil graf yang masih dapat dipakai dan spesialti yang belum dipakai dapat diperdagangkan. | Tanpa label | OQ-042 |
+| GAME-155 | Hasil graf yang masih dapat dipakai dan tersedia, spesialti yang belum dipakai dan barang tambahan Builder GAME-157 yang belum diaktifkan dapat diperdagangkan. | USULAN | CR-005, OQ-042 |
 | GAME-156 | Barang langka berefek tidak dapat digabung. | Tanpa label | — |
+| GAME-157 | Kit kerja, peningkatan bengkel pribadi, paket perawatan dan perabot adalah empat barang tambahan Builder tanpa mutu atau nomor seri. | USULAN | CR-005 |
+| GAME-158 | Pemakaian sah menghabiskan satu unit barang tambahan Builder dan mencatat manfaatnya pada akun pemakai. | USULAN | CR-005 |
 
 ## Bab 05 · Equipment
 
@@ -160,6 +168,8 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-181 | Perlengkapan dan struktur bermutu lebih tinggi lebih awet: setiap tingkat mutu memiliki `AUS_PER_PAKAI` yang lebih rendah daripada tingkat di bawahnya. | Tanpa label | — |
 | GAME-182 | Barang rusak total ketika daya tahannya habis sedangkan jatah perbaikan mandiri dan `BATAS_PERBAIKAN` sudah habis. | USULAN | OQ-044 |
 | GAME-183 | Setiap Miner memiliki tambang permanen dan setiap Blacksmith memiliki bengkel permanen. | Tanpa label | — |
+| GAME-184 | Untuk latihan dan detail pameran, Miner boleh memakai struktur Konstruksi tambang, Blacksmith struktur Konstruksi bengkel, Jewelcraft perlengkapan Tempa presisi, Alchemy perlengkapan Tempa industri dan Builder salah satu dari kedua perlengkapan Tempa. | USULAN | CR-005 |
+| GAME-185 | Setiap pemakaian sukarela GAME-184 yang memberi bonus mengauskan alat sekali menurut GAME-163 dan GAME-181. | USULAN | CR-005 |
 
 ## Bab 06 · Job
 
@@ -188,18 +198,23 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-221 | Stok sendiri tetap gagal memenuhi OQ-029 setelah pindah profesi atau dijual kembali melalui akun perantara. | Tanpa label | OQ-029, OQ-030 |
 | GAME-222 | Mengulangi klaim bonus untuk pilihan awal yang sama tidak menambah imbalan, sekalipun status sepi berubah. | Tanpa label | — |
 | GAME-223 | Command `work` memerlukan profesi aktif dan memberi EXP pemain, EXP profesi aktif dan uang. | Tanpa label | OQ-037 |
-| GAME-224 | Command `work` tidak menghasilkan barang, berbeda dari pekerjaan dasar GAME-206. | USULAN | — |
+| GAME-224 | Hasil langsung `work` hanya uang dan EXP menurut GAME-223. | USULAN | CR-005 |
 | GAME-225 | EXP dari `work` tidak dapat membuka tahap lanjut tanpa pemakaian masukan buatan pemain lain. | Tanpa label | OQ-029 |
 | GAME-226 | Pindah profesi mengeluarkan `BIAYA_PINDAH` dari saldo pemain ke luar ekonomi. | Tanpa label | — |
 | GAME-227 | Jika saldo kurang dari `BIAYA_PINDAH`, pindah profesi gagal tanpa potongan dan pemain tetap memakai profesi semula. | USULAN | — |
 | GAME-228 | Pekerjaan lanjutan yang memakai perlengkapan atau struktur mensyaratkan alat bermutu sekurang-kurangnya `MUTU_ALAT_LANJUTAN`. | Tanpa label | CR-004 |
 | GAME-229 | Sebuah profesi dinilai sepi bila, sebelum pilihan itu dihitung, jumlah pemain berbeda yang profesi aktifnya profesi tersebut dan bekerja di dalamnya selama `JENDELA_AKTIF` di semua server berada di bawah `AMBANG_SEPI`. | Tanpa label | OQ-045 |
 | GAME-230 | Bonus penyeimbang berupa tambahan EXP profesi sebesar `BONUS_AWAL` pada pekerjaan dasar pertama, tanpa tambahan barang atau uang. | Tanpa label | OQ-045 |
-| GAME-231 | Setiap profesi memiliki kelebihan dan kekurangan sendiri. | USULAN | OQ-052 |
-| GAME-232 | Pekerjaan graf dan `work` yang berhasil sesekali memunculkan cerita pendek menurut `PELUANG_KEJADIAN`, dengan satu pilihan aman dan satu pilihan berisiko. | USULAN | — |
-| GAME-233 | Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul, dan tidak ada pilihan yang menguranginya. | Tanpa label | — |
-| GAME-234 | Bonus pekerjaan graf berupa bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar tanpa pembuat pemain. | USULAN | RSK-002 |
-| GAME-235 | Setiap kejadian hanya dapat dijawab sekali oleh pelaksana pekerjaannya. | USULAN | — |
+| GAME-231 | Setiap profesi memiliki kelebihan dan kekurangan sendiri. | USULAN | CR-005, OQ-052 |
+| GAME-232 | Pekerjaan graf biasa dan `work` yang berhasil dapat memunculkan cerita pendek menurut `PELUANG_KEJADIAN`, dengan pilihan aman dan berisiko. | USULAN | CR-005 |
+| GAME-233 | Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul dan tidak berkurang karena pilihan pemain. | USULAN | CR-005 |
+| GAME-234 | Bonus cerita pekerjaan graf berupa bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar tanpa pembuat pemain. | USULAN | CR-005, RSK-002 |
+| GAME-235 | Hanya pelaksana dapat menjawab sekali sebelum `MASA_KEJADIAN` berakhir. | USULAN | CR-005 |
+| GAME-236 | Peluang berhasil pada pilihan berisiko cerita `work` adalah `PELUANG_TANPA_KIT`. | USULAN | CR-005, CR-006 |
+| GAME-237 | Hanya pemilik yang boleh menghabiskan bahan GAME-236 untuk resep produksi lintas profesi yang sesuai saat profesi itu aktif. | USULAN | CR-005 |
+| GAME-238 | Jika kit tidak tersedia atau persediaan tidak dapat menampung kemungkinan hadiah setelah konsumsi, pilihan dengan kit ditolak sebelum undian. | USULAN | CR-005 |
+| GAME-239 | Sebelum Legendary, pemain boleh menyertakan latihan dengan alat GAME-184 pada `work` yang berhasil. | USULAN | CR-005 |
+| GAME-240 | Setiap `work` yang berhasil menambah satu hitungan kerja yang belum dipakai untuk praktik pada akun pemain. | USULAN | CR-005 |
 
 ## Bab 07 · Gathering
 
@@ -214,7 +229,7 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-247 | Jika Miner memilih hasil Peracikan pengikat atau Konstruksi bengkel, penambangan lintas profesi dan lanjutan gagal tanpa konsumsi atau keausan. | Tanpa label | — |
 | GAME-248 | Jika hasil tidak muat setelah konsumsi, sistem menolak aksi sebelum memotong energi atau mengubah stok. | USULAN | OQ-041 |
 | GAME-249 | Bab 09 menentukan jumlah dan tahap hasil. | Tanpa label | — |
-| GAME-250 | Penambangan menghasilkan bahan tanpa upah langsung. | USULAN | CR-002, OQ-037 |
+| GAME-250 | Penambangan menghasilkan bahan tanpa upah langsung. | USULAN | CR-002, CR-005, OQ-037 |
 | GAME-251 | Beralih cabang atau menjalankan `work` tetap memakai sisa energi dan jeda kerja yang sama. | USULAN | CR-002, OQ-046 |
 | GAME-252 | Jika dua penambangan memerlukan ekstraktan terakhir, hanya penambangan yang memperolehnya dapat mengauskan struktur dan memberi hasil. | Tanpa label | — |
 | GAME-253 | Pengulangan permintaan yang sama dari server lain tidak menambah bahan atau EXP lagi. | Tanpa label | — |
@@ -245,19 +260,19 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 
 | ID | Ringkasan | Status | Rujukan |
 |---|---|---|---|
-| GAME-321 | Setiap resep dasar menghasilkan kategori untuk konsumen yang sama dengan cabangnya tanpa masukan barang. | Tanpa label | OQ-027 |
-| GAME-322 | Tambang logam memakai barang habis pakai Peracikan ekstraktan dan struktur Konstruksi tambang untuk menghasilkan bahan mentah bagi Blacksmith. | Tanpa label | — |
-| GAME-323 | Tambang kristal memakai barang habis pakai Peracikan ekstraktan dan struktur Konstruksi tambang untuk menghasilkan bahan mentah bagi Jewelcraft. | Tanpa label | — |
-| GAME-324 | Tempa presisi memakai bahan mentah Tambang logam dan struktur Konstruksi bengkel untuk menghasilkan perlengkapan bagi Jewelcraft. | Tanpa label | — |
-| GAME-325 | Tempa industri memakai bahan mentah Tambang logam dan struktur Konstruksi bengkel untuk menghasilkan perlengkapan bagi Alchemy. | Tanpa label | — |
-| GAME-326 | Pemurnian mineral memakai bahan mentah Tambang kristal dan perlengkapan Tempa presisi untuk menghasilkan bahan olahan bagi Alchemy. | Tanpa label | — |
-| GAME-327 | Pemotongan kristal memakai bahan mentah Tambang kristal dan perlengkapan Tempa presisi untuk menghasilkan bahan olahan bagi Builder. | Tanpa label | — |
+| GAME-321 | Setiap resep dasar menghasilkan kategori untuk konsumen yang sama dengan cabangnya tanpa masukan barang. | USULAN | CR-005, OQ-027 |
+| GAME-322 | Tambang logam memakai barang habis pakai Peracikan ekstraktan dan struktur Konstruksi tambang untuk menghasilkan `JUMLAH_HASIL` unit bahan mentah bagi Blacksmith. | USULAN | CR-005 |
+| GAME-323 | Tambang kristal memakai barang habis pakai Peracikan ekstraktan dan struktur Konstruksi tambang untuk menghasilkan `JUMLAH_HASIL` unit bahan mentah bagi Jewelcraft. | USULAN | CR-005 |
+| GAME-324 | Tempa presisi memakai `JUMLAH_MASUKAN` unit bahan mentah Tambang logam dan struktur Konstruksi bengkel untuk menghasilkan perlengkapan bagi Jewelcraft. | USULAN | CR-005 |
+| GAME-325 | Tempa industri memakai `JUMLAH_MASUKAN` unit bahan mentah Tambang logam dan struktur Konstruksi bengkel untuk menghasilkan perlengkapan bagi Alchemy. | USULAN | CR-005 |
+| GAME-326 | Pemurnian mineral memakai `JUMLAH_MASUKAN` unit bahan mentah Tambang kristal dan perlengkapan Tempa presisi untuk menghasilkan bahan olahan bagi Alchemy. | USULAN | CR-005 |
+| GAME-327 | Pemotongan kristal memakai `JUMLAH_MASUKAN` unit bahan mentah Tambang kristal dan perlengkapan Tempa presisi untuk menghasilkan bahan olahan bagi Builder. | USULAN | CR-005 |
 | GAME-328 | Peracikan pengikat memakai perlengkapan Tempa industri dan bahan olahan Pemurnian mineral untuk menghasilkan barang habis pakai bagi Builder. | Tanpa label | — |
 | GAME-329 | Peracikan ekstraktan memakai perlengkapan Tempa industri dan bahan olahan Pemurnian mineral untuk menghasilkan barang habis pakai bagi Miner. | Tanpa label | — |
 | GAME-330 | Konstruksi tambang memakai bahan olahan Pemotongan kristal dan barang habis pakai Peracikan pengikat untuk menghasilkan struktur bagi Miner. | Tanpa label | — |
 | GAME-331 | Konstruksi bengkel memakai bahan olahan Pemotongan kristal dan barang habis pakai Peracikan pengikat untuk menghasilkan struktur bagi Blacksmith. | Tanpa label | — |
 | GAME-332 | Tahap hasil mengikuti pekerjaan yang diselesaikan. | Tanpa label | — |
-| GAME-333 | Resep memerlukan `JUMLAH_MASUKAN` per jalur dan menghasilkan `JUMLAH_HASIL` sesuai cabang. | USULAN | OQ-055 |
+| GAME-333 | Tiap resep memakai `JUMLAH_MASUKAN` per jalur dan memberi `JUMLAH_HASIL` menurut resep dan tahap. | USULAN | CR-005, OQ-055 |
 | GAME-334 | Setiap profesi membuat spesialti dengan kedua pemasoknya. | USULAN | OQ-036 |
 | GAME-335 | Perbaikan oleh profesi menghabiskan bahan profesi lain. | USULAN | OQ-035 |
 | GAME-336 | Level profesi tepat pada `LEVEL_RESEP` memenuhi syarat level. | USULAN | — |
@@ -268,6 +283,12 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-341 | Spesialti, perbaikan dan penggabungan tidak menghasilkan bukti kerja ujian Bab 18. | USULAN | — |
 | GAME-342 | Pemeriksaan pembuat mencakup setiap bagian tumpukan. | Tanpa label | OQ-029 |
 | GAME-343 | Dua resep yang bersaing atas masukan terakhir tidak dapat sama-sama menghabiskannya. | Tanpa label | — |
+| GAME-344 | Builder yang telah membuka produksi lintas profesi dapat memilih satu jenis barang GAME-157 per resep. | USULAN | CR-005 |
+| GAME-345 | Pemain dari setiap profesi dapat memasang peningkatan bengkel pribadi hingga `BATAS_BENGKEL` per akun. | USULAN | CR-005 |
+| GAME-346 | Sejak pemasangan, setiap resep graf biasa yang berhasil menambah penghitung jenis, cabang dan tahap hasil itu sebesar `JUMLAH_HASIL` biasa dikali tingkat peningkatan. | USULAN | CR-005 |
+| GAME-347 | Pada bengkel maksimal, hitung juga unit biasa seperti GAME-346 tanpa pengali untuk jenis, cabang dan tahap yang sama. | USULAN | CR-005 |
+| GAME-348 | Unit tambahan bengkel mengikuti jenis, tahap, tingkat dan pembuat hasil biasa. | USULAN | CR-005 |
+| GAME-349 | Produksi massal menerapkan GAME-346 sampai GAME-348 berurutan per resep seperti produksi tunggal. | USULAN | CR-005 |
 
 ## Bab 10 · Cooldown dan energi
 
@@ -290,9 +311,9 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-375 | Pergantian periode yang sama tidak dapat mengisi jatah atau membuka klaim hadiah periode itu berulang kali. | Tanpa label | — |
 | GAME-376 | Transfer barang antar-akun tidak memindahkan jatah energi pembuat kepada penerima. | Tanpa label | OQ-030 |
 | GAME-377 | Command `work` memakai energi harian dan mingguan menurut GAME-362 sampai GAME-364. | Tanpa label | — |
-| GAME-378 | `work` dan pekerjaan yang menghasilkan barang memakai jatah energi yang sama. | USULAN | — |
-| GAME-379 | Energi dan satu jeda kerja bersama dikenakan pada pekerjaan dasar, produksi lintas profesi, pekerjaan lanjutan, `work` dan perbaikan oleh profesi yang berhasil. | USULAN | OQ-046 |
-| GAME-380 | Profil, pemilihan profesi, pemasangan penawaran atau permintaan, pembelian dan pertukaran bebas dari energi dan jeda kerja. | USULAN | OQ-046 |
+| GAME-378 | `work`, produksi, jasa, praktik dan sketsa pribadi memakai jatah energi yang sama. | USULAN | CR-005 |
+| GAME-379 | Energi dan satu jeda kerja bersama berlaku pada pekerjaan dasar, produksi lintas profesi, pekerjaan lanjutan, `work`, perbaikan oleh profesi, peningkatan rumah, produksi spesialti, resep GAME-344, praktik dan sketsa pribadi yang berhasil. | USULAN | CR-005, OQ-046 |
+| GAME-380 | Profil, pemilihan profesi, pemasangan penawaran atau permintaan, pembelian dan pertukaran bebas energi dan jeda kerja. | USULAN | CR-005, OQ-046 |
 | GAME-381 | Hari berganti pukul 00.00 WIB untuk semua pemain dan minggu dimulai pada Senin. | Tanpa label | OQ-047 |
 
 ## Bab 11 · Buff/Debuff
@@ -300,7 +321,7 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | ID | Ringkasan | Status | Rujukan |
 |---|---|---|---|
 | GAME-401 | Setiap profesi menyediakan jenis efek sementara yang berbeda. | USULAN | OQ-036 |
-| GAME-402 | Alchemy menambah `BONUS_HASIL` pada jumlah bahan mentah, bahan olahan atau barang habis pakai hasil graf. | USULAN | OQ-029 |
+| GAME-402 | Alchemy menambah `BONUS_HASIL` pada jumlah bahan mentah, bahan olahan atau barang habis pakai hasil graf. | USULAN | CR-005, OQ-029 |
 | GAME-403 | Miner mengurangi `JEDA_AKSI` sebesar `POTONGAN_JEDA` hanya antara dua pekerjaan penghasil barang, dengan jeda efektif tetap positif. | USULAN | OQ-046 |
 | GAME-404 | Blacksmith mengurangi `AUS_PER_PAKAI` sebesar `PENGURANGAN_AUS` dengan keausan efektif tetap positif pada setiap pemakaian. | USULAN | — |
 | GAME-405 | Jewelcraft menambah `BONUS_EXP` pada EXP profesi dari pekerjaan penghasil barang yang memberi EXP, tanpa mengubah syarat ujian. | USULAN | — |
@@ -321,10 +342,10 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | ID | Ringkasan | Status | Rujukan |
 |---|---|---|---|
 | GAME-441 | EXP pemain dan EXP tiap profesi terpisah. | Tanpa label | OQ-002 |
-| GAME-442 | Quest menjadi jalur progres utama. | Tanpa label | CR-002, OQ-025 |
-| GAME-443 | `work` memberi EXP pemain dan profesi aktif. | USULAN | CR-002, OQ-037 |
+| GAME-442 | Quest menjadi jalur progres utama. | USULAN | CR-002, CR-005, OQ-025 |
+| GAME-443 | `work` memberi EXP pemain dan profesi aktif. | USULAN | CR-002, CR-005, OQ-037 |
 | GAME-444 | Quest harian dan mingguan memberi EXP pemain dan EXP profesi aktif, agar quest tetap menjadi jalur kemajuan utama. | USULAN | CR-003, OQ-025, OQ-037 |
-| GAME-445 | Setiap sumber memberi `EXP_SUMBER` pada jalur yang dituju. | USULAN | — |
+| GAME-445 | Setiap sumber progres biasa memberi `EXP_SUMBER` pada jalur yang dituju, dibedakan per tahap barang untuk praktik dan terpisah untuk latihan. | USULAN | CR-005 |
 | GAME-446 | Saat level profesi mencapai `LEVEL_RESEP`, resep tersedia bila tahapnya juga terbuka. | USULAN | — |
 | GAME-447 | Setelah memilih profesi, pemain memulai early game dengan pekerjaan dasar. | USULAN | — |
 | GAME-448 | Setiap profesi memiliki tingkat keahlian Beginner, Intermediate, Advance, Master lalu Legendary. | USULAN | CR-003, OQ-060 |
@@ -343,10 +364,17 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-461 | Pekerjaan lanjutan tingkat 2 dan 3 memakai masukan tingkat tepat di bawahnya buatan pemain lain, melalui sepuluh jalur yang sama di Bab 09. | Tanpa label | CR-003 |
 | GAME-462 | `AMBANG_EXP` profesi disusun agar waktu kumulatif menuju level tumbuh menurut kuadrat level. | Tanpa label | CR-003 |
 | GAME-463 | Pekerjaan dengan tingkat lebih tinggi memberi EXP lebih besar per energi, sehingga ambang yang membesar tidak menuntut energi harian tambahan. | USULAN | CR-003 |
-| GAME-464 | Pemain dapat membuat barang pada tingkat keahliannya dan semua tingkat di bawahnya. | Tanpa label | — |
+| GAME-464 | Pemain dapat membuat barang pada tingkat keahliannya dan semua tingkat di bawahnya. | USULAN | CR-005 |
 | GAME-465 | Produksi massal hanya menghemat waktu. | USULAN | RSK-002 |
-| GAME-466 | Satu aksi produksi massal dihitung sebagai satu pekerjaan untuk target quest harian, quest mingguan, event dan permintaan Onee-sama, serta untuk satu undian kejadian menurut `PELUANG_KEJADIAN`, berapa pun jumlah barangnya. | Tanpa label | — |
-| GAME-467 | Pada produksi massal, efek spesialti dan barang langka berefek berlaku per barang, sama seperti bila setiap barang dibuat satu per satu. | USULAN | — |
+| GAME-466 | Satu aksi produksi massal dihitung sebagai satu pekerjaan untuk kesempatan pameran, target quest harian, quest mingguan, event dan permintaan Onee-sama, serta untuk satu undian kejadian menurut `PELUANG_KEJADIAN`, berapa pun jumlah barangnya. | USULAN | CR-005 |
+| GAME-467 | Pada produksi massal, efek spesialti dan barang langka berefek berlaku per barang, sama seperti bila setiap barang dibuat satu per satu. | USULAN | CR-005 |
+| GAME-468 | Setelah quest pemula, pemain dengan profesi aktif boleh memilih praktik di Discord dengan membeli satu unit hasil graf profesi lain melalui penawaran satuan pemain lain. | USULAN | CR-005 |
+| GAME-469 | Praktik memakai `KERJA_PRAKTIK` hitungan GAME-240 atau `KERJA_SURPLUS` yang positif dan lebih kecil bila stok mencapai `STOK_SURPLUS`. | USULAN | CR-005 |
+| GAME-470 | Praktik menghabiskan bahan atau barang habis pakai dan menyimpan perlengkapan atau struktur utuh di ruang belajar pribadi menurut GAME-096. | USULAN | CR-005 |
+| GAME-471 | Pembayaran praktik, potongan pasar, penerimaan unit, pemakaian atau pengikatan, hitungan kerja, energi, jeda dan EXP berlaku bersama sekali. | USULAN | CR-005 |
+| GAME-472 | Setelah quest pemula, pemain dengan profesi aktif boleh membuat sketsa pribadi tanpa membeli barang. | USULAN | CR-005 |
+| GAME-473 | Pemilik boleh mengisi tempat kosong sekali dengan satu hasil graf profesi lain yang memenuhi GAME-474. | USULAN | CR-005 |
+| GAME-474 | Untuk praktik, galeri, latihan serta bahan dan alat pameran, hanya hasil graf buatan pemain lain yang sah. | USULAN | CR-005 |
 
 ## Bab 13 · Gambling (draf Post-MVP)
 
@@ -368,9 +396,9 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | ID | Ringkasan | Status | Rujukan |
 |---|---|---|---|
 | GAME-521 | Pemain dapat menemukan penawaran dari server lain dalam ekonomi yang sama. | Tanpa label | OQ-001 |
-| GAME-522 | Penawaran menampilkan barang, jumlah, asal produksi dan satu harga bulat positif untuk seluruh paket. | Tanpa label | OQ-048 |
+| GAME-522 | Penawaran menampilkan barang, jumlah, asal produksi dan satu harga bulat positif untuk seluruh paket. | USULAN | CR-005, OQ-048 |
 | GAME-523 | Barang yang ditawarkan disisihkan dari stok penjual sampai laku, ditarik atau berakhir, lalu yang belum laku kembali tersedia. | Tanpa label | OQ-048 |
-| GAME-524 | Saat pembelian selesai, pembeli memperoleh jumlah yang disepakati dan penjual menerima pembayaran menurut Bab 02 setelah dipotong `BIAYA_PASAR`. | Tanpa label | OQ-048 |
+| GAME-524 | Saat pembelian selesai, pembeli memperoleh jumlah yang disepakati dan penjual menerima harga dikurangi potongan pekan penyelesaian menurut GAME-063 dan GAME-064. | USULAN | CR-005, OQ-048 |
 | GAME-525 | Tanpa penawaran pemain, pasar kosong dan tidak menghasilkan uang bagi penjual. | Tanpa label | OQ-037 |
 | GAME-526 | Penawaran aktif seorang pemain di semua server paling banyak `BATAS_PENAWARAN`. | Tanpa label | OQ-048 |
 | GAME-527 | Penawaran tidak dapat dibeli sejak `MASA_PENAWARAN` berakhir. | Tanpa label | OQ-048 |
@@ -396,7 +424,7 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-547 | Pemain dapat memasang permintaan barang yang terlihat dari semua server dengan menyebut jenis, tahap, jumlah dan bayaran. | USULAN | — |
 | GAME-548 | Pemain juga dapat memasang permintaan jasa untuk perbaikan oleh profesi dan peningkatan rumah. | USULAN | — |
 | GAME-549 | Bayaran disisihkan dari saldo peminta saat permintaan dipasang. | USULAN | — |
-| GAME-550 | Pemain pertama yang menyerahkan seluruh isi permintaan atau menyelesaikan jasanya menerima bayaran setelah dipotong `BIAYA_PASAR`. | USULAN | — |
+| GAME-550 | Pemain pertama yang memenuhi seluruh permintaan pemain atau menyelesaikan jasanya menerima bayaran dikurangi potongan menurut GAME-063 dan GAME-064. | USULAN | CR-005 |
 | GAME-551 | Penjual diberi tahu saat barangnya laku, dan peminta diberi tahu saat permintaannya dipenuhi. | USULAN | — |
 | GAME-552 | Pemilik bot dapat memasang permintaan atas nama Onee-sama dan menentukan sendiri isi serta hadiahnya. | Tanpa label | — |
 | GAME-553 | Permintaan Onee-sama meminta penyerahan barang buatan pemain atau penyelesaian sejumlah pekerjaan graf. | USULAN | — |
@@ -458,8 +486,8 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 
 | ID | Ringkasan | Status | Rujukan |
 |---|---|---|---|
-| GAME-641 | Pemain dapat memakai rumah dasar tanpa biaya. | USULAN | — |
-| GAME-642 | Builder aktif mengerjakan peningkatan atas permintaan pemilik. | USULAN | — |
+| GAME-641 | Pemain dapat memakai dan menghias rumah dasar tanpa biaya peningkatan. | USULAN | CR-005 |
+| GAME-642 | Builder aktif mengerjakan peningkatan rumah atas permintaan pemilik. | USULAN | CR-005 |
 | GAME-643 | Pencurian awalnya nonaktif. | USULAN | OQ-026 |
 | GAME-644 | Selisih mutlak level pemain tidak boleh melebihi `RENTANG_LEVEL` dan selisih mutlak tingkat rumah tidak boleh melebihi `RENTANG_RUMAH`. | Tanpa label | — |
 | GAME-645 | Saat ikut, setiap peserta menyisihkan `CADANGAN_RUMAH` dari saldonya. | USULAN | — |
@@ -476,6 +504,7 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-656 | Cadangan yang disisihkan tidak dapat dibelanjakan. | USULAN | — |
 | GAME-657 | Persetujuan pemilik hanya berlaku untuk satu peningkatan ke tingkat yang dituju. | USULAN | — |
 | GAME-658 | Pencurian memakai batas percobaan dan jeda korban tersendiri tanpa memotong energi kerja. | USULAN | OQ-046 |
+| GAME-659 | Pemilik dapat memasang perabot hingga `BATAS_PERABOT` per rumah. | USULAN | CR-005 |
 
 ## Bab 18 · Quest
 
@@ -542,6 +571,9 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-772 | Penyelesaian serentak di batas target atau pengulangan penerimaan paket tertunda memberi paling banyak satu paket per pemain untuk event yang sama. | USULAN | — |
 | GAME-773 | Bahan langka dari quest, event dan boss merupakan kategori tambahan, terpisah dari bahan mentah dan olahan graf. | USULAN | OQ-043 |
 | GAME-774 | Penyelesaian event juga dapat memberi satu barang langka berefek khas musim itu menurut `PELUANG_LANGKA`. | USULAN | OQ-043 |
+| GAME-775 | Selama musim GAME-763, setiap aksi pekerjaan graf biasa yang berhasil memberi `POIN_PAMERAN` untuk sketsa musim dan membuka satu permintaan pameran opsional. | USULAN | CR-005 |
+| GAME-776 | Sebelum musim berakhir, pemain boleh menyerahkan sekali satu bahan mentah, bahan olahan atau barang habis pakai lanjutan tingkat 3 dari cabang yang diminta menurut GAME-474. | USULAN | CR-005 |
+| GAME-777 | Poin pameran hanya mencatat koleksi profil musim itu, tanpa memengaruhi target atau hadiah event. | USULAN | CR-005 |
 
 ## Bab 21 · Moderation
 
@@ -584,6 +616,7 @@ Jumlah: 512 aturan, 234 di antaranya memuat usulan.
 | GAME-846 | Bila barang hadiah terikat menurut OQ-043, penggabungan yang akan mengubahnya menjadi barang bebas atau hasil buatan pemain gagal sebelum menghabiskan masukan. | USULAN | CR-002, OQ-043 |
 | GAME-847 | Jika koreksi GAME-802 mengenai hadiah yang sudah diterima, pengurangan saldo atau barang tidak membuka kembali klaim maupun jatah asal. | USULAN | CR-002 |
 | GAME-848 | Jika staf membuktikan bahwa pemain sengaja memutar nilai melalui pencurian untuk menghindari batas perdagangan, perhitungan selisih mencakup kedua arah transfer serta bagian yang sudah dikembalikan. | USULAN | — |
+| GAME-849 | Setiap aksi asal hanya memberi hak latihan, praktik atau pameran sesuai pemicunya sekali. | USULAN | CR-005 |
 
 ## Bab 23 · Temuan server
 

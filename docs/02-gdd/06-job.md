@@ -26,7 +26,7 @@ GAME-206 Pekerjaan dasar dapat memulai atau memulihkan pasokan tanpa masukan bar
 
 GAME-207 Produksi lintas profesi memakai seluruh masukan pada baris sub-profesinya di [OS-LOOP-002](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md#masukan-hasil-dan-konsumen), termasuk bila pasokan berasal dari pekerjaan dasar.
 
-GAME-231 Setiap profesi memiliki kelebihan dan kekurangan sendiri. Miner cepat laku dengan harga satuan rendah. Blacksmith berharga jual tinggi dan mendapat bayaran perbaikan, tetapi pembelinya jarang kembali. Jewelcraft beruntung besar per barang dengan jeda kerja lebih panjang. Alchemy sering dibeli dengan untung tipis. Builder bernilai per barang tertinggi dengan kebutuhan bahan terbanyak. Selisih pendapatan per energi kelimanya tidak melebihi `TOLERANSI_PENDAPATAN` pada simulasi Phase 7 (PO 2026-12-23, OQ-052. Batas uji: USULAN).
+GAME-231 Setiap profesi memiliki kelebihan dan kekurangan sendiri. Miner cepat laku dengan harga satuan rendah. Blacksmith berharga jual tinggi dan mendapat bayaran perbaikan, tetapi pembelinya jarang kembali. Jewelcraft beruntung besar per barang dengan jeda kerja lebih panjang. Alchemy sering dibeli dengan untung tipis. Struktur Builder ditargetkan bernilai per barang tertinggi dengan kebutuhan bahan terbanyak. Bandingkan pula pendapatan seluruh produk tambahan Builder agar paket murah tidak menyamarkan ketimpangan. Selisih pendapatan per energi kelimanya tidak melebihi `TOLERANSI_PENDAPATAN` pada simulasi Phase 7 (PO 2026-12-23, OQ-052, USULAN, CR-005).
 
 GAME-208 Pekerjaan lanjutan mensyaratkan setiap unit masukan wajib berasal dari produksi lintas profesi atau pekerjaan lanjutan pemasok yang sesuai dan dibuat oleh pemain selain pelaksana (OQ-029).
 
@@ -34,15 +34,25 @@ GAME-228 Pekerjaan lanjutan yang memakai perlengkapan atau struktur mensyaratkan
 
 GAME-223 Command `work` memerlukan profesi aktif dan memberi EXP pemain, EXP profesi aktif dan uang (PO 2026-12-22, OQ-037).
 
-GAME-224 Command `work` tidak menghasilkan barang, berbeda dari pekerjaan dasar GAME-206 (USULAN).
+GAME-224 Hasil langsung `work` hanya uang dan EXP menurut GAME-223. Bahan terikat hanya mungkin dari pilihan berikutnya menurut GAME-236. Latihan GAME-239 tidak mengubah upah (USULAN, CR-005).
 
-GAME-232 Pekerjaan graf dan `work` yang berhasil sesekali memunculkan cerita pendek menurut `PELUANG_KEJADIAN`, dengan satu pilihan aman dan satu pilihan berisiko (PO 2026-12-23, PO 2026-12-24). Ujian, boss dan Mahakarya tidak memunculkannya (USULAN).
+GAME-232 Pekerjaan graf biasa dan `work` yang berhasil dapat memunculkan cerita pendek menurut `PELUANG_KEJADIAN`, dengan pilihan aman dan berisiko. Ujian, boss, Mahakarya, barang tambahan Builder, praktik, sketsa, latihan dan pameran tidak memicu cerita tersendiri (USULAN, CR-005).
 
-GAME-233 Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul, dan tidak ada pilihan yang menguranginya. Pilihan aman selalu memberi `BONUS_AMAN`. Pilihan berisiko memberi `BONUS_BERISIKO` yang lebih besar atau tidak memberi apa pun, dan ceritanya memuat petunjuk tentang hasilnya (PO 2026-12-24).
+GAME-233 Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul dan tidak berkurang karena pilihan pemain. Pilihan aman memberi `BONUS_AMAN`. Pilihan berisiko memberi `BONUS_BERISIKO` yang lebih besar saat sukses dan tidak memberi bonus saat gagal. Cerita memberi petunjuk peluang dan menampilkan akibat penggunaan kit sebelum pemain menjawab (USULAN, CR-005).
 
-GAME-234 Bonus pekerjaan graf berupa bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar tanpa pembuat pemain. Bonus `work` hanya berupa EXP pemain. Kejadian tidak memberi uang dan tidak memakai energi (USULAN, GAME-139, RSK-002).
+GAME-234 Bonus cerita pekerjaan graf berupa bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar tanpa pembuat pemain. Bonus cerita `work` berupa EXP pemain, ditambah bahan hanya pada GAME-236. Cerita tidak memberi uang dan tidak memakai energi (RSK-002, USULAN, CR-005).
 
 GAME-226 Pindah profesi mengeluarkan `BIAYA_PINDAH` dari saldo pemain ke luar ekonomi. Pemilihan profesi pertama gratis (PO 2026-12-22 23:06).
+
+GAME-236 Peluang berhasil pada pilihan berisiko cerita `work` adalah `PELUANG_TANPA_KIT`. Blacksmith atau Jewelcraft boleh menghabiskan satu kit sebelum undian untuk menaikkannya menjadi `PELUANG_DENGAN_KIT` sesuai petunjuk. Hanya pilihan berisiko pada cerita `work` yang berhasil setelah menghabiskan satu kit memberi tambahan `BAHAN_KIT` unit dasar terikat tanpa pembuat pemain. Blacksmith mendapat Tambang logam dan Jewelcraft mendapat Tambang kristal. Keberhasilan tanpa kit hanya memberi bonus EXP pemain menurut GAME-233 dan GAME-234. Gunakan profesi saat pekerjaan asal. Kegagalan tetap menghabiskan kit. Profesi lain serta pemain tanpa kit tetap mendapat kedua pilihan biasa (USULAN, CR-005, CR-006).
+
+GAME-237 Hanya pemilik yang boleh menghabiskan bahan GAME-236 untuk resep produksi lintas profesi yang sesuai saat profesi itu aktif. Larangan penyerahan termasuk hadiah, perantara dan jasa. Bahan ini tidak dapat digabung untuk menghapus asal atau dipakai langsung pada pekerjaan lanjutan, ujian, boss, Mahakarya, praktik, galeri atau pameran. Hasil produksi sah tetap mengikuti GAME-122. Pengembalian bahan mempertahankan ikatan (USULAN, CR-005).
+
+GAME-238 Jika kit tidak tersedia atau persediaan tidak dapat menampung kemungkinan hadiah setelah konsumsi, pilihan dengan kit ditolak sebelum undian. Pemain masih dapat menjawab sebelum batas GAME-235 tanpa mengulang pekerjaan (USULAN, CR-005).
+
+GAME-239 Sebelum Legendary, pemain boleh menyertakan latihan dengan alat GAME-184 pada `work` yang berhasil. Latihan memberi tambahan `EXP_SUMBER` latihan sekali kepada profesi aktif saat pekerjaan, tunduk pada GAME-450. Latihan tidak memberi upah, kejadian, hak praktik atau EXP pernikahan kedua (USULAN, CR-005).
+
+GAME-240 Setiap `work` yang berhasil menambah satu hitungan kerja yang belum dipakai untuk praktik pada akun pemain. Hanya praktik yang berhasil mengurangi hitungan itu sesuai GAME-469. Pindah profesi, berganti pekan atau berganti server tidak menggandakan atau menghapus sisanya (USULAN, CR-005).
 
 ## Aturan tepi
 
@@ -78,7 +88,7 @@ GAME-218 Pindah ke profesi sepi, kembali ke profesi pertama atau mengganti serve
 
 GAME-219 Jika beberapa permintaan pindah bersamaan, hanya satu perubahan dapat berhasil sebelum jeda berikutnya.
 
-GAME-235 Setiap kejadian hanya dapat dijawab sekali oleh pelaksana pekerjaannya. Kejadian yang belum dijawab setelah `MASA_KEJADIAN` dianggap memilih aman (USULAN).
+GAME-235 Hanya pelaksana dapat menjawab sekali sebelum `MASA_KEJADIAN` berakhir. Tepat saat batas itu tercapai, cerita tanpa jawaban sah memakai pilihan aman tanpa kit. Klik ulang atau balapan dengan batas waktu tidak mengulang undian, konsumsi atau bonus (USULAN, CR-005).
 
 GAME-220 Pekerjaan yang bersamaan dengan perpindahan hanya dapat memberi hasil dan EXP untuk profesi yang aktif ketika pekerjaan itu dilakukan.
 
@@ -91,7 +101,9 @@ GAME-222 Mengulangi klaim bonus untuk pilihan awal yang sama tidak menambah imba
 | Sumber daya | Source | Sink |
 |---|---|---|
 | Hasil kerja | Pekerjaan pada jalur OS-LOOP-002 | Konsumsi dan keausan di Bab 04–05 |
-| EXP | Aksi dasar dan pekerjaan lanjutan | Pindah profesi mempertahankan progres |
+| Kit dan bahan | Kit dari Builder, bahan terikat dari keberhasilan cerita `work` dengan kit | Kit habis saat menjawab dengan kit. Bahan mengikuti GAME-237 |
+| Hitungan kerja | Work berhasil | Terpakai saat praktik berhasil |
+| EXP | Pekerjaan, work, latihan dan praktik pada jalur Bab 12 | Pindah profesi mempertahankan progres |
 | Bonus profesi sepi | Pilihan pertama yang memenuhi syarat | EXP mengikuti Bab 12, tanpa barang atau uang (GAME-230) |
 
 ## Balancing assumption
@@ -112,6 +124,9 @@ Bandingkan pemain menetap dengan pemain yang pindah setiap kali jeda berakhir, t
 | `BONUS_AMAN` | Unit atau EXP pemain | Porsi kecil dari satu pekerjaan dasar |
 | `BONUS_BERISIKO` | Unit atau EXP pemain | Nilai harapan sedikit di atas pilihan aman bila petunjuk dibaca |
 | `MASA_KEJADIAN` | Jam | Jarak antarsesi Bersambung |
+| `PELUANG_TANPA_KIT` | Persen sukses tanpa kit | Bandingkan pilihan aman dan berisiko pada work |
+| `PELUANG_DENGAN_KIT` | Persen sukses per petunjuk | Uji laba pembeli terhadap harga dan risiko |
+| `BAHAN_KIT` | Unit dasar terikat per keberhasilan dengan kit | Uji penggantian penjualan Miner |
 | `TOLERANSI_PENDAPATAN` | Persen | Simulasi pendapatan per energi di Phase 7 |
 
 ## OPEN QUESTION
@@ -131,5 +146,6 @@ DIPUTUSKAN PO 2026-12-23: OQ-052 Apa keunggulan dan kekurangan khas setiap profe
 Context : PO 2026-12-22 menginginkan pemain memilih kelebihan dan menerima kekurangan sebuah profesi, tanpa profesi yang paling diuntungkan atau dirugikan.
 Blocking: Selesai.
 Putusan : Miner: bahannya cepat laku, harga satuannya rendah. Blacksmith: harga jual tinggi dan ada pendapatan perbaikan, pembeli jarang kembali. Jewelcraft: untung per barang besar, jeda kerja lebih panjang. Alchemy: pembeli sering kembali, untung per barang tipis. Builder: nilai per barang paling tinggi, bahan yang dibutuhkan paling banyak. Pendapatan per energi kelima profesi diuji setara di Phase 7.
+Perubahan CR-005: nilai tinggi dan kebutuhan bahan Builder di atas merujuk pada struktur. Sertakan seluruh produk tambahan saat menguji kesetaraan pendapatan.
 Impact  : Perbedaan tanpa uji pendapatan membuat satu profesi selalu dipilih. Perbedaan yang terlalu kecil membuat pilihan profesi tidak berarti.
 ```

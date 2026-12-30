@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-LOOP-001 |
 | Title | Onee-sama Core Loop Document |
-| Version | 1.3 |
+| Version | 1.4 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-21 |
-| Last Updated | 2026-12-24 |
-| Approved By | Vivaldi (Product Owner), Phase 1 (Gate 1 bagian pertama) |
-| Approval Date | 2026-12-22 |
+| Last Updated | 2026-12-29 |
+| Approved By | Vivaldi (Product Owner), CR-005 |
+| Approval Date | 2026-12-29 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004 |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005 |
 | Supersedes | — |
 
 # Core Loop Document
@@ -36,18 +36,22 @@ Contoh dari [Job Ecosystem Map](OS-LOOP-002_Job-Ecosystem-Map.md). Builder membu
 | Momen | Hasil bagi pemain | Alasan mengulang |
 |---|---|---|
 | Pekerjaan profesi selesai | Material atau barang hasil kerja sesuai profesi | Menentukan siapa yang dapat memakainya atau apa yang masih kurang. |
-| Hasil terjual di marketplace | Penjual menerima mata uang dari pembeli | Membeli masukan yang tidak dapat dibuat sendiri. Memasang penawaran belum menghasilkan uang. Uang pertama berasal dari hadiah quest (OQ-037). |
-| Pemain memenuhi permintaan barang atau jasa | Bayaran yang sudah disisihkan peminta. Permintaan atas nama Onee-sama dibayar dari anggaran mingguan (CR-004) | Memeriksa kebutuhan pemain lain dan menunggu permintaan kejutan berikutnya. |
+| Hasil terjual di marketplace | Penjual menerima harga setelah potongan pekan penyelesaian, yang dapat bernilai nol (CR-005) | Membeli masukan dari mitra. Memasang penawaran belum menghasilkan uang. Uang pertama berasal dari hadiah quest (OQ-037). |
+| Pemain memenuhi permintaan barang atau jasa | Bayaran pemain yang sudah disisihkan, dikurangi potongan pekan penyelesaian (CR-005). Permintaan atas nama Onee-sama dibayar dari anggaran mingguan (CR-004) | Memeriksa kebutuhan pemain lain dan menunggu permintaan kejutan berikutnya. |
 | Pemain memakai masukan dari seluruh pemasok wajib dalam pekerjaan lanjutan | EXP tahap lanjut bagi pelaksana dalam profesi aktif (OQ-029 diputuskan; OQ-025 sebagian) | Mencari hasil spesialisasi pemain lain untuk pekerjaan berikutnya. |
-| Command `work` selesai | EXP pemain, EXP profesi aktif dan uang, dengan memakai energi harian dan mingguan (CR-002) | Tersedia saat pasokan mitra belum ada. EXP ini tidak membuka tahap lanjut (OQ-029). |
+| Command `work` selesai | EXP pemain, EXP profesi aktif dan uang, dengan memakai jatah mingguan serta jatah harian pada hari kerja (CR-002, CR-005) | Tersedia saat pasokan mitra belum ada. EXP ini tidak membuka tahap lanjut (OQ-029). |
 | Pekerjaan memunculkan kejadian singkat | Bonus kecil dari pilihan aman atau berisiko, tanpa mengurangi hasil kerja (CR-004) | Membaca petunjuk dan menebak dengan alasan. |
+| Pemain memakai kit pada cerita berisiko saat `work` | Blacksmith atau Jewelcraft berpeluang memperoleh bahan dasar terikat tanpa mengubah upah | Menimbang biaya kit terhadap kebutuhan logam atau kristal. |
+| Pemain berlatih saat `work` atau mengikuti pameran sesudah pekerjaan graf | Alat tingkat 3 membantu latihan profesi sebelum Legendary atau menambah detail saat bahan pameran diserahkan | Menilai manfaat pemakaian alat dan biaya perbaikan. |
+| Pemain memakai hitungan `work` dan membeli satu hasil profesi lain untuk praktik | EXP pemain. Bahan habis atau alat disimpan permanen | Memanfaatkan waktu tunggu tanpa menggantikan ujian. |
+| Pemain membuat sketsa pribadi | Poin dan tempat galeri yang dapat diisi kemudian dengan barang terikat | Mengoleksi ilustrasi ketika pasokan tersedia. |
 | Pemain baru kembali pada tujuh hari yang berbeda | Modal awal dan satu alat sederhana, sekali per akun. Hari yang terlewat hanya tertunda (CR-004) | Mulai memakai pasokan pemain lain. |
 | Barang yang dibuat memperoleh mutu dan nomor seri | Perlengkapan, struktur atau Mahakarya dengan mutu yang berbeda-beda (CR-002) | Mengejar mutu lebih tinggi yang lebih awet dan membuka pekerjaan lanjutan (CR-004), menggabungkan barang bermutu rendah atau menjual nomor seri yang dicari. |
 | Temuan server | Barang biasa yang boleh dijual dan peluang sangat kecil untuk potret Onee-sama sebagai pajangan (CR-004) | Hadir saat server ramai. |
 | Event atau kemenangan melawan boss | Barang langka dengan jatah atau syarat ketat (CR-002) | Melengkapi bahan Mahakarya. Barang ini tidak menggantikan masukan wajib dari profesi lain. |
 | Teman berhasil melanjutkan pekerjaan atau pemain menuntaskan achievement | Pengakuan sosial atas kontribusi atau pencapaian | Kembali membantu, mengejar koleksi atau ikut event berikutnya. |
 
-Menurut OS-LOOP-002, Blacksmith dan Jewelcraft menghabiskan bahan mentah. Alchemy dan Builder menghabiskan bahan olahan. Builder dan Miner mengonsumsi barang habis pakai (*consumable*). Pemakaian berulang mengauskan perlengkapan (*equipment*) dan struktur sampai keduanya keluar permanen dari peredaran (OQ-028). Jual beli hanya memindahkan kepemilikan. Sink barang tidak membuktikan bahwa mata uang keluar dari ekonomi (RSK-002). Ukuran keberhasilan produk mengikuti Charter dan OQ-022.
+Menurut OS-LOOP-002, Blacksmith dan Jewelcraft menghabiskan bahan mentah. Alchemy dan Builder menghabiskan bahan olahan. Builder dan Miner mengonsumsi barang habis pakai (*consumable*). Pemakaian berulang mengauskan perlengkapan (*equipment*) dan struktur sampai keduanya keluar permanen dari peredaran (OQ-028). Harga berpindah antarpemain. Potongan aktual keluar dari ekonomi. Praktik dan galeri dapat menarik barang utuh secara permanen. Sink barang tidak membuktikan bahwa mata uang keluar dari ekonomi (RSK-002). Ukuran keberhasilan produk mengikuti Charter dan OQ-022.
 
 Setiap profesi juga membuat **produk spesialti** yang dapat dipakai pemain dari profesi mana pun, misalnya potion Alchemy dengan efek bonus (keputusan PO 2026-12-21, rincian di OS-LOOP-002 §Produk spesialti, OQ-036).
 
@@ -62,6 +66,7 @@ Pada hari pertama, pemain mengenali konsumen hasil dasar profesinya. Pada hari k
 | Onboarding (menit awal) | Memilih profesi dan mengenali calon pengguna hasil pertama. | Profesi, penyeimbang profesi sepi, profil |
 | Early game | Memakai hasil dasar para pemasok untuk menghasilkan pasokan bagi mitra. | Profesi, marketplace, quest |
 | Mid game | Menyelaraskan kebutuhan spesialisasi mitra dengan ketersediaan hasil kerja lintas profesi. | Marketplace, leveling, energi harian dan mingguan |
+| Kegiatan pilihan setelah quest pemula | Memilih antara produksi, praktik dan sketsa, lalu menilai biaya peningkatan bengkel pribadi. | Energi bersama, pasar, ruang belajar dan galeri (CR-005) |
 | Late game | Menuntaskan pekerjaan lanjutan dengan masukan buatan pemain lain dari setiap jalur wajib (OQ-029). | Leveling, profesi, marketplace |
 | Endgame | Membuat Mahakarya yang diakui Onee-sama (CR-002), menguasai profesi lain dan memenuhi permintaan berulang. | Mahakarya, pindah profesi, achievement, boss, kompetisi dan event musiman |
 
@@ -76,6 +81,8 @@ Pada hari pertama, pemain mengenali konsumen hasil dasar profesinya. Pada hari k
 Kebutuhan hasil pemain lain merupakan titik interaksi inti yang harus dibuktikan. Permintaan bantuan lewat perintah interaktif Discord memberi teman kesempatan menanggapi. Papan permintaan memuat kebutuhan barang dan jasa dari semua server (CR-004). Marketplace global memungkinkan pertukaran lintas server tetapi tidak menjamin percakapan. Obrolan dan voice chat yang ramai dapat memunculkan temuan dari satu jatah harian bersama, dinilai menurut kebiasaan server itu sendiri (CR-002, OQ-054). Sasaran uji OQ-019 adalah minimal dua pemain per profesi di tiap server, bukan jaminan setiap profesi selalu hadir bersamaan.
 
 Marriage mempertemukan pasangan; manfaatnya bagi kerja sama belum ditentukan. Housing memberi konteks bagi pencurian, bukan syarat bekerja sama. Menurut arahan PO, pencurian bersifat sukarela (*opt-in*), pemain baru terlindungi, dan rentang target mempertimbangkan level **serta** tingkat peningkatan rumah. Imbalan harus sepadan dengan risiko. Perlindungan korban setelah kejadian masih OQ-004.
+
+Perabot memperindah rumah dasar tanpa menaikkan tingkat atau mewajibkan pencurian. Poin koleksi tidak mengubah pencocokan. EXP pemain dari praktik tetap memengaruhi level pemain (CR-005).
 
 **Keputusan PO 2026-12-21 (OQ-026, Phase 1 §H):** peserta pencurian dan kompetisi boleh memperoleh keuntungan materi (mata uang, bahan) dengan risiko setimpal. Pemain yang tidak ikut tetap bisa maju tanpa ikut dan tidak pernah menjadi sasaran. Satu korban tidak dapat diincar berulang dalam waktu singkat. Manfaat marriage bagi pasangan mengikuti aturan yang sama. Besaran imbalan, risiko, dan jeda korban ditentukan di Phase 7 dengan simulasi (RSK-002, RSK-005).
 
@@ -123,6 +130,7 @@ Aksi bermakna mengubah pekerjaan atau pertukaran, misalnya menghasilkan bahan, m
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 1.4 | 2026-12-29 | Praktik, latihan, koleksi, barang Builder dan potongan mingguan (CR-005). Empat pilar dan Session Model tetap. |
 | 1.3 | 2026-12-24 | Papan permintaan, kejadian saat bekerja, hadiah tujuh hari, kegunaan mutu dan isi temuan (CR-004). Empat Game Pillars dan Session Model tidak berubah. |
 | 1.2 | 2026-12-23 | Tingkat keahlian profesi dan ujian lisensi (CR-003). |
 | 1.1 | 2026-12-22 | Perbaikan mandiri (CR-001). Mahakarya, mutu dan nomor seri, temuan server, boss dan `work` (CR-002). Empat Game Pillars dan Session Model tidak berubah. |

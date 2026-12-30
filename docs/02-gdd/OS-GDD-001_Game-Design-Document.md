@@ -2,16 +2,16 @@
 |---|---|
 | Document ID | OS-GDD-001 |
 | Title | Onee-sama Game Design Document |
-| Version | 1.0 |
-| Status | Approved |
+| Version | 1.2 |
+| Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2026-12-28 |
-| Approved By | Vivaldi (Product Owner), Phase 2 (Gate 1) |
-| Approval Date | 2026-12-28 |
+| Last Updated | 2026-12-30 |
+| Approved By | Vivaldi (Product Owner), CR-006 |
+| Approval Date | 2026-12-29 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004 |
-| Supersedes | — |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006 |
+| Supersedes | OS-GDD-001 1.1 |
 
 # Game Design Document
 
@@ -19,40 +19,42 @@ Berkas ini adalah induk GDD. Isi aturan ada di berkas per bab di direktori yang 
 
 Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md), [Vision](../01-product/OS-VIS-001_Product-Vision.md), [Charter](../00-project/OS-CHT-001_Project-Charter.md), [Open Questions Register](../00-project/OS-OQ-001_Open-Questions-Register.md).
 
+[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) memperjelas syarat bahan terikat pada cerita `work` (GAME-236) dan pengecualian bonus EXP barang event pada resep tambahan Builder (GAME-153). Versi bab lain tetap.
+
 ## Aturan penulisan
 
 - Setiap aturan satu baris, diawali `GAME-###`, dan dapat dijawab benar atau salah oleh sebuah uji.
 - ID diambil dari rentang bab pada tabel di bawah. ID yang dihapus ditandai DEPRECATED dan tidak dipakai ulang.
 - Angka yang belum diputuskan ditulis sebagai nama parameter, misalnya `MARKET_FEE`, dan didaftarkan di bagian "Parameter terbuka" pada bab itu. Angka ditetapkan PO, lalu diuji di Phase 7.
-- Label USULAN menandai rincian yang disusun AI. Pokok rancangannya disetujui PO 2026-12-23, dan rinciannya disetujui bersama GDD 1.0 pada 2026-12-28. Label dipertahankan agar asal rincian tetap terlihat. Setelah 1.0, isi GDD hanya berubah lewat CR.
+- Label USULAN menandai rincian yang disusun AI. Untuk GDD 1.0, pokok rancangannya disetujui PO 2026-12-23, dan rinciannya disetujui bersama GDD 1.0 pada 2026-12-28. Label dipertahankan agar asal rincian tetap terlihat. Setelah 1.0, isi GDD hanya berubah lewat CR.
 - Setiap bab berisi: tujuan, aturan inti, aturan tepi, kondisi kegagalan, interaksi dengan sistem lain, anti-exploit, source dan sink, balancing assumption, parameter terbuka, OPEN QUESTION.
 
 ## Bab dan rentang ID
 
 | Bab | Berkas | Rentang ID | Status |
 |---|---|---|---|
-| 01 Player | `01-player.md` | GAME-001 s.d. 040 | 1.0 |
-| 02 Currency | `02-currency.md` | GAME-041 s.d. 080 | 1.0 |
-| 03 Inventory | `03-inventory.md` | GAME-081 s.d. 120 | 1.0 |
-| 04 Item | `04-item.md` | GAME-121 s.d. 160 | 1.0 |
-| 05 Equipment | `05-equipment.md` | GAME-161 s.d. 200 | 1.0 |
-| 06 Job | `06-job.md` | GAME-201 s.d. 240 | 1.0 |
-| 07 Gathering | `07-gathering.md` | GAME-241 s.d. 280 | 1.0 |
+| 01 Player | `01-player.md` | GAME-001 s.d. 040 | 1.1 |
+| 02 Currency | `02-currency.md` | GAME-041 s.d. 080 | 1.1 |
+| 03 Inventory | `03-inventory.md` | GAME-081 s.d. 120 | 1.1 |
+| 04 Item | `04-item.md` | GAME-121 s.d. 160 | 1.2 |
+| 05 Equipment | `05-equipment.md` | GAME-161 s.d. 200 | 1.1 |
+| 06 Job | `06-job.md` | GAME-201 s.d. 240 | 1.2 |
+| 07 Gathering | `07-gathering.md` | GAME-241 s.d. 280 | 1.1 |
 | 08 Crafting | `08-crafting.md` | GAME-281 s.d. 320 | 1.0 |
-| 09 Recipe | `09-recipe.md` | GAME-321 s.d. 360 | 1.0 |
-| 10 Cooldown dan energi | `10-cooldown.md` | GAME-361 s.d. 400 | 1.0 |
-| 11 Buff/Debuff | `11-buff-debuff.md` | GAME-401 s.d. 440 | 1.0 |
-| 12 Progression | `12-progression.md` | GAME-441 s.d. 480 | 1.0 |
+| 09 Recipe | `09-recipe.md` | GAME-321 s.d. 360 | 1.1 |
+| 10 Cooldown dan energi | `10-cooldown.md` | GAME-361 s.d. 400 | 1.1 |
+| 11 Buff/Debuff | `11-buff-debuff.md` | GAME-401 s.d. 440 | 1.1 |
+| 12 Progression | `12-progression.md` | GAME-441 s.d. 480 | 1.1 |
 | 13 Gambling (draf Post-MVP) | `13-gambling.md` | GAME-481 s.d. 520 | Draf Post-MVP |
-| 14 Marketplace | `14-marketplace.md` | GAME-521 s.d. 560 | 1.0 |
+| 14 Marketplace | `14-marketplace.md` | GAME-521 s.d. 560 | 1.1 |
 | 15 Trading | `15-trading.md` | GAME-561 s.d. 600 | 1.0 |
 | 16 Marriage | `16-marriage.md` | GAME-601 s.d. 640 | 1.0 |
-| 17 Housing | `17-housing.md` | GAME-641 s.d. 680 | 1.0 |
+| 17 Housing | `17-housing.md` | GAME-641 s.d. 680 | 1.1 |
 | 18 Quest | `18-quest.md` | GAME-681 s.d. 720 | 1.0 |
 | 19 Achievement | `19-achievement.md` | GAME-721 s.d. 760 | 1.0 |
-| 20 Event | `20-event.md` | GAME-761 s.d. 800 | 1.0 |
+| 20 Event | `20-event.md` | GAME-761 s.d. 800 | 1.1 |
 | 21 Moderation | `21-moderation.md` | GAME-801 s.d. 840 | 1.0 |
-| 22 Anti-Exploit Rules | `22-anti-exploit.md` | GAME-841 s.d. 900 | 1.0 |
+| 22 Anti-Exploit Rules | `22-anti-exploit.md` | GAME-841 s.d. 900 | 1.1 |
 | 23 Temuan server (CR-002) | `23-temuan.md` | GAME-901 s.d. 930 | 1.0 |
 | 24 Boss (CR-002) | `24-boss.md` | GAME-931 s.d. 965 | 1.0 |
 | 25 Mahakarya (CR-002) | `25-mahakarya.md` | GAME-966 s.d. 999 | 1.0 |

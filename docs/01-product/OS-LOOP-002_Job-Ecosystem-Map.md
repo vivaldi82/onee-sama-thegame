@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-LOOP-002 |
 | Title | Onee-sama Job Ecosystem Map |
-| Version | 1.3 |
+| Version | 1.4 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-21 |
-| Last Updated | 2026-12-24 |
-| Approved By | Vivaldi (Product Owner), Phase 1 (Gate 1 bagian pertama) |
-| Approval Date | 2026-12-22 |
+| Last Updated | 2026-12-29 |
+| Approved By | Vivaldi (Product Owner), CR-005 |
+| Approval Date | 2026-12-29 |
 | Related ADR | — |
-| Related CR | CR-001, CR-003, CR-004 |
+| Related CR | CR-001, CR-003, CR-004, CR-005 |
 | Supersedes | — |
 
 # Job Ecosystem Map
@@ -35,7 +35,7 @@ flowchart LR
 
 ## Masukan, hasil dan konsumen
 
-**Disetujui PO (OQ-027).** Setiap sub-profesi menggunakan seluruh masukan pada barisnya untuk produksi lintas profesi. Hasil untuk konsumen berbeda memiliki kegunaan berbeda meski kategorinya sama. Kolom terakhir menunjukkan kapan hasil produsen keluar dari peredaran (*sink*).
+**Disetujui PO (OQ-027).** Setiap sub-profesi menggunakan seluruh masukan pada barisnya untuk produksi lintas profesi. Hasil untuk konsumen berbeda memiliki kegunaan berbeda meski kategorinya sama. Kolom terakhir menunjukkan pemakaian pada graf utama. Kegiatan tambahan berikut juga dapat menarik barang dari peredaran.
 
 | Profesi | Sub-profesi (label kerja) | Masukan wajib dan asalnya | Kategori hasil | Konsumen | Sink hasil |
 |---|---|---|---|---|---|
@@ -50,6 +50,12 @@ flowchart LR
 | Builder | Konstruksi tambang | Bahan olahan Jewelcraft dan barang habis pakai Alchemy | Struktur | Miner | Aus saat penambangan lalu dikeluarkan permanen |
 | Builder | Konstruksi bengkel | Bahan olahan Jewelcraft dan barang habis pakai Alchemy | Struktur | Blacksmith | Aus saat penempaan lalu dikeluarkan permanen |
 
+### Pemakaian tambahan di luar graf wajib (CR-005)
+
+Builder memakai Pemotongan kristal dan Peracikan pengikat untuk kit kerja, peningkatan bengkel pribadi, paket perawatan dan perabot. Blacksmith dan Jewelcraft dapat memakai kit untuk peluang bahan dasar terikat saat `work`. Semua profesi dapat meningkatkan bengkel pribadi untuk tambahan hasil dan memasang perabot rumah. Peningkatan ini tidak menggantikan tungku atau penyangga. Perawatan berlaku setelah peningkatan maksimal.
+
+Praktik menghabiskan bahan profesi lain atau menyimpan alat utuh secara permanen. Galeri mengikat hasil profesi lain sebagai ilustrasi. Latihan dan pameran memakai alat tingkat 3 pada jalur konsumen di tabel, dengan pilihan Tempa presisi atau industri bagi Builder. Pameran juga dapat menghabiskan bahan tingkat 3. Kegiatan tersebut tidak mengubah syarat ujian, resep graf atau umur alat per pemakaian.
+
 ## Uji pasar kosong
 
 **Asumsi uji (titik mulai disetujui PO, OQ-027).** Pasar dan persediaan kosong, seluruh spesialisasi terwakili dan pemain dapat saling memperoleh hasil kerja. Setiap profesi dapat memulai pekerjaan dasar secara mandiri dalam kategori dan untuk konsumen yang sama seperti pada tabel. Pengecualian ini hanya berlaku untuk memulai produksi, termasuk saat pasokan perlu dibangun kembali.
@@ -62,7 +68,7 @@ Jika pekerjaan dasar juga menuntut masukan, semua pemain bisa saling menunggu. J
 
 ## Uji hapus profesi
 
-Hilangkan satu profesi beserta seluruh spesialisasinya. Anggap stoknya sudah habis, termasuk barang tahan lama dan hasil lanjutan yang bergantung padanya. Tidak ada pasokan pengganti. Baca kolom pemasok dan konsumen sebagai bukti hubungan langsung saat graf utuh. Kolom konsumen juga menunjukkan siapa yang langsung kehilangan masukan wajib saat profesi pada baris itu dihapus.
+Hilangkan satu profesi beserta seluruh spesialisasinya. Anggap stoknya sudah habis, termasuk barang tahan lama dan hasil lanjutan yang bergantung padanya. Uji ini mengisolasi graf wajib tanpa pasokan pengganti. Dalam permainan, uji juga saat Toko atau kit masih memasok hasil dasar. Keduanya tidak mengganti hasil pemasok untuk pekerjaan lanjutan. Baca kolom pemasok dan konsumen sebagai bukti hubungan langsung saat graf utuh. Kolom konsumen juga menunjukkan siapa yang langsung kehilangan masukan wajib saat profesi pada baris itu dihapus.
 
 | Profesi dihapus | Pemasok wajib sebelum dihapus | Konsumen langsung yang kehilangan masukan | Profesi lain yang kemudian kehilangan pasokan lanjutan |
 |---|---|---|---|
@@ -72,13 +78,13 @@ Hilangkan satu profesi beserta seluruh spesialisasinya. Anggap stoknya sudah hab
 | Alchemy | Blacksmith, Jewelcraft | Builder, Miner | Blacksmith, Jewelcraft |
 | Builder | Jewelcraft, Alchemy | Miner, Blacksmith | Jewelcraft, Alchemy |
 
-Setiap profesi memiliki dua pemasok dan dua konsumen berbeda. Misalnya, tanpa Builder, Miner dan Blacksmith hanya bisa menghasilkan pasokan dasar. Jewelcraft kehilangan masukan lanjutan dari keduanya dan Alchemy kehilangan perlengkapan lanjutan Blacksmith. Mereka masih bisa mengolah hasil dasar, tetapi pekerjaan lanjutan seluruh profesi yang tersisa terhenti. Pola ini sama pada setiap baris. Pekerjaan dasar tetap tersedia bagi semua profesi yang tersisa.
+Pada graf wajib, setiap profesi memiliki dua pemasok dan dua konsumen berbeda. Misalnya, tanpa Builder, Miner dan Blacksmith hanya bisa menghasilkan pasokan dasar. Jewelcraft kehilangan masukan lanjutan dari keduanya dan Alchemy kehilangan perlengkapan lanjutan Blacksmith. Mereka masih bisa mengolah hasil dasar, tetapi pekerjaan lanjutan seluruh profesi yang tersisa terhenti. Pola ini sama pada setiap baris. Pekerjaan dasar tetap tersedia bagi semua profesi yang tersisa.
 
 **Batas bukti.** Kedua rangkaian panah pada diagram masing-masing melintasi semua profesi dan kembali ke asal. Simetri hubungan dan dampak penghapusan tidak menjamin kesetaraan pendapatan, waktu tunggu atau frekuensi pembelian. Perlengkapan dan struktur dapat dipakai berulang, sedangkan bahan langsung habis. Uji perbedaan permintaan ini dalam simulasi Phase 7. Sink barang juga tidak membuktikan keseimbangan mata uang (RSK-002).
 
 ## Permintaan setelah progresi maksimal dan syarat endgame
 
-**Keputusan PO 2026-12-21 (OQ-028): keausan yang bisa diperbaiki.** Perlengkapan dan struktur aus saat dipakai dan dapat diperbaiki oleh profesi pembuatnya (Blacksmith untuk perlengkapan, Builder untuk struktur). Pemilik barang, apa pun profesinya, juga dapat memperbaikinya sendiri hingga batas tertentu. Setelah batas itu habis, ia memerlukan pemain dengan profesi pembuat yang aktif (CR-001). Setelah beberapa kali perbaikan oleh profesi, barang rusak total dan keluar permanen. Kecepatan aus, jumlah perbaikan, dan biayanya ditentukan di Phase 7; rincian perbaikan di OQ-035. Setelah rusak total, barang tidak dapat dijual atau digunakan kembali. Untuk melanjutkan pekerjaan, konsumen membutuhkan pengganti dari spesialisasi yang sesuai. Misalnya, penggantian struktur tambang memerlukan Konstruksi tambang, yang kembali memakai hasil Pemotongan kristal dan Peracikan pengikat. Pola ini berlaku juga untuk hasil dasar dan tetap berjalan tanpa kenaikan level, pemain baru atau housing. Barang yang hanya disimpan belum mencapai sink. Bila pemain berhenti bekerja, permintaan juga bisa berhenti (RSK-019).
+**Keputusan PO 2026-12-21 (OQ-028): keausan yang bisa diperbaiki.** Perlengkapan dan struktur aus saat dipakai dan dapat diperbaiki oleh profesi pembuatnya (Blacksmith untuk perlengkapan, Builder untuk struktur). Pemilik barang, apa pun profesinya, juga dapat memperbaikinya sendiri hingga batas tertentu. Setelah batas itu habis, ia memerlukan pemain dengan profesi pembuat yang aktif (CR-001). Setelah beberapa kali perbaikan oleh profesi, barang rusak total dan keluar permanen. Kecepatan aus, jumlah perbaikan, dan biayanya ditentukan di Phase 7; rincian perbaikan di OQ-035. Setelah rusak total, barang tidak dapat dijual atau digunakan kembali. Untuk melanjutkan pekerjaan, konsumen membutuhkan pengganti dari spesialisasi yang sesuai. Misalnya, penggantian struktur tambang memerlukan Konstruksi tambang, yang kembali memakai hasil Pemotongan kristal dan Peracikan pengikat. Pola ini berlaku juga untuk hasil dasar dan tetap berjalan tanpa kenaikan level, pemain baru atau housing. Barang dalam stok bebas belum mencapai sink. Alat praktik dan barang galeri keluar dari peredaran melalui pengikatan permanen (CR-005). Bila pemain berhenti bekerja, permintaan juga bisa berhenti (RSK-019).
 
 **Keputusan PO 2026-12-21 (OQ-029, direvisi PO pada hari yang sama): wajib memakai bahan buatan pemain lain.** Untuk naik ke tahap lanjut di profesi mana pun, pemain wajib memakai masukan buatan pemain lain. Hasil kerja sendiri tidak wajib dipakai pemain lain. Asal barang ditentukan dari pembuat, bukan penjual terakhir. EXP dari aksi dasar tetap ada tetapi tidak cukup tanpa syarat ini (OQ-025 sebagian). Risiko progres macet bila pemasok sepi: RSK-021. Uraian: Untuk mencapai endgame di profesi mana pun, pemain harus menyelesaikan pekerjaan lanjutan melalui spesialisasi yang dapat ia gunakan. Setiap masukan wajib harus benar-benar dipakai dan dibuat oleh pemain selain pelaksana, sesuai jalur pada tabel. Contohnya, untuk Tempa presisi, pemain harus memakai bahan Tambang logam dan struktur Konstruksi bengkel buatan pemain lain. Membeli hasil akhir, menjual kembali stok sendiri melalui perantara atau membawa hasil sendiri dari profesi terdahulu tidak memenuhi syarat. Asal ditentukan dari pembuat, bukan penjual terakhir. Barang gabungan memenuhi syarat bila pelaksana bukan salah satu pembuat barang asalnya (CR-004).
 
@@ -97,6 +103,7 @@ Setiap profesi memiliki dua pemasok dan dua konsumen berbeda. Misalnya, tanpa Bu
 | Akun ganda atau perdagangan melingkar | Satu orang bisa mengendalikan pemasok dan konsumen. | Uji rantai pengembalian barang dan nilai. Akun berbeda belum membuktikan pemain independen (RSK-015, OQ-030). |
 | Housing ditunda atau pencurian tidak diaktifkan | Ketergantungan pada housing akan memutus kegunaan Builder. | Uji pemakaian dan penggantian struktur oleh Miner dan Blacksmith tanpa keduanya. Jalur Builder ke Miner telah diputuskan PO. |
 | Semua profesi maksimal dan tidak ada pemain baru | Permintaan barang tahan lama bisa berhenti bila penggantian hanya mengikuti kenaikan level. | Ulangi pekerjaan sampai barang aus dan telusuri penggantinya hingga ke pemasok bahan (OQ-028, RSK-019). |
+| Pembeli beralih ke praktik, bengkel atau galeri | Volume masukan biasa dapat turun meski persentase laku tinggi. | Bandingkan volume dan kas per profesi, stok alat, kesediaan praktik dan pertumbuhan uang saat bengkel maksimal (CR-005). |
 
 ## Produk spesialti
 
@@ -144,6 +151,7 @@ Impact  : Tanpa sumber, pasar tidak bergerak. Sumber yang terlalu longgar menjad
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 1.4 | 2026-12-29 | Produk tambahan Builder, pemakaian koleksi dan batas uji hapus profesi (CR-005). Graf wajib tetap. |
 | 1.3 | 2026-12-24 | Mutu minimal alat untuk pekerjaan lanjutan dan syarat barang gabungan (CR-004). Graf tidak berubah. |
 | 1.2 | 2026-12-23 | Pekerjaan lanjutan bertingkat menurut keahlian (CR-003). Graf tidak berubah. |
 | 1.1 | 2026-12-22 | Perbaikan mandiri oleh pemilik hingga batas tertentu (CR-001). Graf tidak berubah. |

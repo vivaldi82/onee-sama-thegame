@@ -16,6 +16,10 @@ GAME-083 Saat tumpukan dipecah, setiap bagian mempertahankan asal dan jumlah sel
 
 GAME-084 Penggabungan tumpukan yang cocok mempertahankan jumlah unit serta pembuatnya.
 
+GAME-096 Alat praktik dan semua pajangan galeri tetap utuh dalam persediaan pemilik dengan asal, kondisi, nomor seri bila ada dan pemakaian kapasitas semula. Setelah pemilik menyetujui pengikatan permanen, unit itu keluar dari stok tersedia dan tidak dapat dipakai, dipindahkan, dijual, diperbaiki, digabung, dihancurkan atau dijadikan pajangan kedua. Ikatan ini berlaku lintas profesi, server dan musim (USULAN, CR-005).
+
+GAME-097 Stok terikat dan bebas selalu terpisah, termasuk saat tumpukan dipecah atau disatukan. Penetapan unit untuk praktik atau galeri memerlukan persetujuan pemilik atas barang, harga bila ada dan akibat akhirnya. Unit yang sudah disisihkan, terkunci dari pemakaian atau tidak tersedia ditolak tanpa perubahan (USULAN, CR-005).
+
 ## Aturan tepi
 
 GAME-085 Persediaan kosong tidak menghalangi pekerjaan dasar Bab 06.
@@ -50,8 +54,8 @@ GAME-095 Memindahkan atau menghabiskan barang hadiah tidak membuka kembali klaim
 
 | Sumber daya | Source | Sink |
 |---|---|---|
-| Stok pemain | Hasil pekerjaan dan barang yang diterima | Pemakaian bahan, kerusakan total atau penyerahan kepada pihak lain |
-| Stok global | Produksi Bab 04 | Konsumsi dan kerusakan total. Pemecahan, penggabungan dan transfer tidak mengubah total |
+| Stok pemain | Hasil pekerjaan dan barang yang diterima | Konsumsi, kerusakan total atau penyerahan. GAME-096 mengikat barang utuh di luar stok tersedia |
+| Stok global | Produksi, hadiah dan bonus | Konsumsi dan kerusakan total mengurangi stok. Pengikatan mengurangi stok beredar tanpa memusnahkan unit |
 
 ## Balancing assumption
 

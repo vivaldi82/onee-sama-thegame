@@ -30,6 +30,10 @@ GAME-179 Perbaikan oleh profesi mengembalikan jatah perbaikan mandiri barang itu
 
 GAME-165 Perbaikan oleh profesi yang berhasil mengurangi sisa kesempatan perbaikan tanpa mengubah pembuat asli.
 
+GAME-184 Untuk latihan dan detail pameran, Miner boleh memakai struktur Konstruksi tambang, Blacksmith struktur Konstruksi bengkel, Jewelcraft perlengkapan Tempa presisi, Alchemy perlengkapan Tempa industri dan Builder salah satu dari kedua perlengkapan Tempa. Setiap pilihan memerlukan satu alat graf lanjutan tingkat 3 yang masih dapat dipakai dari pembuat lain menurut GAME-474 (USULAN, CR-005).
+
+GAME-185 Setiap pemakaian sukarela GAME-184 yang memberi bonus mengauskan alat sekali menurut GAME-163 dan GAME-181. Penyimpanan untuk praktik dan galeri tidak dihitung sebagai pemakaian alat. Gunakan profesi aktif ketika aksi pemakaian disahkan. Jika alat tidak sah atau sudah habis, hanya bonus alat yang gugur. Pekerjaan asal tetap sah. Alat yang disimpan menurut GAME-096 tidak mengalami pemakaian ini (USULAN, CR-005).
+
 ## Aturan tepi
 
 GAME-166 Menyimpan barang tanpa memakainya tidak menambah keausan.
@@ -68,6 +72,7 @@ GAME-175 Memperbaiki barang tidak menerbitkan salinan baru atau mengulang hadiah
 |---|---|---|
 | Perlengkapan dan struktur | Hasil Blacksmith dan Builder | Kerusakan total sesuai OQ-028 |
 | Daya tahan | Pembuatan dan perbaikan | Pemakaian. Perbaikan oleh profesi menghabiskan bahan. Perbaikan mandiri mengeluarkan uang |
+| Alat kegiatan | Alat tingkat 3 dari graf | Latihan dan detail pameran memakai daya tahan biasa. Penyimpanan permanen GAME-096 mengakhiri peredaran tanpa aus |
 
 ## Balancing assumption
 

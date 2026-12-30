@@ -18,7 +18,7 @@ GAME-124 Hasil untuk konsumen berbeda pada graf tidak saling menggantikan meskip
 
 GAME-125 Setiap profesi menghasilkan produk spesialti yang dapat dibeli dan dipakai pemain dari profesi mana pun (OQ-036).
 
-GAME-155 Hasil graf yang masih dapat dipakai dan spesialti yang belum dipakai dapat diperdagangkan. Hanya bahan dan barang habis pakai beratribut sama yang dapat ditumpuk, sedangkan perlengkapan dan struktur dicatat satu per satu (PO 2026-12-23, OQ-042). Barang hadiah dari sistem juga dapat diperdagangkan, kecuali terikat menurut GAME-151, GAME-703 atau GAME-773 (PO 2026-12-25).
+GAME-155 Hasil graf yang masih dapat dipakai dan tersedia, spesialti yang belum dipakai dan barang tambahan Builder GAME-157 yang belum diaktifkan dapat diperdagangkan. Hanya bahan dan barang habis pakai beratribut sama yang dapat ditumpuk. Perlengkapan, struktur dan barang tambahan Builder dicatat per unit (OQ-042). Hadiah sistem dapat diperdagangkan kecuali yang terikat menurut GAME-151, GAME-236, GAME-703 atau GAME-773. GAME-096 berlaku pada semua jalur penyerahan (USULAN, CR-005).
 
 GAME-137 Pembuatan produk spesialti memakai masukan dari kedua pemasok profesi pembuatnya pada graf OS-LOOP-002 (OQ-036).
 
@@ -52,15 +52,19 @@ GAME-152 Barang langka berefek dari event bersifat soulbound, sedangkan yang ber
 
 GAME-156 Barang langka berefek tidak dapat digabung (PO 2026-12-24, GAME-146).
 
-GAME-153 Selama terpasang, barang langka dari quest memberi `PELUANG_HEMAT` agar bahan tidak terpakai, barang dari boss menaikkan peluang mutu tinggi sebesar `BONUS_MUTU`, dan barang dari event menambah EXP profesi sebesar `BONUS_EXP_LANGKA` (PO 2026-12-23, OQ-043).
+GAME-153 Selama terpasang, barang langka dari quest memberi `PELUANG_HEMAT` agar bahan tidak terpakai, barang dari boss menaikkan peluang mutu tinggi sebesar `BONUS_MUTU`, dan barang dari event menambah EXP profesi sebesar `BONUS_EXP_LANGKA` (PO 2026-12-23, OQ-043). Pada produksi barang tambahan Builder menurut GAME-344, barang event yang terpasang tidak memberi `BONUS_EXP_LANGKA`. Keausan barang terpasang tetap mengikuti GAME-149 (USULAN, PO 2026-12-29, CR-006).
 
 GAME-154 Efek bahan tidak terpakai tidak berlaku pada ujian, boss dan Mahakarya, karena masukannya harus benar-benar dipakai (PO 2026-12-23, OQ-029).
+
+GAME-157 Kit kerja, peningkatan bengkel pribadi, paket perawatan dan perabot adalah empat barang tambahan Builder tanpa mutu atau nomor seri. Kit kerja hanya untuk cerita. Kit berbeda dari perlengkapan Tempa dan barang habis pakai Alchemy. Keempatnya tidak menggantikan masukan graf, struktur, alat, spesialti, bahan langka atau bukti ujian (USULAN, CR-005).
+
+GAME-158 Pemakaian sah menghabiskan satu unit barang tambahan Builder dan mencatat manfaatnya pada akun pemakai. Barang yang belum dipakai tetap milik pemain saat syarat gagal. Aktivasi tidak menerbitkan kembali barang itu dan tidak mengubah jatah perbaikan alat (USULAN, CR-005).
 
 ## Aturan tepi
 
 GAME-126 Hasil dasar dapat memasok produksi lintas profesi tetapi tidak dapat memasok pekerjaan lanjutan.
 
-GAME-127 Hasil produksi lintas profesi dan hasil lanjutan sama-sama memenuhi syarat tahap masukan lanjutan, dengan pemeriksaan pembuat terpisah di Bab 06.
+GAME-127 Hanya hasil graf lintas profesi dan hasil graf lanjutan yang memenuhi syarat tahap masukan lanjutan. Periksa cabang, tingkat, mutu dan pembuat sesuai GAME-208, GAME-228, GAME-290 dan GAME-461. Tahap dagang barang GAME-344 tidak memberi hak ini (USULAN, CR-005).
 
 GAME-128 Unit yang berbeda pembuat, tahap, kegunaan, kondisi atau riwayat perbaikannya tidak dapat menjadi satu tumpukan yang menghapus perbedaan itu.
 
@@ -99,6 +103,8 @@ GAME-136 Memecah tumpukan barang hadiah tidak menciptakan klaim hadiah baru atau
 | Struktur | Builder | Rusak total setelah pemakaian oleh Miner atau Blacksmith |
 | Item langka | Hadiah quest, event atau boss | Bahan langka habis di Bab 25. Barang langka berefek keluar saat rusak total (USULAN, OQ-043) |
 | Produk spesialti | Setiap profesi, dengan masukan kedua pemasoknya | Saat dipakai atau saat efek berakhir menurut jenisnya, tanpa pengeluaran ganda |
+| Produk tambahan Builder | Resep GAME-344 | Konsumsi saat jawaban berisiko, pemasangan atau aktivasi menurut GAME-158 |
+| Bahan terikat | GAME-236 | Habis saat produksi lintas profesi menurut GAME-237 |
 
 ## Balancing assumption
 
@@ -114,7 +120,7 @@ Uji permintaan ulang bahan dibandingkan dengan barang tahan lama. Bandingkan man
 | `PELUANG_LANGKA` | Persen per pemberian dan sumber | Laju barang langka berefek dari quest, event dan boss, simulasi Phase 7 |
 | `PELUANG_HEMAT` | Persen per pekerjaan, atau per barang pada produksi massal (GAME-467) | Penurunan permintaan pemasok yang masih diterima, Phase 7 |
 | `BONUS_MUTU` | Persen tambahan pada peluang mutu | Laju barang bermutu tinggi di pasar, Phase 7 |
-| `BONUS_EXP_LANGKA` | EXP profesi per pekerjaan, atau per barang pada produksi massal (GAME-467) | Tidak memendekkan sasaran 16 minggu secara berarti, Phase 7 |
+| `BONUS_EXP_LANGKA` | EXP profesi per pekerjaan, atau per barang pada produksi massal (GAME-467). Tidak berlaku pada resep GAME-344 | Tidak memendekkan sasaran 16 minggu secara berarti, Phase 7 |
 
 Batas tumpukan ada di Bab 03 dan keausan di Bab 05.
 

@@ -18,11 +18,11 @@ GAME-364 Pada Sabtu dan Minggu, aksi berenergi hanya memerlukan dan mengurangi s
 
 GAME-377 Command `work` memakai energi harian dan mingguan menurut GAME-362 sampai GAME-364 (PO 2026-12-22).
 
-GAME-378 `work` dan pekerjaan yang menghasilkan barang memakai jatah energi yang sama (USULAN).
+GAME-378 `work`, produksi, jasa, praktik dan sketsa pribadi memakai jatah energi yang sama. `ENERGI_AKSI` menentukan biaya masing-masing (USULAN, CR-005).
 
-GAME-379 Energi dan satu jeda kerja bersama dikenakan pada pekerjaan dasar, produksi lintas profesi, pekerjaan lanjutan, `work` dan perbaikan oleh profesi yang berhasil (PO 2026-12-23, OQ-046). Pembuatan spesialti juga dikenai keduanya (USULAN).
+GAME-379 Energi dan satu jeda kerja bersama berlaku pada pekerjaan dasar, produksi lintas profesi, pekerjaan lanjutan, `work`, perbaikan oleh profesi, peningkatan rumah, produksi spesialti, resep GAME-344, praktik dan sketsa pribadi yang berhasil. Produksi massal mengikuti GAME-465 (OQ-046, USULAN, CR-005).
 
-GAME-380 Profil, pemilihan profesi, pemasangan penawaran atau permintaan, pembelian dan pertukaran bebas dari energi dan jeda kerja (PO 2026-12-23, OQ-046). Perbaikan mandiri, penggabungan, jawaban kejadian dan klaim hadiah juga bebas (USULAN).
+GAME-380 Profil, pemilihan profesi, pemasangan penawaran atau permintaan, pembelian dan pertukaran bebas energi dan jeda kerja. Demikian pula perbaikan mandiri, penggabungan, jawaban kejadian, klaim hadiah, pemasangan peningkatan bengkel atau perabot, aktivasi perawatan dan pengisian galeri. Latihan dan pameran tidak memotong energi atau memulai jeda tambahan. Pembelian untuk praktik tetap membebankan energi dan jeda hanya pada kegiatan praktik (OQ-046, USULAN, CR-005).
 
 GAME-381 Hari berganti pukul 00.00 WIB untuk semua pemain dan minggu dimulai pada Senin. Sisa jatah lama diganti jatah baru tanpa akumulasi, dan waktu penerimaan aksi menentukan periodenya (PO 2026-12-23, OQ-047).
 

@@ -10,11 +10,11 @@ Pasar global mempertemukan pemasok dengan pembeli lintas server. Pemain dapat me
 
 GAME-521 Pemain dapat menemukan penawaran dari server lain dalam ekonomi yang sama (OQ-001).
 
-GAME-522 Penawaran menampilkan barang, jumlah, asal produksi dan satu harga bulat positif untuk seluruh paket. Tingkat 1 sampai 3 tampil pada hasil lanjutan, dan mutu tampil pada barang bermutu (PO 2026-12-25). Paket hanya dapat dibeli utuh, dan harganya harus di atas biaya tetap pasar (PO 2026-12-23, OQ-048).
+GAME-522 Penawaran menampilkan barang, jumlah, asal produksi dan satu harga bulat positif untuk seluruh paket. Tingkat 1 sampai 3 tampil pada hasil lanjutan dan mutu tampil pada barang bermutu. Paket hanya dapat dibeli utuh. Harga harus melebihi `BIAYA_PASAR` penuh sekalipun pekan ini bebas potongan (OQ-048, USULAN, CR-005).
 
 GAME-523 Barang yang ditawarkan disisihkan dari stok penjual sampai laku, ditarik atau berakhir, lalu yang belum laku kembali tersedia. Penjual belum menerima uang sebelum barang laku (PO 2026-12-23, OQ-048).
 
-GAME-524 Saat pembelian selesai, pembeli memperoleh jumlah yang disepakati dan penjual menerima pembayaran menurut Bab 02 setelah dipotong `BIAYA_PASAR`. Potongan itu hanya berlaku saat laku (PO 2026-12-23, OQ-048).
+GAME-524 Saat pembelian selesai, pembeli memperoleh jumlah yang disepakati dan penjual menerima harga dikurangi potongan pekan penyelesaian menurut GAME-063 dan GAME-064. Pemasangan, penarikan dan kedaluwarsa tidak dikenai potongan (OQ-048, USULAN, CR-005).
 
 GAME-537 Toko menjual barang umum yang dipasok sistem, terpisah dari pasar. Pembayarannya keluar dari ekonomi (PO 2026-12-22 23:06). Pasar hanya memuat barang yang ditawarkan pemain (PO 2026-12-24, PO 2026-12-25).
 
@@ -40,7 +40,7 @@ GAME-548 Pemain juga dapat memasang permintaan jasa untuk perbaikan oleh profesi
 
 GAME-549 Bayaran disisihkan dari saldo peminta saat permintaan dipasang. Bila permintaan ditarik atau berakhir sebelum dipenuhi, seluruh bayaran kembali (USULAN).
 
-GAME-550 Pemain pertama yang menyerahkan seluruh isi permintaan atau menyelesaikan jasanya menerima bayaran setelah dipotong `BIAYA_PASAR`. Penyerahan sebagian ditolak (PO 2026-12-24. Pemenuh pertama dan potongan: USULAN).
+GAME-550 Pemain pertama yang memenuhi seluruh permintaan pemain atau menyelesaikan jasanya menerima bayaran dikurangi potongan menurut GAME-063 dan GAME-064. Bayaran yang disisihkan harus melebihi `BIAYA_PASAR` penuh sejak pemasangan. Tolak penyerahan sebagian. Pengembalian GAME-549 tetap utuh (USULAN, CR-005).
 
 GAME-551 Penjual diberi tahu saat barangnya laku, dan peminta diberi tahu saat permintaannya dipenuhi. Setiap pemain dapat mematikan pemberitahuan untuk dirinya sendiri (USULAN).
 
@@ -101,7 +101,7 @@ GAME-560 Pemasangan dan pembatalan permintaan Onee-sama mengikuti GAME-803. Isi 
 | Sumber daya | Source | Sink |
 |---|---|---|
 | Barang dan uang | Penerimaan dari pihak lawan | Penyerahan ke pihak lawan, tanpa perubahan total dari transfer itu sendiri |
-| Biaya pasar | Tidak berlaku | `BIAYA_PASAR` hanya menjadi sink jika dikeluarkan dari ekonomi |
+| Biaya pasar | Tidak berlaku | Hanya potongan aktual GAME-524 dan GAME-550 keluar dari ekonomi |
 | Hadiah permintaan Onee-sama | Uang baru, barang atau kosmetik dari sistem | Barang yang diserahkan keluar dari peredaran |
 
 ## Balancing assumption
@@ -116,7 +116,7 @@ Uji apakah hadiah Onee-sama pada minggu awal membantu pemain baru tanpa membuat 
 |---|---|---|
 | `BATAS_PENAWARAN` | Penawaran aktif per pemain | Ragam stok dan penawaran bersamaan antarserver |
 | `MASA_PENAWARAN` | Jam per penawaran | Jarak antarsesi penjual dan pembeli dalam Bersambung |
-| `BIAYA_PASAR` | Satuan mata uang terkecil per penjualan | Simulasi margin pemasok, daya beli awal dan arus uang Phase 7 |
+| `BIAYA_PASAR` | Satuan uang per paket atau permintaan selesai sebelum pembebasan | Uji margin penjual dan jasa saat tarif penuh dan nol menurut GAME-063 |
 | `HARGA_SISTEM` | Satuan mata uang terkecil per unit | Di atas harga jual pemain untuk barang setara, simulasi Phase 7 |
 | `JATAH_BELI_SISTEM` | Unit per pemain per hari | Kebutuhan saat pasokan pemain kosong tanpa menggantikan pemasok |
 | `DURASI_LELANG` | Jam per lelang | Kesempatan pemain Bersambung melihat dan menawar |
@@ -137,6 +137,7 @@ DIPUTUSKAN PO 2026-12-23: OQ-048 Bagaimana harga, biaya, batas dan masa berlaku 
 Context : OS-LOOP-001 menetapkan pembayaran oleh pembeli tanpa memilih mekanisme harga.
 Blocking: Selesai.
 Putusan : Untuk penjualan biasa, penjual menetapkan harga bulat positif per paket utuh di atas biaya tetap. Potong biaya dari penjual hanya saat laku dan keluarkan dari ekonomi. Batasi penawaran aktif secara global, sisihkan stok sampai laku, ditarik atau mencapai `MASA_PENAWARAN`, lalu bebaskan stok yang belum terjual. Pisahkan lelang dari penjualan biasa menurut GAME-541–546.
+Perubahan CR-005: harga tetap di atas biaya penuh. Potongan aktual mengikuti pekan penyelesaian menurut GAME-063 dan GAME-064.
 Impact  : Biaya dapat menutup pasar awal. Stok yang tertahan terlalu lama menghambat produksi.
 ```
 

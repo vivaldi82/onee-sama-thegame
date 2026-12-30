@@ -10,13 +10,13 @@ Level pemain mencatat kemajuan akun. Tahap profesi menunjukkan pekerjaan yang su
 
 GAME-441 EXP pemain dan EXP tiap profesi terpisah. Saat pemain pindah, progres profesi lama tersimpan dan hanya profesi aktif yang dapat digunakan (GAME-016, OQ-002).
 
-GAME-442 Quest menjadi jalur progres utama. Aksi dasar, `work`, pekerjaan lanjutan, achievement dan event juga memberi EXP (OQ-025, CR-002).
+GAME-442 Quest menjadi jalur progres utama. Aksi dasar, `work`, latihan, praktik, pekerjaan lanjutan, achievement dan event juga memberi EXP. Sketsa, galeri dan pameran hanya memberi poin koleksi (OQ-025, CR-002, USULAN, CR-005).
 
-GAME-443 `work` memberi EXP pemain dan profesi aktif (OQ-037, CR-002). Pekerjaan dasar, lintas profesi dan lanjutan memberi EXP profesi aktif pelaksana (GAME-214–215, alokasi dasar dan lintas profesi USULAN).
+GAME-443 `work` memberi EXP pemain dan profesi aktif. Latihan GAME-239 hanya menambah EXP profesi itu. Praktik hanya memberi EXP pemain. Pekerjaan dasar, lintas profesi pada graf dan pekerjaan lanjutan memberi EXP profesi aktif pelaksana (GAME-214, GAME-215, OQ-037, CR-002, USULAN, CR-005).
 
 GAME-444 Quest harian dan mingguan memberi EXP pemain dan EXP profesi aktif, agar quest tetap menjadi jalur kemajuan utama. Ujian memberi EXP profesi aktif. Quest pemula, achievement dan event memberi EXP pemain saja (USULAN, OQ-025, OQ-037, CR-003).
 
-GAME-445 Setiap sumber memberi `EXP_SUMBER` pada jalur yang dituju. Level naik saat EXP kumulatif mencapai `AMBANG_EXP` berikutnya, dengan selisih ambang yang meningkat hingga `LEVEL_MAKSIMUM` tiap jalur (USULAN).
+GAME-445 Setiap sumber progres biasa memberi `EXP_SUMBER` pada jalur yang dituju, dibedakan per tahap barang untuk praktik dan terpisah untuk latihan. Bonus cerita mengikuti GAME-233 dan GAME-234. Level naik saat EXP kumulatif mencapai `AMBANG_EXP` berikutnya, dengan selisih ambang yang meningkat hingga `LEVEL_MAKSIMUM` tiap jalur (USULAN, CR-005).
 
 GAME-446 Saat level profesi mencapai `LEVEL_RESEP`, resep tersedia bila tahapnya juga terbuka. Level pemain tampil di profil sebagai gengsi dan hanya dipakai untuk mencocokkan lawan pencurian GAME-644 (PO 2026-12-24. Syarat `LEVEL_RESEP`: USULAN).
 
@@ -38,13 +38,13 @@ GAME-462 `AMBANG_EXP` profesi disusun agar waktu kumulatif menuju level tumbuh m
 
 GAME-463 Pekerjaan dengan tingkat lebih tinggi memberi EXP lebih besar per energi, sehingga ambang yang membesar tidak menuntut energi harian tambahan (USULAN, CR-003).
 
-GAME-464 Pemain dapat membuat barang pada tingkat keahliannya dan semua tingkat di bawahnya. Barang yang tingkatnya di bawah keahlian pemain dapat dibuat massal, sampai `JUMLAH_MASSAL` dalam satu aksi, dan hasilnya dapat dijual di pasar (PO 2026-12-24). Satu barang dalam produksi massal berarti satu kali menjalankan resep dengan keluaran `JUMLAH_HASIL` (PO 2026-12-27).
+GAME-464 Pemain dapat membuat barang pada tingkat keahliannya dan semua tingkat di bawahnya. Barang graf yang tingkatnya di bawah keahlian pemain dapat dibuat massal, sampai `JUMLAH_MASSAL` dalam satu aksi, dan hasilnya dapat dijual di pasar (PO 2026-12-24). Satu barang dalam produksi massal berarti satu kali menjalankan resep dengan keluaran `JUMLAH_HASIL` (PO 2026-12-27, USULAN, CR-005).
 
 GAME-465 Produksi massal hanya menghemat waktu. Bahan dan energi tetap dihitung per barang, sedangkan jeda kerja hanya berlaku sekali per aksi (PO 2026-12-24, RSK-002). Keausan, EXP dan undian mutu juga dihitung per barang. Jika bahan, energi atau daya tahan alat tidak cukup untuk seluruh jumlah yang diminta, aksi ditolak tanpa konsumsi (USULAN. Daya tahan alat: PO 2026-12-25). Daya tahan dianggap cukup bila alat masih memiliki sisa di atas nol saat barang terakhir mulai dibuat, sama seperti pemakaian terakhir pada pekerjaan biasa (PO 2026-12-26, GAME-163).
 
-GAME-466 Satu aksi produksi massal dihitung sebagai satu pekerjaan untuk target quest harian, quest mingguan, event dan permintaan Onee-sama, serta untuk satu undian kejadian menurut `PELUANG_KEJADIAN`, berapa pun jumlah barangnya (PO 2026-12-25, GAME-232, GAME-553, GAME-684, GAME-697, GAME-763).
+GAME-466 Satu aksi produksi massal dihitung sebagai satu pekerjaan untuk kesempatan pameran, target quest harian, quest mingguan, event dan permintaan Onee-sama, serta untuk satu undian kejadian menurut `PELUANG_KEJADIAN`, berapa pun jumlah barangnya (PO 2026-12-25, GAME-232, GAME-553, GAME-684, GAME-697, GAME-763, USULAN, CR-005).
 
-GAME-467 Pada produksi massal, efek spesialti dan barang langka berefek berlaku per barang, sama seperti bila setiap barang dibuat satu per satu. `BONUS_HASIL`, `BONUS_EXP` dan `BONUS_EXP_LANGKA` diberikan untuk tiap barang, `PELUANG_HEMAT` diundi untuk tiap barang, dan barang langka berefek aus untuk tiap barang (PO 2026-12-26, GAME-149, GAME-153, GAME-402, GAME-405). Jika barang langka itu kehabisan daya tahan di tengah aksi, efeknya tidak berlaku bagi barang berikutnya dan aksi tetap selesai (USULAN).
+GAME-467 Pada produksi massal, efek spesialti dan barang langka berefek berlaku per barang, sama seperti bila setiap barang dibuat satu per satu. `BONUS_HASIL`, `BONUS_EXP` dan `BONUS_EXP_LANGKA` diberikan untuk tiap barang, `PELUANG_HEMAT` diundi untuk tiap barang, dan barang langka berefek aus untuk tiap barang (PO 2026-12-26, GAME-149, GAME-153, GAME-402, GAME-405). Jika barang langka itu kehabisan daya tahan di tengah aksi, efeknya tidak berlaku bagi barang berikutnya dan aksi tetap selesai (USULAN). Tambahan bengkel mengikuti GAME-349 (USULAN, CR-005).
 
 | Tingkat keahlian | Rentang level yang lazim | Ujian untuk masuk | Yang terbuka |
 |---|---|---|---|
@@ -53,6 +53,20 @@ GAME-467 Pada produksi massal, efek spesialti dan barang langka berefek berlaku 
 | Advance | 51–75 | Level 50 | Pekerjaan lanjutan tingkat 2 dan boss |
 | Master | 76–100 | Level 75 | Pekerjaan lanjutan tingkat 3 |
 | Legendary | 100 | Level 100 | Mahakarya |
+
+GAME-468 Setelah quest pemula, pemain dengan profesi aktif boleh memilih praktik di Discord dengan membeli satu unit hasil graf profesi lain melalui penawaran satuan pemain lain. Praktik menerima tahap dasar, lintas profesi dan lanjutan tingkat 1 sampai 3. Kegagalan produksi bukan syarat. Praktik tidak menggantikan resep, ujian, EXP profesi atau target pekerjaan graf (USULAN, CR-005).
+
+GAME-469 Praktik memakai `KERJA_PRAKTIK` hitungan GAME-240 atau `KERJA_SURPLUS` yang positif dan lebih kecil bila stok mencapai `STOK_SURPLUS`. Hitung unit yang memenuhi syarat asal dan tersedia dalam penawaran satuan global untuk jenis, cabang, tahap dan tingkat yang sama tepat sebelum pembelian, termasuk unit terpilih. Kecualikan penawaran sendiri, barang tidak sah dan penawaran kedaluwarsa. Periksa stok saat konfirmasi dan penyelesaian. Jika harga, unit atau biaya hitungan berubah, tolak tanpa transaksi (USULAN, CR-005).
+
+GAME-470 Praktik menghabiskan bahan atau barang habis pakai dan menyimpan perlengkapan atau struktur utuh di ruang belajar pribadi menurut GAME-096. Berikan `EXP_SUMBER` pemain yang meningkat dari dasar hingga tingkat lanjutan tertinggi. Pada level pemain maksimum, tidak ada uang atau hadiah pengganti (USULAN, CR-005).
+
+GAME-471 Pembayaran praktik, potongan pasar, penerimaan unit, pemakaian atau pengikatan, hitungan kerja, energi, jeda dan EXP berlaku bersama sekali. Kekurangan salah satu syarat membatalkan semuanya. Pembelian biasa tetap terpisah dan tidak memberi EXP. Praktik, sketsa, pengisian galeri, pemasangan perabot, peningkatan bengkel dan aktivasi perawatan hanya berjalan di Discord menurut GAME-001. Pembelian biasa dan tampilan profil tetap tersedia di kedua kanal (USULAN, CR-005).
+
+GAME-472 Setelah quest pemula, pemain dengan profesi aktif boleh membuat sketsa pribadi tanpa membeli barang. Setiap sketsa yang berhasil memberi `POIN_SKETSA` dan membuka satu tempat galeri yang tetap dapat diisi kemudian. Membuat atau mengisi sketsa tidak memicu hadiah pekerjaan (USULAN, CR-005).
+
+GAME-473 Pemilik boleh mengisi tempat kosong sekali dengan satu hasil graf profesi lain yang memenuhi GAME-474. Ia boleh memasangnya dari stok tersedia, termasuk setelah pembelian biasa. Setelah konfirmasi, ikat unit utuh menurut GAME-096 dan berikan `POIN_ILUSTRASI` sesuai tahap sekali. Poin sketsa dan ilustrasi melekat pada profil dan tidak dapat ditukar atau dipindahkan (USULAN, CR-005).
+
+GAME-474 Untuk praktik, galeri, latihan serta bahan dan alat pameran, hanya hasil graf buatan pemain lain yang sah. Tolak unit tanpa pembuat pemain atau tahap, buatan pengguna sendiri, hasil gabungan dengan salah satu asal tanpa pembuat atau buatan pengguna, serta alat yang tidak dapat dipakai. Periksa seluruh asal walaupun barang berpindah tangan atau pengguna berganti profesi (USULAN, CR-005).
 
 ## Aturan tepi
 
@@ -82,9 +96,11 @@ GAME-457 Pemain yang menjual kembali hasil sendiri melalui mitra tidak dapat mem
 
 | Sumber daya | Source | Sink |
 |---|---|---|
-| EXP pemain | Quest, `work`, achievement dan event | Tidak dibelanjakan (USULAN) |
-| EXP profesi | Pekerjaan, `work` dan ujian | Pindah profesi menyimpan progres |
+| EXP pemain | Quest, `work`, praktik, cerita, achievement dan event | Tidak dibelanjakan |
+| EXP profesi | Pekerjaan, `work`, latihan, quest dan ujian | Pindah profesi menyimpan progres |
 | Masukan ujian | Produksi mitra | Konsumsi dan keausan pada pekerjaan ujian |
+| Praktik dan galeri | Barang graf buatan pemain lain | Bahan praktik habis. Alat praktik dan pajangan keluar permanen dari peredaran |
+| Poin pribadi | Sketsa dan ilustrasi | Koleksi profil tanpa penukaran |
 
 ## Balancing assumption
 
@@ -104,6 +120,11 @@ Bandingkan harga dan penjualan barang tingkat rendah buatan pemain baru dengan h
 | `WAKTU_GERBANG` | Hari dengan ritme Bersambung | 7 hari (PO 2026-12-23, CR-003), diuji di Phase 7 |
 | `JUMLAH_MASSAL` | Barang per aksi menurut selisih tingkat | Energi harian dan pangsa pasar pemain baru, simulasi Phase 7 |
 | `LEVEL_RESEP` | Level profesi per resep | Bab 09, akses resep ujian |
+| `KERJA_PRAKTIK` | Hitungan work per praktik | Bandingkan laju EXP pemain dengan quest |
+| `KERJA_SURPLUS` | Hitungan work saat stok cukup | Uji stok semu dan frekuensi praktik |
+| `STOK_SURPLUS` | Unit layak sebelum pembelian | Uji ketersediaan bagi pemakai produksi |
+| `POIN_SKETSA` | Poin per sketsa pribadi | Uji minat tanpa pembelian |
+| `POIN_ILUSTRASI` | Poin per pajangan menurut tahap | Uji minat dan penarikan stok |
 
 ## OPEN QUESTION
 

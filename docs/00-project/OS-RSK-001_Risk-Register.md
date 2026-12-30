@@ -2,19 +2,19 @@
 |---|---|
 | Document ID | OS-RSK-001 |
 | Title | Onee-sama Risk Register |
-| Version | 0.5 |
+| Version | 0.6 |
 | Status | Working Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-20 |
-| Last Updated | 2026-12-22 |
+| Last Updated | 2026-12-29 |
 | Approved By | — (ditinjau PO 2026-12-20) |
 | Related ADR | — |
-| Related CR | — |
+| Related CR | CR-005 |
 | Supersedes | Isi awal OS-PLAYBOOK-001 v2.3 §13 |
 
 # Risk Register
 
-Dibuka di Phase 0 dengan menyalin isi awal OS-PLAYBOOK-001 v2.3 §13. Playbook menyebut isi awal ini harus disesuaikan, tidak diterima begitu saja. Ditinjau PO 2026-12-20: penilaian disetujui tanpa perubahan, RSK-016 dan RSK-017 ditambahkan. Status Working Draft 0.5 (syarat minimal Gate 0).
+Dibuka di Phase 0 dengan menyalin isi awal OS-PLAYBOOK-001 v2.3 §13. Playbook menyebut isi awal ini harus disesuaikan, tidak diterima begitu saja. Ditinjau PO 2026-12-20: penilaian disetujui tanpa perubahan, RSK-016 dan RSK-017 ditambahkan. Status awal Working Draft 0.5 (syarat minimal Gate 0).
 
 Skala P (Probability) dan I (Impact): T (Tinggi), S (Sedang), R (Rendah).
 Owner: PO = Product Owner, GD = Game Designer, ARC = Architect, ENG = Engineer, OPS = Operator. Pada proyek satu orang, semua peran dipegang PO; kolom ini menunjuk "topi" yang dipakai.
@@ -43,6 +43,15 @@ Owner: PO = Product Owner, GD = Game Designer, ARC = Architect, ENG = Engineer, 
 | RSK-020 | Game design | Pemain menimbun hasil sebelum pindah profesi lalu memproduksi bertahap untuk dirinya sendiri, sehingga kerja sama tidak dibutuhkan. | S | S | Syarat kontribusi lintas pemain (OQ-029); uji pindah profesi dengan stok lama. | Batasi pemakaian hasil sendiri lewat CR Major. | GD | Open |
 | RSK-021 | Game design | Syarat memakai bahan buatan pemain lain untuk naik tahap (OQ-029) membuat progres macet saat pemasok sepi. | R | S | Pasar global lintas server (OQ-001); simulasi progres pada sasaran 2 pemain per profesi (OQ-019) di Phase 7; penyeimbang profesi sepi (OQ-016). | Longgarkan syarat lewat CR Major. | GD | Open |
 | RSK-022 | Economy | Efek bonus produk spesialti menumpuk menjadi faucet tersembunyi, atau satu spesialti menjadi wajib sehingga profesinya lebih penting dari yang lain. | S | T | Nilai spesialti setara antarprofesi (OQ-036); aturan penumpukan dan durasi efek disimulasikan di Phase 7. | Batasi atau nonaktifkan efek lewat konfigurasi dan CR Major. | GD | Open |
+
+## Tindak lanjut CR-005 (2026-12-29)
+
+[Bukti S0 dan rencana uji](../15-change-requests/CR-005-ekonomi-s0.md) memperinci risiko yang sudah terbuka. Penilaian P dan I tetap. Angka di sini hanya hasil simulasi.
+
+- RSK-002 dan RSK-017. Pembebasan mengurangi uang yang keluar. Uang naik rata-rata 48,9% dalam 16 pekan dengan bengkel maksimal sejak awal. Uji ulang acuan global tetap saat populasi berubah, termasuk titipan dan penundaan transaksi di batas pekan.
+- RSK-018, RSK-019 dan RSK-021. Pada minat latihan 25%, hanya 0 dari 20 pasar sehat bila praktik terbatas pada peminat latihan. Ukur minat independen dan pembelian berulang. Periksa pasokan tanpa Miner atau Builder dan saat bengkel maksimal. Pasar 10 pemain gagal 20 dari 20 kali, risiko yang diterima PO untuk simulasi ini.
+- RSK-019 dan RSK-022. Volume Jewelcraft dan Alchemy turun sekitar 30%. Hanya 16 dari 40 pasar memenuhi lima butir sekaligus menjaga kas tiap profesi terhadap A. Bandingkan volume, kas, upah dan pendapatan per energi di Phase 7. Uji penghitung per jenis dan tahap, perawatan serta benturan bonus Alchemy.
+- RSK-003, RSK-015 dan RSK-020. Uji pembelian melingkar, stok semu, perpindahan profesi, asal gabungan serta penggunaan serentak lintas server. Periksa konfirmasi ikatan permanen dan pastikan satu unit hanya dipakai sekali. OQ-030 tetap terbuka.
 
 ## Catatan peninjauan
 

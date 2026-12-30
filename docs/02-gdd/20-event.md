@@ -20,6 +20,12 @@ GAME-773 Bahan langka dari quest, event dan boss merupakan kategori tambahan, te
 
 GAME-774 Penyelesaian event juga dapat memberi satu barang langka berefek khas musim itu menurut `PELUANG_LANGKA` (USULAN, GAME-147, OQ-043). Barang itu soulbound (GAME-151).
 
+GAME-775 Selama musim GAME-763, setiap aksi pekerjaan graf biasa yang berhasil memberi `POIN_PAMERAN` untuk sketsa musim dan membuka satu permintaan pameran opsional. Sistem menetapkan sekali satu cabang dari kedua cabang Miner, Jewelcraft atau Alchemy. Produksi massal memberi satu kesempatan per aksi. Ujian, kegiatan koleksi dan barang tambahan Builder tidak membuka kesempatan (USULAN, CR-005).
+
+GAME-776 Sebelum musim berakhir, pemain boleh menyerahkan sekali satu bahan mentah, bahan olahan atau barang habis pakai lanjutan tingkat 3 dari cabang yang diminta menurut GAME-474. Bahan habis dan memberi `POIN_BAHAN`. Hanya bersama penyerahan sah itu pemain boleh memakai alat GAME-184 untuk tambahan `POIN_ALAT`. Penyerahan yang gagal tidak memakai bahan atau alat dan tidak mengundi ulang cabang (USULAN, CR-005).
+
+GAME-777 Poin pameran hanya mencatat koleksi profil musim itu, tanpa memengaruhi target atau hadiah event. Kesempatan yang belum dipakai berakhir tepat saat penutupan menurut GAME-765. Poin lama tidak menambah musim baru dan tidak membuka tempat galeri pribadi (USULAN, CR-005).
+
 ## Aturan tepi
 
 GAME-765 Pekerjaan diterima sejak saat pembukaan hingga sebelum saat penutupan. Tepat saat penutupan, pekerjaan tidak lagi menambah hitungan. Sisa hitungan tidak berpindah ke musim baru (USULAN, OQ-047).
@@ -51,6 +57,7 @@ GAME-772 Penyelesaian serentak di batas target atau pengulangan penerimaan paket
 | Tampilan dan gelar | Pencapaian target musim | Hak koleksi tetap ada setelah musim berakhir |
 | EXP pemain | Penyelesaian event | Progres Bab 12 tanpa konversi ke uang |
 | Bahan langka | Paket event | Habis saat membuat Mahakarya menurut GAME-970 (USULAN, CR-002) |
+| Pameran | Pekerjaan graf dan kontribusi pemain | Bahan habis, alat aus. Poin koleksi tidak dapat dibelanjakan |
 
 ## Balancing assumption
 
@@ -62,6 +69,9 @@ Uji pencapaian target lewat sesi Bersambung tanpa boss, temuan atau kompetisi. B
 |---|---|---|
 | `TARGET_EVENT` | Pekerjaan per pemain per event | Sesi biasa dan sisa energi setelah quest |
 | `DURASI_EVENT` | Hari per event | Kesempatan bermain lintas hari kerja dan akhir pekan |
+| `POIN_PAMERAN` | Poin per aksi graf | Uji partisipasi tanpa belanja |
+| `POIN_BAHAN` | Poin per penyerahan | Uji permintaan bahan tingkat 3 |
+| `POIN_ALAT` | Poin per detail | Uji manfaat alat sesudah biaya perbaikan |
 | `EXP_SUMBER` | Poin EXP pemain per event | Bab 12, porsi relatif terhadap quest |
 | `HASIL_LANGKA` | Unit per pemberian menurut sumber | Kebutuhan Bab 25 dan pasokan lintas sumber |
 | `PELUANG_LANGKA` | Persen per pemberian dan sumber | Bab 04, laju barang langka berefek dari semua sumber |

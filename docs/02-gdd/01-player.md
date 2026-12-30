@@ -12,7 +12,7 @@ GAME-001 Pemain menjalankan aksi permainan tanpa harus hadir bersamaan dengan mi
 
 GAME-002 Akun Discord yang sama mengakses profil, progres, saldo dan persediaan yang sama dari setiap server tempat ia bermain (OQ-001).
 
-GAME-003 Pemain dapat melihat profil sendiri dan profil pemain lain (OQ-013).
+GAME-003 Pemain dapat melihat profil sendiri dan profil pemain lain, termasuk galeri, poin koleksi dan perabot yang dipajang. Ruang belajar hanya terlihat oleh pemilik melalui profilnya (OQ-013, USULAN, CR-005).
 
 GAME-004 Bahasa awal pemain adalah bahasa Indonesia. Pemain dapat memilih bahasa Inggris tanpa mengubah bahasa pemain lain (OQ-020).
 

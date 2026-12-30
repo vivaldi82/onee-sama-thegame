@@ -8,9 +8,9 @@ Pemain dapat meningkatkan rumah tanpa mengaktifkan pencurian. Batas sasaran meng
 
 ## Aturan inti
 
-GAME-641 Pemain dapat memakai rumah dasar tanpa biaya. Setiap peningkatan sampai `TINGKAT_RUMAH_MAKSIMUM` mengubah tampilan rumah dan tingkat yang dipakai untuk mencocokkan lawan (USULAN).
+GAME-641 Pemain dapat memakai dan menghias rumah dasar tanpa biaya peningkatan. Hanya peningkatan rumah sampai `TINGKAT_RUMAH_MAKSIMUM` yang mengubah tingkat untuk pencocokan lawan serta tampilan sesuai tingkat (USULAN, CR-005).
 
-GAME-642 Builder aktif mengerjakan peningkatan atas permintaan pemilik. Pekerjaan memakai bahan Pemotongan kristal dan Peracikan pengikat milik Builder sebanyak `JUMLAH_MASUKAN` per jalur serta mengeluarkan `BIAYA_RUMAH` dari saldo pemilik ke luar ekonomi (USULAN). Bayaran untuk Builder terpisah dari biaya itu dan mengikuti GAME-548 (PO 2026-12-24).
+GAME-642 Builder aktif mengerjakan peningkatan rumah atas permintaan pemilik. Pekerjaan memakai bahan Pemotongan kristal dan Peracikan pengikat milik Builder sebanyak `JUMLAH_MASUKAN` per jalur serta mengeluarkan `BIAYA_RUMAH` dari saldo pemilik ke luar ekonomi. Bayaran untuk Builder terpisah menurut GAME-548 dan GAME-550. Perabot dan bengkel pribadi tidak termasuk jasa ini (USULAN, CR-005).
 
 GAME-643 Pencurian awalnya nonaktif. Hanya pemain yang sama-sama memilih ikut dan sudah melewati perlindungan pemain baru yang dapat saling menyerang (OQ-026, GAME-007, pembatasan penyerang USULAN).
 
@@ -19,6 +19,8 @@ GAME-644 Selisih mutlak level pemain tidak boleh melebihi `RENTANG_LEVEL` dan se
 GAME-645 Saat ikut, setiap peserta menyisihkan `CADANGAN_RUMAH` dari saldonya. Hanya cadangan itu yang berisiko hilang. Barang dan sisa saldo tidak dapat dicuri (USULAN).
 
 GAME-646 Bila pencurian berhasil menurut `PELUANG_CURI`, korban mempertahankan `KOMPENSASI_RUMAH` dari cadangannya dan penyerang menerima sisanya. Bila gagal, pembagian yang sama berlaku dengan penyerang sebagai pihak yang rugi dan sasaran sebagai penerima (USULAN, OQ-026).
+
+GAME-659 Pemilik dapat memasang perabot hingga `BATAS_PERABOT` per rumah. Pemasangan yang berhasil menghabiskan unit dagang dan menambahkan pajangan permanen di rumah pada profil. Pemasangan di atas batas gagal tanpa konsumsi. Pencurian, pergantian profesi dan peningkatan rumah tidak memindahkan atau menggandakan pajangan (USULAN, CR-005).
 
 ## Aturan tepi
 
@@ -58,6 +60,7 @@ GAME-657 Persetujuan pemilik hanya berlaku untuk satu peningkatan ke tingkat yan
 |---|---|---|
 | Bahan olahan dan pengikat | Jewelcraft dan Alchemy | Habis saat peningkatan oleh Builder |
 | Biaya rumah | Saldo pemilik | Keluar dari ekonomi saat peningkatan, berhenti pada tingkat maksimal |
+| Perabot | Resep Builder | Unit dagang habis saat dipasang. Tampilan tetap |
 | Hasil pencurian | Cadangan pihak yang rugi | Transfer antarpeserta. Kompensasi tetap milik pihak yang rugi, tanpa uang baru |
 
 ## Balancing assumption
@@ -71,6 +74,7 @@ Uji kerugian beruntun, penyerang yang bergantian mengincar korban serta pasangan
 | `TINGKAT_RUMAH_MAKSIMUM` | Tingkat per rumah | Lama peningkatan dan ketersediaan lawan |
 | `JUMLAH_MASUKAN` | Unit per jalur per peningkatan | Bab 09, persaingan dengan produksi struktur |
 | `BIAYA_RUMAH` | Satuan mata uang terkecil per tingkat | Daya beli setelah pengeluaran untuk profesi |
+| `BATAS_PERABOT` | Unit terpasang per rumah | Uji minat dekorasi dan kejenuhan koleksi |
 | `RENTANG_LEVEL` | Selisih level pemain | Kesenjangan progres antarpeserta |
 | `RENTANG_RUMAH` | Selisih tingkat rumah | Ketersediaan sasaran sebanding |
 | `CADANGAN_RUMAH` | Satuan mata uang terkecil per peserta | Kerugian maksimum yang disetujui |
