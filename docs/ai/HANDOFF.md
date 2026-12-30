@@ -9,6 +9,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Keadaan saat ini
 
 - Terakhir diperbarui: 2026-12-30 oleh Claude
+- [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) Major disetujui PO pada 2026-12-30 dan diterapkan Claude pada GAME-235. Bonus cerita ditahan selama akun dibekukan atau ditangguhkan, lalu diberikan sekali.
 - [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) Major disetujui PO pada 2026-12-29. Setelah [laporan simulasi](../../drafts/simulasi-ekonomi/cr-006/HASIL.md), PO meminta lanjut pada 2026-12-30. Codex menerapkan T1 pada GAME-236 dan T2 pada GAME-153. Bahan cerita `work` hanya terbit saat sukses dengan kit. Resep tambahan Builder tetap tanpa EXP dan tetap mengauskan barang terpasang saat berhasil. Angka uji tidak menjadi parameter permainan.
 - [CR-005](../15-change-requests/CR-005-ekonomi-s0.md) Major disetujui PO beserta [teks](../15-change-requests/CR-005-perubahan-teks.md) dan ketiga saran pada 2026-12-29. Codex menerapkan perubahan di worktree `simulasi-ekonomi`, cabang `claude/project-thread-n03d44`, basis `fdd4ad2`. Lihat [serah terima ekonomi](SERAH-TERIMA-EKONOMI.md). OQ-071–073 ditutup. OQ-022 dan OQ-030 tetap terbuka.
 - TASK-032 selesai di worktree simulasi-ekonomi. [Laporan PO](../../drafts/simulasi-ekonomi/minat-rendah/HASIL-PAGI.md) dan [bukti](../../drafts/simulasi-ekonomi/minat-rendah/LOG-PUTARAN.md#bukti-validasi) sudah diperiksa Claude. S0 sehat 40/40, lolos lima butir 39/40, bersama kas tiap profesi 16/40. Pada minat 25%, hasil 20/20 mengasumsikan peluang praktik 75% yang terpisah. Bila hanya peminat latihan yang bersedia, hasilnya 0/20. Satu validasi selesai. Acuan saat simulasi adalah GDD 1.0.
@@ -18,7 +19,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - TASK-028 selesai di worktree simulasi-ekonomi. [Laporan PO](../../drafts/simulasi-ekonomi/builder-60/HASIL-BUILDER.md) dan [log](../../drafts/simulasi-ekonomi/builder-60/LOG-PUTARAN.md) siap ditinjau Claude. M0–M2 lulus 6/6 di seluruh pasar seimbang pada kedua minat dengan asumsi semua pemain aktif bersedia membiayai quest desa. Perombakan lima profesi dan angka masih usulan Phase 2. Latihan dan pameran kemudian masuk CR-005. [TASK-027](../../drafts/simulasi-ekonomi/builder/HASIL-BUILDER.md) dan [TASK-021–026](../../drafts/simulasi-ekonomi/biaya/HASIL-PAGI.md).
 - Pekerjaan gambar Onee-sama DITUNDA sejak 2026-12-27 13:31 atas keputusan PO. Lanjutkan hanya bila PO memintanya. Titik lanjut ada di awal `drafts/onee-sama/v6/PROGRESS.md`: rapier (c5) dari kanvas `n2`, lalu TASK-020 tahap 2 oleh Codex. Folder `drafts/onee-sama/` dan brief TASK-007 s.d. TASK-020 belum di-commit dan hanya ada di checkout utama pada PC.
 - Skill wajib (keputusan PO 2026-12-21): `karpathy-guidelines` + `antislop` di setiap tugas; tambahan per jenis tugas di RULEBOOK §10.6.
-- Fase aktif: Phase 3 (SRS). Draf SRS dan RTM 0.4 berisi FR-001–008. Dari 532 ID yang dapat ditelaah, 36 memiliki tautan awal dan 496 belum. Phase 2 selesai 2026-12-28. OS-GDD-001 dan OS-GDD-002 kini Amended 1.2 lewat CR-006 (543 ID). OS-GDD-003 tetap 1.1 dan kedua Loop tetap 1.4. Bab 13 (gambling) tetap draf Post-MVP. Entry Criteria Phase 3 terpenuhi sesuai Playbook §12. G2 belum dinilai.
+- Fase aktif: Phase 3 (SRS). SRS dan RTM 0.5 (Working Draft) berisi FR-001–008. Dari 532 ID yang dapat ditelaah, 52 memiliki tautan awal dan 480 belum. Phase 2 selesai 2026-12-28. OS-GDD-001 dan OS-GDD-002 kini Amended 1.3 lewat CR-007 (543 ID). OS-GDD-003 tetap 1.1 dan kedua Loop tetap 1.4. Bab 13 (gambling) tetap draf Post-MVP. Entry Criteria Phase 3 terpenuhi sesuai Playbook §12. G2 belum dinilai.
 - Gate 0: G0 — GO WITH CONDITIONS, 2026-12-21 (`docs/00-project/OS-GATE-001_Gate-Log.md`). Kondisi terbuka: OQ-022 (PO, sebelum Gate 5; jawaban sementara: jual beli resource di market). OQ-019 ditutup 2026-12-21 (minimal 2 pemain per profesi per server). Rujukan OQ-019 sebagai OPEN QUESTION di OS-VIS-001 (Target User) kini usang; perbaiki lewat CR Minor saat revisi Vision berikutnya.
 - Gate terakhir: G1, GO WITH CONDITIONS, 2026-12-28. Kondisi: OQ-003 (tujuan gambling, PO, sebelum gambling dikerjakan). OQ-004 ditutup. Lingkup MVP boss (OQ-051) dan pembagian rilis situs (OQ-021) diputuskan sebelum Gate 3.
 - Acuan proses: Playbook v2.3 (`docs/00-project/OS-PLAYBOOK-001_v2.3.md`), status Final Baseline Candidate, dipakai sebagai acuan kerja
@@ -28,17 +29,52 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Jawaban PO: `docs/00-project/phase0-po-input.md`. OQ-001 diputuskan global dengan bonus kecil di server PO (rincian OQ-012). Operasi awal lokal, portabel ke AWS. Prioritas rilis MVP.
 - Hasil Phase 1: OS-LOOP-001 dan OS-LOOP-002 Approved 1.0, lalu 1.1 lewat CR-001 dan CR-002 (2026-12-22) dan 1.2 lewat CR-003 (2026-12-23), 1.3 lewat CR-004 (2026-12-24) dan 1.4 lewat CR-005 (2026-12-29). Keputusan PO: 4 Game Pillars, Session Model Bersambung, satu profesi aktif (OQ-002), batas pencurian/kompetisi (OQ-026), graf 0.2 (OQ-027), dua sub-profesi dipakai keduanya (OQ-031/032), keausan bisa diperbaiki (OQ-028), wajib pakai bahan buatan pemain lain (OQ-029), produk spesialti tiap profesi. Tidak ada OQ blocking Phase 1 yang terbuka. OS-CHT-001 dan OS-VIS-001 Approved 1.0. OS-RSK-001 0.6 memuat tindak lanjut S0.
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
-- PO mencabut penundaan push pada 2026-12-30 ("do the git thing"). Dokumen, SRS, skrip dan laporan simulasi sudah digabung ke `main` di GitHub lewat fast-forward dari cabang `claude/project-thread-n03d44`. Checkout utama di PC sudah diselaraskan dengan `main` pada 2026-12-30 dan menjadi tempat kerja berikutnya. Sebanyak 110 arsip hasil mentah `*.json.gz` (538 MB) sengaja tidak di-commit dan hanya ada di worktree simulasi-ekonomi pada PC. Jangan hapus folder itu. Gunakan GDD dan Rule Index 1.2, inventaris 1.1 serta kedua Loop 1.4 dari `main`.
+- PO mencabut penundaan push pada 2026-12-30 ("do the git thing"). Dokumen, SRS, skrip dan laporan simulasi sudah digabung ke `main` di GitHub lewat fast-forward dari cabang `claude/project-thread-n03d44`. Checkout utama di PC sudah diselaraskan dengan `main` pada 2026-12-30 dan menjadi tempat kerja berikutnya. Arsip `minat-rendah/utama-S0.json.gz` ada di git sejak 2026-12-30 (`3c41e13`), sehingga simulasi CR-006 dapat diulang dari clone baru. Sebanyak 109 arsip `*.json.gz` lain sengaja tidak di-commit dan hanya ada di worktree simulasi-ekonomi pada PC. Jangan hapus folder itu. Gunakan GDD dan Rule Index 1.3, inventaris 1.1 serta kedua Loop 1.4 dari `main`.
 - Langkah berikutnya yang disarankan:
-  1. [TASK-037](tasks/TASK-037-review-simulasi-cr-006.md) menunggu sesi Claude untuk menilai FR-001–006 dan simulasi. Gunakan bagian yang sama di draf 0.4 (30 blok, 22 relasi).
-  2. [TASK-038](tasks/TASK-038-review-penerapan-cr-006.md) menunggu sesi Claude untuk memeriksa penerapan CR-006, FR-007–008 dan RTM. T3–T6 dari [TASK-034](tasks/TASK-034-review-cr-005.md#hasil) di luar CR-006. Periksa T3 sebelum menetapkan parameter, T4 jika kapasitas dibatasi dan T5–T6 saat revisi Loop.
-  3. Lanjutkan FR per modul, RTM, OS-SRS-002 dan SEC. PO menetapkan ambang NFR (OQ-074) serta cakupan dan retensi audit (OQ-075) sebelum G2. Angka ekonomi menunggu Phase 7 dan minat praktik perlu diuji dengan pemain.
+  1. Lanjutkan FR per modul, RTM, OS-SRS-002 dan SEC. PO menetapkan ambang NFR (OQ-074) serta cakupan dan retensi audit (OQ-075) sebelum G2. Angka ekonomi menunggu Phase 7 dan minat praktik perlu diuji dengan pemain.
+  2. T3–T6 dari [TASK-034](tasks/TASK-034-review-cr-005.md#hasil) masih terbuka.
 
 ---
 
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2026-12-30 12:46 — Claude — Penerapan CR-007 dan push SRS/RTM 0.5
+- Instruksi PO: "ok saya setuju CR-007 dan do the git thing ke main"
+- Dikerjakan oleh Claude: menerapkan CR-007 pada GAME-235, menyelaraskan Rule Index, SRS, RTM dan register, memindahkan entri log terlama ke arsip, lalu menjalankan `docs/ai/GIT_WORKFLOW.md`. Codex tidak dilibatkan karena perubahannya satu kalimat aturan dan git bagian Claude (RULEBOOK §10.1).
+- Berkas berubah: Bab 06, OS-GDD-001, OS-GDD-002, OS-SRS-001, OS-RTM-001, OS-OQ-001, CR-007, TASK-039, `docs/ai/HANDOFF.md`, arsip Desember. Hasil TASK-037 dan TASK-038 ikut di-commit.
+- Keputusan / OQ baru: CR-007 disetujui PO.
+- Berikutnya: penurunan FR modul berikutnya.
+
+### 2026-12-30 12:32 — Claude — Tinjauan TASK-039
+- Instruksi PO: tidak ada yang baru. Lanjutan dari keputusan OQ-076 dan arsip simulasi.
+- Dikerjakan oleh Claude: meninjau SRS dan RTM 0.5 buatan Codex terhadap GDD, menautkan GAME-534 ke FR-004, dan menghapus prompt otomatis skrip delegasi yang tercatat sebagai "Instruksi PO" di entri Codex 12:30.
+- Berkas berubah: OS-SRS-001, OS-RTM-001, TASK-039, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: tidak ada.
+- Berikutnya: PO menilai teks CR-007 dan izin commit. Belum ada yang di-commit selain arsip simulasi.
+
+### 2026-12-30 12:30 — Codex — TASK-039, SRS dan RTM 0.5
+- Instruksi: brief TASK-039 dari Claude
+- Dikerjakan oleh Codex: memeriksa 15 temuan Claude terhadap GDD, merevisi FR-003–008 dan menyelaraskan RTM. Pemeriksaan berkas menunjukkan 543 ID unik, 73 relasi cocok dua arah dan FR-001–002 tetap identik.
+- Berkas berubah: OS-SRS-001, OS-RTM-001, [TASK-039](tasks/TASK-039-revisi-srs-rtm-0-5.md#hasil) dan `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: tidak ada. FR-007 blok 15 menunggu CR-007.
+- Berikutnya: Claude meninjau revisi 0.5. PO menilai teks CR-007.
+
+### 2026-12-30 12:26 — Claude — OQ-076, arsip simulasi dan brief TASK-039
+- Instruksi PO: "OQ-076 bonus ditahan sampai pembekuan dicabut
+Arsip simulasi silahkan masukan ke git"
+- Dikerjakan oleh Claude: commit dan push satu arsip (`3c41e13`), mencatat keputusan OQ-076, menulis CR-007 dan brief TASK-039. `simulasi.mjs --check` lulus dari checkout utama dan `hasil.json` tidak berubah. Codex mendapat revisi SRS dan RTM lewat TASK-039.
+- Berkas berubah: `drafts/simulasi-ekonomi/minat-rendah/utama-S0.json.gz`, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, CR-007, TASK-039, `docs/ai/HANDOFF.md`. GDD tidak diubah.
+- Keputusan / OQ baru: OQ-076 diputuskan PO. CR-007 masih Proposed.
+- Berikutnya: Codex mengerjakan TASK-039. PO menilai teks CR-007. Selain arsip, perubahan belum di-commit.
+
+### 2026-12-30 12:20 — Claude — Tinjauan TASK-037 dan TASK-038
+- Instruksi PO: "do the git thing dan lanjutkan task"
+- Dikerjakan oleh Claude: commit dan push HANDOFF serta arsip ke `main` (`9c2262b`), lalu kedua tinjauan di sesi yang terpisah dari penulisan. Codex tidak dilibatkan karena brief ditujukan kepada Claude dan pekerjaan Codex yang ditinjau (RULEBOOK §8, §10.3). Penerapan CR-006 benar dan angka simulasi cocok saat dihitung ulang. Ada 15 celah kriteria di FR-003 s.d. FR-008. Selisih penjualan Miner dan Builder tidak dapat dibedakan dari derau, dan kelompok Beginner dalam simulasi bukan pemain baru.
+- Berkas berubah: TASK-037, TASK-038, `docs/00-project/OS-OQ-001_Open-Questions-Register.md`, `docs/ai/HANDOFF.md`. SRS, RTM, GDD dan CR tidak diubah.
+- Keputusan / OQ baru: OQ-076.
+- Berikutnya: PO menjawab OQ-076, lalu Codex merevisi SRS dan RTM. Hasil tinjauan belum di-commit.
 
 ### 2026-12-30 12:15 — Claude — Checkout utama diselaraskan dengan main
 - Instruksi PO: "ok selaraskan dulu"
@@ -237,62 +273,3 @@ Baca docs/ai/SERAH-TERIMA-EKONOMI.md. Saya menyetujui CR-005 beserta teks dan ke
 - Berkas berubah: `drafts/simulasi-ekonomi/kegiatan/`, `docs/ai/tasks/TASK-025-simulasi-kegiatan-rutin.md`, `docs/ai/HANDOFF.md`
 - Keputusan / OQ baru: tidak ada. GAME-062, GAME-686/690/694, GAME-970/379, OQ-022 dan OQ-030 tetap terbuka. Register tidak diubah.
 - Berikutnya: Claude meninjau laporan dan menyampaikan hasil kepada PO. Saran untuk PO agar menilai minat koleksi serta biaya kedua profesi alat sebelum memilih kegiatan. Jadwal pemeriksaan GDD dan Gate 1 tetap.
-
-### 2026-12-28 00:48 — Codex — TASK-024, permintaan L3 dan produksi berlebih
-- Instruksi: brief TASK-024 dari Claude
-- Dikerjakan: Claude menyusun brief. Codex memetakan pemakaian barang, menguji pesanan, stok dan penjualan terakhir, menghitung kebutuhan L3, membandingkan empat usulan secara terpisah dan membekukan D/E. Sebanyak 5.985 kasus penalaan dan 900 validasi pada benih terpisah masing-masing dijalankan dua kali. Neraca, nonnegativitas, determinisme dan pencocokan laporan lulus. Tidak ada kasus sehat. Pada 10 pemain, usulan wajib L3 untuk boss menggagalkan 84 dari 84 rencana pertarungan.
-- Berkas berubah: `drafts/simulasi-ekonomi/permintaan/`, `docs/ai/tasks/TASK-024-simulasi-ekonomi-permintaan.md`, `docs/ai/HANDOFF.md`
-- Keputusan / OQ baru: tidak ada keputusan. Klarifikasi pemakaian lima pasokan ujian level 100 (GAME-686/690/694) ada di log §5. GAME-062, GAME-970/379, OQ-022 dan OQ-030 tetap terbuka. Register tidak diubah.
-- Berikutnya: Claude meninjau laporan dan meneruskan hasil kepada PO. Jadwal pemeriksaan GDD dan Gate 1 tetap.
-
-### 2026-12-28 00:29 — Codex — TASK-023, struktur ekonomi
-- Instruksi: brief TASK-023 dari Claude
-- Dikerjakan: Claude menyusun brief. Codex menghitung kelayakan, menguji harga, stok, kombinasi parameter, dua aturan dan Perakit, lalu membekukan C. Sebanyak 8.680 kasus penalaan dan 1.100 kasus validasi pada benih terpisah masing-masing diuji dua kali. Neraca, nonnegativitas, determinisme dan pencocokan laporan lulus. Tidak ada kasus sehat. Seluruh 250 kelompok L3 pada validasi pasar seimbang C gagal mengalahkan upah.
-- Berkas berubah: `drafts/simulasi-ekonomi/struktur/`, `docs/ai/tasks/TASK-023-simulasi-ekonomi-struktur.md`, `docs/ai/HANDOFF.md`
-- Keputusan / OQ baru: tidak ada. GAME-062, GAME-970/379, OQ-022 dan OQ-030 tetap memerlukan jawaban PO. Register tidak diubah.
-- Berikutnya: Claude meninjau laporan dan menyampaikan hasil kepada PO. Jadwal pemeriksaan GDD dan Gate 1 tetap.
-
-### 2026-12-28 00:17 — Codex — TASK-022, iterasi simulasi ekonomi
-- Instruksi: brief TASK-022 dari Claude
-- Dikerjakan: Claude menulis brief. Codex menambahkan boss dan Mahakarya, menala lima profesi, menguji 4.785 kasus penalaan dan 900 kasus pada benih baru, masing-masing dua kali. Neraca, nonnegativitas, determinisme, kontrol TASK-021 dan pencocokan laporan lulus. Tidak ada kasus yang memenuhi seluruh syarat ekonomi.
-- Berkas berubah: `drafts/simulasi-ekonomi/lanjutan/`, `docs/ai/tasks/TASK-022-iterasi-simulasi-ekonomi.md`, `docs/ai/HANDOFF.md`
-- Keputusan / OQ baru: belum ada keputusan. Biaya energi dan jeda Mahakarya (GAME-970/379) perlu konfirmasi PO. Perlakuan stok GAME-062, OQ-022 dan OQ-030 tetap terbuka. Register tidak diubah sesuai brief.
-- Berikutnya: Claude meninjau dan meneruskan HASIL-PAGI kepada PO. Jadwal pemeriksaan GDD dan Gate 1 tetap.
-
-### 2026-12-27 23:37 — Codex — TASK-021, simulasi ekonomi awal
-- Instruksi: brief TASK-021 dari Claude
-- Dikerjakan: Claude menulis brief atas arahan PO. Codex menetapkan ambang sebelum uji, menyusun model, menjalankan 580 uji masing-masing dua kali dan memeriksa ringkasan terhadap hasil mentah. Neraca harian, nilai nonnegatif dan pengulangan lulus. Tidak ada uji yang memenuhi semua syarat ekonomi.
-- Berkas berubah: `drafts/simulasi-ekonomi/` (parameter, simulasi, hasil mentah, pemeriksa, ringkasan), `docs/ai/tasks/TASK-021-simulasi-ekonomi-awal.md`, `docs/ai/HANDOFF.md`
-- Keputusan / OQ baru: belum ada keputusan. Perlakuan stok tak laku untuk GAME-062 perlu klarifikasi PO. OQ-022 dan OQ-030 tetap terbuka. Register tidak diubah sesuai brief.
-- Berikutnya: Claude meneruskan ringkasan kepada PO. Jadwal pemeriksaan GDD dan Gate 1 tetap.
-
-### 2026-12-27 13:10 — Claude — Pemeriksaan akhir GDD dan perbaikannya
-- Instruksi PO (13:06, kartu keputusan): "Setujui, simpan ke main" untuk perbaikan dari pemeriksaan akhir.
-- Dikerjakan: Astra memeriksa konflik antar-aturan (11 temuan, NO-GO). Claude menjalankan skrip, memeriksa ulang temuan Astra, menambah dua temuan, lalu menulis W-01 s.d. W-13 ke GDD. Skrip: 512 aturan, tidak ada nomor ganda atau rujukan putus, Rule Index cocok.
-- Berkas berubah: `docs/02-gdd/` (Bab 01, 04, 08, 09, 11, 12, 14, 18, OS-GDD-001, OS-GDD-002, `phase2-final-check-2026-12-27.md` baru), `docs/ai/HANDOFF.md`
-- Keputusan / OQ baru: GAME-705 (klaim hadiah quest). Tidak ada OQ baru. Laporan lengkap Astra masih di `.worktrees/gdd-final` pada PC, belum di-commit karena nomor TASK-007 sudah dipakai brief lain di sana.
-- Berikutnya: pemeriksaan di sesi lain paling cepat 2026-12-28, lalu PO memutuskan GDD 1.0 dan Gate 1.
-
-### 2026-12-27 00:55 — Claude — Pembagian kerja Claude dan Astra diwajibkan dua arah
-- Instruksi PO (00:50): "agar selanjutnya kamu tidak melakukan kelalaian yang sama, buat itu ke rulebook claude.ai mu dan jalankan setiap kali memulai pekerjaan, agar kamu selalu ingat untuk membagi tugas dengan Astra"
-- Instruksi PO (00:51): "Dan buat rulebook yang kamu gunakan bersama dengan astra agar memuat untuk selalu membagi pekerjaan dengan claude, tulis juga di file agents milik codex"
-- Dikerjakan: aturan ditulis di RULEBOOK §10.1, langkah 5 ditambahkan ke ritual awal §0, dan catatan siapa mengerjakan apa ditambahkan ke §0.1. Aturannya berlaku untuk kedua agen, dan pembagian hanya dilakukan sekali oleh agen yang menerima arahan PO. §10.3 mengatur cara Codex menyerahkan bagian Claude. CLAUDE.md dan AGENTS.md memuat ringkasannya. Template brief kini bisa ditujukan kepada Claude. Semuanya dikerjakan Claude. Codex tidak dilibatkan karena perubahannya hanya beberapa baris dan Codex sedang mengerjakan TASK-017.
-- Berkas berubah: `RULEBOOK.md`, `CLAUDE.md`, `AGENTS.md`, `docs/ai/tasks/_TEMPLATE.md`, `docs/ai/HANDOFF.md`
-- Keputusan / OQ baru: pembagian kerja Claude dan Codex wajib ditetapkan dan disebutkan kepada PO sebelum setiap pekerjaan (PO 2026-12-27).
-- Berikutnya: berlaku mulai pekerjaan berikutnya. PO menyetujui push ke `main` pada 2026-12-27 13:16 ("ok do the git thing"). Entri log pekerjaan gambar masih hanya ada di HANDOFF pada PC, belum di-commit.
-
-### 2026-12-26 16:15 — Claude — Tinjauan ketiga GDD dan perbaikannya
-- Instruksi PO (16:01): "Ok berikan dokumen GDD yang perlu saya tinjau". PO (16:06, kartu keputusan): "Dihitung per barang" untuk bonus saat produksi massal, sekaligus menyetujui lima perbaikan kecil.
-- Dikerjakan: panduan tinjauan dan PDF teks lengkap untuk PO, tinjauan ketiga (NO-GO), lalu V-01 s.d. V-06 ditulis ke GDD. Skrip: 511 aturan, tidak ada nomor ganda atau rujukan putus, Rule Index cocok.
-- Berkas berubah: `docs/02-gdd/` (Bab 01, 04, 11, 12, 14, 18, OS-GDD-001, OS-GDD-002, `phase2-third-review-2026-12-26.md` baru), `docs/ai/HANDOFF.md`
-- Keputusan / OQ baru: GAME-467. Tidak ada OQ baru.
-- Lanjutan 2026-12-27 12:46: PO selesai membaca, "untuk saat ini saya tidak ada komentar". Ini belum dibaca sebagai persetujuan 1.0. PO menyetujui push ke `main` pada 12:55 ("Do the git thing").
-- Berikutnya: pemeriksaan akhir di sesi lain, 2026-12-27 atau sesudahnya, lalu PO memutuskan GDD 1.0 dan Gate 1.
-
-### 2026-12-25 18:10 — Claude — Tinjauan ulang GDD dan perbaikannya
-- Instruksi PO (17:57, kartu keputusan): "Perbaiki dulu" untuk 11 temuan, termasuk jual beli lewat situs dan barang bot di Toko. PO (17:58, kartu keputusan): "Ya, tepat satu tingkat" untuk GAME-461.
-- Dikerjakan: tinjauan ulang (NO-GO), lalu U-01 s.d. U-11, W1 dan W6 ditulis ke GDD. Skrip: 510 aturan, tidak ada nomor ganda atau rujukan putus di GDD, Rule Index cocok.
-- Berkas berubah: `docs/02-gdd/` (Bab 01, 02, 04, 06, 08, 11, 12, 14, 17, 18, 20, 21, 22, OS-GDD-001 s.d. 003, `phase2-re-review-2026-12-25.md` baru), `docs/00-project/OS-OQ-001`, `docs/01-product/website-layout-notes.md`, `docs/ai/HANDOFF.md`
-- Keputusan / OQ baru: OQ-021 diputuskan sebagian (transaksi di situs). Pembagian rilisnya di Phase 4. OQ-004 ditutup saat PO menyetujui GDD 1.0. Tidak ada OQ baru.
-- Berikutnya: tinjauan di sesi lain paling cepat 2026-12-26. Periksa juga efek "per pekerjaan" pada produksi massal. PO menyetujui push ke `main` pada 2026-12-26 11:45 ("ok, do the git thing").
-
