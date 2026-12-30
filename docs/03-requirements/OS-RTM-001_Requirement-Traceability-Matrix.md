@@ -2,24 +2,24 @@
 |---|---|
 | Document ID | OS-RTM-001 |
 | Title | Requirement Traceability Matrix |
-| Version | 0.4 |
-| Status | Draft |
+| Version | 0.5 |
+| Status | Working Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-30 |
 | Approved By | — |
 | Approval Date | — |
 | Related ADR | — |
-| Related CR | CR-005, CR-006 |
+| Related CR | CR-005, CR-006, CR-007 |
 | Supersedes | — |
 
 # Requirement Traceability Matrix
 
-[SRS 0.4](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.2](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan web admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
+[SRS 0.5](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.3](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan web admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
 
 ## Cakupan awal
 
-Dari 543 ID, 532 dapat ditelaah untuk FR. Sebanyak 36 sudah memiliki tautan awal, 496 belum. Dua ID DEPRECATED tetap tercatat. Sembilan ID lain dalam Bab 13 menunggu OQ-003 dan CR. GAME-488 termasuk dua ID DEPRECATED. Hitungan ini tidak menentukan lingkup MVP.
+Dari 543 ID, 532 dapat ditelaah untuk FR. Sebanyak 52 sudah memiliki tautan awal, 480 belum. Dua ID DEPRECATED tetap tercatat. Sembilan ID lain dalam Bab 13 menunggu OQ-003 dan CR. GAME-488 termasuk dua ID DEPRECATED. Hitungan ini tidak menentukan lingkup MVP.
 
 “Awal” berarti sedikitnya satu aspek sudah memiliki FR draf. Periksa seluruh teks aturan sebelum menyatakan cakupan lengkap. “Belum” berarti belum ada FR. Tanda — pada kolom lanjutan berarti belum dipetakan. Isi nama literal entitas dan operasi saat tersedia sesuai Playbook §5. Tambahkan baris bila relasi memerlukan bukti berbeda.
 
@@ -73,8 +73,8 @@ Dari 543 ID, 532 dapat ditelaah untuk FR. Sebanyak 36 sudah memiliki tautan awal
 | GAME-060 | — | Belum | — | — | — | — |
 | GAME-061 | — | Belum | — | — | — | — |
 | GAME-062 | — | Belum | — | — | — | — |
-| GAME-063 | — | Belum | — | — | — | — |
-| GAME-064 | FR-002 | Awal | — | — | — | — |
+| GAME-063 | FR-003, FR-004 | Awal | — | — | — | — |
+| GAME-064 | FR-002, FR-003, FR-004 | Awal | — | — | — | — |
 
 ## [Bab 03 · Inventory](../02-gdd/03-inventory.md)
 
@@ -136,7 +136,7 @@ Dari 543 ID, 532 dapat ditelaah untuk FR. Sebanyak 36 sudah memiliki tautan awal
 | GAME-152 | — | Belum | — | — | — | — |
 | GAME-153 | FR-008 | Awal | — | — | — | — |
 | GAME-154 | — | Belum | — | — | — | — |
-| GAME-155 | — | Belum | — | — | — | — |
+| GAME-155 | FR-007 | Awal | — | — | — | — |
 | GAME-156 | — | Belum | — | — | — | — |
 | GAME-157 | FR-008 | Awal | — | — | — | — |
 | GAME-158 | FR-007 | Awal | — | — | — | — |
@@ -206,7 +206,7 @@ Dari 543 ID, 532 dapat ditelaah untuk FR. Sebanyak 36 sudah memiliki tautan awal
 | GAME-229 | — | Belum | — | — | — | — |
 | GAME-230 | — | Belum | — | — | — | — |
 | GAME-231 | — | Belum | — | — | — | — |
-| GAME-232 | FR-008 | Awal | — | — | — | — |
+| GAME-232 | FR-007, FR-008 | Awal | — | — | — | — |
 | GAME-233 | FR-007 | Awal | — | — | — | — |
 | GAME-234 | FR-007 | Awal | — | — | — | — |
 | GAME-235 | FR-007 | Awal | — | — | — | — |
@@ -305,7 +305,7 @@ Dari 543 ID, 532 dapat ditelaah untuk FR. Sebanyak 36 sudah memiliki tautan awal
 | GAME-369 | — | Belum | — | — | — | — |
 | GAME-370 | — | Belum | — | — | — | — |
 | GAME-371 | — | Belum | — | — | — | — |
-| GAME-372 | FR-002 | Awal | — | — | — | — |
+| GAME-372 | FR-002, FR-008 | Awal | — | — | — | — |
 | GAME-373 | — | Belum | — | — | — | — |
 | GAME-374 | — | Belum | — | — | — | — |
 | GAME-375 | — | Belum | — | — | — | — |
@@ -321,7 +321,7 @@ Dari 543 ID, 532 dapat ditelaah untuk FR. Sebanyak 36 sudah memiliki tautan awal
 | Sumber | Requirement | Status | Komponen | Entitas DB | Endpoint / Command | Test Case |
 |---|---|---|---|---|---|---|
 | GAME-401 | — | Belum | — | — | — | — |
-| GAME-402 | — | Belum | — | — | — | — |
+| GAME-402 | FR-007, FR-008 | Awal | — | — | — | — |
 | GAME-403 | — | Belum | — | — | — | — |
 | GAME-404 | — | Belum | — | — | — | — |
 | GAME-405 | FR-008 | Awal | — | — | — | — |
@@ -397,18 +397,18 @@ Dari 543 ID, 532 dapat ditelaah untuk FR. Sebanyak 36 sudah memiliki tautan awal
 |---|---|---|---|---|---|---|
 | GAME-521 | — | Belum | — | — | — | — |
 | GAME-522 | — | Belum | — | — | — | — |
-| GAME-523 | — | Belum | — | — | — | — |
-| GAME-524 | FR-004 | Awal | — | — | — | — |
+| GAME-523 | FR-004 | Awal | — | — | — | — |
+| GAME-524 | FR-003, FR-004 | Awal | — | — | — | — |
 | GAME-525 | — | Belum | — | — | — | — |
 | GAME-526 | — | Belum | — | — | — | — |
 | GAME-527 | — | Belum | — | — | — | — |
-| GAME-528 | — | Belum | — | — | — | — |
+| GAME-528 | FR-004 | Awal | — | — | — | — |
 | GAME-529 | FR-003 | Awal | — | — | — | — |
 | GAME-530 | — | Belum | — | — | — | — |
 | GAME-531 | — | Belum | — | — | — | — |
 | GAME-532 | — | Belum | — | — | — | — |
 | GAME-533 | — | Belum | — | — | — | — |
-| GAME-534 | — | Belum | — | — | — | — |
+| GAME-534 | FR-004 | Awal | — | — | — | — |
 | GAME-535 | — | Belum | — | — | — | — |
 | GAME-536 | — | Belum | — | — | — | — |
 | GAME-537 | — | Belum | — | — | — | — |
@@ -580,23 +580,23 @@ Dari 543 ID, 532 dapat ditelaah untuk FR. Sebanyak 36 sudah memiliki tautan awal
 | Sumber | Requirement | Status | Komponen | Entitas DB | Endpoint / Command | Test Case |
 |---|---|---|---|---|---|---|
 | GAME-801 | — | Belum | — | — | — | — |
-| GAME-802 | — | Belum | — | — | — | — |
-| GAME-803 | — | Belum | — | — | — | — |
+| GAME-802 | FR-005, FR-006 | Awal | — | — | — | — |
+| GAME-803 | FR-006 | Awal | — | — | — | — |
 | GAME-804 | — | Belum | — | — | — | — |
 | GAME-805 | — | Belum | — | — | — | — |
-| GAME-806 | — | Belum | — | — | — | — |
-| GAME-807 | FR-004 | Awal | — | — | — | — |
+| GAME-806 | FR-007 | Awal | — | — | — | — |
+| GAME-807 | FR-004, FR-007 | Awal | — | — | — | — |
 | GAME-808 | — | Belum | — | — | — | — |
-| GAME-809 | — | Belum | — | — | — | — |
-| GAME-810 | — | Belum | — | — | — | — |
-| GAME-811 | — | Belum | — | — | — | — |
+| GAME-809 | FR-006 | Awal | — | — | — | — |
+| GAME-810 | FR-006 | Awal | — | — | — | — |
+| GAME-811 | FR-005, FR-006 | Awal | — | — | — | — |
 | GAME-812 | — | Belum | — | — | — | — |
-| GAME-813 | — | Belum | — | — | — | — |
+| GAME-813 | FR-006 | Awal | — | — | — | — |
 | GAME-814 | — | Belum | — | — | — | — |
 | GAME-815 | — | Belum | — | — | — | — |
-| GAME-816 | — | Belum | — | — | — | — |
-| GAME-817 | — | Belum | — | — | — | — |
-| GAME-818 | — | Belum | — | — | — | — |
+| GAME-816 | FR-005, FR-006 | Awal | — | — | — | — |
+| GAME-817 | FR-005 | Awal | — | — | — | — |
+| GAME-818 | FR-006 | Awal | — | — | — | — |
 | GAME-819 | — | Belum | — | — | — | — |
 | GAME-820 | — | Belum | — | — | — | — |
 | GAME-821 | — | Belum | — | — | — | — |

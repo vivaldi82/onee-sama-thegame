@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-SRS-001 |
 | Title | Software Requirements Specification |
-| Version | 0.4 |
-| Status | Draft |
+| Version | 0.5 |
+| Status | Working Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-30 |
 | Approved By | — |
 | Approval Date | — |
 | Related ADR | — |
-| Related CR | CR-005, CR-006 |
+| Related CR | CR-005, CR-006, CR-007 |
 | Supersedes | — |
 
 # Software Requirements Specification
@@ -28,7 +28,7 @@ Draf ini menetapkan struktur dan contoh pertama penurunan aturan menjadi perilak
 
 ## 2. Ruang lingkup dan acuan
 
-Gunakan teks bab GDD 1.2 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md) dan [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md). [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.4 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
+Gunakan teks bab GDD 1.3 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) dan [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md). [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.4 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
 
 Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Pembagian rilis situs dan lingkup boss menunggu OQ-021 dan OQ-051 sebelum G3. OQ-022 jatuh tempo sebelum G5. Parameter ekonomi tetap simbolis hingga Phase 7.
 
@@ -46,7 +46,7 @@ Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelu
 | Profesi, pengumpulan, produksi, resep, energi, efek dan progres | 06–12 | FR-002–004, FR-007–008 |
 | Pasar, perdagangan, pernikahan dan rumah | 14–17 | FR-003–004 (praktik) |
 | Quest, achievement dan event | 18–20 | Belum |
-| Moderasi dan anti-exploit | 21–22 | FR-002, FR-004, FR-007 lintas modul |
+| Moderasi dan anti-exploit | 21–22 | FR-002, FR-004–007 lintas modul |
 | Temuan, boss dan Mahakarya | 23–25 | Belum |
 | Web admin | OQ-005/007 | FR-005–006 |
 
@@ -76,7 +76,7 @@ Sistem harus menambah satu hitungan per `work` yang berhasil dan mengurangi sisa
 
 Sistem harus membatalkan praktik bila harga, unit atau biaya hitungan saat penyelesaian berbeda dari yang dikonfirmasi.
 
-- Sumber: GAME-469, GAME-471, GAME-529
+- Sumber: GAME-063, GAME-064, GAME-469, GAME-471, GAME-524, GAME-529
 - Prioritas usulan: Must
 
 Pada konfirmasi dan tepat sebelum pembelian, hitung stok global penawaran satuan yang sah untuk jenis, cabang, tahap dan tingkat yang sama. Sertakan unit terpilih. Abaikan penawaran sendiri, kedaluwarsa dan unit yang tidak memenuhi syarat asal. “Tanpa efek” pada FR-002–004 berarti praktik tidak mengubah saldo, potongan, kepemilikan, stok, ikatan, hitungan, energi, jeda atau EXP. Perubahan independen dari aksi lain tetap berlaku.
@@ -86,12 +86,13 @@ Pada konfirmasi dan tepat sebelum pembelian, hitung stok global penawaran satuan
 - GIVEN unit terpilih dan harganya tetap sah WHEN penawaran lain mengubah stok sementara lalu stok kembali sebelum penyelesaian dan biaya akhirnya sama dengan saat konfirmasi THEN praktik berhasil sekali jika semua syarat lain tetap terpenuhi. Ulangi dengan jumlah stok akhir berbeda tetapi biaya sama.
 - GIVEN stok sah tepat di ambang dan memuat unit terpilih serta satu unit lain yang dapat ditarik WHEN unit lain ditarik hingga biaya sementara naik lalu stok sah dipulihkan sebelum penyelesaian THEN praktik berhasil sekali dengan biaya surplus semula. Jaga harga, unit terpilih dan seluruh syarat lain tetap sah.
 - GIVEN keadaan awal yang sama dan hitungan cukup untuk kedua biaya WHEN unit lain ditarik tanpa pemulihan stok sah THEN praktik ditolak tanpa efek. Ulangi dengan hanya penawaran pembeli sendiri, penawaran kedaluwarsa atau unit berasal tidak sah sebagai pengganti (uji terpisah). Ketiganya tidak memulihkan ambang. Dua kasus penarikan ini berlaku bila ambang memungkinkan penarikan tanpa menghilangkan unit terpilih.
+- GIVEN harga, unit dan biaya hitungan tetap serta penawaran masih berlaku WHEN pemain mengonfirmasi praktik pada pekan bebas dan menyelesaikannya pada pekan berbayar THEN praktik berhasil sekali sesuai tabel FR-004 dengan f = `BIAYA_PASAR`. Ulangi dari pekan berbayar ke pekan bebas dengan f = 0. Sebelum konfirmasi, periksa bahwa sistem menampilkan tarif saat itu dan menjelaskan bahwa pekan penyelesaian menentukan potongan.
 
 ### FR-004 · Permintaan praktik serentak
 
 Sistem harus menerapkan seluruh efek praktik bersama dan hanya sekali untuk unit atau hak yang sama.
 
-- Sumber: GAME-096, GAME-240, GAME-379, GAME-469, GAME-470, GAME-471, GAME-524, GAME-807, GAME-849
+- Sumber: GAME-063, GAME-064, GAME-096, GAME-240, GAME-379, GAME-469, GAME-470, GAME-471, GAME-523, GAME-524, GAME-528, GAME-534, GAME-807, GAME-849
 - Prioritas usulan: Must
 
 Gunakan permintaan Discord yang masing-masing sah bila dijalankan sendiri. Pemain belum mencapai level maksimum. Catat keadaan awal kedua pihak. Gunakan harga p, potongan pekan penyelesaian f, biaya hitungan k dan biaya energi praktik e. Jaga biaya hitungan tetap sama saat menguji persaingan.
@@ -107,27 +108,31 @@ Gunakan permintaan Discord yang masing-masing sah bila dijalankan sendiri. Pemai
 - GIVEN satu praktik terkonfirmasi WHEN pembekuan akun pembeli atau penjual berlaku lebih dahulu (uji terpisah) THEN praktik gagal tanpa efek bagi kedua pihak. Status pembekuan tetap berlaku.
 - GIVEN setelah persaingan dua unit, jeda sudah berakhir, hitungan nol dan penawaran tersisa tetap sah dengan biaya k serta syarat lain terpenuhi WHEN akun mengajukan praktik baru atas unit tersisa tanpa work baru THEN praktik ditolak tanpa efek meski jeda berakhir.
 - GIVEN akun yang sama telah memulihkan tepat k hitungan melalui work sah, jeda berakhir dan penawaran tersisa masih sah dengan biaya k WHEN akun membuat permintaan baru untuk unit tersebut THEN praktik berhasil sekali sesuai tabel dan hitungan kembali nol. Gunakan keadaan tepat setelah pemulihan dan sebelum praktik sebagai pembanding.
+- GIVEN dua praktik pada dua unit berbeda dengan tepat k hitungan seperti di atas WHEN keduanya bersaing dengan lama jeda nol khusus untuk uji ini THEN tepat satu berhasil sesuai tabel, sisa hitungan nol dan permintaan lain gagal tanpa efek. Ulangi urutan pemeriksaan hitungan di atas agar jeda tidak menutupi pemakaian ganda.
+- GIVEN praktik terkonfirmasi dan pembelian biasa oleh akun lain atas unit yang sama WHEN keduanya bersaing lintas server THEN hanya satu penjualan selesai. Jika praktik menang, terapkan tabel dan gagalkan pembelian biasa tanpa pembayaran atau barang. Jika pembelian biasa menang, pembeli membayar p dan menerima unit bebas, penjual menerima p − f, potongan terjadi sekali dan praktik gagal tanpa efek. Pembelian biasa tidak memberi EXP. Uji kedua urutan.
+- GIVEN praktik terkonfirmasi WHEN penjual menarik penawaran serentak dengan penyelesaian praktik THEN jika penarikan menang, unit kembali tersedia bagi penjual tanpa pembayaran atau potongan dan praktik gagal tanpa efek. Jika praktik menang, terapkan tabel sekali dan penarikan tidak mengembalikan unit. Uji kedua urutan.
+- GIVEN harga dan biaya hitungan tetap serta tarif berubah setelah konfirmasi menurut FR-003 WHEN dua pembeli bersaing atas unit yang sama pada pekan baru THEN hanya pemenang membayar p sesuai tabel dan pihak yang kalah tidak menanggung efek apa pun. Uji jumlah uang sedunia pada awal pekan baru tepat di ambang setelah pekan bebas (f = `BIAYA_PASAR`) dan di bawah ambang setelah pekan berbayar (f = 0).
 
 ### FR-005 · Riwayat ledger
 
 Web admin harus menyediakan riwayat ledger per pemain dalam mode hanya baca.
 
-- Sumber: OQ-005/OQ-007
+- Sumber: GAME-802, GAME-811, GAME-816, GAME-817, OQ-005/OQ-007
 - Prioritas usulan: Must
 - GIVEN staf berwenang dan dua pemain dengan beberapa entri berbeda yang diketahui WHEN staf meninjau seluruh riwayat masing-masing secara bergantian THEN hasil setiap pemain sama persis dengan kumpulan entri pemain itu, tanpa entri hilang, ganda atau milik pemain lain.
 - GIVEN staf memiliki hak baca WHEN staf mencoba mengubah atau menghapus entri melalui setiap jalur layanan riwayat yang tersedia, termasuk tanpa menggunakan tombol antarmuka (uji terpisah) THEN layanan tidak menerima perubahan atau penghapusan dan seluruh entri kedua pemain tetap identik setelah dibaca ulang. Bila tidak ada operasi tulis pada layanan, verifikasi ketiadaannya di sisi layanan. Tampilan saja tidak cukup sebagai bukti.
 - GIVEN staf telah membuka riwayat dan pemilik kemudian mencabut kewenangan bacanya WHEN staf meminta ulang riwayat dalam sesi yang sama THEN layanan menolak permintaan baru tanpa mengirim entri. Verifikasi bersama SEC otorisasi.
 - GIVEN riwayat awal tersimpan WHEN satu koreksi saldo sah diselesaikan melalui fungsi koreksi dan staf memuat ulang riwayat THEN muncul satu entri kompensasi bagi pemain terkait, semua entri lama tetap utuh dan riwayat pemain lain tidak berubah.
-- GIVEN akun tanpa kewenangan membaca ledger WHEN akun meminta riwayat pemain THEN sistem menolak akses tanpa mengungkap entri. Tautkan kasus ini ke SEC otorisasi saat tersedia.
+- GIVEN pengelola event tanpa peran lain atau pemain biasa (uji terpisah) WHEN akun meminta riwayat pemain THEN sistem menolak akses tanpa mengungkap entri. Tautkan kasus ini ke SEC otorisasi saat tersedia.
 
 ### FR-006 · Pengaman perubahan administratif
 
 Web admin harus mensyaratkan alasan dan konfirmasi dua langkah untuk setiap aksi yang mengubah nilai atau hak akses.
 
-- Sumber: OQ-005/OQ-007
+- Sumber: GAME-802, GAME-803, GAME-809, GAME-810, GAME-811, GAME-813, GAME-816, GAME-818, OQ-005/OQ-007
 - Prioritas usulan: Must
 
-Jalankan kasus berikut untuk perubahan nilai dan perubahan hak akses secara terpisah. Gunakan aksi dengan hasil yang diketahui. Untuk koreksi saldo atau persediaan, penuhi pula syarat persetujuan pemilik bot kecuali pada uji penolakannya. Pemeriksaan silang mengikuti GAME-802/803/809–813/816–818.
+Jalankan kasus berikut untuk perubahan nilai dan perubahan hak akses secara terpisah. Gunakan aksi dengan hasil yang diketahui. Untuk koreksi saldo atau persediaan, penuhi pula syarat persetujuan pemilik bot kecuali pada uji penolakannya.
 
 - GIVEN staf berwenang dan prasyarat aksi lain lengkap WHEN alasan kosong dengan nol, satu atau dua langkah konfirmasi, atau alasan terisi dengan nol atau satu langkah THEN tidak ada perubahan nilai atau hak akses maupun entri kompensasi. Uji kelima kombinasi.
 - GIVEN alasan terisi dan dua langkah lengkap WHEN pelaku tidak berwenang, atau staf berwenang meminta koreksi tanpa persetujuan pemilik bot (uji terpisah) THEN sistem menolak aksi tanpa mengubah nilai, hak akses atau ledger pemain.
@@ -136,15 +141,18 @@ Jalankan kasus berikut untuk perubahan nilai dan perubahan hak akses secara terp
 - GIVEN moderator mengajukan kasus penggantian yang layak kepada pemilik bot WHEN pemilik belum menyetujui atau moderator mencoba menerapkan penggantian sendiri THEN saldo, persediaan dan ledger pemain tetap. Setelah persetujuan pemilik, uji penyelesaian sah menurut kontrol positif di atas. Bedakan pengajuan dari pelaksanaan dalam pemeriksaan log.
 - GIVEN dua permintaan koreksi penuh berbeda atas satu selisih terbukti yang sama, masing-masing sah jika dijalankan sendiri dan telah disetujui pemilik WHEN keduanya diproses serentak THEN saldo atau persediaan dipulihkan tepat sebesar selisih itu sekali, dengan satu entri kompensasi dan entri lama utuh. Log keberhasilan hanya mencerminkan satu koreksi aktual beserta pelakunya. Uji saldo dan barang secara terpisah.
 - GIVEN syarat kewenangan, alasan, konfirmasi dan persetujuan terpenuhi WHEN selisih tidak terbukti, atau pengurangan melebihi saldo atau stok tersedia (uji ketiganya terpisah) THEN tidak ada koreksi sebagian atau penuh, perubahan saldo atau stok, entri kompensasi maupun catatan keberhasilan koreksi. Tindakan yang ditolak tidak boleh dilaporkan sebagai koreksi berhasil.
+- GIVEN dua koreksi sebagian yang disetujui atas satu kehilangan terbukti, masing-masing sah sendiri tetapi jumlahnya melebihi kehilangan WHEN keduanya diproses serentak atau berurutan dalam kedua urutan THEN pemulihan kumulatif tidak pernah melebihi kehilangan. Cocokkan perubahan aktual dengan total nilai pada entri kompensasi dan pastikan entri lama utuh. Uji saldo dan barang dengan dua bagian sama besar lalu dua bagian berbeda. Sebagai kontrol, jalankan masing-masing sendiri dari keadaan awal dan periksa pemulihan sebesar bagian yang disetujui.
+- GIVEN moderator berwenang telah mengonfirmasi langkah pertama pembekuan akun WHEN pemilik mencabut akses moderator sebelum langkah kedua dan moderator melanjutkan dalam sesi yang sama THEN sistem menolak pembekuan, akses tetap dicabut dan nilai serta hak sasaran tetap.
+- GIVEN pemilik menyetujui koreksi tertentu dan kedua langkah konfirmasi terpenuhi WHEN permintaan pelaksanaan mengubah jumlah atau akun sasaran tanpa persetujuan baru (uji terpisah untuk saldo dan barang) THEN sistem menolak koreksi tanpa perubahan pada kedua akun, entri kompensasi atau catatan keberhasilan. Gunakan jumlah yang masih dalam batas bukti dan sasaran lain yang juga memiliki selisih terbukti agar penolakan menguji cakupan persetujuan.
 
 ### FR-007 · Hadiah cerita `work`
 
 Sistem hanya boleh memberi bahan terikat jika pilihan berisiko pada cerita `work` berhasil setelah satu kit habis. Profesi saat `work` menentukan hak memakai kit dan jenis bahan.
 
-- Sumber: GAME-086, GAME-158, GAME-223, GAME-224, GAME-233, GAME-234, GAME-235, GAME-236, GAME-237, GAME-238, GAME-240, GAME-380, GAME-849
+- Sumber: GAME-086, GAME-155, GAME-158, GAME-223, GAME-224, GAME-232, GAME-233, GAME-234, GAME-235, GAME-236, GAME-237, GAME-238, GAME-240, GAME-380, GAME-402, GAME-806, GAME-807, GAME-849
 - Prioritas usulan: Must
 
-Uji setiap baris dengan satu cerita yang belum dijawab. Ukur perubahan sejak sesaat sebelum jawaban atau tenggat. Gunakan waktu acuan sistem dan kendalikan hasil undian untuk menguji setiap cabang. Semua bonus EXP pada tabel masuk ke jalur pemain. Pertahankan upah dan EXP asal, satu hitungan kerja sesuai FR-002, sisa energi dan waktu berakhir jeda kerja. Pisahkan biaya pindah profesi dari akibat jawaban.
+Uji tabel pada akun tanpa pembatasan dengan satu cerita `work` yang belum dijawab. Kasus tenggat saat akun dibatasi mengikuti GAME-235 setelah [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md). Ukur perubahan sejak sesaat sebelum jawaban atau tenggat. Gunakan waktu acuan sistem dan kendalikan hasil undian untuk menguji setiap cabang. Semua bonus EXP pada tabel masuk ke jalur pemain. Pertahankan upah dan EXP asal, satu hitungan kerja sesuai FR-002, sisa energi dan waktu berakhir jeda kerja. Pisahkan biaya pindah profesi dari akibat jawaban.
 
 | Penyelesaian cerita | Kit habis | Bonus EXP pemain | Bahan |
 |---|---:|---|---|
@@ -163,20 +171,31 @@ Uji setiap baris dengan satu cerita yang belum dijawab. Ukur perubahan sejak ses
 - GIVEN dua jawaban atas cerita yang sama dari server berbeda WHEN keduanya bersaing dengan tenggat lalu dikirim ulang THEN hanya jawaban sah pertama sebelum tenggat yang berlaku, atau aman jika tidak ada. Sediakan dua kit dan ruang yang cukup agar kekurangan stok tidak menutupi pengulangan. Uji dua permintaan dengan kit, lalu satu dengan kit melawan satu tanpa kit. Periksa satu hasil sesuai tabel, paling banyak satu undian dan tidak ada konsumsi atau bonus kedua.
 - GIVEN waktu jeda dan tenggat memungkinkan dua cerita aktif bagi satu pemilik yang hanya memiliki satu kit WHEN kedua permintaan dengan kit bersaing sebelum tenggat THEN hanya satu memakai kit dan menjalankan undian, termasuk saat hasilnya gagal. Cerita lain tetap bisa dijawab tanpa kit sebelum tenggat.
 - GIVEN bahan dari keberhasilan dengan kit WHEN pemilik memakai bahan pada resep lintas profesi yang sesuai saat profesi itu aktif THEN bahan dapat dipakai sesuai resep. Uji terpisah penyerahan ke pemain lain, pemakaian saat profesi tidak aktif dan pemakaian langsung untuk ujian. Ketiganya ditolak dan ikatan tetap.
+- GIVEN Blacksmith memakai Tambang logam terikat sebagai masukan pertama Tempa dengan spesialti Alchemy aktif dan `BONUS_HASIL` positif WHEN Tempa berhasil tanpa penghematan bahan THEN Alchemy mengembalikan unit yang terpakai sesuai urutan hingga batas jumlah terpakai atau `BONUS_HASIL`, mana yang lebih kecil. Logam yang kembali tetap terikat pada pemilik, bertahap dasar dan tanpa pembuat pemain. Penawaran atas unit itu ditolak, tetapi pemilik dapat memakainya kembali untuk Tempa yang sah.
+- GIVEN bahan kit terikat WHEN pemilik mencoba menghadiahkannya, menyerahkannya melalui perantara atau jasa, menawarkannya di pasar atau menggabungkannya untuk menghapus asal THEN setiap percobaan ditolak tanpa perpindahan, penawaran atau perubahan jumlah, asal dan ikatan. Uji tiap jalur terpisah.
+- GIVEN unit terikat tersebut WHEN pemain memilihnya langsung untuk pekerjaan lanjutan, ujian, boss, Mahakarya, praktik, galeri atau pameran (uji terpisah) THEN sistem menolak unit itu tanpa pemakaian, kredit kegiatan atau perubahan ikatan.
+- GIVEN pemilik menyimpan bahan bebas yang sah diperdagangkan dan bahan kit terikat dari jenis yang sama WHEN keduanya masuk persediaan dalam kedua urutan THEN keduanya tidak menjadi satu tumpukan. Penawaran atas seluruh jumlah ditolak. Penawaran hanya atas unit bebas berhasil dan menyisakan semua unit terikat dengan asal semula. Ulangi dengan memilih unit terikat saja dan periksa penolakannya.
+- GIVEN akun pelaksana dibekukan sebelum menjawab cerita yang masih terbuka WHEN ia menjawab sebelum tenggat THEN jawaban gagal tanpa konsumsi kit, undian, bonus EXP atau bahan. Uji pilihan aman, risiko tanpa kit dan risiko dengan kit yang semula sah. Pastikan upah, EXP dan hitungan dari pekerjaan yang sudah selesai tetap utuh. Jika pembekuan dicabut sebelum tenggat, jawaban sah masih dapat diterima sekali sesuai tabel.
+- GIVEN cerita `work` atau pekerjaan graf belum dijawab secara sah dan akun masih dibekukan atau ditangguhkan WHEN tenggat tercapai THEN cerita selesai sekali dengan pilihan aman tanpa kit atau undian. Sistem menahan `BONUS_AMAN` tanpa menerbitkan EXP atau barang. Uji masing-masing pembatasan dan keduanya sekaligus. Uji kedua urutan berakhirnya pembatasan. Tepat saat masa penangguhan habis, pembekuan lain yang masih berlaku tetap menahan bonus. Jika pembekuan dicabut lebih dahulu, bonus tetap tertahan sampai penangguhan berakhir. Setelah semuanya berakhir, berikan bonus sesuai pekerjaan asal tepat sekali meski penyelesaian diproses ulang.
+- GIVEN pelaksana memiliki kit dan saldo hitungan n WHEN `work` berhasil tetapi hasil undian `PELUANG_KEJADIAN` tidak memunculkan cerita THEN upah dan kedua EXP pekerjaan tetap diterima sekali serta hitungan menjadi n + 1. Tidak ada pilihan cerita, konsumsi kit, undian risiko, bahan atau bonus cerita, termasuk setelah rentang `MASA_KEJADIAN` berlalu.
 
 ### FR-008 · EXP dan keausan pada resep tambahan Builder
 
 Sistem harus menyelesaikan produksi tambahan Builder tanpa memberi EXP, termasuk saat barang event atau spesialti Jewelcraft aktif. Barang langka terpasang tetap aus pada produksi yang berhasil.
 
-- Sumber: GAME-149, GAME-153, GAME-157, GAME-163, GAME-232, GAME-288, GAME-344, GAME-379, GAME-405, GAME-416, GAME-443, GAME-450
+- Sumber: GAME-149, GAME-153, GAME-157, GAME-163, GAME-232, GAME-288, GAME-344, GAME-372, GAME-379, GAME-402, GAME-405, GAME-416, GAME-443, GAME-450
 - Prioritas usulan: Must
 
 Uji setiap resep secara terpisah untuk kit kerja, peningkatan bengkel pribadi, paket perawatan dan perabot. Silangkan kondisi barang event terpasang atau dilepas dengan spesialti Jewelcraft aktif atau tidak. Gunakan barang dengan daya tahan positif dan tanpa efek lain. Untuk pengujian bonus gunakan nilai positif yang dapat dibedakan dari nol. Bandingkan tiap hasil dengan keadaan awal yang sama.
 
 - GIVEN Builder telah membuka produksi lintas profesi dan seluruh syarat satu resep terpenuhi WHEN produksi berhasil THEN bahan resep terpakai, hasil sesuai resep mencatat Builder pembuat dan tahap lintas profesi khusus perdagangan, energi berkurang sesuai biaya dan satu jeda kerja bersama dimulai. Tidak ada tambahan hasil, hitungan target graf atau cerita. EXP pemain, EXP profesi dan EXP tertahan tetap. Ulangi di level gerbang sebelum lulus ujian dengan EXP tertahan yang sudah terisi.
-- GIVEN barang event terpasang WHEN resep berhasil THEN daya tahan berkurang sekali sebesar `AUS_PER_PAKAI` hingga paling rendah nol, termasuk bila jumlah hasil resep melebihi satu unit. Uji pula saat sisa daya tahan tepat habis. Bila barang dilepas, daya tahannya tetap.
+- GIVEN barang langka dari event, quest atau boss terpasang (uji tiap asal secara terpisah untuk setiap resep) WHEN resep berhasil THEN daya tahan berkurang sekali sebesar `AUS_PER_PAKAI` hingga paling rendah nol, termasuk bila jumlah hasil resep melebihi satu unit. Uji pula saat sisa daya tahan tepat habis. Bila barang dilepas, daya tahannya tetap. Untuk barang quest, kendalikan undian agar bahan tidak dihemat. Periksa juga bahwa hasil tetap tanpa mutu dan nomor seri saat barang boss terpasang.
 - GIVEN semua syarat lain terpenuhi WHEN bahan Pemotongan kristal atau Peracikan pengikat kurang (uji terpisah) THEN resep gagal tanpa konsumsi, hasil, nomor seri, keausan, perubahan ketiga saldo EXP, pemotongan energi atau jeda baru.
 - GIVEN pekerjaan graf tunggal yang memberi EXP profesi di bawah gerbang tanpa efek lain WHEN pekerjaan yang sama berhasil dengan dan tanpa barang event aktif THEN selisih EXP profesi tepat `BONUS_EXP_LANGKA`. Barang terpasang aus sekali. Ulangi dengan spesialti Jewelcraft dan barang event aktif bersama lalu bandingkan dengan pekerjaan tanpa keduanya. Selisih harus sama dengan nilai terbesar antara `BONUS_EXP` dan `BONUS_EXP_LANGKA`. Uji kedua urutan besar bonus dan nilai yang sama.
+- GIVEN spesialti Alchemy aktif dengan `BONUS_HASIL` positif dan tanpa efek penghematan WHEN masing-masing dari empat resep berhasil THEN jumlah hasil dan konsumsi bersih kedua bahan sama dengan resep tanpa Alchemy. Tidak ada tambahan hasil atau pengembalian bahan.
+- GIVEN bahan, energi dan daya tahan cukup untuk beberapa produksi WHEN Builder meminta lebih dari satu pelaksanaan resep dalam satu aksi THEN sistem menolak seluruh permintaan tanpa konsumsi bahan, energi, jeda, keausan, hasil atau EXP. Bedakan jumlah pelaksanaan dari jumlah unit hasil satu resep.
+- GIVEN satu produksi berhasil WHEN permintaan yang sama dikirim ulang dengan bahan dan energi masih cukup serta jeda sudah berakhir THEN hasil, konsumsi kedua bahan, biaya energi dan keausan hanya terjadi sekali. Tidak ada jeda baru atau EXP. Uji juga klik ganda serentak atas aksi yang sama.
+- GIVEN dua permintaan berbeda yang masing-masing sah dengan bahan cukup untuk tepat satu resep dan energi cukup untuk keduanya WHEN keduanya diproses serentak THEN tepat satu berhasil sesuai blok pertama dan satu gagal tanpa efek. Periksa stok akhir, jumlah hasil, energi, jeda, daya tahan dan ketiga saldo EXP terhadap satu produksi. Ulangi dengan jeda uji nol agar kekurangan bahan menjadi satu-satunya pembatas.
 
 ## 5. Non-functional requirements
 
