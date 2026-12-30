@@ -16,7 +16,7 @@ GAME-968 Pembuat memakai `BAHAN_LANGKA` unit bahan langka tambahan dan `JUMLAH_M
 
 GAME-969 Untuk dua pemasok wajib, pembuat memilih satu cabang aktif dan memakai kedua jalur Bab 09 persis seperti pekerjaan lanjutan. Untuk profesi selebihnya, hasil salah satu cabang masing-masing memenuhi syarat (USULAN).
 
-GAME-970 Pembuatan menghabiskan bahan langka, bahan mentah, bahan olahan dan barang habis pakai serta mengauskan perlengkapan dan struktur sesuai Bab 05. Pembuatan hanya menghasilkan Mahakarya (USULAN).
+GAME-970 Pembuatan menghabiskan bahan langka, bahan mentah, bahan olahan dan barang habis pakai serta mengauskan perlengkapan dan struktur sesuai Bab 05. Pembuatan hanya menghasilkan Mahakarya (USULAN). Pembuatan tidak memakai energi atau jeda. Barang langka yang terpasang tidak memberi efek dan tidak aus (PO 2026-12-30, OQ-108, CR-009).
 
 GAME-971 Mahakarya mendapat mutu dan nomor seri unik per jenis menurut GAME-141–143 (OQ-053, CR-002).
 

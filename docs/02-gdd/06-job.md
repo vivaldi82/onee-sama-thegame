@@ -38,9 +38,9 @@ GAME-224 Hasil langsung `work` hanya uang dan EXP menurut GAME-223. Bahan terika
 
 GAME-232 Pekerjaan graf biasa dan `work` yang berhasil dapat memunculkan cerita pendek menurut `PELUANG_KEJADIAN`, dengan pilihan aman dan berisiko. Ujian, boss, Mahakarya, barang tambahan Builder, praktik, sketsa, latihan dan pameran tidak memicu cerita tersendiri (USULAN, CR-005).
 
-GAME-233 Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul dan tidak berkurang karena pilihan pemain. Pilihan aman memberi `BONUS_AMAN`. Pilihan berisiko memberi `BONUS_BERISIKO` yang lebih besar saat sukses dan tidak memberi bonus saat gagal. Cerita memberi petunjuk peluang dan menampilkan akibat penggunaan kit sebelum pemain menjawab (USULAN, CR-005).
+GAME-233 Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul dan tidak berkurang karena pilihan pemain. Pilihan aman memberi `BONUS_AMAN`. Pilihan berisiko memberi `BONUS_BERISIKO` yang lebih besar saat sukses dan tidak memberi bonus saat gagal. Cerita memberi petunjuk peluang dan menampilkan akibat penggunaan kit sebelum pemain menjawab. Pada cerita pekerjaan graf, peluang berhasil pilihan berisiko adalah `PELUANG_TANPA_KIT` dan kit tidak dapat dipakai (USULAN, CR-005, OQ-083, CR-008).
 
-GAME-234 Bonus cerita pekerjaan graf berupa bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar tanpa pembuat pemain. Bonus cerita `work` berupa EXP pemain, ditambah bahan hanya pada GAME-236. Cerita tidak memberi uang dan tidak memakai energi (RSK-002, USULAN, CR-005).
+GAME-234 Bonus cerita pekerjaan graf berupa bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar tanpa pembuat pemain. Bonus cerita `work` berupa EXP pemain, ditambah bahan hanya pada GAME-236. Cerita tidak memberi uang dan tidak memakai energi. Jenis dan cabang bonus graf sama dengan hasil pekerjaan asal. Bila hasilnya perlengkapan atau struktur, bonus berupa bahan dasar dari jalur pertama resepnya di Bab 09 (RSK-002, USULAN, CR-005, OQ-083, CR-008).
 
 GAME-226 Pindah profesi mengeluarkan `BIAYA_PINDAH` dari saldo pemain ke luar ekonomi. Pemilihan profesi pertama gratis (PO 2026-12-22 23:06).
 
@@ -124,7 +124,7 @@ Bandingkan pemain menetap dengan pemain yang pindah setiap kali jeda berakhir, t
 | `BONUS_AMAN` | Unit atau EXP pemain | Porsi kecil dari satu pekerjaan dasar |
 | `BONUS_BERISIKO` | Unit atau EXP pemain | Nilai harapan sedikit di atas pilihan aman bila petunjuk dibaca |
 | `MASA_KEJADIAN` | Jam | Jarak antarsesi Bersambung |
-| `PELUANG_TANPA_KIT` | Persen sukses tanpa kit | Bandingkan pilihan aman dan berisiko pada work |
+| `PELUANG_TANPA_KIT` | Persen sukses tanpa kit | Bandingkan pilihan aman dan berisiko pada work dan pekerjaan graf |
 | `PELUANG_DENGAN_KIT` | Persen sukses per petunjuk | Uji laba pembeli terhadap harga dan risiko |
 | `BAHAN_KIT` | Unit dasar terikat per keberhasilan dengan kit | Uji penggantian penjualan Miner |
 | `TOLERANSI_PENDAPATAN` | Persen | Simulasi pendapatan per energi di Phase 7 |

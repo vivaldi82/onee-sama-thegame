@@ -14,7 +14,7 @@ GAME-522 Penawaran menampilkan barang, jumlah, asal produksi dan satu harga bula
 
 GAME-523 Barang yang ditawarkan disisihkan dari stok penjual sampai laku, ditarik atau berakhir, lalu yang belum laku kembali tersedia. Penjual belum menerima uang sebelum barang laku (PO 2026-12-23, OQ-048).
 
-GAME-524 Saat pembelian selesai, pembeli memperoleh jumlah yang disepakati dan penjual menerima harga dikurangi potongan pekan penyelesaian menurut GAME-063 dan GAME-064. Pemasangan, penarikan dan kedaluwarsa tidak dikenai potongan (OQ-048, USULAN, CR-005).
+GAME-524 Saat pembelian selesai, pembeli memperoleh jumlah yang disepakati dan penjual menerima harga dikurangi potongan pekan penyelesaian menurut GAME-063 dan GAME-064. Pemasangan, penarikan dan kedaluwarsa tidak dikenai potongan (OQ-048, USULAN, CR-005). Penjual tidak dapat membeli penawarannya sendiri (PO 2026-12-30, OQ-088, CR-009).
 
 GAME-537 Toko menjual barang umum yang dipasok sistem, terpisah dari pasar. Pembayarannya keluar dari ekonomi (PO 2026-12-22 23:06). Pasar hanya memuat barang yang ditawarkan pemain (PO 2026-12-24, PO 2026-12-25).
 
@@ -26,11 +26,11 @@ GAME-540 Sistem tidak membeli barang dari pemain, kecuali lewat permintaan Onee-
 
 GAME-541 Lelang menerima barang langka berefek yang tidak soulbound, dan barang itu tidak dapat dipasang sebagai penawaran biasa (PO 2026-12-22 23:07, GAME-150).
 
-GAME-542 Penjual menetapkan harga awal, dan lelang terbuka bagi pemain semua server selama `DURASI_LELANG`. Penawar tertinggi saat waktu habis memperoleh barang (USULAN, OQ-048).
+GAME-542 Penjual menetapkan harga awal, dan lelang terbuka bagi pemain semua server selama `DURASI_LELANG`. Penawar tertinggi saat waktu habis memperoleh barang (USULAN, OQ-048). Tawaran pertama boleh sama dengan harga awal. Tawaran berikutnya harus lebih tinggi. Pada nilai yang sama, tawaran yang lebih dulu diterima berlaku (PO 2026-12-30, OQ-089, CR-009).
 
-GAME-543 Uang penawar tertinggi disisihkan sampai lelang selesai dan langsung bebas kembali saat penawarannya terlampaui (USULAN, OQ-048).
+GAME-543 Uang penawar tertinggi disisihkan sampai lelang selesai dan langsung bebas kembali saat penawarannya terlampaui (USULAN, OQ-048). Bila penjual atau pemenang sedang dibekukan saat lelang berakhir, barang dan uang tetap disisihkan dan lelang diselesaikan sekali setelah pembekuan berakhir. Bila akun itu akhirnya diblokir permanen, barang dan uang kembali ke pemilik masing-masing (PO 2026-12-30, OQ-090, CR-009).
 
-GAME-544 Penawaran yang masuk dalam `PERPANJANGAN_LELANG` terakhir memperpanjang lelang selama waktu yang sama (USULAN, OQ-048).
+GAME-544 Penawaran yang masuk dalam `PERPANJANGAN_LELANG` terakhir memperpanjang lelang selama waktu yang sama (USULAN, OQ-048). Rentang itu mencakup titik awalnya, dan perpanjangan dihitung dari tenggat lama (PO 2026-12-30, OQ-089, CR-009).
 
 GAME-545 Potongan lelang dibayar penjual dari harga akhir dan keluar dari ekonomi (PO 2026-12-22 23:06 untuk potongan penjualan. Pihak pembayar: USULAN).
 
@@ -44,11 +44,11 @@ GAME-550 Pemain pertama yang memenuhi seluruh permintaan pemain atau menyelesaik
 
 GAME-551 Penjual diberi tahu saat barangnya laku, dan peminta diberi tahu saat permintaannya dipenuhi. Setiap pemain dapat mematikan pemberitahuan untuk dirinya sendiri (USULAN).
 
-GAME-552 Pemilik bot dapat memasang permintaan atas nama Onee-sama dan menentukan sendiri isi serta hadiahnya (PO 2026-12-24). Pengelola event dapat melakukannya dalam batas GAME-820.
+GAME-552 Pemilik bot dapat memasang permintaan atas nama Onee-sama dan menentukan sendiri isi serta hadiahnya (PO 2026-12-24). Pengelola event dapat melakukannya dalam batas GAME-820. Pengelola event hanya dapat memasang hadiah uang. Hadiah lain hanya dipasang pemilik bot (PO 2026-12-30, OQ-092, CR-009).
 
 GAME-553 Permintaan Onee-sama meminta penyerahan barang buatan pemain atau penyelesaian sejumlah pekerjaan graf. Barang yang dibeli dari sistem ditolak (USULAN).
 
-GAME-554 Hadiah permintaan Onee-sama dapat berupa uang, barang setara hasil dasar, alat bermutu tinggi, atau gelar dan kosmetik khusus yang tidak dijual di tempat lain. Hadiah itu tidak memberi EXP profesi, kelulusan, bahan langka atau barang langka berefek (arah PO 2026-12-24. Rincian: USULAN). Hadiah uang per pemenuh tidak boleh di bawah harga pasar barang yang wajib ia serahkan. Batas itu adalah total harga `JUMLAH_ACUAN` penjualan terakhir barang yang sama di pasar, dikali jumlah unit yang wajib ia serahkan, lalu dibagi total unit pada penjualan itu. Hasil akhirnya dibulatkan ke atas satu kali, dan harga per unit tidak dibulatkan lebih dulu (PO 2026-12-28). Barang dianggap sama bila jenis, tahap, tingkat 1 sampai 3 dan mutunya sama, sejauh barang itu memilikinya. Selama penjualannya belum sebanyak itu, batasnya adalah jumlah unit tersebut dikali `HARGA_SISTEM`, atau dikali `HARGA_ACUAN` untuk barang yang tidak dijual di Toko (PO 2026-12-25. Arti barang yang sama: PO 2026-12-26). Bila permintaan menyebut mutu minimal, dipakai harga mutu minimal itu. Batas ini dihitung saat permintaan dipasang dan tidak diperiksa lagi sesudahnya (PO 2026-12-27).
+GAME-554 Hadiah permintaan Onee-sama dapat berupa uang, barang setara hasil dasar, alat bermutu tinggi, atau gelar dan kosmetik khusus yang tidak dijual di tempat lain. Hadiah itu tidak memberi EXP profesi, kelulusan, bahan langka atau barang langka berefek (arah PO 2026-12-24. Rincian: USULAN). Hadiah uang per pemenuh tidak boleh di bawah harga pasar barang yang wajib ia serahkan. Batas itu adalah total harga `JUMLAH_ACUAN` penjualan terakhir barang yang sama di pasar, dikali jumlah unit yang wajib ia serahkan, lalu dibagi total unit pada penjualan itu. Hasil akhirnya dibulatkan ke atas satu kali, dan harga per unit tidak dibulatkan lebih dulu (PO 2026-12-28). Barang dianggap sama bila jenis, tahap, tingkat 1 sampai 3 dan mutunya sama, sejauh barang itu memilikinya. Selama penjualannya belum sebanyak itu, batasnya adalah jumlah unit tersebut dikali `HARGA_SISTEM`, atau dikali `HARGA_ACUAN` untuk barang yang tidak dijual di Toko (PO 2026-12-25. Arti barang yang sama: PO 2026-12-26). Bila permintaan menyebut mutu minimal, dipakai harga mutu minimal itu. Batas ini dihitung saat permintaan dipasang dan tidak diperiksa lagi sesudahnya (PO 2026-12-27). Penjualan yang dihitung adalah pembelian penawaran pasar, termasuk untuk praktik, dengan harga sebelum potongan. Permintaan pemain, lelang dan jual beli langsung tidak dihitung (PO 2026-12-30, OQ-091, CR-009).
 
 GAME-555 Barang yang diserahkan untuk permintaan Onee-sama keluar dari peredaran. Uang hadiahnya adalah uang baru, dan jumlah hadiah uang yang dipasang pemilik bot per minggu tidak boleh melampaui `ANGGARAN_ONEE_SAMA`. Jatah pengelola event mengikuti GAME-820 (PO 2026-12-24, RSK-002). Jumlah hadiah barang dicatat per jenis dan per minggu sebagai masukan simulasi Phase 7 (PO 2026-12-25).
 

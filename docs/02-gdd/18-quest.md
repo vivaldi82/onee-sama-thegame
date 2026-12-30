@@ -18,11 +18,11 @@ GAME-684 Quest harian meminta penyelesaian `TARGET_HARIAN` pekerjaan graf yang s
 
 GAME-685 Onee-sama membuka ujian lisensi saat level profesi aktif mencapai gerbang 25, 50, 75 atau 100 (PO 2026-12-23, OQ-060, CR-003). Peserta dapat menjalankan resep yang diuji sebelum resep itu terbuka untuk umum (USULAN).
 
-GAME-686 Setiap unit wajib dalam ujian berasal dari produksi lintas profesi atau lanjutan pemain lain sesuai cabang (OQ-029). Ujian level 25 meminta satu pekerjaan lanjutan tingkat 1. Level 50 meminta pekerjaan lanjutan tingkat 1 pada kedua cabang profesi aktif. Level 75 meminta pekerjaan lanjutan tingkat 2 dengan masukan dari sedikitnya dua pembuat berbeda. Level 100 meminta satu pekerjaan lanjutan tingkat 3 dan hasil lanjutan kelima profesi buatan pemain lain (PO 2026-12-23, CR-003. Tingkat pada ujian level 50: PO 2026-12-26. Tingkat pada ujian level 25: PO 2026-12-27).
+GAME-686 Setiap unit wajib dalam ujian berasal dari produksi lintas profesi atau lanjutan pemain lain sesuai cabang (OQ-029). Ujian level 25 meminta satu pekerjaan lanjutan tingkat 1. Level 50 meminta pekerjaan lanjutan tingkat 1 pada kedua cabang profesi aktif. Level 75 meminta pekerjaan lanjutan tingkat 2 dengan masukan dari sedikitnya dua pembuat berbeda. Level 100 meminta satu pekerjaan lanjutan tingkat 3 dan hasil lanjutan kelima profesi buatan pemain lain (PO 2026-12-23, CR-003. Tingkat pada ujian level 50: PO 2026-12-26. Tingkat pada ujian level 25: PO 2026-12-27). Dua pekerjaan ujian level 50 boleh diselesaikan terpisah dan kemajuannya tersimpan. Hasil lanjutan pada ujian level 100 berjumlah satu unit dari tiap profesi, pada tingkat lanjutan mana pun, dan diserahkan bersama pekerjaan ujian. Bahan dan barang habis pakai habis. Alat aus satu pemakaian (PO 2026-12-30, OQ-085, CR-008).
 
 GAME-687 Kelulusan memberi lisensi tingkat keahlian berikutnya pada profesi yang diuji. Ujian yang belum terpenuhi dapat dicoba lagi tanpa batas waktu dan tanpa hukuman (USULAN, CR-003).
 
-GAME-697 Quest mingguan meminta penyelesaian `TARGET_MINGGUAN` pekerjaan lintas profesi atau lanjutan yang memakai masukan buatan pemain lain. Saat target tercapai, pemain berhak atas EXP pemain, EXP profesi aktif dan `HASIL_LANGKA` unit bahan langka sekali per minggu, yang cair menurut GAME-705 (USULAN, OQ-050, GAME-693).
+GAME-697 Quest mingguan meminta penyelesaian `TARGET_MINGGUAN` pekerjaan lintas profesi atau lanjutan yang memakai masukan buatan pemain lain. Saat target tercapai, pemain berhak atas EXP pemain, EXP profesi aktif dan `HASIL_LANGKA` unit bahan langka sekali per minggu, yang cair menurut GAME-705 (USULAN, OQ-050, GAME-693). Satu unit masukan atau satu alat terpakai buatan pemain lain sudah memenuhi syarat ini (PO 2026-12-30, OQ-095, CR-009).
 
 GAME-698 Quest mingguan juga dapat memberi satu barang langka berefek khas quest menurut `PELUANG_LANGKA` (USULAN, GAME-147, OQ-043).
 
@@ -30,11 +30,11 @@ GAME-705 Hadiah quest harian dan mingguan, termasuk GAME-698, cair saat pemain m
 
 GAME-699 Pemain baru memperoleh hadiah pada tujuh hari yang berbeda, sekali per akun. Hari yang terlewat hanya menunda hadiah berikutnya dan tidak menghanguskannya (PO 2026-12-23, PO 2026-12-24).
 
-GAME-700 Hadiah satu hari dapat diklaim setelah pemain menyelesaikan satu pekerjaan graf atau `work` pada hari itu, paling banyak satu hadiah per hari menurut GAME-381 (PO 2026-12-24).
+GAME-700 Hadiah satu hari dapat diklaim setelah pemain menyelesaikan satu pekerjaan graf atau `work` pada hari itu, paling banyak satu hadiah per hari menurut GAME-381 (PO 2026-12-24). Pekerjaan dan klaim harus terjadi pada hari yang sama (PO 2026-12-30, OQ-096, CR-009).
 
 GAME-701 Isi hadiah mengikuti `HADIAH_TUJUH_HARI` dan terdiri atas uang serta barang setara hasil dasar. Hadiah tidak memberi EXP, kelulusan, bahan langka atau barang langka berefek (USULAN).
 
-GAME-702 Hadiah hari pertama memuat satu alat sederhana sesuai profesi aktif: penyangga untuk Miner, tungku untuk Blacksmith, dan perlengkapan untuk Jewelcraft serta Alchemy. Builder menerima bahan karena resepnya tidak memakai alat (PO 2026-12-24).
+GAME-702 Hadiah hari pertama memuat satu alat sederhana sesuai profesi aktif: penyangga untuk Miner, tungku untuk Blacksmith, dan perlengkapan untuk Jewelcraft serta Alchemy. Builder menerima bahan karena resepnya tidak memakai alat (PO 2026-12-24). Profesi aktif dilihat saat klaim (PO 2026-12-30, OQ-096, CR-009).
 
 GAME-703 Alat sederhana setara hasil dasar bermutu terendah dan terikat pada penerimanya. Alat itu tidak dapat dijual, dihadiahkan, digabung atau dipakai untuk pekerjaan lanjutan (PO 2026-12-24. Larangan penggabungan: USULAN).
 

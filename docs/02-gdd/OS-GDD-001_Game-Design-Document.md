@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-GDD-001 |
 | Title | Onee-sama Game Design Document |
-| Version | 1.3 |
+| Version | 1.5 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
 | Last Updated | 2026-12-30 |
-| Approved By | Vivaldi (Product Owner), CR-007 |
+| Approved By | Vivaldi (Product Owner), CR-009 |
 | Approval Date | 2026-12-30 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007 |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009 |
 | Supersedes | OS-GDD-001 1.1 |
 
 # Game Design Document
@@ -19,7 +19,7 @@ Berkas ini adalah induk GDD. Isi aturan ada di berkas per bab di direktori yang 
 
 Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md), [Vision](../01-product/OS-VIS-001_Product-Vision.md), [Charter](../00-project/OS-CHT-001_Project-Charter.md), [Open Questions Register](../00-project/OS-OQ-001_Open-Questions-Register.md).
 
-[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) memperjelas syarat bahan terikat pada cerita `work` (GAME-236) dan pengecualian bonus EXP barang event pada resep tambahan Builder (GAME-153). [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menahan bonus cerita selama akun dibekukan atau ditangguhkan (GAME-235). Versi bab lain tetap.
+[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) memperjelas syarat bahan terikat pada cerita `work` (GAME-236) dan pengecualian bonus EXP barang event pada resep tambahan Builder (GAME-153). [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menahan bonus cerita selama akun dibekukan atau ditangguhkan (GAME-235). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menuliskan enam keputusan dari penyusunan SRS (GAME-018, GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686). [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menuliskan keputusan kedua dari penyusunan SRS, termasuk aturan baru GAME-580 tentang harga terendah jual beli langsung. Versi bab lain tetap.
 
 ## Aturan penulisan
 
@@ -33,31 +33,31 @@ Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosys
 
 | Bab | Berkas | Rentang ID | Status |
 |---|---|---|---|
-| 01 Player | `01-player.md` | GAME-001 s.d. 040 | 1.1 |
-| 02 Currency | `02-currency.md` | GAME-041 s.d. 080 | 1.1 |
+| 01 Player | `01-player.md` | GAME-001 s.d. 040 | 1.5 |
+| 02 Currency | `02-currency.md` | GAME-041 s.d. 080 | 1.4 |
 | 03 Inventory | `03-inventory.md` | GAME-081 s.d. 120 | 1.1 |
 | 04 Item | `04-item.md` | GAME-121 s.d. 160 | 1.2 |
-| 05 Equipment | `05-equipment.md` | GAME-161 s.d. 200 | 1.1 |
-| 06 Job | `06-job.md` | GAME-201 s.d. 240 | 1.3 |
+| 05 Equipment | `05-equipment.md` | GAME-161 s.d. 200 | 1.4 |
+| 06 Job | `06-job.md` | GAME-201 s.d. 240 | 1.4 |
 | 07 Gathering | `07-gathering.md` | GAME-241 s.d. 280 | 1.1 |
 | 08 Crafting | `08-crafting.md` | GAME-281 s.d. 320 | 1.0 |
 | 09 Recipe | `09-recipe.md` | GAME-321 s.d. 360 | 1.1 |
 | 10 Cooldown dan energi | `10-cooldown.md` | GAME-361 s.d. 400 | 1.1 |
 | 11 Buff/Debuff | `11-buff-debuff.md` | GAME-401 s.d. 440 | 1.1 |
-| 12 Progression | `12-progression.md` | GAME-441 s.d. 480 | 1.1 |
+| 12 Progression | `12-progression.md` | GAME-441 s.d. 480 | 1.4 |
 | 13 Gambling (draf Post-MVP) | `13-gambling.md` | GAME-481 s.d. 520 | Draf Post-MVP |
-| 14 Marketplace | `14-marketplace.md` | GAME-521 s.d. 560 | 1.1 |
-| 15 Trading | `15-trading.md` | GAME-561 s.d. 600 | 1.0 |
-| 16 Marriage | `16-marriage.md` | GAME-601 s.d. 640 | 1.0 |
+| 14 Marketplace | `14-marketplace.md` | GAME-521 s.d. 560 | 1.5 |
+| 15 Trading | `15-trading.md` | GAME-561 s.d. 600 | 1.5 |
+| 16 Marriage | `16-marriage.md` | GAME-601 s.d. 640 | 1.5 |
 | 17 Housing | `17-housing.md` | GAME-641 s.d. 680 | 1.1 |
-| 18 Quest | `18-quest.md` | GAME-681 s.d. 720 | 1.0 |
+| 18 Quest | `18-quest.md` | GAME-681 s.d. 720 | 1.5 |
 | 19 Achievement | `19-achievement.md` | GAME-721 s.d. 760 | 1.0 |
 | 20 Event | `20-event.md` | GAME-761 s.d. 800 | 1.1 |
-| 21 Moderation | `21-moderation.md` | GAME-801 s.d. 840 | 1.0 |
+| 21 Moderation | `21-moderation.md` | GAME-801 s.d. 840 | 1.5 |
 | 22 Anti-Exploit Rules | `22-anti-exploit.md` | GAME-841 s.d. 900 | 1.1 |
-| 23 Temuan server (CR-002) | `23-temuan.md` | GAME-901 s.d. 930 | 1.0 |
-| 24 Boss (CR-002) | `24-boss.md` | GAME-931 s.d. 965 | 1.0 |
-| 25 Mahakarya (CR-002) | `25-mahakarya.md` | GAME-966 s.d. 999 | 1.0 |
+| 23 Temuan server (CR-002) | `23-temuan.md` | GAME-901 s.d. 930 | 1.5 |
+| 24 Boss (CR-002) | `24-boss.md` | GAME-931 s.d. 965 | 1.5 |
+| 25 Mahakarya (CR-002) | `25-mahakarya.md` | GAME-966 s.d. 999 | 1.5 |
 
 Gambling tetap Post-MVP (OQ-006); babnya hanya draf berlabel, tidak ikut disetujui sebagai baseline, dan tidak menutup OQ-003. Bab itu dilengkapi lewat CR sebelum gambling dikerjakan.
 

@@ -22,7 +22,7 @@ GAME-057 `UPAH_PER_ENERGI` naik pada setiap tingkat keahlian profesi aktif pelak
 
 GAME-062 Semua profesi pada tingkat keahlian yang sama menerima `UPAH_PER_ENERGI` yang sama. Upah tiap tingkat lebih rendah daripada pendapatan bersih dari produksi pada tingkat itu dengan energi yang sama, menurut simulasi Phase 7 (PO 2026-12-24, RSK-002). Untuk Legendary, pembandingnya adalah pekerjaan lanjutan tingkat 3, karena Mahakarya tidak dapat dijual (PO 2026-12-25, GAME-977).
 
-GAME-059 Uang keluar dari ekonomi melalui potongan pasar termasuk permintaan pemain saat berlaku, potongan lelang dan jual beli langsung, biaya perbaikan mandiri, biaya pindah profesi, biaya peningkatan rumah, pembelian kosmetik dan pembelian barang umum dari sistem. Pembebasan GAME-063 tidak mengubah potongan lelang, biaya langsung, harga Toko atau hadiah permintaan Onee-sama (USULAN, CR-005).
+GAME-059 Uang keluar dari ekonomi melalui potongan pasar termasuk permintaan pemain saat berlaku, potongan lelang dan jual beli langsung, biaya perbaikan mandiri, biaya pindah profesi, biaya peningkatan rumah, pembelian kosmetik dan pembelian barang umum dari sistem. Pembebasan GAME-063 tidak mengubah potongan lelang, biaya langsung, harga Toko atau hadiah permintaan Onee-sama. Penjual menanggung `BIAYA_TRANSFER` pada jual beli langsung (USULAN, CR-005, OQ-079, CR-008).
 
 GAME-060 Pemain dapat membeli kosmetik untuk menghias profil dengan uang permainan di Toko, dan seluruh pembayarannya keluar dari ekonomi (PO 2026-12-22 23:06. Tempat pembelian: PO 2026-12-24, OQ-021).
 

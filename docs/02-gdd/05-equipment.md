@@ -24,7 +24,7 @@ GAME-176 Perbaikan oleh profesi menghabiskan bahan dari profesi lain (OQ-035). U
 
 GAME-177 Pemilik dengan profesi aktif apa pun dapat memperbaiki barangnya sendiri paling banyak `BATAS_PERBAIKAN_MANDIRI` kali sebelum barang itu memerlukan perbaikan oleh profesi (OQ-035, CR-001).
 
-GAME-178 Perbaikan mandiri mengeluarkan `BIAYA_PERBAIKAN_MANDIRI` dari saldo pemilik ke luar ekonomi (PO 2026-12-22 23:06) dan memulihkan daya tahan lebih sedikit daripada perbaikan oleh profesi (USULAN).
+GAME-178 Perbaikan mandiri mengeluarkan `BIAYA_PERBAIKAN_MANDIRI` dari saldo pemilik ke luar ekonomi (PO 2026-12-22 23:06) dan memulihkan daya tahan lebih sedikit daripada perbaikan oleh profesi. Perbaikan mandiri tidak memulihkan daya tahan sampai penuh (USULAN, OQ-080, CR-008).
 
 GAME-179 Perbaikan oleh profesi mengembalikan jatah perbaikan mandiri barang itu ke `BATAS_PERBAIKAN_MANDIRI` (USULAN).
 

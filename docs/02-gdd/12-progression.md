@@ -26,7 +26,7 @@ GAME-448 Setiap profesi memiliki tingkat keahlian Beginner, Intermediate, Advanc
 
 GAME-449 Naik ke tingkat keahlian berikutnya memerlukan kelulusan ujian lisensi dari Onee-sama (PO 2026-12-23, CR-003). Setiap ujian memuat pekerjaan lanjutan dengan semua masukan wajib buatan pemain lain (OQ-029, GAME-208).
 
-GAME-458 Setelah pemain lulus, EXP tertahan langsung menaikkan level ke level yang sesuai (PO 2026-12-23, OQ-060, CR-003). Kenaikan itu berhenti di gerbang berikutnya, dan sisanya kembali tertahan (PO 2026-12-24).
+GAME-458 Setelah pemain lulus, EXP tertahan langsung menaikkan level ke level yang sesuai (PO 2026-12-23, OQ-060, CR-003). Kenaikan itu berhenti di gerbang berikutnya, dan sisanya kembali tertahan (PO 2026-12-24). Setelah lulus gerbang 100, level tetap di `LEVEL_MAKSIMUM` dan seluruh EXP profesi berikutnya tetap dihitung dan disimpan. Kelebihan itu belum memiliki kegunaan (PO 2026-12-30, OQ-086, CR-008).
 
 GAME-459 Tingkat keahlian menentukan bahan tingkat lanjut yang dapat dibuat pemain dalam profesi itu (PO 2026-12-23, OQ-060, CR-003). Pembagiannya mengikuti tabel di bawah (PO 2026-12-23).
 

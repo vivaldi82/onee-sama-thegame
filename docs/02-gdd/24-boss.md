@@ -18,19 +18,19 @@ GAME-934 Pertarungan yang dimulai, menang maupun kalah, menghabiskan bahan menta
 
 GAME-935 Kemenangan memberi `HASIL_LANGKA` unit bahan langka menurut GAME-773 untuk Mahakarya. Pemain tidak menerima upah, EXP atau hasil produksi profesi dari pertarungan (USULAN, GAME-978, CR-002).
 
-GAME-944 Kemenangan juga dapat memberi satu barang langka berefek khas boss menurut `PELUANG_LANGKA`, terpisah dari bahan langka yang selalu diterima (USULAN, GAME-147, OQ-043).
+GAME-944 Kemenangan juga dapat memberi satu barang langka berefek khas boss menurut `PELUANG_LANGKA`, terpisah dari bahan langka yang selalu diterima (USULAN, GAME-147, OQ-043). Dalam party, barang ini diundi sekali. Bila berhasil, setiap anggota mendapat satu. Peluangnya diatur menurut ukuran party di Phase 7 (PO 2026-12-30, OQ-107, CR-009).
 
-GAME-945 Pemain dapat kalah melawan boss, baik sendiri maupun dalam party (PO 2026-12-22 23:09, OQ-051). Hasil diundi menurut `PELUANG_MENANG_BOSS`, dan mutu perlengkapan serta struktur yang dibawa menaikkan peluang itu (USULAN).
+GAME-945 Pemain dapat kalah melawan boss, baik sendiri maupun dalam party (PO 2026-12-22 23:09, OQ-051). Hasil diundi menurut `PELUANG_MENANG_BOSS`, dan mutu perlengkapan serta struktur yang dibawa menaikkan peluang itu (USULAN). Dalam party, pengaruh mutu adalah rata-rata seluruh anggota. Peluang akhir tidak melampaui peluang maksimum (PO 2026-12-30, OQ-106, CR-009).
 
-GAME-946 Setiap kekalahan berturut-turut menaikkan peluang menang pertarungan pemain itu berikutnya sebesar `TAMBAHAN_PELUANG`, dan tambahan itu kembali nol setelah menang (PO 2026-12-24).
+GAME-946 Setiap kekalahan berturut-turut menaikkan peluang menang pertarungan pemain itu berikutnya sebesar `TAMBAHAN_PELUANG`, dan tambahan itu kembali nol setelah menang (PO 2026-12-24). Dalam party, tambahan peluang seluruh anggota dirata-ratakan (PO 2026-12-30, OQ-106, CR-009).
 
 GAME-947 Tingkat kesulitan dan jumlah hadiah boss menyesuaikan jumlah anggota party (PO 2026-12-22 23:09, OQ-051).
 
 GAME-948 Rata-rata hadiah per peserta untuk energi dan pasokan yang sama lebih tinggi dalam party daripada saat bertarung sendiri. Pemain solo tetap dapat memperoleh semua jenis hadiah boss dengan laju yang sedikit lebih lambat (PO 2026-12-22 23:09. Ukuran per peserta: USULAN).
 
-GAME-949 Party terdiri dari dua sampai `UKURAN_PARTY` pemain, termasuk dari server berbeda. Anggota dapat menyetujui dan menyiapkan pasokannya pada waktu berbeda selama `MASA_PARTY` (USULAN).
+GAME-949 Party terdiri dari dua sampai `UKURAN_PARTY` pemain, termasuk dari server berbeda. Anggota dapat menyetujui dan menyiapkan pasokannya pada waktu berbeda selama `MASA_PARTY` (USULAN). Pembuat party memulai pertarungan setelah semua anggota siap (PO 2026-12-30, OQ-105, CR-009).
 
-GAME-950 Party menang atau kalah bersama. Saat menang, setiap anggota menerima bagian yang sama (USULAN).
+GAME-950 Party menang atau kalah bersama. Saat menang, setiap anggota menerima bagian yang sama (USULAN). Setiap anggota menerima bahan langka dalam jumlah yang sama (PO 2026-12-30, OQ-107, CR-009).
 
 GAME-953 Boss terbuka bagi pemain yang memiliki sedikitnya satu profesi bertingkat Advance, dan setiap anggota party harus memenuhi syarat itu (PO 2026-12-23, CR-003).
 
@@ -46,7 +46,7 @@ GAME-938 Kekurangan satu kategori, masukan yang sudah dijual, unit buatan sendir
 
 GAME-939 Jika hadiah tidak muat setelah memperhitungkan konsumsi, energi kurang atau jeda belum selesai, pemain tidak bertarung. Tidak ada keausan, hadiah, konsumsi atau jeda baru (USULAN, OQ-041, OQ-046).
 
-GAME-951 Jika party belum lengkap saat `MASA_PARTY` berakhir atau satu anggota tidak lagi memenuhi syarat ketika pertarungan dimulai, pertarungan batal tanpa konsumsi, keausan atau energi bagi semua anggota (USULAN).
+GAME-951 Jika party belum lengkap saat `MASA_PARTY` berakhir atau satu anggota tidak lagi memenuhi syarat ketika pertarungan dimulai, pertarungan batal tanpa konsumsi, keausan atau energi bagi semua anggota (USULAN). Party lengkap yang belum mulai saat `MASA_PARTY` berakhir juga bubar tanpa biaya (PO 2026-12-30, OQ-105, CR-009).
 
 ## Interaksi dengan sistem lain
 

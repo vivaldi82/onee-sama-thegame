@@ -42,7 +42,7 @@ GAME-011 Pemain yang tidak mengikuti pencurian atau kompetisi tetap dapat mencap
 
 ## Anti-exploit
 
-GAME-018 Tanggal ulang tahun baru berlaku untuk hadiah setelah `MASA_TUNGGU_ULTAH` dan hanya dapat diganti sekali setahun, sehingga pemain tidak dapat membuat ulang tahun kapan saja (USULAN, OQ-049).
+GAME-018 Tanggal ulang tahun baru berlaku untuk hadiah setelah `MASA_TUNGGU_ULTAH` dan hanya dapat diganti lagi setelah setahun sejak perubahan terakhir, sehingga pemain tidak dapat membuat ulang tahun kapan saja (USULAN, OQ-049, OQ-078, CR-008). Masa tunggu dihitung per hari permainan menurut GAME-381. Pada tahun tanpa 29 Februari, ulang tahun dan genap setahun untuk tanggal itu jatuh pada 28 Februari (PO 2026-12-30, OQ-099, CR-009).
 
 GAME-012 Klik ganda saat memulai permainan menghasilkan satu profil dengan hak awal yang sama.
 

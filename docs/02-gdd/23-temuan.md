@@ -20,7 +20,7 @@ GAME-905 Satu menit voice dihitung jika sedikitnya dua orang hadir bersama dalam
 
 GAME-906 Untuk tiap jalur, bandingkan hitungan jendela yang baru selesai dengan rata-rata jalur itu pada `RIWAYAT_RAMAI` jendela sebelumnya di server yang sama. Jalur dengan aktivitas positif memenuhi syarat bila rasionya mencapai `AMBANG_RAMAI` (USULAN).
 
-GAME-907 Jika salah satu jalur memenuhi syarat, jatah server masih ada dan tidak ada temuan terbuka, sistem membuka satu temuan bagi anggota server tersebut. Pemain pertama yang berhasil mengambilnya melalui slash command selama `MASA_TEMUAN` memperoleh `HASIL_TEMUAN` unit bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar yang boleh dijual (PO 2026-12-24, CR-002, CR-004. Tata cara: USULAN).
+GAME-907 Jika salah satu jalur memenuhi syarat, jatah server masih ada dan tidak ada temuan terbuka, sistem membuka satu temuan bagi anggota server tersebut. Pemain pertama yang berhasil mengambilnya melalui slash command selama `MASA_TEMUAN` memperoleh `HASIL_TEMUAN` unit bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar yang boleh dijual (PO 2026-12-24, CR-002, CR-004. Tata cara: USULAN). Jenis barang diundi saat temuan muncul dan langsung terlihat oleh anggota server (PO 2026-12-30, OQ-104, CR-009).
 
 GAME-919 Pengambilan yang berhasil juga dapat memberi satu potret Onee-sama menurut `PELUANG_POTRET` yang sangat kecil. Potret hanya menjadi pajangan di profil, tanpa pengaruh pada kerja, dan tidak dapat dijual, dilelang atau dipindahkan (PO 2026-12-23, PO 2026-12-24. Larangan pemindahan: USULAN).
 

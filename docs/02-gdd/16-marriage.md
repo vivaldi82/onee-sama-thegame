@@ -18,7 +18,7 @@ GAME-613 Setiap pernikahan memiliki EXP dan tier sendiri, terpisah dari EXP pema
 
 GAME-614 `work` yang dijalankan salah satu pasangan menambah EXP pernikahan (PO 2026-12-23, OQ-063), tanpa mengurangi hasil `work` untuk dirinya, sampai `JATAH_EXP_NIKAH` per orang per hari (USULAN).
 
-GAME-615 Tier pernikahan naik ketika EXP pernikahan mencapai `AMBANG_TIER` dan usia pernikahan mencapai `USIA_TIER`, sehingga tier tinggi menandakan pasangan yang awet (USULAN, OQ-063).
+GAME-615 Tier pernikahan naik ketika EXP pernikahan mencapai `AMBANG_TIER` dan usia pernikahan mencapai `USIA_TIER`, sehingga tier tinggi menandakan pasangan yang awet (USULAN, OQ-063). Usia pernikahan bertambah satu setiap pergantian hari menurut GAME-381 (PO 2026-12-30, OQ-094, CR-009).
 
 GAME-616 Kedua profil menampilkan tier dan tanggal menikah. Tier membuka hiasan profil pasangan tanpa keuntungan kerja atau uang (USULAN, OQ-026).
 

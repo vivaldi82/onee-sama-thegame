@@ -16,7 +16,7 @@ GAME-563 Pertukaran selesai ketika masing-masing pihak menerima seluruh bagian y
 
 GAME-576 Pemberian tanpa pembayaran hanya diperbolehkan kepada pemain yang sedang berulang tahun menurut GAME-017 (PO 2026-12-23, OQ-049).
 
-GAME-577 Pemain yang berulang tahun menerima paling banyak dua barang hadiah pada hari itu, dihitung dari semua pemberi (PO 2026-12-23, OQ-049. Hitungan dari semua pemberi: USULAN).
+GAME-577 Pemain yang berulang tahun menerima paling banyak dua barang hadiah pada hari itu, dihitung dari semua pemberi (PO 2026-12-23, OQ-049. Hitungan dari semua pemberi: USULAN). Dua barang berarti dua unit (PO 2026-12-30, OQ-093, CR-009).
 
 GAME-578 Barang soulbound tidak dapat dihadiahkan (PO 2026-12-23, GAME-151). Uang, bahan langka dan barang langka yang wajib melalui lelang juga tidak dapat dihadiahkan (USULAN).
 
@@ -28,7 +28,19 @@ GAME-564 Usulan tanpa barang atau tanpa pembayaran ditolak, kecuali hadiah ulang
 
 GAME-565 Jual beli langsung selalu menukar barang dengan uang dalam jumlah bulat positif. Barter barang dengan barang tidak tersedia (PO 2026-12-24, OQ-049). Saldo yang kurang menggagalkan pertukaran.
 
-GAME-566 Penyerahan tepat pada sisa `BATAS_TRANSFER` diperbolehkan, dan penyerahan yang melebihi sisanya gagal seluruhnya.
+GAME-580 Harga jual beli langsung setelah dikurangi `BIAYA_TRANSFER` harus lebih dari nol dan paling sedikit sebesar biaya produksi acuan ditambah `UNTUNG_MINIMAL`. Harga terendah dibulatkan ke atas satu kali. Usulan di bawahnya ditolak dengan menyebut harga terendah itu. Harga terendah dihitung saat usulan dibuat dan tidak diperiksa lagi sesudahnya. Batas ini tidak berlaku pada pasar, lelang dan hadiah ulang tahun GAME-576 (PO 2026-12-30, OQ-100, CR-009).
+
+Biaya produksi acuan pada GAME-580 dihitung per unit:
+
+| Barang | Biaya produksi acuan per unit |
+|---|---|
+| Barang dengan resep | Jumlah harga acuan bahan yang habis dalam satu resep, dibagi jumlah hasil resep itu. Bahan dihitung pada tahap terendah yang sah untuk resep tersebut. |
+| Perlengkapan dan struktur bekas | Biaya barang utuh dikali sisa daya tahan, dibagi daya tahan penuh |
+| Hasil pekerjaan dasar, temuan dan barang lain tanpa bahan | Nol |
+
+Harga acuan bahan memakai cara GAME-554. Harga yang benar-benar dibayar pembuat, energi, keausan alat dan mutu hasil tidak dihitung.
+
+GAME-566 Penyerahan tepat pada sisa `BATAS_TRANSFER` diperbolehkan, dan penyerahan yang melebihi sisanya gagal seluruhnya. Hadiah ulang tahun ikut dihitung dalam batas pemberi (PO 2026-12-30, OQ-093, CR-009).
 
 ## Kondisi kegagalan
 
@@ -71,6 +83,7 @@ Bandingkan biaya efektif jalur langsung dan pasar untuk jumlah barang yang sama.
 |---|---|---|
 | `BATAS_TRANSFER` | Unit barang keluar per pemain per hari | Kebutuhan pasokan mitra per hari Bersambung dan simulasi transfer melingkar |
 | `BIAYA_TRANSFER` | Satuan mata uang terkecil per pertukaran berbayar | Perbandingan biaya pasar dan margin pemasok di Phase 7 |
+| `UNTUNG_MINIMAL` | Persen dari biaya produksi acuan | 5% (PO 2026-12-30, GAME-580). Uji pada jual beli langsung di Phase 7 |
 | `MASA_TUNGGU_ULTAH` | Hari sejak tanggal dicatat | Mencegah tanggal diisi hanya untuk menerima barang (GAME-018) |
 
 ## OPEN QUESTION
