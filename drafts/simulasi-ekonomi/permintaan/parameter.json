@@ -1,0 +1,218 @@
+{
+  "status": "USULAN Phase 2. C dari ../struktur/beku.json. Warisi seluruh parameter TASK-022 dan ambang TASK-021 tanpa perubahan.",
+  "ASUMSI": {
+    "benihValidasi": [
+      31013,
+      32003,
+      33013,
+      34019,
+      35023,
+      36007,
+      37003,
+      38011,
+      39019,
+      40009
+    ],
+    "dasar": {
+      "rumah": 0.1,
+      "biayaRumah": 15,
+      "maksRumah": 2,
+      "spesial": 0.25,
+      "durasi": 2,
+      "bonus": 1,
+      "potongAus": 0.5,
+      "potongBiaya": 1,
+      "gabung": 0.05,
+      "unitGabung": 2,
+      "bonusMutu": 0.25,
+      "ujian": 0.2,
+      "musim": 12,
+      "langkaMusim": 1,
+      "riwayat": 7,
+      "stokSaya": 1,
+      "masa": 1,
+      "tawar": 1.25,
+      "alihWork": 0.3,
+      "mode": "campur",
+      "aturan": "asal",
+      "intensitas": 1,
+      "harian": 2,
+      "stock": 2
+    },
+    "mode": [
+      "lama",
+      "sendiri",
+      "pesan",
+      "terakhir",
+      "campur"
+    ],
+    "ruang": {
+      "biaya": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "energiAlat": [
+        1,
+        2,
+        3
+      ],
+      "pemakaianBaru": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "biayaMandiri": [
+        1,
+        2,
+        4
+      ],
+      "hasilMiner": [
+        1,
+        2,
+        3
+      ],
+      "hasilAlchemy": [
+        1,
+        2,
+        3
+      ],
+      "hasilJewelcraft": [
+        1,
+        2,
+        3
+      ],
+      "energiMiner": [
+        1,
+        2
+      ],
+      "energiJewelcraft": [
+        1,
+        2
+      ],
+      "energiAlchemy": [
+        1,
+        2
+      ],
+      "logam": [
+        1,
+        2
+      ],
+      "bahanBuilder": [
+        1,
+        2
+      ],
+      "premi": [
+        0,
+        0.15,
+        0.3
+      ],
+      "upah": [
+        "rendah",
+        "naikL",
+        "naikM",
+        "naikA",
+        "naikI",
+        "awal",
+        "tinggi",
+        "ekstrem"
+      ],
+      "stock": [
+        1,
+        2,
+        3
+      ],
+      "batas": [
+        0,
+        30,
+        60,
+        120,
+        240,
+        480,
+        960,
+        1920
+      ]
+    },
+    "peka": {
+      "intensitas": [
+        0,
+        0.5,
+        1.5
+      ],
+      "boss": [
+        0,
+        0.525
+      ],
+      "karya": [
+        0,
+        0.75
+      ],
+      "presence": [
+        0.75,
+        1
+      ],
+      "riwayat": [
+        1,
+        14
+      ],
+      "stokSaya": [
+        2
+      ],
+      "alihWork": [
+        0,
+        1
+      ],
+      "tawar": [
+        1,
+        2
+      ],
+      "energiKarya": [
+        1
+      ],
+      "biayaRumah": [
+        5,
+        30
+      ],
+      "durasi": [
+        1,
+        3
+      ],
+      "musim": [
+        6,
+        24
+      ],
+      "bonusMutu": [
+        0.1,
+        0.5
+      ],
+      "potongAus": [
+        0.25,
+        0.75
+      ],
+      "targetQuest": [
+        3,
+        8
+      ],
+      "masa": [
+        2,
+        3
+      ]
+    },
+    "usulan": {
+      "boss": "GAME-933 hanya menerima L3 untuk setiap profesi.",
+      "karya": "GAME-968 hanya menerima L3 untuk setiap profesi.",
+      "spesial": "GAME-334 memerlukan kedua jalur L3.",
+      "rumah": "GAME-642 mewajibkan kedua bahan L3."
+    },
+    "penyerahan": {
+      "batas": 120,
+      "acuan": 3,
+      "barang": "logam",
+      "hargaAcuan": 12
+    },
+    "pilihan": "Lima benih awal, tiga ukuran. Bandingkan banyaknya kasus sehat lalu penalti TASK-022. Kebiasaan, minat, stok awal dan kehadiran bukan sasaran penalaan. Pertahankan mode campur untuk kedua kandidat agar pesanan, stok sendiri dan penjualan terakhir diuji bersama. Cari tetangga satu faktor sampai tidak membaik. Uji aturan satu per satu pada kandidat pertama. Pilih pembanding usulan terbaik lalu perhalus parameternya sampai tidak membaik. Jangan menala dari validasi. Jelajahi seluruh tangga upah, potongan dan batas hadiah TASK-021, termasuk kontrol hadiah nol. Penyerahan barang memakai nilai terbesar antara acuan minimum dan bagian rata per kuota."
+  }
+}

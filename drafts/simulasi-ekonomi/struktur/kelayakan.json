@@ -1,0 +1,754 @@
+{
+  "awal": {
+    "kecil": {
+      "Miner": {
+        "n": 2,
+        "actions": [
+          4,
+          4,
+          3,
+          2,
+          1
+        ],
+        "energy": 14,
+        "limit": 240
+      },
+      "Blacksmith": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 9,
+        "limit": 240
+      },
+      "Jewelcraft": {
+        "n": 2,
+        "actions": [
+          4,
+          4,
+          3,
+          2,
+          1
+        ],
+        "energy": 14,
+        "limit": 240
+      },
+      "Alchemy": {
+        "n": 2,
+        "actions": [
+          4,
+          4,
+          3,
+          2,
+          1
+        ],
+        "energy": 14,
+        "limit": 240
+      },
+      "Builder": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 9,
+        "limit": 240
+      }
+    },
+    "sedang": {
+      "Miner": {
+        "n": 10,
+        "actions": [
+          4,
+          4,
+          4,
+          3,
+          2
+        ],
+        "energy": 17,
+        "limit": 1200
+      },
+      "Blacksmith": {
+        "n": 10,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 1200
+      },
+      "Jewelcraft": {
+        "n": 10,
+        "actions": [
+          4,
+          4,
+          4,
+          3,
+          2
+        ],
+        "energy": 17,
+        "limit": 1200
+      },
+      "Alchemy": {
+        "n": 10,
+        "actions": [
+          4,
+          4,
+          4,
+          3,
+          2
+        ],
+        "energy": 17,
+        "limit": 1200
+      },
+      "Builder": {
+        "n": 10,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 1200
+      }
+    },
+    "besar": {
+      "Miner": {
+        "n": 20,
+        "actions": [
+          4,
+          4,
+          4,
+          3,
+          2
+        ],
+        "energy": 17,
+        "limit": 2400
+      },
+      "Blacksmith": {
+        "n": 20,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 2400
+      },
+      "Jewelcraft": {
+        "n": 20,
+        "actions": [
+          4,
+          4,
+          4,
+          3,
+          2
+        ],
+        "energy": 17,
+        "limit": 2400
+      },
+      "Alchemy": {
+        "n": 20,
+        "actions": [
+          4,
+          4,
+          4,
+          3,
+          2
+        ],
+        "energy": 17,
+        "limit": 2400
+      },
+      "Builder": {
+        "n": 20,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 2400
+      }
+    }
+  },
+  "A": {
+    "kecil": {
+      "Miner": {
+        "n": 2,
+        "actions": [
+          4,
+          3,
+          2,
+          2,
+          1
+        ],
+        "energy": 12,
+        "limit": 240
+      },
+      "Blacksmith": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 27,
+        "limit": 240
+      },
+      "Jewelcraft": {
+        "n": 2,
+        "actions": [
+          5,
+          5,
+          4,
+          2,
+          1
+        ],
+        "energy": 17,
+        "limit": 240
+      },
+      "Alchemy": {
+        "n": 2,
+        "actions": [
+          7,
+          6,
+          6,
+          3,
+          1
+        ],
+        "energy": 46,
+        "limit": 240
+      },
+      "Builder": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 27,
+        "limit": 240
+      }
+    },
+    "sedang": {
+      "Miner": {
+        "n": 10,
+        "actions": [
+          4,
+          4,
+          3,
+          2,
+          2
+        ],
+        "energy": 15,
+        "limit": 1200
+      },
+      "Blacksmith": {
+        "n": 10,
+        "actions": [
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 33,
+        "limit": 1200
+      },
+      "Jewelcraft": {
+        "n": 10,
+        "actions": [
+          6,
+          5,
+          5,
+          3,
+          2
+        ],
+        "energy": 21,
+        "limit": 1200
+      },
+      "Alchemy": {
+        "n": 10,
+        "actions": [
+          8,
+          7,
+          6,
+          6,
+          2
+        ],
+        "energy": 58,
+        "limit": 1200
+      },
+      "Builder": {
+        "n": 10,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 30,
+        "limit": 1200
+      }
+    },
+    "besar": {
+      "Miner": {
+        "n": 20,
+        "actions": [
+          4,
+          4,
+          3,
+          2,
+          2
+        ],
+        "energy": 15,
+        "limit": 2400
+      },
+      "Blacksmith": {
+        "n": 20,
+        "actions": [
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 33,
+        "limit": 2400
+      },
+      "Jewelcraft": {
+        "n": 20,
+        "actions": [
+          6,
+          5,
+          5,
+          3,
+          2
+        ],
+        "energy": 21,
+        "limit": 2400
+      },
+      "Alchemy": {
+        "n": 20,
+        "actions": [
+          8,
+          7,
+          6,
+          6,
+          2
+        ],
+        "energy": 58,
+        "limit": 2400
+      },
+      "Builder": {
+        "n": 20,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 30,
+        "limit": 2400
+      }
+    }
+  },
+  "biaya": {
+    "kecil": {
+      "Miner": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 9,
+        "limit": 240
+      },
+      "Blacksmith": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 18,
+        "limit": 240
+      },
+      "Jewelcraft": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 9,
+        "limit": 240
+      },
+      "Alchemy": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 9,
+        "limit": 240
+      },
+      "Builder": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 18,
+        "limit": 240
+      }
+    },
+    "sedang": {
+      "Miner": {
+        "n": 10,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 1200
+      },
+      "Blacksmith": {
+        "n": 10,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 20,
+        "limit": 1200
+      },
+      "Jewelcraft": {
+        "n": 10,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 1200
+      },
+      "Alchemy": {
+        "n": 10,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 1200
+      },
+      "Builder": {
+        "n": 10,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 20,
+        "limit": 1200
+      }
+    },
+    "besar": {
+      "Miner": {
+        "n": 20,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 2400
+      },
+      "Blacksmith": {
+        "n": 20,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 20,
+        "limit": 2400
+      },
+      "Jewelcraft": {
+        "n": 20,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 2400
+      },
+      "Alchemy": {
+        "n": 20,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 2400
+      },
+      "Builder": {
+        "n": 20,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 20,
+        "limit": 2400
+      }
+    }
+  },
+  "kandidat": {
+    "kecil": {
+      "Miner": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 9,
+        "limit": 240
+      },
+      "Blacksmith": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 18,
+        "limit": 240
+      },
+      "Jewelcraft": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 9,
+        "limit": 240
+      },
+      "Alchemy": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 9,
+        "limit": 240
+      },
+      "Builder": {
+        "n": 2,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "energy": 18,
+        "limit": 240
+      }
+    },
+    "sedang": {
+      "Miner": {
+        "n": 10,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 1200
+      },
+      "Blacksmith": {
+        "n": 10,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 20,
+        "limit": 1200
+      },
+      "Jewelcraft": {
+        "n": 10,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 1200
+      },
+      "Alchemy": {
+        "n": 10,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 1200
+      },
+      "Builder": {
+        "n": 10,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 20,
+        "limit": 1200
+      }
+    },
+    "besar": {
+      "Miner": {
+        "n": 20,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 2400
+      },
+      "Blacksmith": {
+        "n": 20,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 20,
+        "limit": 2400
+      },
+      "Jewelcraft": {
+        "n": 20,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 2400
+      },
+      "Alchemy": {
+        "n": 20,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 10,
+        "limit": 2400
+      },
+      "Builder": {
+        "n": 20,
+        "actions": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "energy": 20,
+        "limit": 2400
+      }
+    }
+  }
+}

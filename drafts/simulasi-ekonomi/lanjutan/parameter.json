@@ -1,0 +1,504 @@
+{
+  "status": "USULAN eksplorasi TASK-022, Phase 2. Angka di ASUMSI adalah skenario sintetis.",
+  "acuan": {
+    "GAME-448/459/461/062": "Urutan keahlian dan tahap pembanding. Legendary menjual lanjutan 3. Lanjutan 2 dan 3 perlu tepat satu tingkat di bawah.",
+    "GAME-321..333": "Kode cabang menurut konsumen. Satu unit bahan atau alat per paket jual, harga sama untuk kedua cabang profesi.",
+    "GAME-362..364/377..381": "Senin pertama, hari kerja lalu akhir pekan, energi bersama. Satu langkah waktu cukup panjang untuk melewati jeda kerja.",
+    "GAME-699..704": "Tujuh hari aktif, alat hari pertama terikat. Builder dan hari berikutnya mendapat bahan dasar tanpa pembuat.",
+    "GAME-552..557/820/823": "Jeda normal OQ-070 sejak penutupan. Permintaan satu pekerjaan graf pada satu titik waktu, hadiah uang saja. Batas total terpisah dari anggaran pemilik yang tidak dipakai.",
+    "GAME-932..946/953/697/705/967..980": "Pasokan akhir wajib dari akun lain, lintas atau lanjutan. Energi boss sama dengan satu aksi. Kemenangan dan quest mingguan memberi bahan langka. Karya disimpan."
+  },
+  "gdd": {
+    "keahlian": [
+      "Beginner",
+      "Intermediate",
+      "Advance",
+      "Master",
+      "Legendary"
+    ],
+    "tahap": [
+      "dasar",
+      "lintas",
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "pembanding": [
+      1,
+      2,
+      3,
+      4,
+      4
+    ],
+    "hariKerja": 5,
+    "hariSeminggu": 7,
+    "hariHadiah": 7,
+    "jeda": 14
+  },
+  "ASUMSI": {
+    "sehatSebelumUji": {
+      "driftMaks": 0.2,
+      "porsiPasarMin": 0.1,
+      "lakuMin": 0.6,
+      "terpenuhiMin": 0.5,
+      "selisihMaks": 0.3,
+      "porsiEventMaks": 0.05,
+      "alasan": [
+        "Setelah pekan pembuka, perubahan uang selama empat pekan dibatasi seperlima saldo awal pengamatan agar daya beli tidak bergeser terlalu cepat. Ini proksi jumlah uang, bukan indeks harga.",
+        "OQ-022 sementara. Minimal 10% dari seluruh transaksi uang berupa jual beli barang pasar antarorang, per hitungan selama simulasi. Nilai kotor juga dilaporkan. Biaya pasar menyatu dengan transaksi.",
+        "Tiap profesi harus menjual sedikitnya 60% unit produksi agar mayoritas stok berputar dan menyelesaikan setidaknya separuh niat produksi non-dasar pada tahap yang dituju agar kegagalan tidak dominan. Kedua cabang harus laku.",
+        "GAME-231. Selisih kas bersih produksi dan jasa per energi antarprofesi maksimal 30% upah rata-rata lima tingkat. Skala upah tetap bermakna bila laba mendekati nol.",
+        "GAME-062. Tiap pasangan keahlian dan profesi yang diuji harus mengalahkan work pada tahap pembanding setelah biaya, termasuk hasil tak laku. Sampel kosong tidak lolos.",
+        "Cadangkan paling banyak seperempat toleransi drift untuk seluruh hadiah event yang bisa dipasang dalam jendela ukur, agar tersisa ruang untuk work. Nol adalah kontrol.",
+        "Aman penuh hanya jika semua syarat lolos pada semua benih di kedua ukuran pasar campuran seimbang. Laporkan pula uji terpisah untuk margin jika laku semua dan batas uang. Jangan interpolasi."
+      ]
+    },
+    "benih": [
+      17,
+      43,
+      89,
+      131,
+      211
+    ],
+    "pekan": 5,
+    "pekanPembuka": 1,
+    "harian": 4,
+    "mingguan": 24,
+    "langkahPerHari": 6,
+    "peluangHadir": 0.88,
+    "energi": 1,
+    "peluangWork": 0.3,
+    "peluangWorkJarang": 0.1,
+    "kasRendah": 70,
+    "peluangDasar": 0.17,
+    "peluangTahapTertinggi": 0.52,
+    "batasStokPerCabangTahapPerProdusen": 2,
+    "saldoLama": 300,
+    "langkahQuest": [
+      120,
+      180
+    ],
+    "bonusHarian": 5,
+    "bahanHadiah": "logam",
+    "hadiahBuilder": "potong",
+    "alat": {
+      "pemakaianBaru": 2,
+      "tambahanMandiri": 1,
+      "biayaMandiri": 4,
+      "jatahMandiri": 1,
+      "jatahProfesi": 1,
+      "pemakaianHadiah": 1,
+      "catatan": "Semua alat pemain tepat pada mutu minimum lanjutan. Alat hadiah lebih cepat aus. Perbaikan profesi mengisi penuh, lalu jatah mandiri pulih (GAME-163/176..182/228/296/335)."
+    },
+    "profesi": {
+      "Miner": {
+        "cabang": [
+          "logam",
+          "kristal"
+        ],
+        "bahan": {
+          "ekstraktan": 1
+        },
+        "alat": "tambang",
+        "hasil": 2,
+        "harga": [
+          15,
+          24,
+          34,
+          46,
+          60
+        ]
+      },
+      "Blacksmith": {
+        "cabang": [
+          "presisi",
+          "industri"
+        ],
+        "bahan": {
+          "logam": 2
+        },
+        "alat": "bengkel",
+        "hasil": 1,
+        "harga": [
+          44,
+          65,
+          88,
+          120,
+          158
+        ],
+        "jasa": 25,
+        "bahanJasa": {
+          "logam": 1
+        }
+      },
+      "Jewelcraft": {
+        "cabang": [
+          "murni",
+          "potong"
+        ],
+        "bahan": {
+          "kristal": 1
+        },
+        "alat": "presisi",
+        "hasil": 2,
+        "harga": [
+          20,
+          34,
+          49,
+          68,
+          91
+        ]
+      },
+      "Alchemy": {
+        "cabang": [
+          "pengikat",
+          "ekstraktan"
+        ],
+        "bahan": {
+          "murni": 1
+        },
+        "alat": "industri",
+        "hasil": 2,
+        "harga": [
+          18,
+          27,
+          38,
+          53,
+          70
+        ]
+      },
+      "Builder": {
+        "cabang": [
+          "tambang",
+          "bengkel"
+        ],
+        "bahan": {
+          "potong": 2,
+          "pengikat": 2
+        },
+        "hasil": 1,
+        "harga": [
+          64,
+          108,
+          160,
+          218,
+          295
+        ],
+        "jasa": 50,
+        "bahanJasa": {
+          "potong": 1,
+          "pengikat": 1
+        }
+      }
+    },
+    "upah": {
+      "rendah": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "awal": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "tinggi": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "ekstrem": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "naikL": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "naikM": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "naikA": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "naikI": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "ujiSilang": [
+      "rendah",
+      "awal",
+      "tinggi",
+      "ekstrem"
+    ],
+    "ujiPerTingkat": [
+      "rendah",
+      "naikL",
+      "naikM",
+      "naikA",
+      "naikI",
+      "awal"
+    ],
+    "potongan": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "biayaAwal": 2,
+    "ujiLanjutan": {
+      "upah": "rendah",
+      "biaya": 4,
+      "batas": 30
+    },
+    "batas": [
+      0,
+      30,
+      60,
+      120,
+      240,
+      480,
+      960,
+      1920
+    ],
+    "batasAwal": 60,
+    "kuota": 5,
+    "jedaPendek": 1,
+    "pasar": {
+      "kecil": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "sedang": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "besar": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "timpang": [
+        23,
+        10,
+        8,
+        7,
+        2
+      ],
+      "kosong": [
+        12,
+        12,
+        13,
+        13,
+        0
+      ]
+    },
+    "akunTambahanPerProfesi": 1,
+    "perilaku": [
+      "Pasar global tertutup tanpa pasokan luar. Kelompok tetap, tingkat bergilir per profesi. Pasar kecil memakai Beginner dan Legendary. Pemula baru hanya pada uji awal dan akun tambahan.",
+      "Penjual menawarkan stok sendiri sampai laku, memperbarui bila perlu. Batas penawaran dan inventaris tidak mengikat. Pembeli mengambil paket satuan termurah yang tersedia, tanpa penjualan kembali. Harga tetap, tanpa tawar-menawar.",
+      "Lintas memakai dasar, L1 mencari lintas lalu lanjutan termurah yang tersedia, L2 dan L3 tepat satu tingkat di bawah. Setiap resep memakai satu tahap masukan yang sama. Bila gagal, coba tahap lebih rendah hingga dasar. Bila stok penuh, lewatkan kesempatan.",
+      "Jasa memakai bahan dasar dan satu giliran penyedia. Perbaikan berdiri sendiri meski produksi berikutnya batal. Hadiah bahan disimpan jika tidak diperlukan sendiri.",
+      "Semua memilih work bila saldo di bawah kasRendah, selebihnya menurut peluangWork. Uji jarang mengubah peluang sukarela saja. Batas stok adalah sasaran bersama per pasar, dikali jumlah akun profesi dan hasil resep. Akun baru tetap menjalankan langkah dasar pertama.",
+      "Hari event dimodelkan sebagai satu titik penyelesaian bersama. Pengelola memesan seluruh kuota sebelum pekerjaan hari itu, memilih acak di antara yang memenuhi pada titik itu dan menutup permintaan. Jeda dihitung antartitik. Tidak ada biaya atas hadiah uang.",
+      "Setiap akun tambahan dikuasai pemilik yang sama dengan akun pertama Miner dan mengejar hadiah awal lalu hanya work. Tanpa penyitaan. Uji hanya work terpisah memakai akun lama."
+    ],
+    "perilakuLanjutan": [
+      "Pada kesempatan produksi, sebelum memilih tahap, coba kegiatan akhir yang diminati sejak awal pekan, paling banyak sekali berhasil per jenis per pekan. Gagal kembali ke produksi.",
+      "Boss solo mulai Advance, Mahakarya mulai Legendary dengan bahan langka cukup. Prioritas Mahakarya. Quest mingguan langsung diklaim saat target tercapai. Semua alat pemain bermutu minimum yang sama. Bonus kalah berturut-turut berlaku sampai menang.",
+      "Satu unit per profesi, mulai lintas termurah. Jika setara pilih cabang berstok terbanyak. Alat non-dasar layak milik sendiri dipakai kembali, termasuk alat kerja. Perbaikan sebelum pembelian berdiri sendiri. Mahakarya memakai kedua jalur wajib, satu giliran tanpa biaya energi (belum tegas).",
+      "Tanpa party, efek langka, seri, perubahan mutu, progresi, spesialti, negosiasi, bonus server, jeda detik, rumah atau pengeluaran opsional. Semua harga asumsi per unit, jasa per pekerjaan.",
+      "Energi resep berlaku juga untuk dasar. Jika energi tersisa tidak cukup, niat gagal dan tidak ada energi terpotong. Jasa dan work tetap satu energi. Alat untuk kegiatan akhir berasal dari pasar, bukan hadiah. Pembelian, termasuk kegiatan akhir, masuk kas seperti belanja lain. Penghitungan laba GAME-062 memakai biaya alat per siklus dan tidak membebankan belanja rekreasi pada resep."
+    ],
+    "akhir": {
+      "boss": 0.35,
+      "karya": 0.5,
+      "menang": 0.6,
+      "tambahan": 0.1,
+      "langkaBoss": 1,
+      "targetQuest": 5,
+      "langkaQuest": 1,
+      "perKarya": 2,
+      "energiKarya": 0,
+      "unit": 1
+    },
+    "benihBaru": [
+      1009,
+      1327,
+      2017,
+      3011,
+      4001,
+      5051,
+      6073,
+      7121,
+      8089,
+      9109
+    ],
+    "ukuran": [
+      "kecil",
+      "sedang",
+      "besar"
+    ],
+    "skenario": [
+      "campuran",
+      "baru",
+      "legendary",
+      "duaTingkat",
+      "ganda",
+      "work",
+      "harian",
+      "jarang"
+    ],
+    "penilaian": [
+      "Ambang TASK-021 berlaku juga pada semua skenario buruk. Skenario tanpa pasokan dan hanya work harus membuktikan tidak ada transaksi mustahil. Aman penuh perlu seluruh syarat pada setiap benih dan ukuran. Tidak ada interpolasi.",
+      "Utamakan banyaknya pasar sehat pada 15 uji campuran, lalu minimalkan rata-rata enam penalti. Uang, event dan pasar masing-masing 1 jika gagal. Barang memakai fraksi pelanggaran per profesi (laku, niat, kedua cabang). Insentif memakai fraksi pasangan gagal, termasuk sampel kosong. Kesetaraan memakai 1 dikurangi toleransi dibagi selisih bila melampaui batas. Skor hanya pemandu pencarian.",
+      "Satu faktor per pembandingan. Skala harga meliputi barang dan jasa. Minat, kehadiran, pilihan pemain dan stok tidak dipilih menurut skor. Berhenti sesudah tiga putaran tanpa perbaikan atau lolos.",
+      "Sesudah penalaan, sebelum validasi, bekukan A (pilihan) dan B (pembanding). B memakai penalti terendah di antara kandidat penalaan yang lulus uang dan event di semua uji dan tidak menurunkan rata-rata profesi terlemah untuk penjualan maupun niat dibanding kontrol TASK-021. Bandingkan juga dengan kontrol lama pada benih baru. Jangan gunakan validasi untuk menala kembali."
+    ],
+    "variasi": {
+      "pemakaianBaru": [
+        3,
+        4,
+        6
+      ],
+      "bahanBuilder": [
+        1,
+        3
+      ],
+      "logam": [
+        1,
+        3
+      ],
+      "hasil": [
+        1,
+        3
+      ],
+      "skala": [
+        0.5,
+        0.65,
+        0.8,
+        1.2
+      ],
+      "relatif": [
+        0.7,
+        0.85,
+        1.15,
+        1.3
+      ],
+      "energiAlat": [
+        2,
+        3,
+        4
+      ],
+      "energiProfesi": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "biayaMandiri": [
+        1,
+        2,
+        6,
+        8
+      ],
+      "kasRendah": [
+        40,
+        100
+      ],
+      "minat": [
+        0,
+        0.5,
+        1.5
+      ],
+      "menang": [
+        0.4,
+        0.8
+      ],
+      "perKarya": [
+        1,
+        3
+      ],
+      "targetQuest": [
+        3,
+        8
+      ],
+      "presence": [
+        0.75,
+        1
+      ],
+      "stock": [
+        1,
+        3
+      ],
+      "langkaBoss": [
+        2
+      ],
+      "langkaQuest": [
+        2
+      ],
+      "tambahan": [
+        0,
+        0.2
+      ],
+      "energiKarya": [
+        1
+      ]
+    },
+    "pilihan": {
+      "skala": 0.5,
+      "hasilAlchemy": 1,
+      "energiAlat": 3,
+      "hargaMiner": 1.15,
+      "biayaMandiri": 1,
+      "upah": "naikI",
+      "batas": 0,
+      "logam": 1,
+      "energiAlchemy": 2,
+      "hargaBlacksmith": 1.15
+    },
+    "pembanding": {
+      "skala": 0.5,
+      "hasilAlchemy": 3,
+      "energiAlat": 3,
+      "hargaMiner": 1.15,
+      "biayaMandiri": 1,
+      "upah": "naikI",
+      "batas": 0
+    },
+    "acuanUji": "Angka penalaan adalah pengali harga seluruh tangga dan jasa sebelum pembulatan, jumlah unit bulat, atau biaya energi yang muat satu hari. Uji umur hanya memperpanjang karena perbaikan mandiri satu pemakaian harus lebih kecil. Minat diuji dari nol sampai satu setengah kali usulan per pekan. Kontrol event positif mengikuti ujiLanjutan."
+  }
+}

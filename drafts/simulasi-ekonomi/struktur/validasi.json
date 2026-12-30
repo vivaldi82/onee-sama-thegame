@@ -1,0 +1,178 @@
+{
+  "n": 1100,
+  "rounds": [
+    {
+      "name": "lama",
+      "options": [
+        {
+          "i": 0,
+          "x": {
+            "boss": 0,
+            "karya": 0
+          },
+          "n": 260,
+          "sehat": 0,
+          "penalty": 0.5249814551143756,
+          "drift": 0.29446779424526615,
+          "spread": 19.954754143800105,
+          "defects": 8.569230769230769,
+          "failed": 0.9511818181818176,
+          "checks": {
+            "uang": 117,
+            "event": 240,
+            "pasar": 220,
+            "barang": 0,
+            "setara": 30,
+            "insentif": 0
+          }
+        },
+        {
+          "i": 1,
+          "x": {
+            "skala": 0.5,
+            "hasilAlchemy": 1,
+            "energiAlat": 3,
+            "hargaMiner": 1.15,
+            "biayaMandiri": 1,
+            "upah": "naikI",
+            "batas": 0,
+            "logam": 1,
+            "energiAlchemy": 2,
+            "hargaBlacksmith": 1.15
+          },
+          "n": 260,
+          "sehat": 0,
+          "penalty": 0.4220123169211601,
+          "drift": 0.24575980962039037,
+          "spread": 5.407273358576767,
+          "defects": 7.865384615384615,
+          "failed": 0.8106363636363623,
+          "checks": {
+            "uang": 177,
+            "event": 260,
+            "pasar": 214,
+            "barang": 0,
+            "setara": 30,
+            "insentif": 0
+          }
+        },
+        {
+          "i": 2,
+          "x": {
+            "skala": 0.5,
+            "hasilAlchemy": 3,
+            "energiAlat": 3,
+            "hargaMiner": 1.15,
+            "biayaMandiri": 1,
+            "upah": "naikI",
+            "batas": 0
+          },
+          "n": 260,
+          "sehat": 0,
+          "penalty": 0.4156808186287645,
+          "drift": 0.11910070833037266,
+          "spread": 4.94681029974801,
+          "defects": 8.173076923076923,
+          "failed": 0.9323636363636342,
+          "checks": {
+            "uang": 210,
+            "event": 260,
+            "pasar": 220,
+            "barang": 0,
+            "setara": 30,
+            "insentif": 0
+          }
+        }
+      ],
+      "best": 2
+    },
+    {
+      "name": "validasi",
+      "options": [
+        {
+          "i": 0,
+          "x": {
+            "biaya": 1,
+            "batas": 0,
+            "upah": "rendah",
+            "logam": 1,
+            "bahanBuilder": 1,
+            "energiAlat": 2,
+            "biayaMandiri": 1,
+            "premi": 0.15,
+            "cadangan": 1,
+            "modal": 0,
+            "adaptif": false,
+            "pemakaianBaru": 3,
+            "hasilMiner": 2,
+            "hasilJewelcraft": 2,
+            "hasilAlchemy": 2,
+            "energiAlchemy": 1,
+            "energiMiner": 1,
+            "energiJewelcraft": 1
+          },
+          "n": 260,
+          "sehat": 0,
+          "penalty": 0.362724666647216,
+          "drift": 0.23131566192136568,
+          "spread": 1.5530152610303596,
+          "defects": 8.488461538461538,
+          "failed": 0.8668601398601405,
+          "checks": {
+            "uang": 200,
+            "event": 260,
+            "pasar": 190,
+            "barang": 0,
+            "setara": 85,
+            "insentif": 0
+          }
+        }
+      ],
+      "best": 0
+    },
+    {
+      "name": "eventAktif",
+      "options": [
+        {
+          "i": 0,
+          "x": {
+            "biaya": 1,
+            "batas": 30,
+            "upah": "rendah",
+            "logam": 1,
+            "bahanBuilder": 1,
+            "energiAlat": 2,
+            "biayaMandiri": 1,
+            "premi": 0.15,
+            "cadangan": 1,
+            "modal": 0,
+            "adaptif": false,
+            "pemakaianBaru": 3,
+            "hasilMiner": 2,
+            "hasilJewelcraft": 2,
+            "hasilAlchemy": 2,
+            "energiAlchemy": 1,
+            "energiMiner": 1,
+            "energiJewelcraft": 1
+          },
+          "n": 60,
+          "sehat": 0,
+          "penalty": 0.35059749645524435,
+          "drift": 0.21774304045140408,
+          "spread": 1.0106173011802693,
+          "defects": 6.983333333333333,
+          "failed": 0.7850000000000001,
+          "checks": {
+            "uang": 36,
+            "event": 40,
+            "pasar": 60,
+            "barang": 0,
+            "setara": 27,
+            "insentif": 0
+          }
+        }
+      ],
+      "best": 0
+    }
+  ]
+}

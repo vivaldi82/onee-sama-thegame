@@ -1,0 +1,58 @@
+{
+  "status": "USULAN TASK-030 untuk simulasi lokal. Semua angka baru adalah ASUMSI. Kontrol A dari ../biaya/beku.json[0], ambang utuh dari ../parameter.json.",
+  "ASUMSI": {
+    "minat": [0.65, 0.25],
+    "dekorasi": [0, 0.25, 0.65, 1],
+    "validasi": [131071, 132077, 133081, 134087, 135091, 136097, 137101, 138107, 139109, 140113],
+    "pekanPanjang": 16,
+    "batasWajib": 0.10,
+    "umurMinimum": 10,
+    "standar": {
+      "cerita": 0.18, "hadiah": 6, "hargaK": 4, "unitK": 7,
+      "hargaB": 21, "interval": 22, "maksB": 2,
+      "hargaP": 20, "koleksi": 3, "dekorasi": 0.65,
+      "stokBaru": 1, "energiBaru": 1
+    },
+    "petunjuk": [0.55, 0.8],
+    "tanpaK": 0.35,
+    "expAman": 1, "expRisiko": 2,
+    "nilaiP": [12, 32],
+    "susutP": 3,
+    "pekanProyeksi": 5,
+    "acak": {"dekorasi": 27037, "cerita": 17389, "risiko": 48133, "petunjuk": 33331},
+    "gabungan": ["K","B","P","KB","KP","BP","KBP"],
+    "skala": {
+      "perAlat": [1.5, 2, 2.5], "stock": [2, 3],
+      "tambahanBuilder": [0.1, 0.35], "tambahanBlacksmith": [0.1, 0.4],
+      "cerita": [0.12, 0.22], "hargaK": [3, 4]
+    },
+    "dasarSkala": {"unitK": 10, "hargaB": 20, "hargaP": 19},
+    "pesan": {
+      "antre": [1, 3], "perAlat": [1.5, 2.5], "stokSaya": [1, 2],
+      "energiBlacksmith": [2, 3], "tambahanBuilder": [0.1, 0.35],
+      "interval": [18, 26]
+    },
+    "giliran": {
+      "perAlat": [1.75, 2.5], "tambahanBlacksmith": [0.15, 0.35],
+      "tambahanBuilder": [0.1, 0.35], "hargaP": [19, 24],
+      "prioritas": [0, 1], "cerita": [0.12, 0.2]
+    },
+    "dasarGiliran": {"giliran": true, "antre": 2, "interval": 22, "unitK": 7, "hargaK": 4, "hadiah": 7},
+    "harga": {
+      "perAlat": [1.75, 2.25], "tambahanMiner": [0.1, 0.25],
+      "tambahanBlacksmith": [0.2, 0.35], "prioritas": [0, 1],
+      "premi": [0, 0.15], "hadiah": [6, 7]
+    },
+    "dasarHarga": {"tambahanBuilder": 0.15, "hargaP": 20, "tambahanJewelcraft": 0.1, "tambahanAlchemy": 0.1, "cerita": 0.2},
+    "riwayat": {
+      "jangka": [3, 7], "cadanganAlat": [0.5, 1.25],
+      "prioritas": [0, 1], "tambahanBuilder": [0.15, 0.35],
+      "tambahanBlacksmith": [0.2, 0.4], "tambahanMiner": [0.1, 0.25]
+    },
+    "stok": {
+      "batasAlat": [1, 3, 6], "batasBahan": [2, 5],
+      "tambahanBuilder": [0, 0.25], "tambahanBlacksmith": [0.1, 0.35],
+      "cerita": [0.08, 0.18], "mode": ["campur", "terakhir"]
+    }
+  }
+}

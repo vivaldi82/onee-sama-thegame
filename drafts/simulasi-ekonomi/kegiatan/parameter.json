@@ -1,0 +1,157 @@
+{
+  "status": "USULAN ATURAN Phase 2. D = ../permintaan/beku.json[0]. Ambang asli dari TASK-021 dan penilaian TASK-022. Semua angka tambahan adalah asumsi.",
+  "ASUMSI": {
+    "benihValidasi": [
+      41011,
+      42013,
+      43019,
+      44021,
+      45007,
+      46021,
+      47017,
+      48017,
+      49003,
+      50021
+    ],
+    "minat": 0.65,
+    "ujiMinat": [
+      0,
+      0.25,
+      0.45,
+      0.85,
+      1
+    ],
+    "umur": [
+      2,
+      4,
+      6
+    ],
+    "nilaiRelatif": [
+      0.5,
+      1.5
+    ],
+    "latihan": {
+      "bonus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        16,
+        20,
+        24,
+        32
+      ],
+      "nilaiEXP": 1
+    },
+    "album": {
+      "bonus": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8
+      ],
+      "peluangAwal": 0.2,
+      "nilaiMotif": 20
+    },
+    "pameran": {
+      "bonus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        16,
+        20,
+        24,
+        32
+      ],
+      "nilaiPoin": 1,
+      "sketsa": 1,
+      "bahan": [
+        2,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        30,
+        40,
+        60
+      ],
+      "cabang": [
+        "logam",
+        "kristal",
+        "potong",
+        "murni",
+        "pengikat",
+        "ekstraktan"
+      ]
+    },
+    "alatBuilder": [
+      "presisi",
+      "industri"
+    ],
+    "ambang": {
+      "driftMaks": [
+        0.15,
+        0.25
+      ],
+      "porsiEventMaks": [
+        0.04,
+        0.06
+      ],
+      "porsiPasarMin": [
+        0.08,
+        0.12
+      ],
+      "lakuMin": [
+        0.5,
+        0.7
+      ],
+      "terpenuhiMin": [
+        0.4,
+        0.6
+      ],
+      "selisihMaks": [
+        0.2,
+        0.4
+      ],
+      "cabang": [
+        1,
+        2
+      ],
+      "upah": [
+        0.9,
+        1.1
+      ],
+      "cakupan": [
+        0.9,
+        1
+      ]
+    },
+    "pilih": "Pertahankan angka ekonomi D. Urutkan menurut banyaknya pasar sehat, lalu penalti TASK-022 yang lebih kecil. Hanya pilihan dengan pembelian dan pemakaian rutin. Seri mengikuti urutan parameter. Ambil pemenang tiap mekanisme. Latihan dan pameran terjadi pada aksi berbeda dan pameran juga menyerap bahan. Silangkan bonus keduanya pada nilai bahan terbaik pameran. Bekukan dua konfigurasi teratas dari empat pemenang. Minat, umur dan ambang tidak menentukan pilihan.",
+    "perilaku": "Minat dan penilaian pribadi tetap per akun, undian terpisah dari D. Nilai subjektif bukan uang cair. Perkirakan penggunaan dari laju kesempatan sejak awal, dibatasi sisa hari dan umur nominal. Bayar bila manfaat tambahan menutup biaya, termasuk perbaikan. Sisakan kas rendah. Satu cabang bahan acak per pekerjaan pameran. Tidak ada pesanan alat spekulatif dalam varian pilihan. Kontrol D mempertahankan transaksi lama."
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "biaya": 1,
+    "batas": 0,
+    "upah": "rendah",
+    "logam": 1,
+    "bahanBuilder": 1,
+    "energiAlat": 2,
+    "biayaMandiri": 1,
+    "premi": 0.15,
+    "cadangan": 1,
+    "modal": 0,
+    "adaptif": false,
+    "pemakaianBaru": 3,
+    "hasilMiner": 2,
+    "hasilJewelcraft": 2,
+    "hasilAlchemy": 2,
+    "energiAlchemy": 1,
+    "energiMiner": 1,
+    "energiJewelcraft": 1
+  }
+]

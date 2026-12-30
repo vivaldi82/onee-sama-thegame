@@ -1,0 +1,243 @@
+{
+  "status": "ASUMSI dan USULAN ATURAN TASK-028. Kontrol A, nilai manfaat dan minat mengikuti TASK-027. Ambang TASK-021. Tidak ada parameter yang disetujui.",
+  "ASUMSI": {
+    "minat": [
+      0.65,
+      0.25
+    ],
+    "validasi": [
+      71011,
+      72011,
+      73011,
+      74011,
+      75011,
+      76011,
+      77011,
+      78011,
+      79011,
+      80011
+    ],
+    "jarak": 10000,
+    "urutan": "Bekukan hingga tiga konfigurasi dari keluarga terakhir. Dahulukan lulus serentak pada kedua minat, jumlah lulus utama, lalu pembanding, pasar yang seluruh profesinya menjual minimal 60%, penalti rata-rata TASK-022 dan urutan daftar. Validasi gagal memerlukan keluarga baru dan sepuluh benih berikutnya.",
+    "stok": {
+      "batasBuilder": [
+        1,
+        2
+      ],
+      "batasTempa": [
+        1,
+        2
+      ],
+      "umurBuilder": [
+        4,
+        3,
+        2
+      ],
+      "tambahanBuilder": [
+        0.5,
+        0.15,
+        0
+      ],
+      "alokasi": [
+        "stok",
+        "sinyal"
+      ],
+      "biayaMandiri": [
+        1,
+        2
+      ]
+    },
+    "aturanStok": "Batas total per cabang dan tahap di bawah L3. Sinyal menambah satu tempat bila ada pencarian pada hari ini atau kemarin. Prioritaskan selisih terbanyak.",
+    "pesanan": {
+      "batasBuilder": [
+        1,
+        2
+      ],
+      "batasTempa": [
+        1,
+        2
+      ],
+      "umurBuilder": [
+        2,
+        3
+      ],
+      "umurBlacksmith": [
+        2,
+        3
+      ],
+      "mode": [
+        "pesan",
+        "terakhir",
+        "campur"
+      ],
+      "tambahanBuilder": [
+        0,
+        0.15
+      ]
+    },
+    "aturanPesanan": "Dari S141. Variasi stok L3, pesanan saja, penjualan terakhir atau campuran. Aturan minat dan pembelian alat sukarela tetap. Pembeli bahan yang memesan menyisihkan uang.",
+    "proyek": {
+      "paket": [
+        2,
+        3
+      ],
+      "unitDasar": [
+        3,
+        4
+      ],
+      "upah": [
+        "naikM",
+        "rendah"
+      ],
+      "stokAwal": [
+        1,
+        2
+      ],
+      "hargaDasar": [
+        3,
+        4
+      ],
+      "margin": [
+        7,
+        9
+      ]
+    },
+    "tetap": {
+      "unitHarian": 1,
+      "hobi": 1,
+      "biaya": 1,
+      "latihan": 12,
+      "pameran": 24,
+      "bahan": 30,
+      "kesediaan": 1
+    },
+    "pesan": "USULAN ATURAN. Quest harian meminta satu kiriman setelah dua aksi graf. Mingguan meminta paket tambahan setelah lima produksi non-dasar. Pemain menyetujui harga dan menyisihkan uang di atas cadangan. Tanpa barang tidak ada hadiah quest itu. Hobi paling banyak satu pesanan per jenis per pekan. Minat, nilai relatif dan pengundian sama dengan TASK-027. Pesanan batal saat jendela berakhir. Produksi dasar memasok kedua cabang. Tiap pesanan memakai dua masukan dari pemain lain. Tahap berbeda menurut keahlian dan pilihan. Tingkat lebih tinggi tidak menaikkan harga proyek.",
+    "papan": {
+      "kuota": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "papan": [
+        "antre",
+        "giliran",
+        "balas"
+      ],
+      "unitDasar": [
+        3,
+        4
+      ],
+      "upah": [
+        "naikM",
+        "rendah"
+      ],
+      "latihan": [
+        12,
+        24
+      ]
+    },
+    "aturanPapan": "Pesanan proyek desa pada aksi graf pertama tiap pekan. Pembeli menyisihkan harga untuk seluruh kuota mingguan, kiriman membangun proyek publik. Target quest harian tetap dua pekerjaan, mingguan lima non-dasar dan pengiriman paket terpenuhi. Satu bukti produksi pada keahlian sekarang membuka ujian. Antre memilih dari dua pemasok, giliran memilih antrean terpendek selain profesi sendiri, balas mendahulukan profesi yang paling banyak memesan dibanding menerima pekerjaan. Hadiah menunggu pengiriman dan target.",
+    "bersama": {
+      "kuota": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "unitDasar": [
+        4,
+        5,
+        6
+      ],
+      "giliran": [
+        "awal",
+        "jumlah",
+        "nilai"
+      ],
+      "cicil": [
+        2,
+        4
+      ],
+      "stokAwal": [
+        1,
+        2
+      ]
+    },
+    "aturanBersama": "Pesanan desa terbuka bagi profesi lain. Pengiriman mengikuti antrean, jumlah bersih barang akhir yang telah dipasok profesi pemesan atau nilai perdagangan bersih profesi pemesan. Pembayaran masuk penampungan satu bagian demi satu bagian. Permintaan khusus tetap ke pemasok semula. Satu pesanan hanya dibayar sekali.",
+    "rinci": {
+      "kuota": [
+        10,
+        11,
+        12
+      ],
+      "unitDasar": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "stokAwal": [
+        1,
+        2
+      ],
+      "cicil": [
+        2,
+        3,
+        4
+      ],
+      "bertahap": [
+        true,
+        false
+      ],
+      "margin": [
+        7,
+        8
+      ]
+    },
+    "aturanRinci": "Bertahap menunggu bagian sebelumnya terkirim sebelum mencadangkan bagian berikut. Pembanding mengizinkan beberapa bagian sekaligus. Satu paket langsung membangun desa saat dibeli. Tidak ada klaim bila kontribusi atau pekerjaan mingguan tidak lengkap.",
+    "ujiKesediaan": [
+      1,
+      0.9,
+      0.75,
+      0.65,
+      0.5,
+      0.25,
+      0
+    ],
+    "acakKesediaan": 24737,
+    "murah": {
+      "kuota": [
+        12,
+        11,
+        13
+      ],
+      "unitDasar": [
+        7,
+        8,
+        9
+      ],
+      "hargaDasar": [
+        2
+      ],
+      "stokAwal": [
+        1,
+        2
+      ],
+      "bertahap": [
+        false
+      ],
+      "cicil": [
+        4,
+        3,
+        2
+      ],
+      "margin": [
+        7,
+        8,
+        9
+      ]
+    },
+    "sumberMurah": "T47 dengan masukan seharga 2, harga akhir 12, 13 atau 14. Utamakan kuota 12 yang lulus paling sering pada R, 7 unit dasar dan cicilan 4. Kriteria sama. Bekukan tiga teratas."
+  }
+}

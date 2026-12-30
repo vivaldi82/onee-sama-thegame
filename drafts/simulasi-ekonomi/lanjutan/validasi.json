@@ -1,0 +1,153 @@
+{
+  "n": 900,
+  "rounds": [
+    {
+      "name": "validasi",
+      "options": [
+        {
+          "i": 0,
+          "x": {
+            "skala": 0.5,
+            "hasilAlchemy": 1,
+            "energiAlat": 3,
+            "hargaMiner": 1.15,
+            "biayaMandiri": 1,
+            "upah": "naikI",
+            "batas": 0,
+            "logam": 1,
+            "energiAlchemy": 2,
+            "hargaBlacksmith": 1.15
+          },
+          "n": 260,
+          "sehat": 0,
+          "penalty": 0.42115275947978265,
+          "drift": 0.24711144487821746,
+          "spread": 5.386629479561651,
+          "defects": 7.861538461538461,
+          "failed": 0.8022167832167825,
+          "checks": {
+            "uang": 177,
+            "event": 260,
+            "pasar": 214,
+            "barang": 0,
+            "setara": 30,
+            "insentif": 0
+          }
+        },
+        {
+          "i": 1,
+          "x": {
+            "skala": 0.5,
+            "hasilAlchemy": 3,
+            "energiAlat": 3,
+            "hargaMiner": 1.15,
+            "biayaMandiri": 1,
+            "upah": "naikI",
+            "batas": 0
+          },
+          "n": 260,
+          "sehat": 0,
+          "penalty": 0.4172852809579606,
+          "drift": 0.11705474929751626,
+          "spread": 4.8862420238039,
+          "defects": 8.153846153846153,
+          "failed": 0.9308601398601372,
+          "checks": {
+            "uang": 204,
+            "event": 260,
+            "pasar": 220,
+            "barang": 0,
+            "setara": 30,
+            "insentif": 0
+          }
+        },
+        {
+          "i": 2,
+          "x": {
+            "boss": 0,
+            "karya": 0
+          },
+          "n": 260,
+          "sehat": 0,
+          "penalty": 0.5247045331251224,
+          "drift": 0.2941861423639373,
+          "spread": 19.958309582849008,
+          "defects": 8.580769230769231,
+          "failed": 0.9522937062937056,
+          "checks": {
+            "uang": 118,
+            "event": 240,
+            "pasar": 220,
+            "barang": 0,
+            "setara": 30,
+            "insentif": 0
+          }
+        }
+      ],
+      "best": 1
+    },
+    {
+      "name": "eventAktif",
+      "options": [
+        {
+          "i": 0,
+          "x": {
+            "skala": 0.5,
+            "hasilAlchemy": 1,
+            "energiAlat": 3,
+            "hargaMiner": 1.15,
+            "biayaMandiri": 1,
+            "upah": "naikI",
+            "batas": 30,
+            "logam": 1,
+            "energiAlchemy": 2,
+            "hargaBlacksmith": 1.15
+          },
+          "n": 60,
+          "sehat": 0,
+          "penalty": 0.4116739670625195,
+          "drift": 0.1679038040672643,
+          "spread": 5.1157163902262575,
+          "defects": 6.3,
+          "failed": 0.7163333333333336,
+          "checks": {
+            "uang": 46,
+            "event": 40,
+            "pasar": 60,
+            "barang": 0,
+            "setara": 0,
+            "insentif": 0
+          }
+        },
+        {
+          "i": 1,
+          "x": {
+            "skala": 0.5,
+            "hasilAlchemy": 3,
+            "energiAlat": 3,
+            "hargaMiner": 1.15,
+            "biayaMandiri": 1,
+            "upah": "naikI",
+            "batas": 30
+          },
+          "n": 60,
+          "sehat": 0,
+          "penalty": 0.4216869743863852,
+          "drift": 0.014638088803418941,
+          "spread": 4.543208471900829,
+          "defects": 6.266666666666667,
+          "failed": 0.8930000000000011,
+          "checks": {
+            "uang": 51,
+            "event": 40,
+            "pasar": 60,
+            "barang": 0,
+            "setara": 0,
+            "insentif": 0
+          }
+        }
+      ],
+      "best": 0
+    }
+  ]
+}

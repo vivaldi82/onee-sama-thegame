@@ -1,0 +1,22 @@
+{
+  "status": "USULAN TASK-032. A dan Y15, semua asumsi lama dan ambang tetap dari bahan-mentah/rencana.mjs dan beku-4.json. Angka tambahan hanya untuk simulasi.",
+  "ASUMSI": {
+    "minat": [0.25,0.35,0.45,0.55,0.65],
+    "sketsa": [1,0.75,0.5,0.25],
+    "acakSketsa": 44815,
+    "minimum": 18,
+    "praktik": {"exp":[6,10,14],"jarak":[1,2],"tarif":[0,1],"sisaBelajar":[0,1]},
+    "potongan": {"ambang":[0.1,0.15,0.2],"bebas":[1,2],"rata":[false,true],"tarif":[0,1]},
+    "otomatis": {"exp":10,"jarak":2,"sisaBelajar":0,"surplus":1},
+    "mineral": {"hasilMiner":[2,3,4],"batasBahan":[4,7],"logam":[1,2],"inputJewelcraft":[1,2]},
+    "ambang": {"ambang":[0.15,0.16,0.17,0.18],"rata":[true,false],"exp":[6,8,12]},
+    "tangga": {"mau":[0.5,0.75,1],"ambang":[0.1,0.15],"lanjut":[2,3],"penuhBiaya":[0.21,0.25]},
+    "pembanding": {"mau":[0.75],"tarif":[0,1]},
+    "seleksi": [10,12,14,15],
+    "kesediaan": [0,0.25,0.5,1],
+    "skalaUang": 0.05,
+    "biayaMaks": 5,
+    "acakPraktik": 39225,
+    "validasi": [251031,252041,253049,254057,255067,256079,257087,258091,259101,260117]
+  }
+}

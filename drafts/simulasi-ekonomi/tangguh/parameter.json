@@ -1,0 +1,272 @@
+{
+  "status": "Eksplorasi Phase 2. Semua angka baru adalah ASUMSI. Acuan A dari TASK-027, M0 dan undian tetap dari TASK-028, ambang dari TASK-021.",
+  "ASUMSI": {
+    "minat": [
+      0.65,
+      0.25
+    ],
+    "kesediaan": [
+      0.65,
+      0.5,
+      0.8,
+      1
+    ],
+    "acakKesediaan": 24737,
+    "validasi": [
+      91021,
+      92021,
+      93021,
+      94021,
+      95021,
+      96021,
+      97021,
+      98021,
+      99021,
+      100021
+    ],
+    "jarak": 10000,
+    "prioritas": "Kedua minat pada kesediaan 65%. Urutkan menurut banyaknya pasar sehat pada 65% minat, lalu 25%, penalti rata-rata dan urutan daftar. Sesi kedua membekukan H17, pemenang rotasi dan kembarannya tanpa pindah. Satu validasi.",
+    "bantuan": {"perPenjualan":1,"maksPerPekan":5},
+    "ujiPemula": "Terpisah. Selama lima pekan pertama, quest memberi penggantian senilai satu potongan untuk masing-masing dari lima penjualan non-dasar pertama tiap pekan. Tidak mengubah harga, upah, kas perdagangan, atau laba resep. Tidak mensyaratkan pembelian desa.",
+    "batas": "Uji setiap susunan pemesan yang mungkin dari undian tetap pada setiap benih dan ukuran seimbang, termasuk tanpa pemesan. Gunakan peluang terkecil pada kisi acak 32 bit yang menghasilkan susunan itu. Iris rentang yang lolos pada kedua minat untuk semua pasar. Tidak memakai interpolasi.",
+    "awal": {
+      "kuota": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "unitDasar": [
+        5,
+        7,
+        9
+      ],
+      "upah": [
+        "naikM",
+        "rendah"
+      ],
+      "arahan": [
+        "asal",
+        "merata"
+      ]
+    },
+    "peran": {
+      "tiga": {
+        "kecil": [
+          4,
+          3,
+          3
+        ],
+        "sedang": [
+          17,
+          17,
+          16
+        ],
+        "besar": [
+          34,
+          33,
+          33
+        ],
+        "timpang": [
+          33,
+          15,
+          2
+        ],
+        "kosong": [
+          25,
+          25,
+          0
+        ]
+      }
+    },
+    "tiga": {
+      "Miner": {
+        "cabang": [
+          "kristal",
+          "logam"
+        ],
+        "bahan": {
+          "ekstraktan": 1,
+          "tambang": 1
+        }
+      },
+      "Alchemy": {
+        "cabang": [
+          "ekstraktan",
+          "pengikat"
+        ],
+        "bahan": {
+          "kristal": 1,
+          "bengkel": 1
+        }
+      },
+      "Builder": {
+        "cabang": [
+          "tambang",
+          "bengkel"
+        ],
+        "bahan": {
+          "logam": 1,
+          "pengikat": 1
+        }
+      }
+    },
+    "aturan": "Usulan. Papan menampilkan profesi yang belum punya pemesan. Anggota yang setuju memilih tempat kosong paling sepi secara proporsional, lainnya mengisi tempat tersisa. Undian tidak berubah. Tawaran menyebut harga satuan dan jumlah. Pemesan membatasi belanja berdasarkan jumlah rekan seprofesi. Pekerjaan gagal tetap dihitung, lalu boleh beralih ke work.",
+    "dasar": {
+      "upah": "rendah",
+      "unitDasar": 6,
+      "hargaDasar": 2,
+      "margin": 6,
+      "cicil": 1,
+      "arahan": "asal",
+      "alokasi": true,
+      "alih": true,
+      "stokAwal": 1,
+      "peran": "tiga",
+      "adaptasi": true,
+      "bursa": true,
+      "hobi": 1,
+      "biayaRumah": 15,
+      "paket": 1,
+      "rumahPenuh": true,
+      "spesialPenuh": true,
+      "akhirPenuh": true,
+      "ujianPenuh": true
+    },
+    "bursa": {
+      "peran": [
+        "lima",
+        "tiga"
+      ],
+      "mingguan": [
+        10,
+        12,
+        14,
+        16
+      ],
+      "kuota": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "pilihan": [
+        "tetap",
+        "kas",
+        "prioritas"
+      ]
+    },
+    "cabang": {
+      "mingguan": [
+        10,
+        12,
+        14,
+        16
+      ],
+      "kuota": [
+        6,
+        9,
+        12
+      ],
+      "cicil": [
+        1,
+        2,
+        4
+      ],
+      "stokAwal": [
+        1,
+        2
+      ],
+      "unitDasar": [
+        6,
+        9
+      ]
+    },
+    "aturanCabang": "Sesuaikan komponen dasar dengan jumlah konsumen per cabang. Prioritas ke pemesan dengan penerimaan dagang per energi tertinggi. Cicilan membatasi uang tertahan per orang. Kembalikan sisa yang belum terpakai. Kesediaan berlaku untuk seluruh periode.",
+    "antre": {
+      "mingguan": [
+        9,
+        10,
+        11,
+        12,
+        14
+      ],
+      "cicil": [
+        2,
+        4,
+        7
+      ],
+      "sama": [
+        true,
+        false
+      ],
+      "unitDasar": [
+        7,
+        10
+      ],
+      "biayaRumah": [
+        2,
+        8,
+        15
+      ]
+    },
+    "aturanAntre": "Otorisasi tetap per pekan pada semua giliran, dana di atas cadangan saja. Pesanan desa dapat dipenuhi oleh rekan lain dari profesi sama. Bandingkan dulu biaya rumah dan antrean dengan harga seragam.",
+    "harga": {
+      "mingguan": [
+        9,
+        10,
+        11,
+        12,
+        14
+      ],
+      "cicil": [
+        4,
+        8,
+        12
+      ],
+      "sama": [
+        true,
+        false
+      ],
+      "unitDasar": [
+        8,
+        10,
+        12
+      ],
+      "lebih": [
+        1,
+        2
+      ]
+    },
+    "usulHarga": "Bayaran terendah untuk satu produk adalah dua komponen dasar, ditambah potongan dan upah menurut tingkat penjual ditambah lebih. Maksimal harga papan. Jasa rumah tetap harga tertinggi.",
+    "rotasi": {
+      "mingguan": [
+        9,
+        10,
+        11,
+        12,
+        14
+      ],
+      "cicil": [
+        4,
+        8,
+        12
+      ],
+      "jedaGanti": [
+        1,
+        2,
+        4
+      ],
+      "lebih": [
+        1,
+        2
+      ],
+      "sama": [
+        true,
+        false
+      ]
+    },
+    "pindah": 1,
+    "asumsiRotasi": "Jika ada profesi beranggota tanpa pemesan, pemain Legendary dengan lisensi setara boleh bertukar profesi aktif. Asumsi semua Legendary sejak awal sudah terlatih dan bersedia. Satu profesi per pemain, saldo dan pesanan tetap pada orangnya. Target profesi dan pengukuran kas mengikuti profesi aktif saat transaksi. Biaya dan jeda terpisah. Dua tahap keahlian tetap pada pasar kecil seperti A. Bukan perintah kepada pemain nyata."
+  }
+}

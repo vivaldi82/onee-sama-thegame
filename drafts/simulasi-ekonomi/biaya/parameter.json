@@ -1,0 +1,110 @@
+{
+  "status": "ASUMSI eksplorasi Phase 2, USULAN ATURAN. Acuan ../kegiatan/beku.json[0], ../kegiatan/parameter.json, ../lanjutan/parameter.json dan ambang ../parameter.json.",
+  "ASUMSI": {
+    "benihValidasi": [
+      51001,
+      52009,
+      53017,
+      54013,
+      55021,
+      56003,
+      57037,
+      58013,
+      59011,
+      60013
+    ],
+    "pekan": [
+      5,
+      10,
+      20
+    ],
+    "modal": [
+      0,
+      1
+    ],
+    "minat": [
+      0.65,
+      0.25
+    ],
+    "alat": {
+      "logam": [
+        1,
+        2
+      ],
+      "bahanBuilder": [
+        1,
+        2
+      ],
+      "hasilBlacksmith": [
+        1,
+        2
+      ],
+      "hasilBuilder": [
+        1,
+        2
+      ],
+      "energiBlacksmith": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "energiBuilder": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "umurBlacksmith": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "umurBuilder": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "tambahanBlacksmith": [
+        0,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "tambahanBuilder": [
+        0,
+        0.1,
+        0.25,
+        0.5
+      ]
+    },
+    "pemasok": {
+      "input": [
+        1,
+        2
+      ],
+      "hasil": [
+        1,
+        2,
+        3
+      ],
+      "energi": [
+        1,
+        2
+      ],
+      "tambahan": [
+        0,
+        0.1,
+        0.25
+      ]
+    },
+    "acak": 26017,
+    "sampelAlat": 110,
+    "sampelSemua": 110,
+    "induk": 3,
+    "pola": "Gabungan TASK-025. Tambahan harga berlaku untuk produksi lintas hingga L3 sebelum premi kelangkaan. Umur menyatakan daya baru sebelum perbaikan. Bahan Builder berlaku per jalur. Modal berupa unit dasar per cabang per akun lama.",
+    "pilih": "Urutkan menurut pasar sehat terbanyak lalu penalti TASK-022 terendah, seri mengikuti urutan uji. Pertahankan uang, event dan pangsa di semua pasar. A terbaik keseluruhan, B paling sedikit memperburuk proporsi gagal terburuk dibanding kontrol per profesi (nol bila tidak ada kenaikan), lalu jumlah kelompok gagal paling sedikit, lalu peringkat biasa. Hanya penalaan minat 65%, tanpa uji rentang. Jangan pilih ulang saat validasi."
+  }
+}

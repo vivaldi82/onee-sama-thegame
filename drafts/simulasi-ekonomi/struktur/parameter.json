@@ -1,0 +1,217 @@
+{
+  "status": "USULAN TASK-023, Phase 2. Warisi ASUMSI dan gdd dari ../lanjutan/parameter.json. Semua perubahan numerik sintetis di sini.",
+  "ASUMSI": {
+    "benihValidasi": [
+      12011,
+      13007,
+      14009,
+      15013,
+      16001,
+      17011,
+      18013,
+      19001,
+      20011,
+      21001
+    ],
+    "awal": {
+      "biaya": 2,
+      "batas": 30,
+      "upah": "rendah",
+      "logam": 1,
+      "bahanBuilder": 1,
+      "energiAlat": 2,
+      "biayaMandiri": 2,
+      "premi": 0.15,
+      "cadangan": 1,
+      "modal": 0,
+      "adaptif": true
+    },
+    "perilaku": "Harga per paket satuan dikunci saat terbit. Tambahan maksimum premi saat stok kosong dan ada sinyal kebutuhan kemarin atau hari ini. Sinyal dari keranjang, alat atau pencarian kegiatan akhir, tanpa pesanan mengikat. Tidak memakai jalur langsung. Batas inventaris dan masa penawaran diasumsikan tidak mengikat atau penjual memasang ulang. Stok pembuka modal unit dasar per cabang per pemain lama berasal dari sebelum pengamatan. Penjualannya tidak menambah pembilang hasil laku.",
+    "ekonomi": "Harga dasar dan jasa menutup upah tertinggi. Untuk tahap lain, bayar setidaknya tingkat pembanding tertinggi tahap itu atau tingkat pembuat, mana yang lebih tinggi. Harga tetap menggunakan upah tertinggi dan masukan tepat satu tahap di bawah. Cadangan adalah batas batch bersama per cabang dan tahap saat sepi, ditambah paling banyak satu batch per produsen bila ada sinyal. Niat tetap dihitung saat stok penuh.",
+    "ruang": {
+      "biaya": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "upah": [
+        "rendah",
+        "naikI",
+        "awal"
+      ],
+      "batas": [
+        0,
+        30,
+        60
+      ],
+      "energiAlat": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "biayaMandiri": [
+        1,
+        2,
+        4
+      ],
+      "pemakaianBaru": [
+        2,
+        3,
+        4
+      ],
+      "hasilMiner": [
+        1,
+        2,
+        3
+      ],
+      "hasilJewelcraft": [
+        1,
+        2,
+        3
+      ],
+      "hasilAlchemy": [
+        1,
+        2,
+        3
+      ],
+      "bahanBuilder": [
+        1,
+        2
+      ],
+      "logam": [
+        1,
+        2
+      ],
+      "energiAlchemy": [
+        1,
+        2
+      ],
+      "energiMiner": [
+        1,
+        2
+      ],
+      "energiJewelcraft": [
+        1,
+        2
+      ]
+    },
+    "pencarian": {
+      "benih": 23417,
+      "sampel": 150,
+      "tetangga": 48,
+      "putaran": 4,
+      "stagnasi": 3,
+      "elite": 3
+    },
+    "seleksi": "Skor TASK-022, ukuran seimbang, lima benih. Pertama jumlah sehat, lalu penalti rata-rata terendah. Uji berpasangan di sekitar pemenang. Pertahankan kebiasaan, minat dan stok awal utama. Usulan aturan dibandingkan sendiri dengan pemenang lima profesi. Bekukan pemenang yang sesuai GDD dan penantang terbaik bila lebih baik. Tolak usulan tanpa perbaikan atau bila melanggar OQ-019.",
+    "kepekaan": {
+      "premi": [
+        0,
+        0.3
+      ],
+      "cadangan": [
+        0,
+        2
+      ],
+      "modal": [
+        1,
+        2
+      ],
+      "presence": [
+        0.75,
+        1
+      ],
+      "kasRendah": [
+        40,
+        100
+      ],
+      "boss": [
+        0,
+        0.525
+      ],
+      "karya": [
+        0,
+        0.75
+      ],
+      "energiKarya": [
+        1
+      ],
+      "targetQuest": [
+        3,
+        8
+      ],
+      "perKarya": [
+        1,
+        3
+      ],
+      "menang": [
+        0.4,
+        0.8
+      ]
+    },
+    "aturan": {
+      "luwes": "GAME-461 menerima juga tingkat lebih tinggi untuk L2 dan L3 bila masukan tepat tidak tersedia. Harga tetap menutup biaya aktual.",
+      "aus": "GAME-179 perbaikan profesi tidak memulihkan jatah mandiri. Hitung ulang umur dan harga.",
+      "enam": "GAME-201/231/324/325/330/331/461/933/968. Perakit memakai logam Miner dan potong Jewelcraft menjadi pelat bagi Blacksmith atau panel bagi Builder. Menggantikan kedua jalur tadi pada resep produksi, jasa tetap. Boss dan Mahakarya juga memakai hasil Perakit."
+    },
+    "Perakit": {
+      "cabang": [
+        "pelat",
+        "panel"
+      ],
+      "bahan": {
+        "logam": 1,
+        "potong": 1
+      },
+      "hasil": 2,
+      "energi": 1
+    },
+    "enam": {
+      "kecil": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "sedang": [
+        9,
+        8,
+        9,
+        8,
+        8,
+        8
+      ],
+      "besar": [
+        17,
+        17,
+        17,
+        16,
+        16,
+        17
+      ]
+    },
+    "rotasiKecil": [
+      [
+        1,
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        1,
+        2,
+        2,
+        2,
+        1
+      ]
+    ],
+    "pembuka": "Tanpa stok untuk model utama. Dua pemain tunggal mulai Beginner atau Legendary secara berselang-seling. Populasi tidak berubah. Uji rotasi agar setiap profesi sekali kekurangan pemain."
+  }
+}

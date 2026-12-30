@@ -1,0 +1,119 @@
+{
+  "status": "ASUMSI dan USULAN TASK-027, Phase 2. Kontrol A dari ../biaya/beku.json[0], parameter TASK-021–026 dan ambang asli tetap.",
+  "ASUMSI": {
+    "benihValidasi": [
+      61001,
+      62003,
+      63011,
+      64007,
+      65003,
+      66037,
+      67021,
+      68023,
+      69001,
+      70001
+    ],
+    "minat": [
+      0.25,
+      0.65
+    ],
+    "buff": {
+      "bonusStruktur": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        9,
+        12
+      ],
+      "umurBuilder": [
+        4,
+        3,
+        2
+      ],
+      "energiBuilder": [
+        2,
+        1
+      ],
+      "hasilBuilder": [
+        1,
+        2
+      ]
+    },
+    "manfaat": "Setiap langkah bonus menambah 1 EXP latihan dan 2 poin detail pameran pada struktur L3 yang dipakai. Tidak mengubah minat, uang atau peluang. Umur nominal 4, 3 atau 2 sebelum perbaikan. Daya lebih pendek mempercepat pembelian ulang dengan risiko bagi pembeli.",
+    "poinPerLangkah": 2,
+    "empat": {
+      "unitPengganti": 1,
+      "pasar": {
+        "kecil": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "sedang": [
+          13,
+          12,
+          13,
+          12
+        ],
+        "besar": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "timpang": [
+          23,
+          13,
+          12,
+          2
+        ],
+        "kosong": [
+          16,
+          17,
+          17
+        ]
+      },
+      "susunan": {
+        "Jewelcraft": {
+          "ganti": "potong",
+          "struktur": "tambang",
+          "bahanJasa": {
+            "kristal": 1
+          },
+          "rumah": {
+            "kristal": 1,
+            "pengikat": 1
+          },
+          "tanpaAlat": "Blacksmith",
+          "pengganti": "pengikat"
+        },
+        "Alchemy": {
+          "ganti": "pengikat",
+          "struktur": "bengkel",
+          "bahanJasa": {
+            "murni": 1
+          },
+          "rumah": {
+            "potong": 1,
+            "logam": 1
+          },
+          "tanpaAlat": "Miner",
+          "pengganti": "potong"
+        }
+      },
+      "sebaran": "Miner, Blacksmith, Jewelcraft, Alchemy. Pada uji timpang, tempatkan induk Builder terakhir dengan menukar posisi. Pada uji kosong, sisipkan nol pada induk. Uji tambahan membalik pembagian sisa di pasar 10 dan 50. Pemain tambahan pasar 10 bergantian Beginner dan Legendary antarprofesi.",
+      "aturan": "Dua cabang per profesi termasuk satu cabang struktur di induk. Resep struktur memakai kedua masukan induk dengan hasil, energi dan tambahan harga Builder A. Tanpa alat wajib, pemain memilih struktur tersisa untuk kegiatan. Pameran mengundi bahan yang masih dibuat. Spesialti induk tetap, diskon Builder hilang. Ujian akhir, boss dan Mahakarya meminta satu pasokan tiap profesi tersisa."
+    },
+    "pilih": "Pada tiga ukuran dan kedua minat, pilih jumlah pasar sehat terbanyak lalu rata-rata penalti TASK-022 terendah. Seri mengikuti urutan uji. Langkah 4 memakai pemenang penalaan antara A dan dua jalur, tanpa memilih ulang dari validasi. Buff cukup bila seluruh pasar seimbang lolos semua syarat. Laporkan pula target penjualan Builder sendiri. Untuk kombinasi, urutkan jumlah faktor berubah, lalu urutan parameter.",
+    "kegiatan": [
+      "keduanya",
+      "latihan",
+      "pameran",
+      "tanpa"
+    ]
+  }
+}
