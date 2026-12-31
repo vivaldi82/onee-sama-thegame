@@ -9,7 +9,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Keadaan saat ini
 
 - Terakhir diperbarui: 2026-12-31 oleh Claude
-- **Phase 5 berjalan di cabang `claude/phase5-arsitektur`.** [OS-ARC-001](../04-architecture/OS-ARC-001_Architecture-Document.md), [OS-ARC-002](../04-architecture/OS-ARC-002_Architecture-Diagrams.md) dan ADR-001 sampai ADR-016 berstatus Review atau Proposed. CR-016 memindahkan fungsi Owner ke aplikasi Windows. CR-017 mengatur waktu saat layanan terputus. [TASK-057](tasks/TASK-057-uji-transaksi-dan-pemulihan.md#hasil-diisi-pelaksana) selesai dan sudah ditinjau Claude. Lihat [hasil uji](../../drafts/uji-transaksi/HASIL.md). [Kesiapan Gate 4](../04-architecture/phase5-gate4-prep.md).
+- **Phase 5 menunggu keputusan Gate 4 dari PO.** Perbaikan dan [laporan tinjauan](../04-architecture/phase5-exit-review.md) ada di cabang `claude/gate4-review`. [OS-ARC-001](../04-architecture/OS-ARC-001_Architecture-Document.md), [OS-ARC-002](../04-architecture/OS-ARC-002_Architecture-Diagrams.md) dan ADR-001 sampai ADR-016 berstatus Review atau Proposed. CR-016 memindahkan fungsi Owner ke aplikasi Windows. CR-017 mengatur waktu saat layanan terputus. [TASK-057](tasks/TASK-057-uji-transaksi-dan-pemulihan.md#hasil-diisi-pelaksana) selesai dan sudah ditinjau Claude. Lihat [hasil uji](../../drafts/uji-transaksi/HASIL.md). [Kesiapan Gate 4](../04-architecture/phase5-gate4-prep.md).
 - **Gate 3: GO WITH CONDITIONS, 2026-12-31 16:16 (PO).** Lingkup rilis pertama dibekukan. OS-MVP-001, OS-MVP-002, OS-DOD-001 dan OS-IDEA-001 Approved 1.0. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) disetujui: FR-158 dan UC-025 baru, SRS dan RTM 1.3 (158 FR), OS-SRS-002 1.2. Kondisi yang tersisa: OQ-003 sebelum gambling dikerjakan. OQ-012 dan OQ-022 sudah dijawab PO. Temuan di chat menyusul setelah rilis pertama. Penambahan fitur rilis pertama perlu CR Major.
 - Draf Phase 10 untuk rilis pertama ada di [`docs/09-ux/`](../09-ux/OS-UX-001_Discord-UX-Specification.md), versi 0.2 berstatus Draft. PO memutuskan OQ-129 sampai OQ-134 (16:35): nama command berbahasa Inggris, uang bernama Rosa Coins, kabar lewat DM, batas nada Onee-sama dan warna situs. Draf ini belum boleh menjadi dasar kode karena masukan Phase 8 dan 9 belum ada. OQ-135 sampai OQ-138 terbuka. [TASK-058](tasks/TASK-058-periksa-draf-ux.md) untuk Codex belum dijalankan. OQ-127 dan OQ-128 dipakai cabang `claude/phase5-arsitektur`.
 - [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) Major disetujui PO pada 2026-12-31 15:50 dan diterapkan Claude. Charter 1.1, GDD 1.8 dengan bagian Pengecualian rilis pertama, inventaris 1.3, SRS dan RTM 1.2 (157 FR, 793 blok), OS-SRS-002 1.1. Rule Index tetap 1.7. Angka versi SRS, RTM dan katalog di baris ini sudah digantikan CR-013.
@@ -45,7 +45,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
 - PO mencabut penundaan push pada 2026-12-30 ("do the git thing"). Dokumen, SRS, skrip dan laporan simulasi sudah digabung ke `main` di GitHub lewat fast-forward dari cabang `claude/project-thread-n03d44`. Checkout utama di PC sudah diselaraskan dengan `main` pada 2026-12-30 dan menjadi tempat kerja berikutnya. Arsip `minat-rendah/utama-S0.json.gz` ada di git sejak 2026-12-30 (`3c41e13`), sehingga simulasi CR-006 dapat diulang dari clone baru. Sebanyak 109 arsip `*.json.gz` lain sengaja tidak di-commit dan hanya ada di worktree simulasi-ekonomi pada PC. Jangan hapus folder itu. Perubahan CR-011, CR-012 dan Phase 4 di-commit ke `main` pada 2026-12-31. Arsip `builder-inti/*.json.gz` tidak ikut.
 - Langkah berikutnya yang disarankan:
-  1. Menilai Gate 4 di sesi terpisah dengan [bahan ini](../04-architecture/phase5-gate4-prep.md). OQ-011 dan OQ-126 jatuh tempo sebelum Gate 7. OQ-120, umur alat dan angka ekonomi menunggu Phase 7. Minat praktik perlu diuji dengan pemain.
+  1. PO memutuskan Gate 4 berdasarkan [laporan ini](../04-architecture/phase5-exit-review.md). OQ-011 dan OQ-126 jatuh tempo sebelum Gate 7. OQ-120, umur alat dan angka ekonomi menunggu Phase 7. Minat praktik perlu diuji dengan pemain.
   2. T3–T6 dari [TASK-034](tasks/TASK-034-review-cr-005.md#hasil) masih terbuka.
 
 ---
@@ -53,6 +53,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2026-12-31 21:45 — Claude — Penilaian Phase 5 untuk Gate 4
+- Instruksi PO: (20:56) "ok saya paham, mari kita lanjutkan lagi pekerjaan lainnya".
+- Dikerjakan oleh Claude: menilai dokumen Phase 5 di sesi terpisah, memperbaiki delapan temuan dan menulis laporan. Codex menguji pembukaan pekan dan penundaan tenggat (TASK-064).
+- Berkas berubah: [laporan](../04-architecture/phase5-exit-review.md), OS-ARC-001, OS-ARC-002, ADR-002, ADR-010, ADR-011, ADR-015, CR-015, bahan Gate 4, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: tidak ada. Saran Claude GO WITH CONDITIONS.
+- Berikutnya: PO memutuskan Gate 4. Setelah itu CR-014 sampai CR-017 diterapkan pada SRS, RTM dan RULEBOOK.
 
 ### 2026-12-31 21:41 — Claude — Tinjauan TASK-064
 - Instruksi PO: tidak ada yang baru. TASK-064 diminta untuk melengkapi bahan Gate 4.

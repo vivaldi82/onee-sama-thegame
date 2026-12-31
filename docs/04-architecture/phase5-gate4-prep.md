@@ -7,7 +7,8 @@ Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31
 | Hal | Pemilik | Keadaan |
 |---|---|---|
 | Uji transaksi dan pemulihan (TASK-057) | Codex | Selesai dan lolos. Claude mengulangnya di laptop dan menerimanya. ADR-003 dan ADR-010 sampai ADR-012 sudah disesuaikan |
-| Tinjauan di sesi terpisah | Claude, sesi lain | Belum dimulai |
+| Uji pembukaan pekan dan penundaan tenggat (TASK-064) | Codex | Selesai. Satu celah ditemukan dan ditutup di ADR-010 dan ADR-011 |
+| Tinjauan di sesi terpisah | Claude, sesi lain | Selesai, lihat [laporan](phase5-exit-review.md) |
 | Jeda satu hari kalender (Playbook §12.2) | PO | Isi terakhir berubah 2026-12-31. PO dapat mengecualikannya |
 
 ## Pemeriksaan Playbook Phase 5 §K dan §O
@@ -35,8 +36,7 @@ Yang belum terbukti:
 | Hal | Diuji di |
 |---|---|
 | Listrik laptop putus, penyimpanan WSL2 dan cakram | Phase 16 |
-| Pembukaan pekan saat aksi pekan lama masih berjalan (ADR-010) | Phase 6 |
-| Penundaan penyelesaian tenggat (ADR-011) | Phase 6 |
+| Pembukaan pekan dan kunci sinyal di bawah beban (ADR-010, ADR-011) | Phase 6 |
 | NFR-004 untuk aksi nilai selain empat aksi di atas | Setiap irisan fitur |
 | NFR-001 dan target CR-014 dengan aturan permainan sebenarnya | Irisan pertama |
 | Pengiriman ke Discord sungguhan. Satu pesan dapat terkirim dua kali, tanpa mengubah nilai | Irisan pertama |

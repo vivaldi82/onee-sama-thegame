@@ -26,11 +26,20 @@ Waktu penerimaan aksi adalah waktu PostgreSQL pada awal transaksi pertama. Tengg
 
 Penyelesaian tenggat bersifat permanen, misalnya mengembalikan paket atau menutup cerita. Karena itu penyelesaian baru dilakukan setelah ada sinyal yang disimpan pada atau sesudah tenggat, dengan semua rentang penghentian ikut dihitung. Aturan ini berlaku untuk pekerja dan untuk aksi pemain yang menyelesaikan tenggat. Sebelum sinyal itu ada, pembelian yang tampak terlambat ditolak tanpa mengubah penawaran. Saat bot menyimpan sinyal setelah gangguan lebih dari 60 detik, rentang penghentiannya disimpan dalam transaksi yang sama.
 
+Penyimpanan sinyal dan penilaian tenggat memakai satu kunci advisory tersendiri, yaitu kunci sinyal:
+
+- Aksi pemain dan pekerja mengambilnya secara bersama sebelum menilai tenggat, lalu memegangnya sampai transaksi selesai. Sinyal dan rentang penghentian dibaca pada pernyataan SQL berikutnya. Tempatnya dalam urutan kunci ada di ADR-010.
+- Bot mengambilnya secara eksklusif, baru kemudian membaca waktu PostgreSQL untuk sinyal. Bila penantiannya melewati batas (`55P03`), bot mencoba lagi. Tanpa itu, kegagalan selama lebih dari 60 detik akan tampak seperti layanan mati.
+
+Awal dan akhir maintenance serta penghentian fitur dicatat dengan waktu PostgreSQL setelah panel mendapat gerbang eksklusif, bukan waktu tombol ditekan.
+
 ## Reasoning
 
 Penawaran yang habis tidak dapat dibeli meski pekerja terlambat. Hari dan pekan dihitung dari waktu penerimaan dalam WIB, sehingga energi tidak memerlukan tugas pengisian tengah malam. Tarif pekan dibuka sekali sebelum aksi pertama pekan itu (FR-020), dengan cara yang ditulis di ADR-010.
 
 [TASK-057](../../drafts/uji-transaksi/HASIL.md) menunjukkan masalah bila penyelesaian tidak ditunda: dalam selang sebelum gangguan diketahui, tenggat terbaca habis, lalu setelah pulih terbaca masih berlaku. Rentang penghentian selalu dimulai dari sinyal terakhir. Bila sinyal terakhir sudah melewati tenggat, gangguan sesudahnya tidak dapat menghidupkan tenggat itu lagi.
+
+[TASK-064](../ai/tasks/TASK-064-periksa-pekan-dan-tenggat.md#hasil-diisi-pelaksana) menemukan satu celah pada rancangan sebelumnya. Saat sinyal pemulihan belum tersimpan, situs masih membaca sinyal lama dan dapat menjual paket yang sudah kedaluwarsa. Kunci sinyal menutup celah itu. Codex mengujinya dengan kunci baris. Claude mengulangnya dengan kunci advisory dan hasilnya sama. Kunci advisory dipilih karena pada TASK-057 pemohon kunci baris bersama yang baru dapat mendahului pihak yang menunggu, sehingga bot dapat tertahan lama.
 
 ## Consequences
 
@@ -40,7 +49,7 @@ Negatif: setiap pembaca tenggat harus memakai fungsi yang sama. Indeks waktu saj
 
 ## Risks
 
-Jam laptop dapat salah. Bandingkan waktu PostgreSQL dengan waktu interaksi Discord dan beri peringatan bila berbeda. Batas selisih ditetapkan di Phase 17. Dalam 60 detik pertama gangguan, situs dapat menolak pembelian yang ternyata masih berlaku setelah gangguan diketahui. Pemain dapat mencoba lagi. Penundaan penyelesaian belum diuji. Phase 6 menguji tenggat yang jatuh tepat sebelum, pada dan sesudah sinyal terakhir.
+Jam laptop dapat salah. Bandingkan waktu PostgreSQL dengan waktu interaksi Discord dan beri peringatan bila berbeda. Batas selisih ditetapkan di Phase 17. Dalam 60 detik pertama gangguan, situs dapat menolak pembelian yang ternyata masih berlaku setelah gangguan diketahui. Pemain dapat mencoba lagi. Tenggat yang jatuh tepat sebelum, pada dan sesudah sinyal terakhir sudah lolos TASK-064. Antrean panjang pada kunci sinyal dan pengaruhnya saat beban tinggi belum diuji, dan diperiksa di Phase 6.
 
 ## Revisit condition
 

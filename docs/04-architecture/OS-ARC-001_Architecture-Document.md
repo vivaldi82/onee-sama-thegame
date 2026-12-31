@@ -123,7 +123,7 @@ Angka acak dibuat di server oleh fungsi yang diberikan kepada aksi, dan hasilnya
 1. Aplikasi menerima interaksi. Bot langsung menunda respons Discord.
 2. Aplikasi memeriksa identitas. Untuk command Discord dan perubahan data di situs atau aplikasi Owner, `platform` memeriksa batas permintaan di PostgreSQL. Tombol yang melanjutkan command terbuka dan jawaban cerita tidak memakai jatah itu (SEC-009). Percobaan yang ditolak karena batas ini tetap masuk audit.
 3. Aplikasi memanggil aksi dengan masukan, pelaku, ID percobaan dan ID server bila ada.
-4. Pembungkus membuka transaksi, mengambil gerbang, menyimpan ID percobaan, lalu memeriksa izin.
+4. Pembungkus membuka transaksi, mengambil gerbang, mengambil kunci sinyal bila aksinya menilai tenggat, menyimpan ID percobaan, lalu memeriksa izin.
 5. Aksi mengunci baris menurut urutan [ADR-010](../14-adr/ADR-010-transaksi-dan-kunci.md), memeriksa aturan dan menulis perubahan.
 6. Pembungkus menulis ledger, audit dan pesan keluar, lalu menuntaskan transaksi.
 7. Aplikasi menampilkan hasil. Pekerja mengirim pesan kepada pemain lain.
@@ -197,7 +197,7 @@ Rancangan waktu ada di [ADR-011](../14-adr/ADR-011-waktu-basis-data.md) dan peng
 | Mengembalikan paket atau bayaran yang habis masa | Pekerja membaca PostgreSQL setiap beberapa detik | Transaksi batal, lalu barisnya ditemukan lagi. Pembelian setelah tenggat tetap ditolak |
 | Mengakhiri cerita yang tidak dijawab | Sama, atau saat pemain beraksi lagi | Cerita diselesaikan sekali dengan kunci hak yang sama |
 | Hari dan energi baru | Dihitung dari waktu aksi | Tidak ada tugas tengah malam yang dapat terlewat |
-| Tarif pekan | Aksi pertama pekan baru atau pekerja, mana yang lebih dahulu | Kunci unik per pekan. Pembuka menunggu semua aksi yang sedang berjalan, dalam transaksi terpisah (ADR-010) |
+| Tarif pekan | Aksi pertama pekan baru atau pekerja, mana yang lebih dahulu | Kunci unik per pekan. Pembuka menunggu semua aksi yang sedang berjalan, memeriksa ulang, lalu menghitung saldo dalam transaksi terpisah (ADR-010) |
 | Akhir pembekuan dan bonus tertahan | Status dibaca dari waktu. Pekerja memberi bonus yang sah | Kunci hak bonus mencegah pemberian kedua |
 | Mengirim pemberitahuan | Outbox | Dikirim ulang. Pesan ganda mungkin terjadi |
 | Menyimpan ringkasan harian dashboard | 10 menit setelah hari permainan berganti | Dihitung ulang dari ledger dan mengganti baris hari itu |
@@ -214,6 +214,7 @@ PO menyetujui aturan berikut pada 2026-12-31 19:58. Pengesahannya lewat [CR-017]
 - Bila sinyal terakhir lebih tua dari 60 detik, waktu permainan dianggap berhenti sejak sinyal itu. Fungsi tenggat di bot dan situs memakai aturan yang sama. Pasar di situs tetap dapat dipakai bila hanya bot yang mati.
 - Saat layanan pulih, bot menyimpan rentang penghentian sebelum menerima aksi dan sebelum pekerja menyelesaikan tenggat. Ini juga berlaku setelah laptop bangun dari tidur.
 - Tenggat baru diselesaikan permanen setelah ada sinyal pada atau sesudah tenggat itu. Dengan begitu, hal yang sudah diselesaikan tidak dapat berlaku lagi karena gangguan yang baru diketahui kemudian (ADR-011).
+- Aksi yang menilai tenggat dan bot yang menyimpan sinyal memakai kunci sinyal yang sama, sehingga situs tidak dapat menjual paket berdasarkan sinyal yang sedang diganti (ADR-011).
 - Gerbang maintenance menolak aksi pemain kecuali pengiriman keluhan dan banding. Keduanya hanya menyimpan kasus dan tidak mengubah nilai atau sanksi. Keputusannya menunggu maintenance berakhir.
 
 ## 10. Berjalan di laptop dan pindah ke AWS
@@ -380,7 +381,7 @@ Hal yang sudah disiapkan: tidak ada keadaan permainan di memori, waktu berasal d
 Dua bagian masih perlu dibuktikan sebelum rancangan rincinya selesai:
 
 - FR-154 mensyaratkan pengundang adalah pemilik server. Peristiwa bot masuk server tidak menyebut pengundangnya. Phase 8 dan 9 perlu menguji pemasangan lewat OAuth2 situs, yang memberi identitas pengundang dan server, atau pembacaan audit log Discord, yang memerlukan izin tambahan.
-- Pola transaksi sudah lolos [TASK-057](../../drafts/uji-transaksi/HASIL.md). Tiga hal masih harus diuji: pembukaan pekan saat aksi pekan lama berjalan dan penundaan penyelesaian tenggat di Phase 6, serta listrik laptop yang putus di Phase 16.
+- Pola transaksi sudah lolos [TASK-057](../../drafts/uji-transaksi/HASIL.md). Pembukaan pekan dan penundaan tenggat diuji di [TASK-064](../ai/tasks/TASK-064-periksa-pekan-dan-tenggat.md#hasil-diisi-pelaksana), dan perbaikannya sudah masuk ADR-010 dan ADR-011. Yang tersisa adalah kedua hal itu di bawah beban di Phase 6 dan listrik laptop yang putus di Phase 16.
 
 ## 16. Penerusan
 
