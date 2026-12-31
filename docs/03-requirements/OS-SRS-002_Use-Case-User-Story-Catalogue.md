@@ -10,7 +10,7 @@
 | Approved By | Vivaldi (Product Owner), CR-012 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-012 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-012, CR-013 |
 | Supersedes | — |
 
 # Katalog use case dan user story
@@ -368,3 +368,17 @@ Sebagai Owner, saya ingin memasang permintaan atas nama Onee-sama dari panel.
 | Kegagalan | Anggaran yang kurang atau hadiah terlarang menggagalkan pemasangan tanpa memakai anggaran. |
 | Hasil | Pemenuhan mengikuti kuota dan tenggat. Isi tidak dapat diubah setelah dipasang. |
 | FR terkait | FR-155, FR-006, FR-085, FR-086, FR-087 |
+
+### UC-025 · Memutus keluhan dan sanksi
+
+Sebagai Owner, saya ingin meninjau keluhan, pelanggaran dan banding di satu halaman agar setiap kasus mendapat keputusan yang tercatat.
+
+| Unsur | Rincian |
+|---|---|
+| Aktor | Owner dan pemain yang mengirim keluhan atau banding. |
+| Prasyarat | Kasus sudah masuk, atau pelanggaran sudah terbukti. |
+| Alur utama | Owner membuka kasus, memeriksa riwayat pemain, memilih keputusan dan menuntaskan UC-021. |
+| Alternatif | Untuk kehilangan yang terbukti, Owner melanjutkan ke UC-012 atau UC-013. Banding yang dikabulkan mengakhiri sanksi. |
+| Kegagalan | Bila bukti atau konfirmasi kurang, status akun dan kasus tetap. |
+| Hasil | Kasus memiliki satu keputusan beserta alasannya, dan sanksi mengikuti urutan pelanggaran. |
+| FR terkait | FR-158, FR-006, FR-116, FR-117, FR-118, FR-145, FR-146, FR-148 |

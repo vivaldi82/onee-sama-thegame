@@ -10,7 +10,7 @@
 | Approved By | |
 | Approval Date | |
 | Related ADR | Tidak ada |
-| Related CR | CR-005 sampai CR-012 |
+| Related CR | CR-005 sampai CR-013 |
 | Supersedes | Tidak ada |
 | Scope freeze | |
 
@@ -22,7 +22,7 @@
 
 **Pilihan PO pada 31 Desember.** Pemain mulai di Discord, berdagang lewat pasar dan papan permintaan, lulus ujian 25, lalu melanjutkan profesi sampai level 50. Kelebihan EXP tetap tersimpan. Builder menjual kit untuk kelima profesi tanpa lapak dagang. Situs pemain dan panel admin tetap masuk. Selama uji, hanya pemilik server yang disetujui PO boleh mengundang bot.
 
-**Pelengkap yang disetujui PO (15:50).** Cerita kerja, hadiah tujuh hari, quest harian, pencapaian dan gelar ujian, praktik, produksi massal terbatas, peningkatan bengkel dan perawatan masuk. Temuan beserta potret, galeri, penggabungan mutu, jual beli langsung, hadiah ulang tahun, event, musim, latihan dan pameran menyusul. Temuan disesuaikan nanti menurut reaksi pemain, dan pemain santai yang bermain sendirian tidak boleh merasa tertinggal. Dari 157 FR, rilis pertama memakai 32 secara utuh dan 67 sebagian. Sebanyak 56 menyusul dan 2 menunggu kondisi lain.
+**Pelengkap yang disetujui PO (15:50).** Cerita kerja, hadiah tujuh hari, quest harian, pencapaian dan gelar ujian, praktik, produksi massal terbatas, peningkatan bengkel dan perawatan masuk. Temuan beserta potret, galeri, penggabungan mutu, jual beli langsung, hadiah ulang tahun, event, musim, latihan dan pameran menyusul. Temuan disesuaikan nanti menurut reaksi pemain, dan pemain santai yang bermain sendirian tidak boleh merasa tertinggal. Dari 158 FR, rilis pertama memakai 33 secara utuh dan 67 sebagian. Sebanyak 56 menyusul dan 2 menunggu kondisi lain.
 
 **Status pembekuan.** Perubahan aturan yang diperlukan sudah disahkan lewat CR-011 dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). Tidak ada pertanyaan pemblokir Gate 3 yang tersisa. Dampak umur alat tanpa perbaikan pada ekonomi belum disimulasikan dan diuji di Phase 7. Pembekuan menunggu penilaian Gate 3 oleh PO.
 
@@ -58,7 +58,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 
 | Kelompok | MVP | MVP sebagian | Post-MVP | Future | Jumlah |
 |---|---:|---:|---:|---:|---:|
-| FR | 32 | 67 | 56 | 2 | 157 |
+| FR | 33 | 67 | 56 | 2 | 158 |
 | NFR | 7 | 0 | 0 | 1 | 8 |
 | SEC | 5 | 4 | 0 | 0 | 9 |
 
@@ -243,6 +243,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 | FR-155 | Quest Onee-sama melalui panel | MVP | Owner memasang permintaan tanpa akses langsung ke data. FR-085–087 menurut batas barisnya. |
 | FR-156 | Kunci barang oleh pemain | MVP | Mencegah barang terjual atau terpakai tanpa sengaja. FR-023 dan FR-078. |
 | FR-157 | Pencarian profil publik | MVP | Pemain menemukan mitra di situs. FR-010. |
+| FR-158 | Keluhan dan sanksi melalui panel | MVP | Owner memutus kasus tanpa akses langsung ke data. FR-006 dan FR-116–118 menurut batas barisnya. Tanpa lelang pada FR-117. |
 
 ### Mutu layanan
 
@@ -356,7 +357,7 @@ PO mempertahankan kesepuluh cabang (OQ-034, 2026-12-31). Kurangi tingkat produks
 
 ## 6. Fitur pelengkap
 
-PO menyetujui seluruh baris berikut pada 2026-12-31 15:50. Keputusan lama tentang aturan tetap berlaku. Tanggal pembahasan fitur tidak otomatis menentukan tanggal rilisnya.
+PO menyetujui seluruh baris berikut pada 2026-12-31 15:50, kecuali baris Kandidat yang ditambahkan saat penilaian Gate 3. Keputusan lama tentang aturan tetap berlaku. Tanggal pembahasan fitur tidak otomatis menentukan tanggal rilisnya.
 
 | Fitur | Keputusan | Alasan dan konsekuensi |
 |---|---|---|
@@ -373,6 +374,7 @@ PO menyetujui seluruh baris berikut pada 2026-12-31 15:50. Keputusan lama tentan
 | Ulang tahun dan jual beli langsung | Menyusul | Penawaran serta permintaan cukup untuk pengadaan. Pemain belum dapat memilih mitra transaksi privat atau memberi hadiah ulang tahun. Tunda data tanggal lahir, batas transfer dan uji margin jalur langsung bersama. |
 | Moderasi Onee-sama | Masuk untuk penanganan oleh Owner | Terapkan pemeriksaan bukti, keluhan, banding, pembekuan, penangguhan, blokir dan koreksi Bab 21–22. PO menanggung seluruh kasus. Tidak ada dasar untuk membuat Onee-sama menjatuhkan hukuman otomatis. |
 | Pengumuman bot tentang situs | Menyusul | FR-084 sudah memberi tahu pihak transaksi. Pengumuman umum menyusul (OQ-021). |
+| Bonus kecil di server PO (OQ-012) | Kandidat | Charter menjanjikannya, sedangkan bentuk, besaran dan pencegahan penyalahgunaannya belum diputuskan. PO memutuskan sebelum Gate 5 apakah bonus ini masuk rilis pertama. Fitur lain tidak bergantung padanya. |
 
 ## 7. Technical Scope
 
@@ -405,6 +407,7 @@ Selama pengujian, persetujuan server tidak memberi akses di luar kelompok penguj
 | Kit lima profesi | Disahkan dan diterapkan lewat [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md). Penggantian pembelian dari pemasok dan pilihan bebas bahan Builder diuji di Phase 7. |
 | Umur alat tanpa perbaikan, satu ujian, tahap barang, tiga barang tambahan Builder, sumber EXP dan peran Owner | Disahkan lewat [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) dan ditulis di [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama). Simulasi umur alat wajib di Phase 7, termasuk pendapatan Blacksmith dan Builder, penjualan bahan perbaikan serta uang yang tidak lagi keluar. |
 | Situs, panel, undangan, kunci barang dan pencarian | Disahkan lewat CR-012. FR-153 sampai FR-157 memuat kriterianya. |
+| Halaman keluhan dan sanksi | Fungsinya disahkan lewat CR-012. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) (menunggu PO) menambahkan kriterianya sebagai FR-158. |
 | Hak membaca seluruh log (OQ-011) dan daftar tombol fitur (OQ-126) | Terbuka, jatuh tempo sebelum Gate 7. Keduanya tidak memblokir Gate 3. |
 | Penilaian uji (OQ-023) | Terbuka, jatuh tempo sebelum Test Strategy Phase 15. Bila penilaian resmi dipindah ke akhir uji ulang, Charter §Success Criteria diubah lewat CR. |
 
@@ -414,7 +417,7 @@ Sesudah Gate 3 tambahkan penanda lingkup resmi sesuai Playbook Phase 4 §M. Sete
 
 | Butir | Hasil draf | Bukti atau kekurangan |
 |---|---|---|
-| Setiap FR memiliki klasifikasi | Terpenuhi | §2 mencakup 157 FR, 8 NFR dan 9 SEC. MVP sebagian merinci bagian aktif dan sisanya. |
+| Setiap FR memiliki klasifikasi | Terpenuhi | §2 mencakup 158 FR, 8 NFR dan 9 SEC. MVP sebagian merinci bagian aktif dan sisanya. |
 | Tidak ada ketergantungan MVP ke luar MVP | Terpenuhi pada tingkat dokumen | §2–3 memisahkan jalur, dan GDD memuat pengecualian untuk perbaikan, ujian, barang tambahan dan peran staf. Kesetaraan umur alat dibuktikan di Phase 7. |
 | Putaran tertutup dapat dimainkan | Terpenuhi pada tingkat graf | §4 menunjukkan urutan dari stok kosong sampai pengulangan tingkat 1, dengan asumsi eksplisit. Kecukupan ekonomi dan uji pemain belum terbukti. |
 | Out of Scope beralasan | Terpenuhi | [OS-MVP-002](OS-MVP-002_Out-of-Scope-Register.md) memuat alasan dan syarat membuka kembali. |

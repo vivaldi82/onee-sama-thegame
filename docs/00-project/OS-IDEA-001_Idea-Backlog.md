@@ -10,7 +10,7 @@
 | Approved By | |
 | Approval Date | |
 | Related ADR | Tidak ada |
-| Related CR | CR-005 sampai CR-012 |
+| Related CR | CR-005 sampai CR-013 |
 | Supersedes | Tidak ada |
 
 # Idea Backlog
@@ -28,6 +28,9 @@ Daftar ini menampung gagasan yang belum menjadi aturan. [OS-MVP-002](../01-produ
 | Kalender hadiah login 31 hari | PO 23 Desember 22:35–22:37 | Bedakan dari hadiah pemula GAME-699–704. Nasib tanggal terlewat dan dampak hadiah berulang belum diputuskan. |
 | Kode pada gambar saat berebut temuan, potret bertingkat, bernomor atau beranimasi | Usulan Claude 23 Desember 22:20 dan tanggapan PO 22:31 | GAME-907 dan 919 sudah mengatur klaim dan potret terikat. Nilai tambahan visual serta akses pemain secara terpisah. Lelang potret bertentangan dengan aturan saat ini. |
 | Rincian barang laku di beranda | Catatan 31 Desember, halaman pemain | Kunci barang dan pencarian profil sudah menjadi FR-156 dan FR-157. Tetapkan isi rincian penjualan di Phase 10. |
+| Menghancurkan barang sendiri di tas, dengan konfirmasi | PO 24 Desember, [catatan situs](../01-product/website-layout-notes.md) | Belum ada aturan GAME. Barang yang dihancurkan keluar dari ekonomi, jadi periksa dampaknya dan larangan pada barang terkunci (FR-156). |
+| Peringatan saat alat hampir habis | PO 24 Desember, [catatan situs](../01-product/website-layout-notes.md) | Alat keluar permanen pada rilis pertama (CR-012), sehingga peringatan makin berguna. Nilai saat menyusun tampilan tas di Phase 10. |
+| Saringan profesi pada pencarian pemain | PO 24 Desember, [catatan situs](../01-product/website-layout-notes.md) | FR-157 baru memuat pencarian nama. Nilai bersama rancangan halaman di Phase 10. |
 | Pemberitahuan umum dari aktivitas situs | [OQ-021](OS-OQ-001_Open-Questions-Register.md) | Tentukan penerima dan data yang boleh diumumkan. Pemberitahuan penjual dan peminta sudah ada pada GAME-551. |
 | Notifikasi keluhan di web dan DM opsional untuk Owner | PO 24 Desember 18:59–19:03 | Pisahkan pemberitahuan dari jalur pengajuan dan persetujuan GAME-818. Nilai kebutuhan saat peran staf dibuka. |
 | Dinding aktivitas, pertemanan, papan peringkat, tema dan banner | Catatan 31 Desember, halaman yang menyusul | Tinjau kebutuhan komunitas serta batas publikasi data sebelum merumuskan perilaku baru. |
