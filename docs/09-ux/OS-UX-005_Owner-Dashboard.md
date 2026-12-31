@@ -3,7 +3,7 @@
 | Document ID | OS-UX-005 |
 | Title | Onee-sama Owner Dashboard |
 | Version | 0.5 |
-| Status | Draft |
+| Status | Working Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
