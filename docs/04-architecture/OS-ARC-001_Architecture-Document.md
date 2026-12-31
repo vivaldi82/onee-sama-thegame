@@ -340,7 +340,7 @@ Hal yang sudah disiapkan: tidak ada keadaan permainan di memori, waktu berasal d
 
 | Keputusan | Ruang yang disediakan |
 |---|---|
-| OQ-012, bonus di server PO | Setiap aksi dari Discord mencatat ID server. Bonus, bila ada, menjadi langkah terpisah dengan sumber ledger sendiri dan batas menurut RSK-017. Tanpa bonus, langkah itu tidak dibuat. Aksi situs tidak memiliki server |
+| OQ-012, bonus di server PO | PO menunda bonus sampai ada data uji (2026-12-31 20:05), sehingga langkah bonus tidak dibuat pada rilis pertama. Setiap aksi dari Discord tetap mencatat ID server. Bonus nanti menjadi langkah terpisah dengan sumber ledger sendiri dan batas menurut RSK-017. Aksi situs tidak memiliki server |
 | CR-016, aplikasi Owner terpisah | Rancangan ini sudah memakainya karena PO menyetujui arahnya. Bila tidak disahkan, layanan admin kembali menjadi bagian situs, sedangkan aksi Owner tetap |
 | CR-015, menambahkan Redis nanti | Antrian dan batas permintaan hanya berada di `platform`, sehingga dapat dipindahkan ke Redis tanpa mengubah `game-core` |
 | OQ-126, daftar tombol fitur | Tiap aksi membawa kelompok fitur. Daftar kelompok ditetapkan sebelum Gate 7 |

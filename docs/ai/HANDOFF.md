@@ -45,7 +45,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
 - PO mencabut penundaan push pada 2026-12-30 ("do the git thing"). Dokumen, SRS, skrip dan laporan simulasi sudah digabung ke `main` di GitHub lewat fast-forward dari cabang `claude/project-thread-n03d44`. Checkout utama di PC sudah diselaraskan dengan `main` pada 2026-12-30 dan menjadi tempat kerja berikutnya. Arsip `minat-rendah/utama-S0.json.gz` ada di git sejak 2026-12-30 (`3c41e13`), sehingga simulasi CR-006 dapat diulang dari clone baru. Sebanyak 109 arsip `*.json.gz` lain sengaja tidak di-commit dan hanya ada di worktree simulasi-ekonomi pada PC. Jangan hapus folder itu. Perubahan CR-011, CR-012 dan Phase 4 di-commit ke `main` pada 2026-12-31. Arsip `builder-inti/*.json.gz` tidak ikut.
 - Langkah berikutnya yang disarankan:
-  1. Mulai Phase 5 untuk lingkup yang dibekukan, dengan ruang untuk ada atau tidaknya bonus server PO (OQ-012). OQ-011 dan OQ-126 jatuh tempo sebelum Gate 7. OQ-120, umur alat dan angka ekonomi menunggu Phase 7. Minat praktik perlu diuji dengan pemain.
+  1. Mulai Phase 5 untuk lingkup yang dibekukan, tanpa bonus server PO (OQ-012 ditunda sampai ada data uji). OQ-011 dan OQ-126 jatuh tempo sebelum Gate 7. OQ-120, umur alat dan angka ekonomi menunggu Phase 7. Minat praktik perlu diuji dengan pemain.
   2. T3–T6 dari [TASK-034](tasks/TASK-034-review-cr-005.md#hasil) masih terbuka.
 
 ---
@@ -53,6 +53,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2026-12-31 20:06 — Claude — Bonus server PO ditunda
+- Instruksi PO: (20:05) "Ok bonus kecil di serverku sendiri kita tunda agar angkanya bisa ditentukan dari data uji nanti".
+- Dikerjakan oleh Claude: mencatat keputusan di register, arsitektur dan bahan Gate 4. Codex tidak dilibatkan karena perubahannya hanya beberapa baris.
+- Berkas berubah: OS-OQ-001, OS-ARC-001, bahan Gate 4, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: OQ-012 dijawab, bonus tidak masuk rilis pertama. ID server tetap dicatat pada aksi Discord.
+- Berikutnya: OS-MVP-001 §6 dan tenggat di Charter disesuaikan lewat CR setelah Gate 4.
 
 ### 2026-12-31 19:59 — Claude — Phase 5: waktu saat layanan terputus dan panel staf
 - Instruksi PO: (19:58) "[...] 5. Keluhan dan banding tetap diterima saat maintenance, tapi akan tetap di aksi setelah maintenance selesai [...] yang lain saya sudah sepakat". Pertanyaan yang disepakati mencakup panel staf menyusul dan waktu permainan berhenti saat laptop mati.
