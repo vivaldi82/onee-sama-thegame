@@ -36,6 +36,7 @@ Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31
   - panel staf di situs tidak dibuat pada rilis pertama, karena belum ada staf;
   - Tauri dipakai sebagai pembungkus dan dibangun di GitHub Actions ([ADR-016](../14-adr/ADR-016-aplikasi-owner.md)). Cadangannya jendela aplikasi Edge;
   - masuk memakai login Discord dan PIN. PIN juga menjadi konfirmasi kedua untuk koreksi uang atau barang dan blokir permanen. Angkanya dikunci di Phase 9;
+  - ukuran `.exe` dan pemasangnya masing-masing di bawah 10 MB;
   - target memori bertambah 100 MB.
 - Pool 10 koneksi untuk bot, 10 untuk situs dan 3 untuk layanan admin, tanpa PgBouncer (OS-ARC-001 §13).
 - Selama di laptop tidak ada janji persentase waktu tersedia (OS-ARC-001 §10).

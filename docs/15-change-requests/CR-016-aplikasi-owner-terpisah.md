@@ -7,16 +7,16 @@
 | Pengaju | PO, ditulis Claude |
 | Kelas | Major. Lingkup rilis pertama yang dibekukan di Gate 3 berubah, dan Tauri menambah teknologi di luar RULEBOOK §1. |
 | Requested Change | Semua fungsi yang memerlukan hak Owner pindah dari situs ke aplikasi Windows. Situs hanya memuat halaman pemain. Panel staf di situs menyusul setelah rilis pertama. Aplikasi Owner memerlukan login Discord dan PIN. |
-| Reason | PO (17:01): "Bagaimana kalau dashboard Master Administrator dipisah dari website, dan dibuat aplikasi executable seperti dashboard ini? saya rasa ini akan menjadi jalur security sendiri, jadi di website hanya ada panel untuk staff". PO (17:03): "Ok ini bagus, seluruh rangkaian yang butuh privilege adminstrator dari bot owner dipisahkan ke program executable diluar dari website, kerugian itu saya pahami, karna pada dasarnya security memang selalu merepotkan". PO (17:07): "Ok, lalu kalau bisa ditambahkan layer security tambahan seperti Pin untuk masuk, dan apakah panel admin itu tetap perlu login Akun Discord saya selaku pemilik bot?" |
+| Reason | PO (17:01): "Bagaimana kalau dashboard Master Administrator dipisah dari website, dan dibuat aplikasi executable seperti dashboard ini? saya rasa ini akan menjadi jalur security sendiri, jadi di website hanya ada panel untuk staff". PO (17:03): "Ok ini bagus, seluruh rangkaian yang butuh privilege adminstrator dari bot owner dipisahkan ke program executable diluar dari website, kerugian itu saya pahami, karna pada dasarnya security memang selalu merepotkan". PO (17:07): "Ok, lalu kalau bisa ditambahkan layer security tambahan seperti Pin untuk masuk, dan apakah panel admin itu tetap perlu login Akun Discord saya selaku pemilik bot?" PO (17:08): "ok saya setuju dengan ini, aplikasi executablenya juga buat seringan mungkin, kalau bisa dibawah 10MB". |
 | Affected Systems | Situs, layanan admin baru, aplikasi Windows dan Docker Compose. |
 | Affected Documents | OS-CHT-001, OS-MVP-001, OS-MVP-002, OS-SRS-001, OS-RTM-001, OS-SRS-002, OS-OQ-001 (OQ-007 dan OQ-013), OS-UX-004, OS-ARC-001, OS-ARC-002 dan RULEBOOK §1. |
-| Affected Requirements | FR-005, FR-006, FR-143 sampai FR-155, FR-158, SEC-002 dan SEC-003. SEC-010 dan SEC-011 baru. Isi fungsinya tidak berubah. |
+| Affected Requirements | FR-005, FR-006, FR-143 sampai FR-155, FR-158, SEC-002 dan SEC-003. SEC-010, SEC-011 dan NFR-012 baru. Isi fungsinya tidak berubah. |
 | Database Impact | Hash PIN, hitungan salah dan waktu kunci disimpan di PostgreSQL. Bentuknya dirancang di Phase 6. Hak akun basis data untuk situs dinilai di Phase 6 dan 9. |
 | Economy Impact | Tidak ada. |
 | Security Impact | Fungsi Owner tidak lagi dapat dicapai dari internet. Izin, dua konfirmasi dan audit tetap diperiksa server. |
 | Migration Required | Tidak ada. Belum ada implementasi. |
 | Player Communication | Belum ada rilis. Pemain tidak merasakan perubahan. |
-| Decision | Proposed. Arahnya disetujui PO 2026-12-31 17:03 UTC+9, pengesahannya di Gate 4 |
+| Decision | Proposed. Arah dan PIN disetujui PO 2026-12-31 17:03 dan 17:08 UTC+9, pengesahannya di Gate 4 |
 | Decision Date | — |
 | Decision Rationale | — |
 | Related ADR | ADR-016 |
@@ -71,6 +71,10 @@ Tindakan lain memakai dua konfirmasi biasa tanpa PIN.
 - GIVEN empat PIN salah berturut-turut WHEN PIN kelima juga salah THEN layanan menolak semua PIN selama 15 menit menurut waktu basis data, termasuk PIN benar dan setelah layanan dimulai ulang. Satu DM dikirim.
 - GIVEN konfirmasi pertama tindakan berat sudah sah WHEN konfirmasi kedua dikirim tanpa PIN atau dengan PIN salah THEN tidak ada nilai atau hak yang berubah. Dengan PIN benar, tindakan berlaku sekali menurut FR-006 dan SEC-004.
 - GIVEN PIN diatur ulang di mesin server WHEN perintah selesai THEN PIN lama dan semua sesi Owner tidak berlaku, dan audit mencatatnya. PIN tidak pernah tampil di log atau audit.
+
+**NFR-012 · Ukuran aplikasi Owner** (MVP). Berkas `.exe` dan pemasangnya masing-masing di bawah 10 MB (10.000.000 byte). WebView2 bawaan Windows tidak dihitung dan tidak dibawa di dalam pemasang.
+
+- GIVEN pembangunan rilis selesai WHEN ukuran `.exe` atau pemasangnya mencapai 10.000.000 byte THEN pembangunan gagal dan berkas tidak diterbitkan. Ukuran keduanya dicatat pada setiap pembangunan.
 
 ## Biaya
 

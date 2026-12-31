@@ -55,8 +55,8 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 [Arsip Desember 2026](handoff-archive/2026-12.md)
 
 ### 2026-12-31 17:06 — Claude — Phase 5: fungsi Owner dipisah ke aplikasi Windows
-- Instruksi PO: (17:01) "Bagaimana kalau dashboard Master Administrator dipisah dari website, dan dibuat aplikasi executable seperti dashboard ini? [...]". (17:03) "Ok ini bagus, seluruh rangkaian yang butuh privilege adminstrator dari bot owner dipisahkan ke program executable diluar dari website, [...]". (17:07) "Ok, lalu kalau bisa ditambahkan layer security tambahan seperti Pin untuk masuk, [...]".
-- Dikerjakan oleh Claude: menulis CR-016 (termasuk PIN) dan ADR-016, menyesuaikan dokumen arsitektur, diagram dan bahan Gate 4. Codex tidak dilibatkan karena kuotanya habis sampai 20:09 dan bagian ini hanya rancangan.
+- Instruksi PO: (17:01) "Bagaimana kalau dashboard Master Administrator dipisah dari website, dan dibuat aplikasi executable seperti dashboard ini? [...]". (17:03) "Ok ini bagus, seluruh rangkaian yang butuh privilege adminstrator dari bot owner dipisahkan ke program executable diluar dari website, [...]". (17:07) "Ok, lalu kalau bisa ditambahkan layer security tambahan seperti Pin untuk masuk, [...]". (17:08) "[...] ok saya setuju dengan ini, aplikasi executablenya juga buat seringan mungkin, kalau bisa dibawah 10MB".
+- Dikerjakan oleh Claude: menulis CR-016 (termasuk PIN dan batas 10 MB) dan ADR-016, menyesuaikan dokumen arsitektur, diagram dan bahan Gate 4. Codex tidak dilibatkan karena kuotanya habis sampai 20:09 dan bagian ini hanya rancangan.
 - Berkas berubah: CR-016, ADR-005, ADR-014, ADR-016, OS-ARC-001, OS-ARC-002, bahan Gate 4, OS-OQ-001, `docs/ai/HANDOFF.md`.
 - Keputusan / OQ baru: arah disetujui PO, CR-016 menunggu Gate 4. OQ-139 dibuka dan tidak memblokir.
 - Berikutnya: setelah CR-016 disahkan, terapkan pada SRS, RTM, Charter dan OS-UX-004 bagian 5.

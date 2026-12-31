@@ -38,7 +38,7 @@ Pembungkus jendela:
 
 - Fungsi Owner dilayani `apps/admin`, proses terpisah dari situs. Portanya hanya diterbitkan ke `127.0.0.1` di laptop. Situs tidak memuat halaman, rute atau aksi Owner, termasuk saat Owner login di situs.
 - Aplikasinya memakai Tauri. Isinya hanya jendela yang membuka tampilan dari `apps/admin`, tanpa kata sandi basis data, token bot atau aturan permainan. Alamat selain layanan admin dan login Discord ditolak.
-- `.exe` dibangun di GitHub Actions, sehingga Rust dan Build Tools tidak dipasang di laptop.
+- `.exe` dibangun di GitHub Actions, sehingga Rust dan Build Tools tidak dipasang di laptop. Pembangunan gagal bila `.exe` atau pemasangnya mencapai 10 MB (NFR-012 dalam CR-016). Gambar dan tampilan berada di `apps/admin`, bukan di dalam `.exe`.
 - `apps/admin` memakai server HTTP Node.js kecil dengan tampilan React statis, tanpa Next.js.
 - Login, izin, alasan, dua konfirmasi dan audit tetap diperiksa server. Berada di laptop yang sama tidak dianggap sebagai bukti bahwa pemakainya Owner.
 - Masuk memerlukan dua hal: login Discord akun Owner dan PIN yang diperiksa server. Untuk tindakan berat, PIN menjadi konfirmasi kedua FR-006. Syarat dan angkanya ada di CR-016 (SEC-011).
@@ -77,4 +77,4 @@ Negatif: ada satu proses lagi, sekitar 100 MB menurut target. Tauri menambah Rus
 
 ## Revisit condition
 
-Login Discord tidak dapat kembali ke `127.0.0.1`, pembangunan Tauri gagal dua rilis berturut-turut, atau PO perlu memakai panel dari perangkat lain.
+Login Discord tidak dapat kembali ke `127.0.0.1`, pembangunan Tauri gagal dua rilis berturut-turut, `.exe` tidak dapat dijaga di bawah 10 MB, atau PO perlu memakai panel dari perangkat lain.
