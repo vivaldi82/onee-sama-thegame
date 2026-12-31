@@ -8,8 +8,8 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Keadaan saat ini
 
-- Terakhir diperbarui: 2026-12-31 oleh Claude
-- **Phase 7 berjalan di cabang `claude/phase7-ekonomi`.** Empat draf 0.3 ada di [`docs/06-economy/`](../06-economy/OS-ECO-001_Economy-Design-Document.md). Semua angkanya kandidat uji. [TASK-070](tasks/TASK-070-simulasi-ekonomi-rilis-pertama.md) dijalankan lebih dahulu, lalu [TASK-071](tasks/TASK-071-celah-uang-dan-harga-acuan.md) setelah hasilnya ditinjau. Kebutuhan data untuk Phase 6 ada di OS-ECO-004 §3.
+- Terakhir diperbarui: 2027-01-01 oleh Claude
+- **Phase 7 berjalan di cabang `claude/phase7-ekonomi`.** Draf 0.3 dan 0.4 ada di [`docs/06-economy/`](../06-economy/OS-ECO-001_Economy-Design-Document.md). Semua angkanya kandidat uji. [TASK-070](tasks/TASK-070-simulasi-ekonomi-rilis-pertama.md) selesai dengan 0 dari 40 pasar lulus. Uang terus menumpuk. PO memilih arah perbaikan lewat OQ-163 (OS-ECO-003 §5). [TASK-071](tasks/TASK-071-celah-uang-dan-harga-acuan.md) ditunda sampai arah itu dipilih. Kebutuhan data untuk Phase 6 ada di OS-ECO-004 §3.
 - **Gate 4: GO WITH CONDITIONS, 2026-12-31 23:28 (PO).** Phase 5 selesai dan sudah di `main`. OS-ARC-001 dan OS-ARC-002 Approved 1.0, ADR-001 sampai ADR-016 Accepted, CR-014 sampai CR-017 disetujui. Akibatnya SRS dan RTM 1.4 (158 FR, 12 NFR, 11 SEC), OS-SRS-002 1.3, OS-MVP-001 dan OS-MVP-002 1.1, Charter 1.2, RULEBOOK §1 dan §5. Kondisi beserta pemiliknya ada di [Gate Log](../00-project/OS-GATE-001_Gate-Log.md). [Laporan tinjauan](../04-architecture/phase5-exit-review.md). CR-016 dan CR-017 belum diterapkan pada `docs/09-ux/`, yang sedang dikerjakan di cabang `claude/phase10-perbaikan-ux`.
 - **Gate 3: GO WITH CONDITIONS, 2026-12-31 16:16 (PO).** Lingkup rilis pertama dibekukan. OS-MVP-001, OS-MVP-002, OS-DOD-001 dan OS-IDEA-001 Approved 1.0. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) disetujui: FR-158 dan UC-025 baru, SRS dan RTM 1.3 (158 FR), OS-SRS-002 1.2. Kondisi yang tersisa: OQ-003 sebelum gambling dikerjakan. OQ-012 dan OQ-022 sudah dijawab PO. Temuan di chat menyusul setelah rilis pertama. Penambahan fitur rilis pertama perlu CR Major.
 - Draf Phase 10 untuk rilis pertama ada di [`docs/09-ux/`](../09-ux/OS-UX-001_Discord-UX-Specification.md), versi 0.2 berstatus Draft. PO memutuskan OQ-129 sampai OQ-134 (16:35): nama command berbahasa Inggris, uang bernama Rosa Coins, kabar lewat DM, batas nada Onee-sama dan warna situs. Draf ini belum boleh menjadi dasar kode karena masukan Phase 8 dan 9 belum ada. OQ-135 sampai OQ-138 terbuka. [TASK-058](tasks/TASK-058-periksa-draf-ux.md) untuk Codex belum dijalankan. OQ-127 dan OQ-128 dipakai cabang `claude/phase5-arsitektur`.
@@ -57,6 +57,20 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2027-01-01 04:50 — Claude — Tinjauan TASK-070 dan calon perbaikan ekonomi
+- Instruksi PO: tidak ada yang baru. Lanjutan dari "mari kita lanjutkan lagi pekerjaan lainnya" (2026-12-31 20:56).
+- Dikerjakan oleh Claude: mengulang validasi, memeriksa syarat dan model, lalu menyaring calon perbaikan dengan hitungan ringan. Codex mengerjakan simulasi TASK-070 dan tidak dipakai untuk penyaringan agar kuota mingguannya hemat.
+- Berkas berubah: OS-ECO-001 sampai OS-ECO-003 0.4, OS-OQ-001, TASK-070, TASK-071, `drafts/simulasi-ekonomi/fase7-saring/`, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: OQ-163 dibuka dan memblokir Gate 5.
+- Berikutnya: PO memilih arah. Setelah itu Claude menulis CR dan brief uji penuh untuk Codex.
+
+### 2027-01-01 01:50 — Codex — Phase 7, simulasi ekonomi rilis pertama
+- Instruksi: brief TASK-070 dari Claude
+- Dikerjakan oleh Codex: penalaan lima benih, dua putaran perbaikan, pembekuan, validasi 180 hari dan uji akun tambahan. Hasil 0/40 memenuhi sembilan syarat, 40/40 memenuhi target penjualan Builder. Pengulangan identik, neraca cocok.
+- Berkas berubah: [TASK-070](tasks/TASK-070-simulasi-ekonomi-rilis-pertama.md#hasil-diisi-pelaksana) dan [simulasi rilis pertama](../../drafts/simulasi-ekonomi/rilis-pertama/HASIL.md).
+- Keputusan / OQ baru: tidak ada. OQ-160 sampai OQ-162 tetap terbuka.
+- Berikutnya: Claude meninjau hasil dan asumsi pemakaian energi sebelum TASK-071.
 
 ### 2026-12-31 23:39 — Claude — Phase 7: daftar angka, batas dashboard dan rencana uji
 - Instruksi PO: (20:56) "ok saya paham, mari kita lanjutkan lagi pekerjaan lainnya".

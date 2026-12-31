@@ -2,11 +2,11 @@
 |---|---|
 | Document ID | OS-ECO-003 |
 | Title | Economy Simulation Framework |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
+| Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | — |
 | Related CR | CR-005, CR-011, CR-012, CR-017 |
@@ -67,21 +67,37 @@ Dinilai per pasar. Satu rancangan lulus bila sedikitnya 36 dari 40 pasar memenuh
 | Barang Builder yang laku | Sedikitnya 60% (PO) |
 | Barang tiap profesi lain yang laku | Sedikitnya 60% |
 | Pendapatan bersih per energi | Di atas upah tingkat yang sama, dan selisih antarprofesi paling banyak 30% upah rata-rata |
-| Perputaran antarpemain | Sedikitnya 10% nilai uang per minggu (PO) |
+| Perputaran antarpemain | Sedikitnya 10% per minggu (PO). Rumus OQ-022: nilai antarpemain dibagi nilai antarpemain ditambah uang masuk dan keluar |
 | Pembelian pertama pemain baru | Separuh pemain baru mampu membeli bahan resep lintas profesi pada hari ketiga |
 | Pemain baru yang masuk pada hari 90 | Mencapai level 25 paling lambat 1,5 kali waktu pemain hari pertama |
 
 Batas selain yang bertanda PO ialah usulan. PO memutuskannya setelah melihat hasil. Pemusatan uang hanya dilaporkan, karena tingkat ketimpangan yang diterima belum diputuskan (OQ-162).
 
-## 5. Tugas
+## 5. Hasil TASK-070 dan penyaringan
+
+TASK-070 meluluskan 0 dari 40 pasar. Claude mengulang validasinya dengan hasil identik. Kegagalan utamanya nyata: saldo rata-rata hari 180 mencapai 2 sampai 3 kali hari 60. Empat syarat atau cara ukurnya perlu diperbaiki:
+
+| Syarat | Masalah | Usulan |
+|---|---|---|
+| Perputaran | Dihitung terhadap saldo karena kalimat brief tidak tegas. Dengan rumus OQ-022, 19 dari 20 pasar penalaan lulus | Pakai rumus OQ-022 |
+| Perubahan per empat pekan | Permainan dibuka dengan uang nol dan pemain bertambah sampai hari 60, sehingga pekan 9 masih masa pengisian | Dinilai mulai pekan 13 |
+| Uang keluar dibanding masuk | Mengabaikan uang yang tersimpan pada pemain yang berhenti | Tetap dilaporkan. Yang menentukan lulus ialah dua syarat saldo |
+| Pendapatan per energi | Barang lanjutan hanya sedikit dibuat, sehingga satu barang yang tidak laku membuat syarat gagal. Selisih antarprofesi juga membesar karena batas stok model tidak mengikuti jumlah pemain | Bandingkan seluruh produksi tiap profesi dengan upah tertinggi. Selisih paling banyak 30% dari pendapatan rata-rata |
+
+Perubahan ini usulan dan dibuat setelah hasil terlihat. Aturan sekarang tetap gagal di 20 dari 20 pasar dengan syarat baru.
+
+[Penyaringan ringan](../../drafts/simulasi-ekonomi/fase7-saring/README.md) membandingkan delapan calon pada 20 pasar dengan benih baru. Calon terkuat ialah titipan harian bersama upah mingguan yang menyesuaikan, dengan 12 pasar lulus semua dan saldo hari 180 sebesar 1,15 kali hari 60. Calon itu belum mencapai batas 90% pada §4 dan memusatkan 52% uang pada 10% pemain teratas. Uji penuh dijalankan setelah PO memilih (OQ-163).
+
+## 6. Tugas
 
 1. [TASK-070](../ai/tasks/TASK-070-simulasi-ekonomi-rilis-pertama.md): simulasi rilis pertama selama 180 hari.
-2. [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md): celah uang dan harga acuan. Dijalankan setelah TASK-070 ditinjau.
+2. [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md): celah uang dan harga acuan. Ditunda sampai PO memutuskan OQ-163.
 
 Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk dan tidak meramalkan perilaku pemain. Semua angka diperiksa lagi pada masa uji pemain.
 
-## 6. Change log
+## 7. Change log
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.4 | 2027-01-01 | Tinjauan TASK-070, usulan perbaikan syarat dan hasil penyaringan |
 | 0.3 | 2026-12-31 | Penyebab kegagalan syarat uang dan rencana uji Phase 7 |

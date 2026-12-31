@@ -2,17 +2,19 @@
 |---|---|
 | Document ID | OS-ECO-002 |
 | Title | Faucet & Sink Model |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
+| Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-010 |
 | Related CR | CR-005, CR-011, CR-012, CR-017 |
 | Supersedes | — |
 
 # Faucet & Sink Model
+
+> TASK-070 membantah asumsi 36% di §2. Dalam simulasi 180 hari, 76% energi dipakai untuk `work`, karena pasar tidak membutuhkan lebih banyak barang dan sisa energi menjadi upah. Uang keluar hanya sekitar 25% dari uang masuk. Perbandingan di §4 karena itu terlalu baik dan tidak dipakai lagi sampai OQ-163 diputuskan.
 
 Hitungan uang masuk dan keluar pada rilis pertama, dalam Rosa Coins. Inventaris aturannya ada di [OS-GDD-003](../02-gdd/OS-GDD-003_Source-Sink-Inventory.md). Nilai kandidat berasal dari [OS-ECO-001](OS-ECO-001_Economy-Design-Document.md).
 
@@ -92,4 +94,5 @@ Tidak ada sumber uang tanpa penyerap: uang dari semua sumber dapat dibelanjakan 
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.4 | 2027-01-01 | Asumsi pemakaian energi dibantah TASK-070 |
 | 0.3 | 2026-12-31 | Draf awal, tiga profil dan delapan sumber tersembunyi |

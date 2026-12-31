@@ -6,7 +6,7 @@
 | Status | Aktif |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-20 |
-| Last Updated | 2026-12-31 |
+| Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | — |
 | Related CR | CR-005 |
@@ -165,6 +165,7 @@ Entri dengan kolom Decision terisi sudah ditutup. Pertanyaan baru ditambahkan di
 | OQ-160 | Apakah potongan pasar berupa persentase harga, bukan jumlah tetap per transaksi? | GAME-063/524/550, OS-ECO-001 §2. Penjualan dalam paket memperkecil potongan tetap. Saran Claude: persentase dibulatkan ke atas, besarnya dari TASK-070. Bila disetujui perlu CR Major. | Ya | PO | Sebelum Gate 5 | — | OS-ECO-001, OS-GDD-001 |
 | OQ-161 | Apakah acuan uang untuk pekan bebas potongan mengikuti jumlah pemain aktif? | GAME-063, OQ-073, OS-ECO-001 §2. Acuan tetap tidak cocok bila jumlah pemain berbeda dari rencana. Saran Claude: acuan per pemain aktif dikali jumlah pemain aktif saat pekan dibuka. Bila disetujui perlu CR Major. | Ya | PO | Sebelum Gate 5 | — | OS-ECO-001, OS-GDD-001 |
 | OQ-162 | Seberapa besar ketimpangan uang dan pertumbuhan uang yang masih diterima? | Playbook Phase 7 §H, OQ-040, OS-ECO-004 §1. Saran Claude: 10% pemain teratas memegang paling banyak 30% uang, dan uang tumbuh paling banyak 10% per empat pekan. Diputuskan setelah hasil TASK-070. | Ya | PO | Sebelum Gate 5 | — | OS-ECO-001, OS-ECO-004 |
+| OQ-163 | Bagaimana menahan uang agar tidak terus menumpuk pada rilis pertama? | GAME-056, GAME-062, GAME-063, GAME-684, OS-ECO-003 §5. TASK-070 gagal di 40 dari 40 pasar. Pilihan: titipan harian barang buatan pemain lain bersama upah `work` mingguan yang menyesuaikan, penyesuaian upah saja, atau batas `work` berupah per hari. Saran Claude: pilihan pertama. Semua pilihan memerlukan CR Major. Titipan menambah lingkup rilis pertama. | Ya | PO | Sebelum Gate 5 | — | OS-ECO-001, OS-GDD-001, OS-MVP-001 |
 
 ## Catatan
 

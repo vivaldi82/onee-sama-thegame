@@ -2,11 +2,11 @@
 |---|---|
 | Document ID | OS-ECO-001 |
 | Title | Economy Design Document |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
+| Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-010, ADR-011 |
 | Related CR | CR-005, CR-011, CR-012, CR-017 |
@@ -26,6 +26,8 @@ Dokumen pendamping: [hitungan uang masuk dan keluar](OS-ECO-002_Faucet-Sink-Mode
 - ECO-002: harga pasar bebas. Pemain menentukan sendiri harganya (GAME-524, OQ-048).
 
 ## 2. Hal yang perlu diputuskan setelah simulasi
+
+TASK-070 menunjukkan bahwa potongan pasar saja tidak menahan uang, bahkan pada 40%. Arah perbaikannya menunggu PO (OQ-163, OS-ECO-003 §5). Angka di §3 belum boleh dibekukan sebelum arah itu dipilih.
 
 Keempat temuan ini berasal dari pembacaan aturan dan hitungan Claude. TASK-070 dan TASK-071 mengujinya sebelum PO memilih.
 
@@ -118,4 +120,5 @@ Saldo tidak direset setelah permainan dibuka. Bila simulasi menunjukkan perlu di
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.4 | 2027-01-01 | Hasil TASK-070: potongan saja tidak cukup, OQ-163 dibuka |
 | 0.3 | 2026-12-31 | Draf awal: daftar angka kandidat, model harga dan prosedur penyesuaian |

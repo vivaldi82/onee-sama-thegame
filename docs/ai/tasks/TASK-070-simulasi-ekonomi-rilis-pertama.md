@@ -115,3 +115,11 @@ Claude mencurigai kegagalan itu berasal dari asumsi model, karena 61% aksi `work
 - **TASK-071 perlu mengubah susunan, bukan menala angka lagi.** Menurut Claude, pilihan yang layak diuji lebih dahulu ialah upah `work` yang turun setelah beberapa kali sehari, dan pengeluaran rutin yang diinginkan pemain di luar pasar. Keduanya mengubah aturan, sehingga memerlukan keputusan PO dan CR.
 - **Syarat perputaran dan selisih penghasilan perlu ditinjau.** Keduanya gagal di 40/40. Perputaran dibagi saldo yang terus membesar, jadi nilainya ikut turun akibat uang yang menumpuk.
 - Uji akun tambahan hanya satu pasar. Kelebihan 27% belum dapat dipakai sebagai angka pasti.
+
+## Tinjauan kedua Claude (2027-01-01)
+
+- Pengulangan `periksa.mjs` di mesin lain memberi hasil identik.
+- Kegagalan syarat perputaran berasal dari rumus yang keliru, akibat kalimat brief Claude yang tidak tegas. Dengan rumus OQ-022, 19 dari 20 pasar penalaan lulus.
+- Selisih penghasilan sebagian berasal dari batas stok model yang sama untuk 50 dan 100 pemain.
+- Penumpukan uang tetap nyata setelah syarat diperbaiki. Upah yang turun setelah beberapa kali sehari, usulan pada tinjauan pertama, ikut disaring dan gagal di 20 dari 20 pasar.
+- Rincian, usulan syarat dan calon perbaikan ada di OS-ECO-003 §5.
