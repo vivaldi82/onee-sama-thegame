@@ -55,8 +55,8 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 [Arsip Desember 2026](handoff-archive/2026-12.md)
 
 ### 2026-12-31 16:56 — Claude — Phase 5: batas memori, koneksi dan pilihan yang lebih ringan
-- Instruksi PO: (16:52) "ok saya mau size dari core programnya sekecil mungkin dan seringan mungkin, agar seluruh proses responsif namun tetap scalable, [...]" dan "Lalu ada sedikit hal yang mengganjal saya tentang postgreSQL, [...] coba kamu pelajari dan verifikasi".
-- Dikerjakan oleh Claude: mengukur memori contoh kosong dan pool koneksi, menambah OS-ARC-001 §13, menulis CR-014 dan CR-015. Codex belum terlibat karena kuotanya habis sampai 20:09. Uji ulang di laptop masuk TASK-057.
+- Instruksi PO: (16:52) "ok saya mau size dari core programnya sekecil mungkin dan seringan mungkin, agar seluruh proses responsif namun tetap scalable, [...]" (16:56) "[...] hal yang paling utama adalah performance dan availability, [...] ketika player menggunakan website juga terbuka dengan smooth dan lancar". (16:52) "Lalu ada sedikit hal yang mengganjal saya tentang postgreSQL, [...] coba kamu pelajari dan verifikasi".
+- Dikerjakan oleh Claude: mengukur memori contoh kosong dan pool koneksi, menambah prioritas, ketersediaan dan batas sumber daya di OS-ARC-001 §2, §10 dan §13, menulis CR-014 dan CR-015. Codex belum terlibat karena kuotanya habis sampai 20:09. Uji ulang di laptop masuk TASK-057.
 - Berkas berubah: `drafts/uji-ringan/`, OS-ARC-001, ADR-003, ADR-006, ADR-009, ADR-012, CR-014, CR-015, TASK-057, bahan Gate 4, `docs/ai/HANDOFF.md`.
 - Keputusan / OQ baru: belum ada. CR-014 dan CR-015 menunggu PO di Gate 4.
 - Berikutnya: hasil TASK-057, lalu Gate 4.

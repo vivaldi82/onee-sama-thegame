@@ -31,8 +31,9 @@ Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31
 - Situs dibuka lewat Tailscale Funnel selama berjalan di laptop (ADR-014). PO perlu membuat akun sebelum uji dengan pemain.
 - Kabar gangguan dikirim oleh Healthchecks.io paket gratis (ADR-015). PO perlu membuat akun sebelum uji dengan pemain.
 - [CR-015](../15-change-requests/CR-015-tanpa-bullmq-dan-redis.md), pilihan PO: rilis pertama tanpa BullMQ dan Redis (disarankan), atau tetap memakai keduanya. Bila tetap dipakai, pemain tidak dapat bertindak saat Redis mati.
-- [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md): batas memori dan ukuran halaman menjadi kebutuhan resmi. Angkanya diuji pada irisan pertama.
+- [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md): batas memori, ukuran halaman dan waktu buka halaman 2,5 detik menjadi kebutuhan resmi. Angkanya diuji pada irisan pertama.
 - Pool 10 koneksi untuk bot dan 10 untuk situs, tanpa PgBouncer (OS-ARC-001 §13).
+- Selama di laptop tidak ada janji persentase waktu tersedia (OS-ARC-001 §10).
 - Penilaian RSK-023 sampai RSK-026.
 
 ## Yang tetap terbuka sesudah Gate 4

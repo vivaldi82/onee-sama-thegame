@@ -26,7 +26,7 @@ PostgreSQL dan Redis berjalan lewat Docker Compose. Saat pengembangan, bot dan s
 
 ## Reasoning
 
-Uji empat minggu lebih berguna bila cara menjalankannya sama dengan nanti di AWS. Kebijakan mulai ulang Docker menghidupkan kembali proses yang berhenti.
+Uji empat minggu lebih berguna bila cara menjalankannya sama dengan nanti di AWS. Kebijakan mulai ulang Docker menghidupkan kembali proses yang berhenti. Proses yang macet harus menghentikan dirinya, karena Docker tidak memulai ulang kontainer yang hanya berstatus tidak sehat.
 
 ## Consequences
 

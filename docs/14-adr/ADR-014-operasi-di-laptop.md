@@ -41,4 +41,4 @@ Funnel dapat berubah selama beta. Cloudflare Tunnel bernama menjadi pengganti bi
 
 ## Revisit condition
 
-Funnel gagal dibuka lebih dari satu jam dalam sebulan saat laptop sehat, PO membeli domain, atau layanan pindah ke AWS.
+NFR-011 gagal lewat Funnel tetapi lulus di jaringan rumah. Funnel gagal dibuka lebih dari satu jam dalam sebulan saat laptop sehat, PO membeli domain, atau layanan pindah ke AWS.

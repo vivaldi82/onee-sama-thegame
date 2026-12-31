@@ -24,6 +24,14 @@ Dokumen ini menentukan komponen mana yang boleh memanggil komponen lain. Alasan 
 
 ## 2. Hal yang membentuk rancangan
 
+PO menetapkan performa dan ketersediaan sebagai prioritas utama (2026-12-31 16:56). Bila dua pilihan sama-sama memenuhi SRS, urutan menimbangnya:
+
+1. Pilih yang lebih cepat dan lebih sedikit bagian yang dapat menghentikan permainan.
+2. Lalu yang memakai memori, koneksi dan data jaringan lebih sedikit.
+3. Lalu yang lebih sedikit kodenya untuk dirawat.
+
+Keutuhan uang dan barang (NFR-004) adalah syarat, sehingga tidak ditukar dengan kecepatan. Karena itu `fsync` tetap menyala. Menurut urutan ini, CR-015 lebih baik daripada mempertahankan Redis: satu layanan yang dapat menghentikan permainan hilang. Next.js dipertahankan karena halaman pertama dibuat di server dan masih muat dalam target §13.
+
 | Hal | Acuan | Akibat pada rancangan |
 |---|---|---|
 | Aksi yang terputus tidak boleh menghilangkan atau menggandakan uang dan barang | NFR-004, SEC-007 | Satu aksi adalah satu transaksi PostgreSQL |
@@ -185,6 +193,25 @@ Setelah mati mendadak:
 
 Pengaturan PostgreSQL melindungi dari proses atau laptop yang mati. Cakram yang rusak hanya dapat dipulihkan dari cadangan. Karena itu cadangan disimpan di cakram lain dan satu salinan di luar laptop (OQ-128). Jadwal dan uji pemulihannya ditulis di Phase 16.
 
+### Ketersediaan
+
+| Gangguan | Selama di laptop | Setelah di AWS |
+|---|---|---|
+| Bot atau situs berhenti | Docker menyalakannya lagi. Yang satu tetap berjalan saat yang lain mati | Sama |
+| Proses hidup tetapi tidak merespons | Pemeriksaan sehat gagal, proses menghentikan dirinya lalu dinyalakan lagi. Docker tidak memulai ulang kontainer hanya karena statusnya tidak sehat | Sama |
+| PostgreSQL berhenti | Dinyalakan lagi dan memulihkan transaksi tuntas. Situs menampilkan halaman gangguan, bot menjawab dengan pesan gangguan | Sama |
+| Laptop mati, tidur atau dimulai ulang oleh Windows | Tidak terlayani sampai PO masuk ke Windows. Pengawas luar memberi kabar | Mesin berjalan terus. Layanan menyala sendiri setelah mesin dimulai ulang |
+| Internet atau listrik rumah putus | Tidak terlayani | Tidak bergantung pada rumah PO |
+| Program lain menghabiskan memori laptop | Dapat melambat atau berhenti | Mesin hanya untuk Onee-sama |
+| Cakram rusak | Dipulihkan dari cadangan. Perubahan setelah cadangan terakhir hilang | Sama, dengan salinan cakram terjadwal |
+| Tailscale Funnel terganggu | Situs tidak terbuka, bot tetap berjalan | Funnel tidak dipakai |
+
+Selama di laptop, tidak ada janji persentase waktu tersedia. Yang dijanjikan ialah transaksi yang sudah tuntas bertahan saat proses atau laptop mati (NFR-004, menunggu bukti TASK-057) dan gangguan terdeteksi dalam 5 menit (NFR-005). Setelah pindah, targetnya 99% per bulan (NFR-007), yang masih mengizinkan sekitar 7 jam gangguan dalam 30 hari. Mesinnya tetap satu, sehingga kerusakan mesin itu tetap menghentikan layanan.
+
+Untuk mengurangi gangguan di laptop selama uji dengan pemain: matikan mode tidur saat tersambung listrik, atur jam aktif Windows Update, nyalakan Docker saat masuk ke Windows dan sisakan memori. Langkahnya ditulis di Phase 16.
+
+### Pindah mesin
+
 Untuk pindah: nyalakan maintenance, hentikan bot dan situs, buat cadangan akhir, pulihkan di AWS, cocokkan total uang serta barang, ganti token bot dan alamat OAuth2, lalu nyalakan layanan. Ukuran mesin menunggu hasil uji beban dan OQ-024.
 
 ## 11. Konfigurasi dan rahasia
@@ -205,6 +232,7 @@ Pemeriksaan sehat bot mencakup koneksi Discord, PostgreSQL, Redis dan umur putar
 
 - waktu respons awal dan hasil akhir, dipisah menurut command;
 - lama menunggu kunci dan jumlah transaksi yang diulang;
+- waktu isi utama dan tanggapan sentuhan di peramban pemain, tanpa identitas pemain;
 - umur pesan outbox tertua dan tenggat tertua yang belum diproses;
 - jumlah penolakan batas permintaan dan galat;
 - ukuran log per aksi dan sisa ruang cakram;
@@ -232,6 +260,15 @@ Aturan supaya program tetap ringan:
 - Bot hanya meminta intent `Guilds`. Cache pesan, anggota, pengguna, kehadiran dan reaksi `discord.js` dimatikan. Cache server, channel dan role tetap ada karena pustaka memerlukannya.
 - Halaman situs dibuat di server. Komponen yang berjalan di peramban hanya dipakai untuk bagian yang memang berinteraksi.
 - Daftar panjang dibaca per halaman, tidak dimuat seluruhnya ke memori.
+
+Target buka halaman situs, diusulkan sebagai NFR-011 dalam CR-014: isi utama terlihat dalam 2,5 detik dan halaman menanggapi sentuhan dalam 200 milidetik, pada 75% kunjungan ponsel. Cara mencapainya:
+
+- HTML pertama sudah memuat isi utama. Bagian lambat, seperti riwayat, menyusul tanpa menahan isi itu.
+- Satu halaman paling banyak menjalankan 5 kueri utama. Kueri dalam satu halaman yang tidak saling bergantung digabung, supaya tidak memakai banyak koneksi.
+- JavaScript paling banyak 250 KB terkompresi. Gambar disimpan dalam WebP atau AVIF dengan ukuran layar yang sesuai, dan gambar utama paling banyak 150 KB. Gambar di bawah layar dimuat saat dibutuhkan.
+- Paling banyak dua berkas huruf, disajikan dari situs sendiri. Teks langsung tampil dengan huruf bawaan.
+- Berkas statis memakai nama yang berubah menurut isinya dan disimpan peramban selama setahun. Kunjungan berikutnya tidak mengunduhnya lagi lewat internet rumah.
+- Tombol menunjukkan sedang diproses begitu ditekan, tetapi keberhasilan hanya tampil setelah transaksi tuntas.
 
 Aturan koneksi:
 
