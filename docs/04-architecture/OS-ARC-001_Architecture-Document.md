@@ -159,7 +159,7 @@ Redis dan BullMQ tidak dipakai pada rilis pertama (PO 2026-12-31 17:12, [CR-015]
 
 - **Antrian.** Pesan keluar dan tenggat adalah baris di PostgreSQL. Pekerja mengambil sekelompok baris dengan `FOR UPDATE SKIP LOCKED`, menandainya dengan batas waktu pengerjaan, lalu menutup transaksi sebelum menghubungi Discord. Bila pekerja mati, baris itu dapat diambil lagi setelah batasnya lewat.
 - **Pengiriman ulang.** Setiap baris menyimpan jumlah percobaan dan waktu percobaan berikutnya. Jedanya memanjang setiap kali gagal. Setelah batas percobaan, baris ditandai gagal beserta alasannya.
-- **Batas permintaan.** Setiap akun memiliki satu catatan per hitungan (pemain dan panel admin) yang memuat waktu lima kesempatan terakhir. Catatan diperiksa dan diubah dalam satu perintah sebelum transaksi aksi dibuka. Hitungan ini boleh kosong setelah PostgreSQL mati mendadak, karena jendelanya hanya 10 detik.
+- **Batas permintaan.** Setiap akun memiliki satu catatan per hitungan (pemain dan panel admin) yang memuat waktu lima kesempatan terakhir. Catatan diperiksa dan diubah dalam satu perintah sebelum transaksi aksi dibuka. Tabelnya tabel biasa, sehingga hitungan tetap ada setelah PostgreSQL mati mendadak ([ADR-003](../14-adr/ADR-003-postgresql-sumber-kebenaran.md)).
 
 Bila Redis ditambahkan nanti, Redis tidak boleh menentukan saldo, kepemilikan, hak klaim, sisa energi, jeda, sanksi, sesi atau izin. Mengosongkannya tidak boleh mengubah hasil permainan. Tanda peninjauannya ada di CR-015.
 
@@ -196,7 +196,7 @@ Rancangan waktu ada di [ADR-011](../14-adr/ADR-011-waktu-basis-data.md) dan peng
 | Mengembalikan paket atau bayaran yang habis masa | Pekerja membaca PostgreSQL setiap beberapa detik | Transaksi batal, lalu barisnya ditemukan lagi. Pembelian setelah tenggat tetap ditolak |
 | Mengakhiri cerita yang tidak dijawab | Sama, atau saat pemain beraksi lagi | Cerita diselesaikan sekali dengan kunci hak yang sama |
 | Hari dan energi baru | Dihitung dari waktu aksi | Tidak ada tugas tengah malam yang dapat terlewat |
-| Tarif pekan | Aksi pertama pekan baru atau pekerja, mana yang lebih dahulu | Kunci unik per pekan. Tarif selesai ditetapkan sebelum aksi pertama berlaku |
+| Tarif pekan | Aksi pertama pekan baru atau pekerja, mana yang lebih dahulu | Kunci unik per pekan. Pembuka menunggu semua aksi yang sedang berjalan, dalam transaksi terpisah (ADR-010) |
 | Akhir pembekuan dan bonus tertahan | Status dibaca dari waktu. Pekerja memberi bonus yang sah | Kunci hak bonus mencegah pemberian kedua |
 | Mengirim pemberitahuan | Outbox | Dikirim ulang. Pesan ganda mungkin terjadi |
 | Menyimpan ringkasan harian dashboard | 10 menit setelah hari permainan berganti | Dihitung ulang dari ledger dan mengganti baris hari itu |
@@ -212,7 +212,7 @@ PO menyetujui aturan berikut pada 2026-12-31 19:58. Pengesahannya lewat [CR-017]
 - Selama tersambung ke Discord, bot menyimpan satu sinyal waktu di PostgreSQL setiap 10 detik.
 - Bila sinyal terakhir lebih tua dari 60 detik, waktu permainan dianggap berhenti sejak sinyal itu. Fungsi tenggat di bot dan situs memakai aturan yang sama. Pasar di situs tetap dapat dipakai bila hanya bot yang mati.
 - Saat layanan pulih, bot menyimpan rentang penghentian sebelum menerima aksi dan sebelum pekerja menyelesaikan tenggat. Ini juga berlaku setelah laptop bangun dari tidur.
-- Pekerja melewati tenggat selama sinyal sudah basi. Hal yang sudah diselesaikan sebelum gangguan diketahui tidak dibuka lagi.
+- Tenggat baru diselesaikan permanen setelah ada sinyal pada atau sesudah tenggat itu. Dengan begitu, hal yang sudah diselesaikan tidak dapat berlaku lagi karena gangguan yang baru diketahui kemudian (ADR-011).
 - Gerbang maintenance menolak aksi pemain kecuali pengiriman keluhan dan banding. Keduanya hanya menyimpan kasus dan tidak mengubah nilai atau sanksi. Keputusannya menunggu maintenance berakhir.
 
 ## 10. Berjalan di laptop dan pindah ke AWS
@@ -242,7 +242,7 @@ Pengaturan PostgreSQL melindungi dari proses atau laptop yang mati. Cakram yang 
 | Cakram rusak | Dipulihkan dari cadangan. Perubahan setelah cadangan terakhir hilang | Sama, dengan salinan cakram terjadwal |
 | Tailscale Funnel terganggu | Situs tidak terbuka, bot tetap berjalan | Funnel tidak dipakai |
 
-Selama di laptop, tidak ada janji persentase waktu tersedia. Yang dijanjikan ialah transaksi yang sudah tuntas bertahan saat proses atau laptop mati (NFR-004, menunggu bukti TASK-057) dan gangguan terdeteksi dalam 5 menit (NFR-005). Setelah pindah, targetnya 99% per bulan (NFR-007), yang masih mengizinkan sekitar 7 jam gangguan dalam 30 hari. Mesinnya tetap satu, sehingga kerusakan mesin itu tetap menghentikan layanan.
+Selama di laptop, tidak ada janji persentase waktu tersedia. Yang dijanjikan ialah transaksi yang sudah tuntas bertahan saat proses atau laptop mati (NFR-004). TASK-057 membuktikannya untuk proses dan PostgreSQL yang dimatikan paksa pada pembelian, sedangkan listrik laptop yang putus belum diuji dan gangguan terdeteksi dalam 5 menit (NFR-005). Setelah pindah, targetnya 99% per bulan (NFR-007), yang masih mengizinkan sekitar 7 jam gangguan dalam 30 hari. Mesinnya tetap satu, sehingga kerusakan mesin itu tetap menghentikan layanan.
 
 Untuk mengurangi gangguan di laptop selama uji dengan pemain: matikan mode tidur saat tersambung listrik, atur jam aktif Windows Update, nyalakan Docker saat masuk ke Windows dan sisakan memori. Langkahnya ditulis di Phase 16.
 
@@ -351,6 +351,8 @@ Aturan koneksi:
 - Kunci satu instans memakai koneksi langsung yang selalu terbuka. Kunci ini tidak bertahan lewat PgBouncer dalam mode transaksi. Gerbang ADR-010 aman karena berlaku per transaksi.
 - PgBouncer belum dipakai. Tinjau bila jumlah pool semua proses mendekati 30.
 
+Uji [TASK-057](../../drafts/uji-transaksi/HASIL.md#beban-laptop) di laptop dengan 100 akun mendukung pool 10: p95 aksi 46,1 ms, dibandingkan 58,7 ms pada pool 5 dan 50,2 ms pada pool 20. Kontainer PostgreSQL memakai paling banyak 264 MiB. Uji itu memakai tabel sederhana dan belum membuktikan NFR-001.
+
 ## 14. Jalur saat pemain bertambah
 
 | Tahap | Tanda | Perubahan |
@@ -374,10 +376,10 @@ Hal yang sudah disiapkan: tidak ada keadaan permainan di memori, waktu berasal d
 | OQ-128, salinan cadangan | Tujuan salinan hanya nilai konfigurasi |
 | OQ-011, akses audit yang lebih luas | Pembacaan log memakai izin sendiri |
 
-Dua bagian perlu dibuktikan sebelum rancangan rincinya selesai:
+Dua bagian masih perlu dibuktikan sebelum rancangan rincinya selesai:
 
 - FR-154 mensyaratkan pengundang adalah pemilik server. Peristiwa bot masuk server tidak menyebut pengundangnya. Phase 8 dan 9 perlu menguji pemasangan lewat OAuth2 situs, yang memberi identitas pengundang dan server, atau pembacaan audit log Discord, yang memerlukan izin tambahan.
-- Pola transaksi dan pemulihan menunggu [TASK-057](../ai/tasks/TASK-057-uji-transaksi-dan-pemulihan.md).
+- Pola transaksi sudah lolos [TASK-057](../../drafts/uji-transaksi/HASIL.md). Tiga hal masih harus diuji: pembukaan pekan saat aksi pekan lama berjalan dan penundaan penyelesaian tenggat di Phase 6, serta listrik laptop yang putus di Phase 16.
 
 ## 16. Penerusan
 

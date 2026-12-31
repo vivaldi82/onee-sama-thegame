@@ -5,7 +5,7 @@
 - Dikerjakan oleh: Codex (GPT-6.3-Astra)
 - Reasoning effort: high
 - Skill: karpathy-guidelines, antislop, antislop-copywriting
-- Status: Open
+- Status: Done
 
 ## Fase dan batas
 Fase aktif: Phase 5. Batas RULEBOOK §3: sebelum Gate 4, jangan membuat paket baru, merombak struktur repo atau menambah teknologi di luar ADR. Tabel dan skrip di sini hanya alat uji di `drafts/` dan dibuang setelahnya. Skema permainan dirancang di Phase 6.
@@ -60,6 +60,7 @@ Setelah setiap skenario, periksa: saldo awal ditambah semua ledger sama dengan s
 ## Alat
 - Periksa dahulu Node.js, Docker dan PostgreSQL yang sudah ada. Pakai kontainer dan volume baru bernama `onee-uji-057`, dengan porta yang tidak terpakai. Jangan menyentuh kontainer atau volume lain.
 - Klien `pg` dipasang di dalam folder uji saja dan `node_modules` tidak di-commit. Bila sandbox memblokir jaringan atau Docker, tulis apa yang diblokir di Hasil dan selesaikan skripnya. Claude menjalankannya di luar sandbox.
+- Keadaan laptop, diperiksa Claude pada 2026-12-31 20:12: Node.js 24.18.0, Docker Desktop menyala dengan image `postgres:16-alpine` tersedia, dan `pg` 8.23.1 sudah terpasang di `drafts/uji-transaksi/`. Jangan mengunduh apa pun. Porta 5432, 5433 dan 6379 dipakai kontainer lain.
 - PO meminta program tidak dipasang di `C:`. Bila Docker atau WSL belum ada, jangan memasangnya. Beri status Blocked beserta daftar yang kurang.
 - Jangan mematikan laptop, menjalankan `wsl --shutdown` atau menghentikan layanan yang bukan milik uji ini.
 
@@ -73,18 +74,37 @@ Setelah setiap skenario, periksa: saldo awal ditambah semua ledger sama dengan s
 - Bagian Hasil di brief ini dan entri HANDOFF.
 
 ## Kriteria selesai
-- [ ] Keempat belas skenario dijalankan, atau yang tidak bisa dijalankan disebut beserta alasannya.
-- [ ] Pemeriksa menangkap ketiga varian yang salah.
-- [ ] Kedua urutan pemenang muncul pada skenario 2, 4 dan 5.
-- [ ] Angka di HASIL.md cocok dengan keluaran skrip.
-- [ ] Untuk setiap butir pola 1 s.d. 9 ada pernyataan: dipertahankan, diubah atau ditolak.
-- [ ] HANDOFF diperbarui.
+- [x] Keempat belas skenario dijalankan, atau yang tidak bisa dijalankan disebut beserta alasannya.
+- [x] Pemeriksa menangkap ketiga varian yang salah.
+- [x] Kedua urutan pemenang muncul pada skenario 2, 4 dan 5.
+- [x] Angka di HASIL.md cocok dengan keluaran skrip.
+- [x] Untuk setiap butir pola 1 s.d. 9 ada pernyataan: dipertahankan, diubah atau ditolak.
+- [x] HANDOFF diperbarui.
 
 ---
 
 ## Hasil (diisi pelaksana)
-- Ringkasan:
-- Berkas berubah:
-- OPEN QUESTION:
-- Asumsi:
-- Hal yang belum selesai / risiko:
+- Ringkasan: Codex menjalankan [14 skenario](../../../drafts/uji-transaksi/HASIL.md), tiga kontrol yang sengaja salah dan beban 3 × 1.200 aksi. Semua 940 commit yang diakui bertahan, 26 lainnya tersimpan tanpa jawaban. Tidak ada selisih nilai pada pola utama. Rekomendasi untuk Claude ialah mempertahankan kunci terurut dan advisory, memakai tabel kuota biasa serta menunda penyelesaian permanen tenggat selama status layanan belum pasti.
+- Berkas berubah: `drafts/uji-transaksi/` berisi HASIL.md, uji.sql, skrip .mjs, skenario.json dan beban.json. Brief ini dan HANDOFF diperbarui. Tidak ada perubahan ADR atau dokumen acuan.
+- OPEN QUESTION: tidak ada yang baru. Risiko pada ADR-011 terkait OQ-127 dan CR-017 teramati pada dua pembacaan di sekitar batas sinyal.
+- Asumsi: harga 10, biaya 1, dua unit per paket. Sinyal uji 100 ms dengan batas 600 ms. Tujuan tiruan mencatat penerimaan terpisah di PostgreSQL. Beban terbagi rata antara bot dan situs. Semua angka khusus uji.
+- Pelaksanaan: sandbox menolak Docker. Akses tambahan disetujui dan pengujian berjalan lokal tanpa unduhan. Setelah koreksi tipe hasil COUNT, penanganan putus koneksi dan waktu persaingan, Codex menjalankan kembali kelompok terkait. Keluaran skenario dihimpun dari putaran yang selesai per kelompok. Perintah lengkap dari root ialah `node drafts/uji-transaksi/jalankan.mjs`. Kontainer dan volume sementara sudah tidak ada.
+- Hal yang belum selesai / risiko: satu pesan terkirim dua kali setelah tujuan menerima pesan sebelum pencatatan selesai. Kuota UNLOGGED hilang 20/20 kali. Uji batas sinyal menguji pembacaan, belum menguji usulan penundaan penyelesaian. Pemutusan daya fisik WSL2 dan cakram menunggu pengujian PO pada Phase 16. Claude belum meninjau hasil ini.
+
+## Tinjauan Claude (2026-12-31)
+
+Diterima. Pola transaksi terbukti dalam batas uji ini, dengan tiga perubahan untuk ADR dan satu bagian yang belum terbukti.
+
+**Uji ulang.** Keempat belas skenario dan ketiga kontrol dijalankan lagi oleh Claude dari salinan terpisah, selama 11 menit. Semuanya lulus. Hasilnya ada di [skenario-ulang.json](../../../drafts/uji-transaksi/skenario-ulang.json). Pada 20 penghentian PostgreSQL, 990 commit yang diakui bertahan dari 1.012 yang tersimpan. `READ COMMITTED` tidak mengulang satu aksi pun, sedangkan `SERIALIZABLE` mengulang 1.597 kali pada 3.000 aksi. Uji beban tiga kali 10 menit tidak diulang.
+
+**Usulan yang disetujui untuk masuk ADR:**
+- ADR-003: hitungan 5 per 10 detik memakai tabel biasa. Tabel `UNLOGGED` kosong setelah PostgreSQL mati.
+- ADR-011: penyelesaian tenggat ditunda selama belum pasti apakah bot sempat mati. Tanpa itu, hak pemain dapat dinyatakan habis lalu ternyata masih berlaku. Usulan ini belum diuji.
+- ADR-012: pesan yang sudah diterima tujuan tetapi belum tercatat dapat terkirim dua kali. Nilai pemain tidak terpengaruh.
+
+**Tambahan dari Claude:**
+- Skenario 12 hanya membuktikan satu pembuka per pekan. Pembuka memakai kunci 3, sedangkan aksi biasa tidak mengambil kunci itu, dan setiap putaran hanya memuat satu aksi. Jadi aksi pekan lama yang masih berjalan belum diuji. Pembuka harus mengambil kunci eksklusif pada gerbang yang sama dengan yang dipegang bersama oleh semua aksi.
+- Pembuka pekan sebaiknya berupa transaksi terpisah sebelum aksi. Dua aksi yang sudah memegang kunci bersama lalu sama-sama meminta kunci eksklusif akan saling mengunci.
+- Letak kunci hak belum disebut dalam urutan ADR-010. Skrip mengambilnya setelah baris barang. Tetapkan satu tempat.
+
+**Belum terbukti:** listrik laptop yang putus, penyimpanan WSL2 dan cakram, NFR-001, serta aksi selain pembelian, penarikan, kedaluwarsa dan pembekuan.

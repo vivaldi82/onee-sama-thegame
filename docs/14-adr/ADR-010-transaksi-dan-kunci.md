@@ -31,13 +31,18 @@ Urutan kuncinya tetap:
 3. Baris pemain, menurut ID internal dari kecil ke besar.
 4. Penawaran, permintaan atau pengajuan.
 5. Unit dan tumpukan barang, menurut ID dari kecil ke besar.
-6. Penghitung bersama seperti nomor seri dan jatah Toko.
+6. Kunci hak, bila aksinya sekali pakai.
+7. Penghitung bersama seperti nomor seri dan jatah Toko.
 
-Hak sekali pakai memiliki kunci hak yang unik, terpisah dari kunci percobaan. Contohnya ID pengajuan pada tombol konfirmasi, atau pasangan pemain dan hari untuk klaim harian. Kiriman kedua membaca hasil yang tersimpan. Penolakan aturan permainan membatalkan perubahan nilai, sedangkan catatan percobaannya tetap tersimpan. Gangguan teknis membatalkan seluruhnya. Pembungkus mengulang deadlock dan konflik serialisasi dengan kunci serta waktu penerimaan yang sama.
+Hak sekali pakai memiliki kunci hak yang unik, terpisah dari kunci percobaan. Kunci itu diambil setelah baris barang dan diperiksa sebelum keadaan penawaran, sehingga klik kedua mendapat hasil pertama dan bukan penolakan "sudah terjual". Penolakan aturan melepaskan kunci hak bersama perubahan nilai lainnya. Contohnya ID pengajuan pada tombol konfirmasi, atau pasangan pemain dan hari untuk klaim harian. Kiriman kedua membaca hasil yang tersimpan. Penolakan aturan permainan membatalkan perubahan nilai, sedangkan catatan percobaannya tetap tersimpan. Gangguan teknis membatalkan seluruhnya. Pembungkus mengulang deadlock dan konflik serialisasi dengan kunci serta waktu penerimaan yang sama.
+
+Pembukaan pekan dijalankan sebagai transaksi terpisah sebelum aksi. Transaksi itu mengambil kunci eksklusif pada gerbang maintenance, yaitu gerbang yang dipegang bersama oleh semua aksi. Akibatnya semua aksi yang sedang berjalan selesai dahulu, saldo pembuka dihitung, lalu aksi berikutnya masuk. Setelah mendapat gerbang, aksi memeriksa lagi bahwa pekannya sudah dibuka. Bila belum, aksi membatalkan transaksinya, membuka pekan, lalu mulai lagi dengan waktu penerimaan yang sama. Aksi yang memegang kunci bersama dilarang meminta kunci eksklusif, karena dua aksi yang melakukannya akan saling mengunci.
 
 ## Reasoning
 
 Kunci baris berada di transaksi yang sama dengan nilai yang dijaga. Kunci hak menutup kasus yang tidak terlihat oleh ID interaksi. Gerbang memakai kunci advisory karena kunci baris bersama dapat membuat tombol maintenance menunggu lama. Pada uji singkat PostgreSQL 16 dengan 20 koneksi dan transaksi 50 ms, tombol menunggu 3.759 ms dengan `FOR SHARE` dan 64 ms dengan kunci advisory.
+
+[TASK-057](../../drafts/uji-transaksi/HASIL.md) menjalankan 14 skenario di laptop. Codex menjalankannya, lalu Claude mengulangnya. Tidak ada uang atau barang yang ganda atau hilang. Semua transaksi yang sudah diakui bertahan setelah PostgreSQL dimatikan paksa 20 kali per putaran. `READ COMMITTED` tidak mengulang satu pun dari 3.000 aksi, sedangkan `SERIALIZABLE` mengulang 1.485 kali pada putaran pertama dan 1.597 kali pada putaran kedua, dengan p95 yang sama pada putaran pertama (82,0 ms). Urutan kunci yang sengaja dibalik menghasilkan deadlock pada 200 dari 200 percobaan. Tiga pola yang sengaja salah semuanya terdeteksi.
 
 ## Consequences
 
@@ -47,7 +52,13 @@ Negatif: aksi dari pemain yang sama saling menunggu. Setiap aksi baru wajib meng
 
 ## Risks
 
-Kode AI dapat melewati pembungkus (RSK-008). Batasi akses tulis ke pembungkus, dan wajibkan uji persaingan untuk setiap aksi nilai. Uji TASK-057 oleh Codex belum dijalankan, sehingga pola ini belum terbukti.
+Kode AI dapat melewati pembungkus (RSK-008). Batasi akses tulis ke pembungkus, dan wajibkan uji persaingan untuk setiap aksi nilai.
+
+Yang belum terbukti:
+
+- Pembukaan pekan saat aksi pekan lama masih berjalan. TASK-057 hanya membuktikan satu pembuka per pekan, dengan kunci yang berbeda dari gerbang aksi. Ujinya dibuat di Phase 6.
+- Aksi selain pembelian, penarikan, kedaluwarsa dan pembekuan.
+- Listrik laptop yang putus dan penyimpanan WSL2. Uji hanya mematikan proses dan kontainer. Uji putus daya dilakukan di Phase 16.
 
 ## Revisit condition
 

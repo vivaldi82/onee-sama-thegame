@@ -24,19 +24,23 @@ Jeda, tenggat dan pergantian hari harus sama di bot dan situs. Sebagian tenggat 
 
 Waktu penerimaan aksi adalah waktu PostgreSQL pada awal transaksi pertama. Tenggat yang dapat berhenti menyimpan waktu mulai, lama berlaku dan kelompok fiturnya. Sistem mencatat rentang penghentian, menggabungkan yang tumpang tindih, lalu menambahkannya saat menghitung tenggat. Tenggat yang tetap berjalan disimpan sebagai waktu biasa. Layanan yang terputus lebih dari 60 detik dicatat sebagai rentang penghentian sejak sinyal terakhir (OQ-127, CR-017). Hak dinilai dari waktu tersebut, bukan dari saat pekerja memproses barisnya.
 
+Penyelesaian tenggat bersifat permanen, misalnya mengembalikan paket atau menutup cerita. Karena itu penyelesaian baru dilakukan setelah ada sinyal yang disimpan pada atau sesudah tenggat, dengan semua rentang penghentian ikut dihitung. Aturan ini berlaku untuk pekerja dan untuk aksi pemain yang menyelesaikan tenggat. Sebelum sinyal itu ada, pembelian yang tampak terlambat ditolak tanpa mengubah penawaran. Saat bot menyimpan sinyal setelah gangguan lebih dari 60 detik, rentang penghentiannya disimpan dalam transaksi yang sama.
+
 ## Reasoning
 
-Penawaran yang habis tidak dapat dibeli meski pekerja terlambat. Hari dan pekan dihitung dari waktu penerimaan dalam WIB, sehingga energi tidak memerlukan tugas pengisian tengah malam. Tarif pekan dibuka sekali di bawah gerbang eksklusif sebelum aksi pertama pekan itu, sesuai FR-020.
+Penawaran yang habis tidak dapat dibeli meski pekerja terlambat. Hari dan pekan dihitung dari waktu penerimaan dalam WIB, sehingga energi tidak memerlukan tugas pengisian tengah malam. Tarif pekan dibuka sekali sebelum aksi pertama pekan itu (FR-020), dengan cara yang ditulis di ADR-010.
+
+[TASK-057](../../drafts/uji-transaksi/HASIL.md) menunjukkan masalah bila penyelesaian tidak ditunda: dalam selang sebelum gangguan diketahui, tenggat terbaca habis, lalu setelah pulih terbaca masih berlaku. Rentang penghentian selalu dimulai dari sinyal terakhir. Bila sinyal terakhir sudah melewati tenggat, gangguan sesudahnya tidak dapat menghidupkan tenggat itu lagi.
 
 ## Consequences
 
 Positif: laptop yang mati saat pergantian hari tidak melewatkan hak atau mengisi energi dua kali.
 
-Negatif: setiap pembaca tenggat harus memakai fungsi yang sama. Indeks waktu saja tidak cukup untuk mencari tenggat yang sudah lewat, sehingga pekerja menyaring calon lalu menghitung ulang.
+Negatif: setiap pembaca tenggat harus memakai fungsi yang sama. Indeks waktu saja tidak cukup untuk mencari tenggat yang sudah lewat, sehingga pekerja menyaring calon lalu menghitung ulang. Saat bot sehat, penyelesaian mundur paling lama sekitar satu selang sinyal, yaitu 10 detik.
 
 ## Risks
 
-Jam laptop dapat salah. Bandingkan waktu PostgreSQL dengan waktu interaksi Discord dan beri peringatan bila berbeda. Batas selisih ditetapkan di Phase 17. Tenggat yang jatuh dalam 60 detik pertama gangguan dapat dinilai lewat lebih dahulu, lalu berlaku lagi setelah gangguan diketahui. Pekerja tidak menyelesaikan tenggat saat sinyal basi, dan hal yang sudah selesai tidak dibuka lagi.
+Jam laptop dapat salah. Bandingkan waktu PostgreSQL dengan waktu interaksi Discord dan beri peringatan bila berbeda. Batas selisih ditetapkan di Phase 17. Dalam 60 detik pertama gangguan, situs dapat menolak pembelian yang ternyata masih berlaku setelah gangguan diketahui. Pemain dapat mencoba lagi. Penundaan penyelesaian belum diuji. Phase 6 menguji tenggat yang jatuh tepat sebelum, pada dan sesudah sinyal terakhir.
 
 ## Revisit condition
 

@@ -24,11 +24,15 @@ Uang dan barang tidak boleh hilang atau ganda setelah proses mati. Redis yang di
 
 PostgreSQL 16 menjadi satu-satunya sumber kebenaran, juga untuk antrian dan hitungan batas permintaan SEC-009. Redis tidak dipasang pada rilis pertama. PO memilihnya pada 2026-12-31 17:12: "Redis bisa kita tambahkan nanti jika bot sudah mulai mengalami lag".
 
+Hitungan batas permintaan memakai tabel biasa, bukan `UNLOGGED`. `fsync`, `full_page_writes` dan `synchronous_commit` tetap menyala.
+
 Bot dan situs masing-masing memakai pool paling banyak 10 koneksi dengan batas tunggu. Rinciannya di OS-ARC-001 §13. PgBouncer tidak dipakai pada rilis pertama.
 
 ## Reasoning
 
-Satu transaksi PostgreSQL dapat mencakup saldo, barang, ledger dan audit. Antrian di basis data yang sama ikut tersimpan atau batal bersama transaksinya. Bila Redis ditambahkan nanti, seluruh isinya harus boleh dihapus tanpa mengubah hak pemain.
+Satu transaksi PostgreSQL dapat mencakup saldo, barang, ledger dan audit. Antrian di basis data yang sama ikut tersimpan atau batal bersama transaksinya. [TASK-057](../../drafts/uji-transaksi/HASIL.md) mematikan PostgreSQL secara paksa 20 kali. Hitungan di tabel biasa bertahan setiap kali, sedangkan tabel `UNLOGGED` selalu kosong setelahnya. Kecepatannya hampir sama: p95 162,2 ms dan 161,0 ms saat 50 permintaan datang serentak. Pool 10 memberi p95 aksi paling rendah dibandingkan pool 5 dan 20.
+
+Bila Redis ditambahkan nanti, seluruh isinya harus boleh dihapus tanpa mengubah hak pemain.
 
 ## Consequences
 

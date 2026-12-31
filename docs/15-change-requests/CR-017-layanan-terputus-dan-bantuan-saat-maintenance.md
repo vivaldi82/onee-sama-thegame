@@ -25,6 +25,7 @@
 ## Teks usulan untuk FR-150
 
 - GIVEN tenggat yang berhenti saat maintenance masih berjalan WHEN layanan terputus tanpa maintenance lebih lama dari `BATAS_SINYAL`, lalu pulih THEN sisa waktunya sama dengan saat sinyal terakhir. Uji tenggat yang semula lewat saat layanan terputus.
+- GIVEN tenggat tampak lewat setelah sinyal terakhir WHEN belum ada sinyal pada atau sesudah tenggat itu THEN sistem belum menyelesaikannya secara permanen. Setelah layanan pulih, hasilnya mengikuti sisa waktu yang sudah dihitung.
 - GIVEN gangguan tidak lebih lama dari `BATAS_SINYAL` WHEN layanan pulih THEN waktu tetap berjalan seperti biasa.
 - GIVEN gangguan tumpang tindih dengan maintenance atau fitur yang dimatikan WHEN semuanya berakhir THEN waktu yang sama hanya dihitung sekali.
 - GIVEN jeda aksi, jeda pindah profesi, sanksi berwaktu dan hari WIB masih berjalan WHEN layanan terputus THEN masing-masing berakhir pada waktu semula, sama seperti OQ-125.

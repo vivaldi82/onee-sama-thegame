@@ -6,8 +6,8 @@ Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31
 
 | Hal | Pemilik | Keadaan |
 |---|---|---|
-| Uji transaksi dan pemulihan (TASK-057) | Codex | Belum dijalankan. ADR-010 sampai ADR-012 disesuaikan bila hasilnya berbeda |
-| Tinjauan di sesi terpisah | Claude, sesi lain | Menunggu TASK-057 |
+| Uji transaksi dan pemulihan (TASK-057) | Codex | Selesai dan lolos. Claude mengulangnya di laptop dan menerimanya. ADR-003 dan ADR-010 sampai ADR-012 sudah disesuaikan |
+| Tinjauan di sesi terpisah | Claude, sesi lain | Belum dimulai |
 | Jeda satu hari kalender (Playbook §12.2) | PO | Isi terakhir berubah 2026-12-31. PO dapat mengecualikannya |
 
 ## Pemeriksaan Playbook Phase 5 §K dan §O
@@ -19,11 +19,27 @@ Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31
 | Aturan lapisan dan rencana pemeriksaan otomatis | OS-ARC-001 §5, L1 sampai L8 | Terpenuhi dalam draf |
 | `game-core` tidak mengenal Discord | L1 dan OS-ARC-002 §2 | Terpenuhi dalam draf |
 | Batas Redis | OS-ARC-001 §8, ADR-003. Redis tidak dipakai pada rilis pertama | Terpenuhi dalam draf |
+| Pola transaksi dan pemulihan | [TASK-057](../../drafts/uji-transaksi/HASIL.md): 14 skenario lolos dua kali, tanpa uang atau barang ganda atau hilang | Terbukti dalam batas uji di bawah |
 | Waktu dari basis data | OS-ARC-001 §9, ADR-011 | Terpenuhi dalam draf |
 | Sedikitnya enam ADR dengan akibat negatif dan syarat tinjau ulang | 16 ADR | Tertulis, belum Accepted |
 | ADR untuk keputusan lama | ADR-001 sampai ADR-009 | Tertulis, belum Accepted |
 | Jalur menuju sharding | OS-ARC-001 §14 | Terpenuhi dalam draf |
 | Dokumen Approved 1.0 | — | Belum, menunggu PO |
+
+## Yang sudah dan belum terbukti
+
+TASK-057 menguji pembelian, penarikan, kedaluwarsa dan pembekuan. Pada putaran Codex, 940 transaksi yang diakui bertahan setelah PostgreSQL dimatikan paksa 20 kali. Pada putaran Claude, 990 transaksi bertahan. Uji beban di laptop hanya dijalankan sekali oleh Codex.
+
+Yang belum terbukti:
+
+| Hal | Diuji di |
+|---|---|
+| Listrik laptop putus, penyimpanan WSL2 dan cakram | Phase 16 |
+| Pembukaan pekan saat aksi pekan lama masih berjalan (ADR-010) | Phase 6 |
+| Penundaan penyelesaian tenggat (ADR-011) | Phase 6 |
+| NFR-004 untuk aksi nilai selain empat aksi di atas | Setiap irisan fitur |
+| NFR-001 dan target CR-014 dengan aturan permainan sebenarnya | Irisan pertama |
+| Pengiriman ke Discord sungguhan. Satu pesan dapat terkirim dua kali, tanpa mengubah nilai | Irisan pertama |
 
 ## Yang ikut disetujui bila PO memilih GO
 
