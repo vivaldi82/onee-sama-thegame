@@ -9,6 +9,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Keadaan saat ini
 
 - Terakhir diperbarui: 2026-12-31 oleh Claude
+- [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) Major disetujui PO pada 2026-12-31 10:10 dan diterapkan Claude pada GAME-580 dan GAME-821. GDD dan Rule Index menjadi 1.6.
 - [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) Major disetujui PO pada 2026-12-30 23:53 dan diterapkan Claude: GAME-580 baru dan 26 aturan lain. [Simulasi awal batas 5%](../../drafts/simulasi-ekonomi/untung-minimal/HASIL.md) selesai. Pengujian Phase 7 tetap diperlukan.
 - [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) Major disetujui PO pada 2026-12-30 dan diterapkan Claude pada tujuh aturan GDD.
 - [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) Major disetujui PO pada 2026-12-30 dan diterapkan Claude pada GAME-235. Bonus cerita ditahan selama akun dibekukan atau ditangguhkan, lalu diberikan sekali.
@@ -21,7 +22,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - TASK-028 selesai di worktree simulasi-ekonomi. [Laporan PO](../../drafts/simulasi-ekonomi/builder-60/HASIL-BUILDER.md) dan [log](../../drafts/simulasi-ekonomi/builder-60/LOG-PUTARAN.md) siap ditinjau Claude. M0–M2 lulus 6/6 di seluruh pasar seimbang pada kedua minat dengan asumsi semua pemain aktif bersedia membiayai quest desa. Perombakan lima profesi dan angka masih usulan Phase 2. Latihan dan pameran kemudian masuk CR-005. [TASK-027](../../drafts/simulasi-ekonomi/builder/HASIL-BUILDER.md) dan [TASK-021–026](../../drafts/simulasi-ekonomi/biaya/HASIL-PAGI.md).
 - Pekerjaan gambar Onee-sama DITUNDA sejak 2026-12-27 13:31 atas keputusan PO. Lanjutkan hanya bila PO memintanya. Titik lanjut ada di awal `drafts/onee-sama/v6/PROGRESS.md`: rapier (c5) dari kanvas `n2`, lalu TASK-020 tahap 2 oleh Codex. Folder `drafts/onee-sama/` dan brief TASK-007 s.d. TASK-020 belum di-commit dan hanya ada di checkout utama pada PC.
 - Skill wajib (keputusan PO 2026-12-21): `karpathy-guidelines` + `antislop` di setiap tugas; tambahan per jenis tugas di RULEBOOK §10.6.
-- Fase aktif: Phase 3 (SRS). SRS dan RTM 0.9.2 serta OS-SRS-002 0.9.1 berstatus Review. [TASK-046](tasks/TASK-046-selaraskan-srs-cr-009.md#hasil) sudah ditinjau dan diterima Claude. [TASK-047](tasks/TASK-047-simulasi-untung-minimal.md#hasil) sudah ditinjau dan diterima Claude. [TASK-045](tasks/TASK-045-sec-dan-use-case.md#hasil) sudah ditinjau dan diterima Claude. SRS memuat 152 FR dengan 760 blok kriteria, 8 NFR, 9 SEC dengan 23 blok, tabel audit dan 13 aturan lintas fitur. Katalog memuat 9 alur pemain dan 12 alur admin. Pemetaan awal mencakup 533 aturan (867 pasangan GAME dan FR) dan 12 fungsi admin. FR-088 menguji batas GAME-580 saat pengajuan. [TASK-044](tasks/TASK-044-fr-bab-21-25-admin.md#hasil) termasuk penyelarasan CR-008 sudah ditinjau dan diterima Claude. [TASK-042](tasks/TASK-042-fr-bab-14-20.md#hasil) sudah ditinjau dan diterima Claude. [TASK-041](tasks/TASK-041-fr-bab-06-12.md#hasil) sudah ditinjau dan diterima Claude. [TASK-040](tasks/TASK-040-fr-bab-01-05.md#hasil) sudah ditinjau dan diterima Claude. Phase 2 selesai 2026-12-28. OS-GDD-001 dan OS-GDD-002 kini Amended 1.5 lewat CR-009 (544 ID). OS-GDD-003 tetap 1.1 dan kedua Loop tetap 1.4. Bab 13 (gambling) tetap draf Post-MVP. Entry Criteria Phase 3 terpenuhi sesuai Playbook §12. G2 belum dinilai.
+- Fase aktif: Phase 3 (SRS). SRS dan RTM 0.9.5 serta OS-SRS-002 0.9.4 berstatus Review. [TASK-048](tasks/TASK-048-keputusan-oq-116-119-dan-kesiapan-g2.md#hasil) sudah ditinjau dan diterima Claude dengan satu koreksi. [TASK-049](tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) sudah ditinjau dan diterima Claude. SEC-009 mengikuti OQ-116 dan OQ-121. [TASK-046](tasks/TASK-046-selaraskan-srs-cr-009.md#hasil) sudah ditinjau dan diterima Claude. [TASK-047](tasks/TASK-047-simulasi-untung-minimal.md#hasil) sudah ditinjau dan diterima Claude. [TASK-045](tasks/TASK-045-sec-dan-use-case.md#hasil) sudah ditinjau dan diterima Claude. SRS memuat 152 FR dengan 770 blok kriteria, 8 NFR, 9 SEC dengan 30 blok, tabel audit dan 13 aturan lintas fitur. Katalog memuat 9 alur pemain dan 12 alur admin. Pemetaan awal mencakup 533 aturan (869 pasangan GAME dan FR) dan 12 fungsi admin. FR-088 menguji batas GAME-580 saat pengajuan. [TASK-044](tasks/TASK-044-fr-bab-21-25-admin.md#hasil) termasuk penyelarasan CR-008 sudah ditinjau dan diterima Claude. [TASK-042](tasks/TASK-042-fr-bab-14-20.md#hasil) sudah ditinjau dan diterima Claude. [TASK-041](tasks/TASK-041-fr-bab-06-12.md#hasil) sudah ditinjau dan diterima Claude. [TASK-040](tasks/TASK-040-fr-bab-01-05.md#hasil) sudah ditinjau dan diterima Claude. Phase 2 selesai 2026-12-28. OS-GDD-001 dan OS-GDD-002 kini Amended 1.6 lewat CR-010 (544 ID). OS-GDD-003 tetap 1.1 dan kedua Loop tetap 1.4. Bab 13 (gambling) tetap draf Post-MVP. Entry Criteria Phase 3 terpenuhi sesuai Playbook §12. G2 belum dinilai.
 - Gate 0: G0 — GO WITH CONDITIONS, 2026-12-21 (`docs/00-project/OS-GATE-001_Gate-Log.md`). Kondisi terbuka: OQ-022 (PO, sebelum Gate 5; jawaban sementara: jual beli resource di market). OQ-019 ditutup 2026-12-21 (minimal 2 pemain per profesi per server). Rujukan OQ-019 sebagai OPEN QUESTION di OS-VIS-001 (Target User) kini usang; perbaiki lewat CR Minor saat revisi Vision berikutnya.
 - Gate terakhir: G1, GO WITH CONDITIONS, 2026-12-28. Kondisi: OQ-003 (tujuan gambling, PO, sebelum gambling dikerjakan). OQ-004 ditutup. Lingkup MVP boss (OQ-051) dan pembagian rilis situs (OQ-021) diputuskan sebelum Gate 3.
 - Acuan proses: Playbook v2.3 (`docs/00-project/OS-PLAYBOOK-001_v2.3.md`), status Final Baseline Candidate, dipakai sebagai acuan kerja
@@ -31,9 +32,9 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Jawaban PO: `docs/00-project/phase0-po-input.md`. OQ-001 diputuskan global dengan bonus kecil di server PO (rincian OQ-012). Operasi awal lokal, portabel ke AWS. Prioritas rilis MVP.
 - Hasil Phase 1: OS-LOOP-001 dan OS-LOOP-002 Approved 1.0, lalu 1.1 lewat CR-001 dan CR-002 (2026-12-22) dan 1.2 lewat CR-003 (2026-12-23), 1.3 lewat CR-004 (2026-12-24) dan 1.4 lewat CR-005 (2026-12-29). Keputusan PO: 4 Game Pillars, Session Model Bersambung, satu profesi aktif (OQ-002), batas pencurian/kompetisi (OQ-026), graf 0.2 (OQ-027), dua sub-profesi dipakai keduanya (OQ-031/032), keausan bisa diperbaiki (OQ-028), wajib pakai bahan buatan pemain lain (OQ-029), produk spesialti tiap profesi. Tidak ada OQ blocking Phase 1 yang terbuka. OS-CHT-001 dan OS-VIS-001 Approved 1.0. OS-RSK-001 0.6 memuat tindak lanjut S0.
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
-- PO mencabut penundaan push pada 2026-12-30 ("do the git thing"). Dokumen, SRS, skrip dan laporan simulasi sudah digabung ke `main` di GitHub lewat fast-forward dari cabang `claude/project-thread-n03d44`. Checkout utama di PC sudah diselaraskan dengan `main` pada 2026-12-30 dan menjadi tempat kerja berikutnya. Arsip `minat-rendah/utama-S0.json.gz` ada di git sejak 2026-12-30 (`3c41e13`), sehingga simulasi CR-006 dapat diulang dari clone baru. Sebanyak 109 arsip `*.json.gz` lain sengaja tidak di-commit dan hanya ada di worktree simulasi-ekonomi pada PC. Jangan hapus folder itu. Gunakan GDD dan Rule Index 1.5, inventaris 1.1 serta kedua Loop 1.4 dari `main`.
+- PO mencabut penundaan push pada 2026-12-30 ("do the git thing"). Dokumen, SRS, skrip dan laporan simulasi sudah digabung ke `main` di GitHub lewat fast-forward dari cabang `claude/project-thread-n03d44`. Checkout utama di PC sudah diselaraskan dengan `main` pada 2026-12-30 dan menjadi tempat kerja berikutnya. Arsip `minat-rendah/utama-S0.json.gz` ada di git sejak 2026-12-30 (`3c41e13`), sehingga simulasi CR-006 dapat diulang dari clone baru. Sebanyak 109 arsip `*.json.gz` lain sengaja tidak di-commit dan hanya ada di worktree simulasi-ekonomi pada PC. Jangan hapus folder itu. Gunakan GDD dan Rule Index 1.6, inventaris 1.1 serta kedua Loop 1.4 dari `main`.
 - Langkah berikutnya yang disarankan:
-  1. PO sudah menjawab OQ-116 s.d. OQ-119 pada 2026-12-31 10:07 (lihat log). Register belum diperbarui. Claude menyiapkan CR untuk OQ-118 dan OQ-119, Codex menyelaraskan SRS dan RTM, lalu dokumen Phase 3 disiapkan untuk penilaian Gate 2 oleh PO. OQ-120 dan angka ekonomi menunggu Phase 7. Minat praktik perlu diuji dengan pemain.
+  1. Claude meninjau ulang dokumen Phase 3 di sesi terpisah mulai 2027-01-01 (jeda §12.2), lalu PO menilai Gate 2. Bahannya di [phase3-gate2-prep](../03-requirements/phase3-gate2-prep.md). OQ-120 dan pengujian angka ekonomi menunggu Phase 7. Minat praktik perlu diuji dengan pemain.
   2. T3–T6 dari [TASK-034](tasks/TASK-034-review-cr-005.md#hasil) masih terbuka.
 
 ---
@@ -41,6 +42,55 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2026-12-31 10:37 — Claude — Commit dan push keputusan 31 Desember
+- Instruksi PO: (10:35) "Do the git thing, setelah itu kita bahas rilis pertamanya".
+- Dikerjakan oleh Claude: menjalankan `docs/ai/GIT_WORKFLOW.md` untuk CR-010, TASK-048, TASK-049 dan keputusan OQ-116 s.d. OQ-123. Codex tidak dilibatkan karena git bagian Claude (RULEBOOK §10.1).
+- Berkas berubah: `docs/ai/HANDOFF.md`. Berkas lain di-commit tanpa perubahan isi.
+- Keputusan / OQ baru: tidak ada. Pembahasan lingkup rilis pertama berlangsung di chat proyek.
+- Berikutnya: tinjauan ulang dan penilaian Gate 2 mulai 2027-01-01.
+
+### 2026-12-31 10:30 — Claude — Keputusan OQ-122 dan OQ-123
+- Instruksi PO: (10:27) "Ok saya setuju keduanya".
+- Dikerjakan oleh Claude: mencatat keputusan dan melepas tanda menunggu di FR-143, RTM dan UC-010. Isi kriteria tidak berubah. Codex tidak dilibatkan karena perubahannya hanya beberapa baris.
+- Berkas berubah: OS-SRS-001 dan OS-RTM-001 0.9.5, OS-SRS-002 0.9.4, OS-OQ-001, `docs/03-requirements/phase3-gate2-prep.md`, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: OQ-122 dan OQ-123 diputuskan PO. Tidak ada lagi OQ blocking sebelum Gate 2.
+- Berikutnya: tinjauan ulang dan penilaian Gate 2 mulai 2027-01-01. Belum di-commit.
+
+### 2026-12-31 10:28 — Claude — Tinjauan TASK-049 dan persiapan Gate 2
+- Instruksi PO: tidak ada yang baru. Lanjutan dari "mari kita selesaikan dokumen phase 3" (10:09).
+- Dikerjakan oleh Claude: meninjau dan menerima TASK-049, menulis bahan persiapan Gate 2. Codex merapikan SRS, RTM dan katalog.
+- Berkas berubah: `docs/03-requirements/phase3-gate2-prep.md`, TASK-049, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: tidak ada. OQ-122 dan OQ-123 menunggu PO.
+- Berikutnya: PO menjawab kedua OQ. Penilaian Gate 2 paling cepat 2027-01-01 karena jeda §12.2. Belum di-commit.
+
+### 2026-12-31 10:24 — Codex — TASK-049, finalisasi dokumen Phase 3
+- Instruksi: brief TASK-049 dari Claude
+- Dikerjakan oleh Codex: menyelaraskan tiga dokumen dengan GDD 1.6, membedakan penolakan karena aturan permainan dari penolakan karena batas permintaan dan menulis kriteria panel ekonomi. Pemeriksaan dua arah cocok untuk 544 ID unik, 869 pasangan GAME dan FR serta 34 pasangan OQ dan FR panel. Claude menerapkan CR-010 pada GDD dan menulis brief.
+- Berkas berubah: OS-SRS-001, OS-RTM-001, OS-SRS-002, [TASK-049](tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) dan `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: tidak ada. OQ-122 dan OQ-123 masih terbuka sebelum G2.
+- Berikutnya: Claude meninjau TASK-049. PO memutuskan kedua OQ sebelum menilai G2.
+
+### 2026-12-31 10:20 — Claude — Tinjauan TASK-048, penerapan CR-010 dan brief TASK-049
+- Instruksi PO: (10:09) "Ok saya sepakat dengan 2 hal kecil itu, dan mari kita selesaikan dokumen phase 3". (10:10) "Saya setuju CR-010 dimasukan GDD dan panel admin dihitung terpisah".
+- Dikerjakan oleh Claude: meninjau dan menerima TASK-048 dengan satu koreksi, menerapkan CR-010, mencatat keputusan OQ-121, membuka OQ-122 dan OQ-123, menulis brief TASK-049. Codex mendapat finalisasi SRS, RTM dan katalog.
+- Berkas berubah: Bab 15 dan 21, OS-GDD-001, OS-GDD-002, OS-OQ-001, CR-010, TASK-048, TASK-049, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: OQ-121 dan CR-010 disetujui PO. OQ-122 dan OQ-123 dibuka. Command yang ditolak aturan permainan tetap memakai jatah menurut tafsir Claude.
+- Berikutnya: Codex mengerjakan TASK-049. Belum di-commit.
+
+### 2026-12-31 10:18 — Codex — TASK-048, keputusan OQ-116–119 dan kesiapan G2
+- Instruksi: brief TASK-048 dari Claude
+- Dikerjakan oleh Codex: menyelaraskan keputusan, memeriksa konflik dan duplikasi lintas dokumen, menulis cara verifikasi 8 NFR serta bukti Phase 3 §K dan §O. Sebanyak 544 ID unik cocok dengan Rule Index dan 869 pasangan GAME dan FR cocok dua arah. Claude menyusun brief dan CR-010.
+- Berkas berubah: OS-SRS-001, OS-RTM-001, OS-SRS-002, [TASK-048](tasks/TASK-048-keputusan-oq-116-119-dan-kesiapan-g2.md#hasil) dan `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: dua OPEN QUESTION tanpa ID pada FR-143 tentang pengelompokan pendapatan dan harga pasar. Register tetap. OQ-121 masih terbuka dan CR-010 menunggu PO. G2 belum dinilai.
+- Berikutnya: Claude meninjau hasil dan pertanyaan FR-143. PO menilai butir terbuka sebelum G2.
+
+### 2026-12-31 10:16 — Claude — CR-010, OQ-121 dan brief TASK-048
+- Instruksi PO: tidak ada yang baru. Lanjutan dari jawaban pukul 10:07.
+- Dikerjakan oleh Claude: mencatat keputusan OQ-116 s.d. OQ-119, membuka OQ-121, menulis CR-010 dan brief TASK-048. Codex mendapat penyelarasan SRS dan pemeriksaan kesiapan Gate 2.
+- Berkas berubah: OS-OQ-001, CR-010, TASK-048, `docs/ai/HANDOFF.md`. GDD tidak diubah.
+- Keputusan / OQ baru: OQ-121 dibuka. CR-010 menunggu PO.
+- Berikutnya: Codex mengerjakan TASK-048. Belum di-commit.
 
 ### 2026-12-31 10:10 — Claude — Jawaban PO atas OQ-116 s.d. OQ-119, commit dan push
 - Instruksi PO: (10:05) "Batas command beruntun ini 10 command per 10 detik saya rasa kebanyakan, saya mau tau simulasi realnya contohnya gimana". (10:07) "Ok saya setuju 5 per 10 detik, untuk 3 keputusan lainnya saya setuju sesuai rekomendasi mu". (10:07) "Do the git thing".
