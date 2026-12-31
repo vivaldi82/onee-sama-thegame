@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-003 |
 | Title | Message & Error Copy Catalogue |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -25,21 +25,21 @@ Dasar: OQ-020 dan [catatan gaya bicara](../01-product/onee-sama-voice-notes.md).
 | Dugaan yang masih diperiksa | A yang tegas, tanpa tuduhan | Aku sedang memeriksa ini. Untuk sementara, transaksimu berhenti. |
 | Pelanggaran berat yang terbukti | C, dingin dan tajam | Bodoh. Kalau mau curang, setidaknya jangan sepayah ini. |
 
-Aturan penulisan. Baris bertanda USULAN belum dinilai Product Owner.
+Aturan penulisan. Product Owner menyetujui nomor 4 sampai 6 lewat OQ-133.
 
 1. Onee-sama menyebut dirinya aku dan pemain kamu.
 2. Informasi tidak bergantung pada kalimatnya. Pemain tetap paham bila kalimat itu dihapus.
 3. Penolakan memuat sebab dan langkah berikutnya, tanpa kode teknis.
-4. Gaya C hanya muncul setelah pelanggaran terbukti (USULAN).
-5. Ia memarahi perbuatan, bukan tubuh, keluarga atau kehidupan pribadi pemain (USULAN).
-6. Formulir, harga dan peringatan permanen memakai kalimat netral supaya tidak salah dibaca (USULAN).
+4. Gaya C hanya muncul setelah pelanggaran terbukti.
+5. Ia memarahi perbuatan, bukan tubuh, keluarga atau kehidupan pribadi pemain.
+6. Formulir, harga dan peringatan permanen memakai kalimat netral supaya tidak salah dibaca.
 
 Teks Inggris ditulis setelah Product Owner menyetujui nada bahasa Indonesia. Setiap kunci nantinya memiliki kedua bahasa (OQ-020).
 
 ## 2. Cara membaca tabel
 
 - Kunci menjadi pengenal tetap untuk kode. Hubungan dengan kode kesalahan **menunggu Phase 8**.
-- `{nama}` diisi sistem. `{uang}` memuat angka dan nama uang, yang masih menjadi pertanyaan di OS-UX-001.
+- `{nama}` diisi sistem. `{uang}`, `{bersih}` dan harga memuat angka beserta nama uang, misalnya 1.250 Rosa Coins (OQ-132). Angka itu hanya contoh penulisan. Kalimat biasa boleh memakai kata uang.
 - `{waktu}` memakai penanda waktu Discord atau zona waktu peramban.
 - Tanda / memisahkan dua tombol.
 
@@ -106,7 +106,7 @@ Contoh ini memeriksa nada, bukan daftar final. Tidak satu pun menambah hadiah at
 | Peracikan pengikat | Masih ada endapan di dasar kuali. | Saring perlahan | Panaskan sekali lagi |
 
 ```
-OPEN QUESTION: Berapa banyak cerita yang diperlukan pada rilis pertama?
+OPEN QUESTION (OQ-136): Berapa banyak cerita yang diperlukan pada rilis pertama?
 Context : Lima profesi untuk work dan sepuluh cabang untuk pekerjaan graf.
 Blocking: Tidak
 Options : (a) tiga per profesi dan satu per cabang, total 25; (b) lima per profesi dan dua per cabang, total 45
@@ -194,7 +194,7 @@ Impact  : Terlalu sedikit membuat cerita cepat berulang. Lebih banyak menambah p
 | `praktik.konfirmasi_habis` | Belajar dari {barang}? Kamu membayar {uang}, {hitungan} hitungan kerja dan {energi} energi. Barang ini habis. | Mulai praktik / Batal | FR-004 |
 | `praktik.konfirmasi_ikat` | Belajar dari {barang}? Kamu membayar {uang}, {hitungan} hitungan kerja dan {energi} energi. Alat ini terikat permanen di ruang belajarmu dan tidak bisa dipakai atau dijual lagi. | Ikat dan mulai / Batal | FR-026 |
 | `praktik.berhasil` | Kamu mempelajari {barang}. {exp} EXP pemain diterima. | | FR-075 |
-| `praktik.hitungan_kurang` | Praktik ini perlu {butuh} hitungan kerja. Kamu punya {punya}. | Pakai work | FR-002, FR-075 |
+| `praktik.hitungan_kurang` | Praktik ini perlu {butuh} hitungan kerja. Kamu punya {punya}. | Kerja sekarang | FR-002, FR-075 |
 | `praktik.berubah` | Penawaran ini berubah sebelum praktik dimulai. Tidak ada yang terpakai. | Lihat yang terbaru | FR-003 |
 
 ## 9. Akun, sanksi dan server
@@ -236,12 +236,4 @@ Impact  : Terlalu sedikit membuat cerita cepat berulang. Lebih banyak menambah p
 
 ## 11. Pertanyaan terbuka
 
-Nama uang, tempat pemberitahuan dan bentuk peluang dicatat di OS-UX-001 bagian 13. Jumlah cerita dicatat di bagian 5.
-
-```
-OPEN QUESTION: Apakah batas nada pada bagian 1 nomor 4 sampai 6 disetujui?
-Context : Catatan gaya bicara mencatatnya sebagai usulan Claude. OQ-020 sudah menetapkan nada kakak yang memarahi kebodohan adiknya.
-Blocking: Ya, sebelum OS-UX-003 disetujui
-Options : (a) disetujui; (b) Product Owner mengubah salah satu
-Impact  : Tanpa batas ini, pemain yang keliru dituduh dapat menerima hinaan.
-```
+Jumlah cerita (OQ-136) dicatat di bagian 5. Bentuk petunjuk peluang (OQ-135) dicatat di OS-UX-001 bagian 14.

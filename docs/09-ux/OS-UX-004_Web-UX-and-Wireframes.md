@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-004 |
 | Title | Web Admin UX Specification & Wireframes |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -53,7 +53,7 @@ Menu berada di atas. Butir yang tidak muat masuk ke tombol titik tiga dengan nam
 
 ### Arah warna
 
-Product Owner sudah memilih dasar gelap polos dengan merah anggur dan aksen burgundi. Nilai berikut adalah USULAN yang memenuhi kontras.
+Product Owner sudah memilih dasar gelap polos dengan merah anggur dan aksen burgundi. Nilai berikut disetujui sebagai titik awal contoh visual (OQ-134) dan memenuhi batas kontras.
 
 | Peran | Warna | Pasangan dan kontras terhitung |
 |---|---|---|
@@ -88,7 +88,7 @@ Batas yang dipakai adalah 4,5:1 untuk teks biasa dan 3:1 untuk garis penanda. Sa
 ```
 
 - Undang ke server menjelaskan dua syarat FR-154 sebelum membuka Discord.
-- Pengunjung yang belum memiliki profil diarahkan ke `/mulai`, karena pilihan profesi berjalan di Discord.
+- Pengunjung yang belum memiliki profil diarahkan ke `/start`, karena pilihan profesi berjalan di Discord.
 - Halaman tidak menampilkan jumlah pemain, testimoni atau klaim lain yang belum terbukti.
 
 ### 4.2 Beranda
@@ -122,7 +122,7 @@ Satu langkah berikutnya dipilih menurut urutan berikut. Urutan ini USULAN.
 Langkah yang hanya berjalan di Discord menyebut command yang harus dipakai. Hadiah tujuh hari ikut tampil. GAME-705 memastikan klaim quest harian di kedua kanal, sedangkan tempat klaim tujuh hari perlu ditegaskan.
 
 ```
-OPEN QUESTION: Apakah hadiah tujuh hari dapat diambil di situs?
+OPEN QUESTION (OQ-138): Apakah hadiah tujuh hari dapat diambil di situs?
 Context : GAME-705 menyebut quest harian dan mingguan. GAME-001 menyebut hadiah quest. FR-106 tidak menyebut kanal.
 Blocking: Tidak
 Options : (a) di kedua kanal; (b) hanya di Discord
@@ -341,11 +341,3 @@ Fokus awal tidak ditempatkan pada tombol akhir. Menekan Enter pada formulir tida
 | Daftar fitur dengan tombol mati | OQ-126 |
 | Jejak audit yang lebih luas | OQ-011 |
 | Bonus server Product Owner | OQ-012. Belum ada tempatnya dalam rancangan ini |
-
-```
-OPEN QUESTION: Apakah warna pada bagian 3 disetujui sebagai titik awal contoh visual?
-Context : PO memilih gelap polos, merah anggur dan burgundi. Kode warnanya masih usulan.
-Blocking: Ya, sebelum contoh visual dibuat
-Options : (a) disetujui; (b) Product Owner mengubah arah
-Impact  : Perubahan setelah semua halaman dirancang menambah pekerjaan ulang.
-```

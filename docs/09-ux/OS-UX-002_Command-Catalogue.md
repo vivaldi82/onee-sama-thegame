@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-002 |
 | Title | Command Catalogue |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -17,7 +17,7 @@
 ## 1. Aturan bersama
 
 - Kedudukan draf dan arti penanda mengikuti [OS-UX-001 bagian 1](OS-UX-001_Discord-UX-Specification.md#1-kedudukan-draf).
-- Nama command memakai bahasa Indonesia, kecuali `/work` yang sudah disebut GDD. Ini USULAN. Discord dapat menampilkan nama lain menurut bahasa aplikasinya, tetapi pilihan itu terpisah dari bahasa permainan pada FR-010.
+- Nama command, subcommand dan opsi memakai bahasa Inggris (OQ-130). Deskripsi dan pesan tetap memakai bahasa Indonesia sebagai bahasa utama (OQ-020). Discord dapat menampilkan nama lain menurut bahasa aplikasinya, tetapi pilihan itu terpisah dari bahasa permainan pada FR-010.
 - Semua command memerlukan server yang disetujui (FR-154) dan tunduk pada batas SEC-009.
 - Tidak ada command khusus admin. Tindakan Owner berada di situs.
 - Izin seluruh command adalah pemain biasa. Nama izin **menunggu Phase 9**.
@@ -28,30 +28,30 @@ Satu command dengan beberapa subcommand dihitung sebagai satu command global. Dr
 
 ## 2. Ringkasan
 
-| Command | Kegunaan | Jenjang di `/bantuan` | Profesi aktif | Memakai energi dan jeda | Jawaban sukses |
+| Command | Kegunaan | Jenjang di `/help` | Profesi aktif | Memakai energi dan jeda | Jawaban sukses |
 |---|---|---|---|---|---|
-| `/mulai` | Membuat profil dan memilih profesi pertama | Dasar | Tidak | Hanya saat menekan pekerjaan pertama | Pribadi, hasil kerja umum |
+| `/start` | Membuat profil dan memilih profesi pertama | Dasar | Tidak | Hanya saat menekan pekerjaan pertama | Pribadi, hasil kerja umum |
 | `/work` | Bekerja untuk uang dan EXP | Harian | Ya | Ya | Umum |
-| `/produksi` | Membuat barang | Harian | Ya | Ya | Umum |
-| `/pasar` | Membeli dan menjual paket | Harian | Tidak | Tidak | Pribadi |
+| `/craft` | Membuat barang | Harian | Ya | Ya | Umum |
+| `/market` | Membeli dan menjual paket | Harian | Tidak | Tidak | Pribadi |
 | `/quest` | Melihat target dan mengambil hadiah | Harian | Ya untuk mengambil hadiah hari pertama | Tidak | Pribadi |
-| `/profil` | Melihat perkembangan | Dasar | Tidak | Tidak | Pribadi |
-| `/tas` | Melihat dan mengatur barang | Dasar | Tidak | Tidak | Pribadi |
-| `/permintaan` | Meminta barang atau memenuhi permintaan | Jual beli | Tidak | Tidak | Pribadi |
-| `/toko` | Membeli barang umum dan kosmetik | Jual beli | Tidak | Tidak | Pribadi |
-| `/profesi` | Melihat dan berpindah profesi | Lanjutan | Tidak | Tidak | Pribadi |
-| `/ujian` | Mengambil ujian level 25 | Lanjutan | Ya | Ya | Umum |
-| `/bengkel` | Memasang peningkatan dan perawatan | Lanjutan | Tidak | Tidak | Pribadi |
-| `/praktik` | Belajar dari barang profesi lain | Lanjutan | Ya | Ya | Umum |
-| `/pengaturan` | Mengatur bahasa, gelar, kosmetik dan pemberitahuan | Dasar | Tidak | Tidak | Pribadi |
-| `/keluhan` | Mengirim keluhan atau banding | Masalah akun | Tidak | Tidak | Pribadi |
-| `/bantuan` | Menjelaskan command sesuai kebutuhan | Dasar | Tidak | Tidak | Pribadi |
+| `/profile` | Melihat perkembangan | Dasar | Tidak | Tidak | Pribadi |
+| `/bag` | Melihat dan mengatur barang | Dasar | Tidak | Tidak | Pribadi |
+| `/request` | Meminta barang atau memenuhi permintaan | Jual beli | Tidak | Tidak | Pribadi |
+| `/shop` | Membeli barang umum dan kosmetik | Jual beli | Tidak | Tidak | Pribadi |
+| `/profession` | Melihat dan berpindah profesi | Lanjutan | Tidak | Tidak | Pribadi |
+| `/exam` | Mengambil ujian level 25 | Lanjutan | Ya | Ya | Umum |
+| `/workshop` | Memasang peningkatan dan perawatan | Lanjutan | Tidak | Tidak | Pribadi |
+| `/practice` | Belajar dari barang profesi lain | Lanjutan | Ya | Ya | Umum |
+| `/settings` | Mengatur bahasa, gelar, kosmetik dan pemberitahuan | Dasar | Tidak | Tidak | Pribadi |
+| `/report` | Mengirim keluhan atau banding | Masalah akun | Tidak | Tidak | Pribadi |
+| `/help` | Menjelaskan command sesuai kebutuhan | Dasar | Tidak | Tidak | Pribadi |
 
-Permintaan Onee-sama yang meminta sejumlah pekerjaan memerlukan pekerjaan dari `/produksi`. Membuka `/permintaan` sendiri tidak memakai energi.
+Permintaan Onee-sama yang meminta sejumlah pekerjaan memerlukan pekerjaan dari `/craft`. Membuka `/request` sendiri tidak memakai energi.
 
 ## 3. Rincian
 
-### `/mulai`
+### `/start`
 
 | Hal | Rancangan |
 |---|---|
@@ -73,12 +73,12 @@ Permintaan Onee-sama yang meminta sejumlah pekerjaan memerlukan pekerjaan dari `
 | Setelahnya | Jawab cerita, Kerja lagi atau Lihat keadaanku |
 | Sumber | FR-002, FR-007, FR-017, FR-045, FR-060 |
 
-### `/produksi`
+### `/craft`
 
 | Hal | Rancangan |
 |---|---|
 | Deskripsi | Buat barang dari profesi aktifmu |
-| Opsi | `barang` wajib dengan saran otomatis. `jumlah` opsional untuk produksi massal |
+| Opsi | `item` wajib dengan saran otomatis. `amount` opsional untuk produksi massal |
 | Isi | Produksi dasar langsung berjalan. Lainnya menampilkan pratinjau |
 | Penolakan | Tahap terkunci, level kurang, bahan atau alat kurang, asal atau mutu tidak sah, jumlah massal tidak sah, jeda, energi, akun, fitur mati |
 | Setelahnya | Buat lagi, Jual hasil atau Jawab cerita |
@@ -86,15 +86,15 @@ Permintaan Onee-sama yang meminta sejumlah pekerjaan memerlukan pekerjaan dari `
 
 Saran otomatis memuat enam pekerjaan graf untuk satu profesi, yaitu dua cabang pada tiga tahap. Builder mendapat tiga tambahan: kit kerja, peningkatan bengkel dan paket perawatan. Paling banyak sembilan pilihan tampil.
 
-`jumlah` tidak berlaku untuk barang tambahan Builder. Bagi profesi Beginner, isinya hanya boleh satu.
+`amount` tidak berlaku untuk barang tambahan Builder. Bagi profesi Beginner, isinya hanya boleh satu.
 
-### `/pasar`
+### `/market`
 
 | Subcommand | Opsi | Isi |
 |---|---|---|
-| `lihat` | `barang`, `tahap` opsional | Daftar penawaran dan tombol Beli paket ini |
-| `jual` | `barang`, `jumlah`, `harga` wajib | Pratinjau paket, potongan dan uang bersih perkiraan |
-| `jualanku` | Tidak ada | Penawaran aktif, masa tersisa dan tombol Tarik |
+| `browse` | `item`, `stage` opsional | Daftar penawaran dan tombol Beli paket ini |
+| `sell` | `item`, `amount`, `price` wajib | Pratinjau paket, potongan dan uang bersih perkiraan |
+| `mine` | Tidak ada | Penawaran aktif, masa tersisa dan tombol Tarik |
 
 Penolakan: saldo kurang, paket berubah atau habis, milik sendiri, barang terkunci atau terikat, harga tidak di atas biaya, batas penawaran, akun, fitur mati, maintenance. Sumber: FR-009, FR-018 sampai FR-020, FR-077, FR-078.
 
@@ -113,60 +113,60 @@ Penawaran milik sendiri tetap dapat ditarik saat fitur pasar dimatikan. Penarika
 
 Hadiah harian menyebut profesi yang akan menerima EXP. Hadiah hari pertama menyebut barang untuk profesi yang sedang aktif sebelum pemain mengambilnya.
 
-### `/profil`
+### `/profile`
 
 | Hal | Rancangan |
 |---|---|
 | Deskripsi | Lihat perkembangan pemain |
-| Opsi | `pemain` opsional |
+| Opsi | `player` opsional |
 | Isi milik sendiri | Data publik, saldo, energi, jeda, cerita terbuka dan ruang belajar |
 | Isi pemain lain | Profesi aktif, level, tingkat, gelar dan kosmetik |
 | Tombol | Bagikan profil publik, Jawab cerita |
 | Sumber | FR-001, FR-010, FR-012, FR-022, FR-069, FR-109 |
 
-### `/tas`
+### `/bag`
 
 | Subcommand | Opsi | Isi |
 |---|---|---|
-| `lihat` | `kategori` opsional | Bahan, alat dan kosmetik. Rincian unit memuat pembuat, tahap, mutu, seri, sisa pemakaian, ikatan dan kunci |
-| `kunci` | `barang`, `jumlah` | Mengunci barang bebas |
-| `buka-kunci` | `barang`, `jumlah` | Membuka kunci tanpa mengubah ikatan |
-| `pecah` | `barang`, `jumlah` | Memisahkan sebagian tumpukan |
+| `view` | `category` opsional | Bahan, alat dan kosmetik. Rincian unit memuat pembuat, tahap, mutu, seri, sisa pemakaian, ikatan dan kunci |
+| `lock` | `item`, `amount` | Mengunci barang bebas |
+| `unlock` | `item`, `amount` | Membuka kunci tanpa mengubah ikatan |
+| `split` | `item`, `amount` | Memisahkan sebagian tumpukan |
 
 Penolakan: barang sedang ditawarkan, jumlah tidak tersedia, barang bukan milik pemain. Kategori koleksi tidak ditampilkan karena temuan belum masuk rilis pertama. Sumber: FR-023 sampai FR-026, FR-032, FR-036, FR-156.
 
-### `/permintaan`
+### `/request`
 
 | Subcommand | Opsi | Isi |
 |---|---|---|
-| `lihat` | `barang` opsional | Permintaan Onee-sama lebih dahulu, lalu permintaan pemain. Tombol Penuhi permintaan ini |
-| `pasang` | `barang`, `tahap`, `jumlah`, `bayaran` wajib. `mutu-minimal` opsional | Pratinjau bayaran yang ditahan dan masa berlaku |
-| `permintaanku` | Tidak ada | Permintaan aktif dan tombol Tarik |
+| `browse` | `item` opsional | Permintaan Onee-sama lebih dahulu, lalu permintaan pemain. Tombol Penuhi permintaan ini |
+| `post` | `item`, `stage`, `amount`, `payment` wajib. `min-quality` opsional | Pratinjau bayaran yang ditahan dan masa berlaku |
+| `mine` | Tidak ada | Permintaan aktif dan tombol Tarik |
 
 Penolakan: syarat barang tidak cocok, jumlah tidak lengkap, milik sendiri, kuota habis, sudah pernah memenuhi permintaan Onee-sama itu, bayaran tidak sah, batas permintaan, akun, fitur mati, maintenance. Sumber: FR-082, FR-083, FR-085 sampai FR-087.
 
-### `/toko`
+### `/shop`
 
 | Hal | Rancangan |
 |---|---|
 | Deskripsi | Beli barang umum dan kosmetik |
-| Opsi | `bagian`: barang atau kosmetik |
+| Opsi | `section`: barang atau kosmetik |
 | Isi | Harga, sisa jatah hari ini dan keterangan bahwa barang umum tidak berlaku untuk ujian atau pekerjaan lanjutan |
 | Penolakan | Jatah habis, saldo kurang, kosmetik sudah dimiliki, akun, fitur mati, maintenance |
 | Sumber | FR-021, FR-022, FR-079 |
 
 Tahap barang umum setara dasar. Daftar pastinya mengikuti konfigurasi Phase 7 dan tidak memuat alat atau struktur.
 
-### `/profesi`
+### `/profession`
 
 | Subcommand | Opsi | Isi |
 |---|---|---|
-| `lihat` | `profesi` opsional | Level, tingkat, pekerjaan, pemasok dan pembeli |
-| `pindah` | `profesi` wajib | Biaya, jeda sesudahnya dan progres yang tersimpan |
+| `view` | `profession` opsional | Level, tingkat, pekerjaan, pemasok dan pembeli |
+| `switch` | `profession` wajib | Biaya, jeda sesudahnya dan progres yang tersimpan |
 
-Penolakan: jeda pindah, saldo kurang, profesi sudah aktif, akun, maintenance. Pemain tanpa profesi diarahkan ke `/mulai`. Sumber: FR-012, FR-040, FR-041.
+Penolakan: jeda pindah, saldo kurang, profesi sudah aktif, akun, maintenance. Pemain tanpa profesi diarahkan ke `/start`. Sumber: FR-012, FR-040, FR-041.
 
-### `/ujian`
+### `/exam`
 
 | Hal | Rancangan |
 |---|---|
@@ -176,27 +176,27 @@ Penolakan: jeda pindah, saldo kurang, profesi sudah aktif, akun, maintenance. Pe
 | Penolakan | Level belum cukup, sudah lulus, masukan tidak sah, alat kurang, jeda, energi, akun, maintenance |
 | Sumber | FR-027, FR-053, FR-070, FR-071 |
 
-### `/bengkel`
+### `/workshop`
 
 | Subcommand | Opsi | Isi |
 |---|---|---|
-| `lihat` | Tidak ada | Tingkat dan hitungan tiap kelompok pekerjaan |
-| `pasang` | Tidak ada | Memakai satu peningkatan bengkel |
-| `rawat` | `kelompok` dengan saran otomatis | Memakai satu paket untuk kelompok yang memenuhi ambang |
+| `view` | Tidak ada | Tingkat dan hitungan tiap kelompok pekerjaan |
+| `upgrade` | Tidak ada | Memakai satu peningkatan bengkel |
+| `maintain` | `group` dengan saran otomatis | Memakai satu paket untuk kelompok yang memenuhi ambang |
 
 Penolakan: barang tidak ada, bengkel sudah maksimal, bengkel belum maksimal untuk perawatan, hitungan belum cukup, kelompok sudah siap, akun, maintenance. Sumber: FR-034, FR-054, FR-055.
 
-### `/praktik`
+### `/practice`
 
 | Hal | Rancangan |
 |---|---|
 | Deskripsi | Belajar dari satu barang buatan profesi lain |
-| Opsi | `barang` opsional |
+| Opsi | `item` opsional |
 | Isi | Penawaran satuan yang sah, harga, hitungan, energi, potongan, EXP pemain dan nasib barang |
 | Penolakan | Quest pemula belum selesai, penawaran berubah, hitungan, energi, saldo atau jeda kurang, akun, fitur mati, maintenance |
 | Sumber | FR-003, FR-004, FR-026, FR-075 |
 
-### `/pengaturan`
+### `/settings`
 
 | Hal | Rancangan |
 |---|---|
@@ -205,21 +205,21 @@ Penolakan: barang tidak ada, bengkel sudah maksimal, bengkel belum maksimal untu
 | Isi | Menu bahasa, gelar yang dimiliki, kosmetik yang dimiliki dan pemberitahuan transaksi |
 | Sumber | FR-010, FR-022, FR-084, FR-109 |
 
-### `/keluhan`
+### `/report`
 
 | Subcommand | Isi | Tersedia bagi |
 |---|---|---|
-| `kirim` | Formulir jenis masalah dan cerita | Semua pemain, termasuk yang dibekukan |
-| `banding` | Sanksi yang sedang berlaku dan formulir alasan | Pemain yang ditangguhkan |
+| `complaint` | Formulir jenis masalah dan cerita | Semua pemain, termasuk yang dibekukan |
+| `appeal` | Sanksi yang sedang berlaku dan formulir alasan | Pemain yang ditangguhkan |
 
 Sumber: FR-115, FR-116, FR-118. Saat maintenance, keduanya diusulkan tetap diterima karena tidak mengubah nilai. Ini perlu dicocokkan dengan FR-150, yang menolak aksi baru pemain.
 
-### `/bantuan`
+### `/help`
 
 | Hal | Rancangan |
 |---|---|
 | Deskripsi | Lihat cara bermain dan langkah berikutnya |
-| Opsi | `topik` opsional |
+| Opsi | `topic` opsional |
 | Isi | Empat command harian, langkah pemain dan menu topik |
 | Sumber | OS-UX-001 bagian 10 |
 
@@ -232,16 +232,9 @@ Sumber: FR-115, FR-116, FR-118. Saat maintenance, keduanya diusulkan tetap diter
 | Command yang harus menunda respons | Phase 5, dibuktikan lewat pengujian |
 | Isi pilihan yang memakai angka ekonomi | Phase 7 |
 
-```
-OPEN QUESTION: Apakah nama command memakai bahasa Indonesia, kecuali /work?
-Context : Seluruh OS-UX-002.
-Blocking: Ya, sebelum OS-UX-002 disetujui
-Options : (a) Indonesia dengan /work; (b) semuanya Inggris; (c) semuanya Indonesia, termasuk /kerja
-Impact  : Mengganti nama setelah pemain terbiasa membingungkan mereka. Usulan Claude adalah (a), karena /work sudah dipakai di semua dokumen.
-```
 
 ```
-OPEN QUESTION: Apakah keluhan dan banding tetap diterima saat maintenance?
+OPEN QUESTION (OQ-137): Apakah keluhan dan banding tetap diterima saat maintenance?
 Context : FR-118 tidak menyebut maintenance. FR-150 menolak semua aksi baru pemain.
 Blocking: Tidak
 Options : (a) diterima; (b) ditolak dengan pemberitahuan

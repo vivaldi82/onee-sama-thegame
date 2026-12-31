@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-001 |
 | Title | Discord UX Specification |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -35,7 +35,7 @@ Dokumen pasangan: [katalog command](OS-UX-002_Command-Catalogue.md), [katalog pe
 
 ## 2. Prinsip
 
-1. Pemain cukup mengingat empat command untuk bermain setiap hari: `/work`, `/produksi`, `/pasar` dan `/quest`. Command lain muncul sebagai tombol atau saran saat dibutuhkan.
+1. Pemain cukup mengingat empat command untuk bermain setiap hari: `/work`, `/craft`, `/market` dan `/quest`. Command lain muncul sebagai tombol atau saran saat dibutuhkan.
 2. Satu pesan memuat satu keputusan. Pesan hasil paling banyak menawarkan satu langkah utama.
 3. Setiap penolakan menyebut sebab dan langkah berikutnya.
 4. Biaya, jumlah dan akibat permanen selalu tampil sebelum tombol konfirmasi.
@@ -43,7 +43,7 @@ Dokumen pasangan: [katalog command](OS-UX-002_Command-Catalogue.md), [katalog pe
 
 ## 3. Siapa yang melihat jawaban bot
 
-USULAN. Aturan ini menjaga channel tetap ramai oleh kabar yang menarik, sementara urusan pribadi tetap tertutup.
+Diputuskan Product Owner (OQ-129). Aturan ini menjaga channel tetap ramai oleh kabar yang menarik, sementara urusan pribadi tetap tertutup.
 
 | Jenis jawaban | Terlihat oleh | Contoh |
 |---|---|---|
@@ -51,7 +51,7 @@ USULAN. Aturan ini menjaga channel tetap ramai oleh kabar yang menarik, sementar
 | Data pribadi | Pemain itu saja | Saldo, tas, energi, ruang belajar, keluhan dan banding |
 | Pilihan dan konfirmasi | Pemain itu saja | Pratinjau produksi, pembelian dan pindah profesi |
 | Penolakan | Pemain itu saja | Energi kurang, bahan kurang dan jeda belum selesai |
-| Daftar pasar dan permintaan | Pemain itu saja | `/pasar lihat`, `/permintaan lihat` |
+| Daftar pasar dan permintaan | Pemain itu saja | `/market browse`, `/request browse` |
 
 Pesan hasil yang terlihat semua orang tidak pernah menyebut saldo, isi tas atau riwayat. Profil orang lain hanya memuat data publik menurut FR-010.
 
@@ -117,7 +117,7 @@ Bila data berubah sebelum konfirmasi, tindakan lama batal dan pemain melihat pra
 
 Acuan: FR-011, FR-016, FR-041 dan FR-102.
 
-1. Pemain memakai `/mulai`, atau command lain sebelum punya profil. Bot membuat profil lalu menampilkan sambutan dan satu kalimat tentang permainan.
+1. Pemain memakai `/start`, atau command lain sebelum punya profil. Bot membuat profil lalu menampilkan sambutan dan satu kalimat tentang permainan.
 2. Bot menampilkan lima profesi. Setiap pilihan memuat pekerjaannya dan pembeli hasil kedua cabang dasarnya.
 3. Pemain memilih satu profesi dari menu dan melihat rinciannya. Profesi sepi diberi keterangan bonus EXP. Tombolnya berbunyi Pilih, diikuti nama profesi.
 4. Profesi aktif tanpa biaya. Bagian pertama uang quest pemula masuk otomatis.
@@ -133,7 +133,7 @@ Acuan: FR-011, FR-016, FR-041 dan FR-102.
 | Alchemy | Peracikan pengikat, Peracikan ekstraktan | Builder, Miner |
 | Builder | Konstruksi tambang, Konstruksi bengkel | Miner, Blacksmith |
 
-Bila pemain berhenti di tengah, `/mulai` melanjutkan dari langkah terakhir. Profil yang sudah selesai menampilkan ringkasan dan langkah berikutnya.
+Bila pemain berhenti di tengah, `/start` melanjutkan dari langkah terakhir. Profil yang sudah selesai menampilkan ringkasan dan langkah berikutnya.
 
 ## 8. Alur utama
 
@@ -145,11 +145,11 @@ Bila pemain berhenti di tengah, `/mulai` melanjutkan dari langkah terakhir. Prof
 4. Builder yang memilih kit menentukan Pemotongan kristal atau Peracikan pengikat sebelum undian.
 5. Tanpa jawaban sampai batas waktu, cerita berakhir aman tanpa kit.
 
-Cerita pekerjaan graf memakai susunan yang sama tanpa tombol kit. Jika pesan cerita tertimbun, `/profil` menampilkan tombol Jawab cerita selama masih berlaku.
+Cerita pekerjaan graf memakai susunan yang sama tanpa tombol kit. Jika pesan cerita tertimbun, `/profile` menampilkan tombol Jawab cerita selama masih berlaku.
 
-### 8.2 `/produksi`
+### 8.2 `/craft`
 
-1. Pemain memilih barang dari saran otomatis. Resep yang belum terbuka tetap terlihat di `/bantuan`, dengan syarat pembukanya, tetapi tidak dapat dijalankan.
+1. Pemain memilih barang dari saran otomatis. Resep yang belum terbuka tetap terlihat di `/help`, dengan syarat pembukanya, tetapi tidak dapat dijalankan.
 2. Produksi dasar langsung berjalan. Produksi lain menampilkan pratinjau dua masukan, sumber setiap unit dan alat.
 3. Bila tersedia beberapa tumpukan atau alat, pemain memilih dari menu. Barang terkunci tampak sebagai tidak tersedia. Mutu masukan terendah memengaruhi hasil, sehingga pratinjau menyebutnya.
 4. Bila alat berada pada pemakaian terakhir, pratinjau mengatakan alat akan hilang setelah pekerjaan selesai.
@@ -159,23 +159,23 @@ Saat bahan kurang, bot menyebut barang yang kurang, jumlahnya dan profesi pembua
 
 ### 8.3 Pasar dan papan permintaan
 
-1. `/pasar lihat` menampilkan daftar dengan nama barang, jumlah, harga seluruh paket, asal produksi, tahap dan mutu.
+1. `/market browse` menampilkan daftar dengan nama barang, jumlah, harga seluruh paket, asal produksi, tahap dan mutu.
 2. Pemain membuka satu penawaran, memeriksa rincian, lalu menekan Beli paket ini.
 3. Penjual memilih barang bebas, jumlah dan harga. Pratinjau menampilkan potongan minggu ini, uang bersih perkiraan, serta aturan bahwa tarif mengikuti pekan penyelesaian.
-4. `/permintaan pasang` menahan bayaran sejak permintaan aktif. Pemenuh harus menyerahkan seluruh jumlah sekaligus.
+4. `/request post` menahan bayaran sejak permintaan aktif. Pemenuh harus menyerahkan seluruh jumlah sekaligus.
 5. Permintaan Onee-sama tampil paling atas dengan sisa kuota dan tenggat.
 
 Barang milik sendiri diberi label Milikmu dan tidak memiliki tombol beli atau penuhi.
 
 ### 8.4 Ujian
 
-`/ujian` hanya menampilkan ujian level 25 untuk profesi aktif. Pemain memilih salah satu dari dua pekerjaan lanjutan tingkat 1. Daftar periksa menunjukkan masukan yang sah dan yang belum. Bila sebuah unit tidak sah, bot menyebut sebabnya, misalnya buatan sendiri, dari Toko atau tanpa pembuat pemain. Kegagalan pemeriksaan tidak memakai barang.
+`/exam` hanya menampilkan ujian level 25 untuk profesi aktif. Pemain memilih salah satu dari dua pekerjaan lanjutan tingkat 1. Daftar periksa menunjukkan masukan yang sah dan yang belum. Bila sebuah unit tidak sah, bot menyebut sebabnya, misalnya buatan sendiri, dari Toko atau tanpa pembuat pemain. Kegagalan pemeriksaan tidak memakai barang.
 
 Setelah lulus, bot menampilkan tingkat Intermediate, EXP tertahan yang masuk dan pekerjaan yang terbuka. Pada level 50, profil menjelaskan bahwa EXP berikutnya disimpan untuk ujian yang belum dibuka.
 
 ### 8.5 Keluhan dan banding
 
-`/keluhan kirim` membuka formulir berisi jenis masalah dan cerita pemain. `/keluhan banding` hanya tersedia bagi akun yang sedang ditangguhkan. Keduanya tetap dapat dipakai saat akun dibekukan. Jawaban menyatakan bahwa Owner akan meninjau, tanpa menjanjikan hasil atau lama tunggu.
+`/report complaint` membuka formulir berisi jenis masalah dan cerita pemain. `/report appeal` hanya tersedia bagi akun yang sedang ditangguhkan. Keduanya tetap dapat dipakai saat akun dibekukan. Jawaban menyatakan bahwa Owner akan meninjau, tanpa menjanjikan hasil atau lama tunggu.
 
 ## 9. Jeda, energi dan keadaan khusus
 
@@ -194,7 +194,7 @@ Proses yang mungkin melewati batas respons awal Discord menampilkan keadaan seda
 
 ## 10. Bantuan bertingkat
 
-`/bantuan` pertama kali hanya menampilkan empat command harian dan langkah berikutnya pemain. Menu di bawahnya membuka topik Memulai, Produksi, Jual beli, Ujian, Bengkel, Praktik dan Masalah akun.
+`/help` pertama kali hanya menampilkan empat command harian dan langkah berikutnya pemain. Menu di bawahnya membuka topik Memulai, Produksi, Jual beli, Ujian, Bengkel, Praktik dan Masalah akun.
 
 Petunjuk konteks muncul paling banyak satu per pesan:
 
@@ -220,58 +220,38 @@ Tabel ini mencakup semua FR yang masuk rilis pertama, utuh maupun sebagian. FR t
 
 | FR | Tempat pemain atau Owner menemuinya |
 |---|---|
-| FR-001, FR-010, FR-012, FR-013, FR-022, FR-068, FR-069, FR-108, FR-109 | `/profil`, `/pengaturan`, halaman Profil |
-| FR-011, FR-016, FR-040, FR-041, FR-102 | `/mulai`, `/profesi`, `/quest` |
+| FR-001, FR-010, FR-012, FR-013, FR-022, FR-068, FR-069, FR-108, FR-109 | `/profile`, `/settings`, halaman Profil |
+| FR-011, FR-016, FR-040, FR-041, FR-102 | `/start`, `/profession`, `/quest` |
 | FR-002, FR-007, FR-017, FR-045, FR-046 | `/work` dan pesan cerita |
-| FR-008, FR-027, FR-028, FR-030, FR-035, FR-036, FR-042, FR-043, FR-047, FR-048, FR-049, FR-051, FR-052, FR-053, FR-056, FR-057, FR-073, FR-074 | `/produksi` |
-| FR-058, FR-059, FR-060, FR-061, FR-062 | Energi dan jeda pada `/work`, `/produksi`, `/praktik` dan `/profil` |
-| FR-070, FR-071 | `/ujian` |
-| FR-034, FR-054, FR-055 | `/bengkel` |
-| FR-003, FR-004, FR-026, FR-075 | `/praktik` |
-| FR-023, FR-024, FR-025, FR-032, FR-156 | `/tas`, halaman Tas |
-| FR-009, FR-018, FR-019, FR-020, FR-077, FR-078 | `/pasar`, halaman Pasar |
-| FR-082, FR-083, FR-085, FR-086, FR-087 | `/permintaan`, papan permintaan, panel Quest Onee-sama |
-| FR-021, FR-079 | `/toko`, halaman Toko dan biaya pada setiap konfirmasi |
-| FR-084 | Pemberitahuan transaksi dan `/pengaturan` |
+| FR-008, FR-027, FR-028, FR-030, FR-035, FR-036, FR-042, FR-043, FR-047, FR-048, FR-049, FR-051, FR-052, FR-053, FR-056, FR-057, FR-073, FR-074 | `/craft` |
+| FR-058, FR-059, FR-060, FR-061, FR-062 | Energi dan jeda pada `/work`, `/craft`, `/practice` dan `/profile` |
+| FR-070, FR-071 | `/exam` |
+| FR-034, FR-054, FR-055 | `/workshop` |
+| FR-003, FR-004, FR-026, FR-075 | `/practice` |
+| FR-023, FR-024, FR-025, FR-032, FR-156 | `/bag`, halaman Tas |
+| FR-009, FR-018, FR-019, FR-020, FR-077, FR-078 | `/market`, halaman Pasar |
+| FR-082, FR-083, FR-085, FR-086, FR-087 | `/request`, papan permintaan, panel Quest Onee-sama |
+| FR-021, FR-079 | `/shop`, halaman Toko dan biaya pada setiap konfirmasi |
+| FR-084 | Pemberitahuan transaksi dan `/settings` |
 | FR-103, FR-104, FR-106, FR-107 | `/quest`, Beranda |
-| FR-115, FR-116, FR-117, FR-118, FR-120, FR-123 | Pesan pembatasan, `/keluhan`, panel Kasus |
+| FR-115, FR-116, FR-117, FR-118, FR-120, FR-123 | Pesan pembatasan, `/report`, panel Kasus |
 | FR-157 | Pencarian pemain di situs |
 | FR-005, FR-006, FR-044, FR-072, FR-119, FR-143, FR-144, FR-145, FR-146, FR-147, FR-148, FR-149, FR-150, FR-151, FR-152, FR-153, FR-154, FR-155, FR-158 | Panel admin pada OS-UX-004 |
 
 FR-044 dan FR-072 menguji keseimbangan. Panel ekonomi membantu Owner melihat hasilnya, tetapi ujinya tetap milik Phase 7.
 
-Use case pemain yang aktif, yaitu UC-001, UC-002 dan UC-009, tersedia lewat `/produksi`, `/pasar` dan `/praktik`. Alur lain belum memiliki use case tersendiri dan dirancang langsung dari FR.
+Use case pemain yang aktif, yaitu UC-001, UC-002 dan UC-009, tersedia lewat `/craft`, `/market` dan `/practice`. Alur lain belum memiliki use case tersendiri dan dirancang langsung dari FR.
 
-## 13. Pertanyaan terbuka
+## 13. Pemberitahuan
 
-Pertanyaan di bawah belum diberi ID. Claude memasukkannya ke register setelah Product Owner menilai draf.
+Diputuskan Product Owner (OQ-131). Pemain menerima kabar barang laku dan permintaan terpenuhi lewat DM, dan dapat mematikannya di `/settings`. Putusan keluhan, banding dan sanksi juga dikirim lewat DM. Kabar transaksi tetap tersimpan di Beranda, sehingga pemain yang menutup DM masih dapat melihatnya. DM yang gagal terkirim tidak membatalkan transaksi atau putusan.
 
-```
-OPEN QUESTION: Apakah hasil bermain terlihat semua orang, sedangkan data pribadi dan penolakan hanya terlihat pemain itu?
-Context : Bagian 3, berlaku untuk semua command.
-Blocking: Ya, sebelum OS-UX-001 disetujui
-Options : (a) seperti bagian 3; (b) semua jawaban pribadi dengan tombol bagikan; (c) semua jawaban terbuka
-Impact  : (b) membuat channel sepi. (c) memenuhi channel dengan penolakan dan membuka data pribadi.
-```
+## 14. Keputusan dan pertanyaan terbuka
+
+Product Owner memutuskan OQ-129 sampai OQ-134 pada 2026-12-31 16:35 (UTC+9). [Register](../00-project/OS-OQ-001_Open-Questions-Register.md) memuat rinciannya. Pertanyaan yang tersisa ialah OQ-135 sampai OQ-138.
 
 ```
-OPEN QUESTION: Lewat mana pemain menerima kabar barang laku, permintaan terpenuhi dan putusan keluhan?
-Context : GAME-551 dan FR-118 tidak menyebut tempat pengiriman.
-Blocking: Ya, sebelum OS-UX-001 disetujui
-Options : (a) DM untuk transaksi yang dapat dimatikan, dan DM untuk putusan; (b) hanya Beranda dan command berikutnya; (c) keduanya dengan DM mati sejak awal
-Impact  : DM bisa mengganggu atau gagal terkirim. Tanpa DM, pemain bisa terlambat tahu. Usulan Claude adalah (a), dengan Beranda tetap menyimpan kabar transaksi.
-```
-
-```
-OPEN QUESTION: Apa nama uang di dalam permainan?
-Context : Semua harga dan upah. GDD hanya menyebut mata uang terkecil.
-Blocking: Ya, sebelum OS-UX-003 disetujui
-Options : Dipilih Product Owner
-Impact  : Nama yang terlambat berubah menyentuh hampir semua pesan.
-```
-
-```
-OPEN QUESTION: Apakah petunjuk peluang cerita memakai persentase atau kata?
+OPEN QUESTION (OQ-135): Apakah petunjuk peluang cerita memakai persentase atau kata?
 Context : FR-007 dan FR-046 mewajibkan petunjuk, tanpa bentuk pasti.
 Blocking: Tidak
 Options : (a) persentase; (b) kata seperti sering atau jarang

@@ -14,7 +14,8 @@ Fase aktif: Phase 5. Draf Phase 10 disiapkan lebih awal sebagai eksplorasi. Bata
 Temukan alur, pesan atau layar pada empat draf UX yang bertentangan dengan SRS, GDD atau lingkup rilis pertama, serta keadaan gagal yang belum memiliki pesan. Claude menulis draf ini, sehingga pemeriksaannya dilakukan model lain (RULEBOOK §8).
 
 ## Dokumen input (baca, jangan diringkas ulang)
-Kerjakan dari cabang `claude/phase10-ux`.
+Kerjakan dari `main` terbaru yang memuat draf 0.2. Kirim hasilnya ke cabang `claude/task-058-periksa-ux`.
+- `docs/00-project/OS-OQ-001_Open-Questions-Register.md`: OQ-129 sampai OQ-138. Enam yang pertama sudah diputuskan Product Owner dan tidak perlu dinilai ulang
 - `docs/09-ux/OS-UX-001_Discord-UX-Specification.md` sampai `OS-UX-004_Web-UX-and-Wireframes.md`, seluruhnya
 - `docs/01-product/OS-MVP-001_MVP-Scope-Baseline.md` dan `OS-MVP-002_Out-of-Scope-Register.md`
 - `docs/03-requirements/OS-SRS-001_Software-Requirements-Specification.md`: semua FR berpenanda Rilis MVP atau MVP sebagian, §6 dan §8
@@ -25,7 +26,7 @@ Kerjakan dari cabang `claude/phase10-ux`.
 - Jangan mengubah keempat draf. Claude memperbaikinya setelah menilai temuan.
 - Jangan menambah fitur atau keputusan. Hal yang tidak ada di dokumen ditulis sebagai OPEN QUESTION.
 - Jangan membahas gambar Onee-sama.
-- Jangan mengubah HANDOFF di cabang ini. Tulis teks entrinya di bagian Hasil.
+- Jangan mengubah HANDOFF. Tulis teks entrinya di bagian Hasil.
 - Jangan melakukan push ke `main`.
 
 ## Output yang diharapkan
