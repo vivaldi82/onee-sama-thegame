@@ -1,0 +1,33 @@
+{
+  "x": {
+    "potongan": 40,
+    "tetap": 0,
+    "upah": 15,
+    "quest": 200,
+    "hadiah": 20,
+    "acuan": 1000,
+    "global": false,
+    "risiko": 3,
+    "paket": 5,
+    "pilihan": true
+  },
+  "seeds": [
+    7100023,
+    7101029,
+    7102031,
+    7103027,
+    7104023,
+    7105039,
+    7106033,
+    7107029,
+    7108037,
+    7109039
+  ],
+  "stress": {
+    "size": 100,
+    "minat": 0.25,
+    "seed": 7199047
+  },
+  "latih": "c0b5c386e9e5909db2d368c2d78d2cce061a89c480b931dd891b4d0a4c3b4eff",
+  "parameter": "bc32dbe75e6b0adc318a70a448b698483466c871af669a371c6a066646bbf7c5"
+}
