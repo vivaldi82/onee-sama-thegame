@@ -84,7 +84,7 @@ sequenceDiagram
   participant K as Pekerja
   P->>A: Tekan Konfirmasi beli
   A-->>P: Sedang diproses
-  A->>D: Periksa batas permintaan
+  Note over A,D: Di situs, periksa batas permintaan dahulu. Tombol lanjutan Discord tidak memakai jatah (SEC-009)
   A->>C: Beli dengan ID percobaan dan ID pengajuan
   C->>D: Mulai transaksi, ambil gerbang, simpan ID percobaan
   C->>D: Kunci pembeli dan penjual, lalu penawaran dan barang

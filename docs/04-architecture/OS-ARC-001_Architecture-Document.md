@@ -9,7 +9,7 @@
 | Last Updated | 2026-12-31 |
 | Approved By | menunggu PO di Gate 4 |
 | Related ADR | ADR-001 sampai ADR-016 |
-| Related CR | CR-014, CR-015, CR-016 (Proposed) |
+| Related CR | CR-014, CR-015, CR-016, CR-017 (Proposed) |
 | Supersedes | — |
 
 # Architecture Document
@@ -121,7 +121,7 @@ Angka acak dibuat di server oleh fungsi yang diberikan kepada aksi, dan hasilnya
 ## 7. Alur satu aksi
 
 1. Aplikasi menerima interaksi. Bot langsung menunda respons Discord.
-2. Aplikasi memeriksa identitas. `platform` memeriksa batas permintaan di PostgreSQL. Percobaan yang ditolak karena batas ini tetap masuk audit.
+2. Aplikasi memeriksa identitas. Untuk command Discord dan perubahan data di situs atau aplikasi Owner, `platform` memeriksa batas permintaan di PostgreSQL. Tombol yang melanjutkan command terbuka dan jawaban cerita tidak memakai jatah itu (SEC-009). Percobaan yang ditolak karena batas ini tetap masuk audit.
 3. Aplikasi memanggil aksi dengan masukan, pelaku, ID percobaan dan ID server bila ada.
 4. Pembungkus membuka transaksi, mengambil gerbang, menyimpan ID percobaan, lalu memeriksa izin.
 5. Aksi mengunci baris menurut urutan [ADR-010](../14-adr/ADR-010-transaksi-dan-kunci.md), memeriksa aturan dan menulis perubahan.
@@ -135,7 +135,8 @@ Pola respons di Discord, menjawab hal yang menunggu Phase 5 di [OS-UX-001](../09
 - Semua command dan tombol yang memanggil aksi ditunda lebih dahulu, tanpa daftar pengecualian. Formulir harus dibuka sebagai respons pertama, sehingga tombol pembuka formulir tidak ditunda dan tidak memanggil aksi.
 - Penundaan bersifat pribadi. Setelah aksi selesai, bot lebih dahulu mengubah pesan pribadi itu menjadi hasil atau penolakan, lalu mengirim hasil umum sebagai pesan lanjutan. Urutannya penting karena pesan lanjutan pertama mengganti pesan yang ditunda dan tetap mengikuti sifat pribadinya ([Discord](https://docs.discord.com/developers/interactions/receiving-and-responding)).
 - Tombol hanya membawa ID. Isi, pemilik dan batas waktunya disimpan di PostgreSQL, sehingga tombol lama tetap dijawab setelah bot dimulai ulang.
-- Token interaksi berlaku 15 menit. Pesan cerita yang berlaku lebih lama adalah pesan umum, sehingga bot dapat mengubahnya lewat izin channel. Bila gagal diubah, tombolnya tetap ditolak dengan alasan setelah masa habis.
+- Token interaksi berlaku 15 menit, sedangkan cerita dapat dijawab lebih lama. Isi cerita tampil sebagai pesan umum dengan satu tombol Jawab cerita. Tombol itu membuka pilihan lewat balasan pribadi dengan token baru, supaya kit di tas pemain tidak terlihat orang lain. Pilihan pribadi yang kedaluwarsa dapat dibuka lagi dari tombol yang sama atau dari `/profile`.
+- Bot mengubah pesan umum itu lewat izin channel setelah cerita selesai. Bila gagal diubah, tombolnya tetap dijawab dengan hasil yang tersimpan.
 
 Pola ini perlu dicoba di Discord sebelum OS-UX-001 disetujui.
 
@@ -242,7 +243,7 @@ Pengaturan PostgreSQL melindungi dari proses atau laptop yang mati. Cakram yang 
 | Cakram rusak | Dipulihkan dari cadangan. Perubahan setelah cadangan terakhir hilang | Sama, dengan salinan cakram terjadwal |
 | Tailscale Funnel terganggu | Situs tidak terbuka, bot tetap berjalan | Funnel tidak dipakai |
 
-Selama di laptop, tidak ada janji persentase waktu tersedia. Yang dijanjikan ialah transaksi yang sudah tuntas bertahan saat proses atau laptop mati (NFR-004). TASK-057 membuktikannya untuk proses dan PostgreSQL yang dimatikan paksa pada pembelian, sedangkan listrik laptop yang putus belum diuji dan gangguan terdeteksi dalam 5 menit (NFR-005). Setelah pindah, targetnya 99% per bulan (NFR-007), yang masih mengizinkan sekitar 7 jam gangguan dalam 30 hari. Mesinnya tetap satu, sehingga kerusakan mesin itu tetap menghentikan layanan.
+Selama di laptop, tidak ada janji persentase waktu tersedia. Yang dijanjikan ialah transaksi yang sudah tuntas bertahan saat proses atau laptop mati (NFR-004). TASK-057 membuktikannya untuk proses dan PostgreSQL yang dimatikan paksa pada pembelian. Listrik laptop yang putus belum diuji. Gangguan harus terdeteksi dalam 5 menit (NFR-005). Setelah pindah, targetnya 99% per bulan (NFR-007), yang masih mengizinkan sekitar 7 jam gangguan dalam 30 hari. Mesinnya tetap satu, sehingga kerusakan mesin itu tetap menghentikan layanan.
 
 Untuk mengurangi gangguan di laptop selama uji dengan pemain: matikan mode tidur saat tersambung listrik, atur jam aktif Windows Update, nyalakan Docker saat masuk ke Windows dan sisakan memori. Langkahnya ditulis di Phase 16.
 

@@ -9,7 +9,7 @@
 | Requested Change | Pekerja mengambil pesan dan tenggat langsung dari PostgreSQL. Batas permintaan SEC-009 juga dihitung di PostgreSQL. BullMQ dan Redis tidak dipasang pada rilis pertama. |
 | Reason | PO meminta program inti sekecil dan seringan mungkin. ADR-012 sudah menyimpan setiap pekerjaan di PostgreSQL, dan SEC-005 mewajibkan setiap percobaan dicatat di sana. Redis hanya mengulang keduanya. PO (17:12): "Baiklah, Redis bisa kita tambahkan nanti jika bot sudah mulai mengalami lag". |
 | Affected Systems | Pekerja, batas permintaan dan Docker Compose. |
-| Affected Documents | RULEBOOK, Charter, OS-ARC-001, OS-ARC-002, ADR-003, ADR-009, ADR-010 dan ADR-012. |
+| Affected Documents | RULEBOOK §1 dan §5, OS-MVP-001 §7, OS-ARC-001, OS-ARC-002, ADR-003, ADR-009, ADR-010 dan ADR-012. |
 | Affected Requirements | Tidak ada kriteria yang berubah. SEC-009 dan NFR-004 tetap diuji. |
 | Database Impact | Satu catatan batas permintaan per akun. Rancangannya di Phase 6. |
 | Economy Impact | Tidak ada. |

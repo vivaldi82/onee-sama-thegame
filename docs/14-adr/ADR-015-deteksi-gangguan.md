@@ -22,11 +22,11 @@ Gangguan bot atau situs harus terdeteksi paling lambat 5 menit. Program di lapto
 
 ## Decision
 
-Bot dan situs masing-masing memeriksa dirinya, lalu mengirim sinyal ke Healthchecks.io setiap menit. Kabar dikirim ke PO bila sinyal tidak tiba selama 4 menit. Sinyal hanya dikirim setelah pemeriksaan berhasil. Log proses berbentuk JSON dan membawa ID aksi yang sama dengan audit.
+Bot dan situs masing-masing memeriksa dirinya, lalu mengirim sinyal ke Healthchecks.io setiap menit. Kabar dikirim ke PO bila sinyal tidak tiba selama 4 menit. Di Healthchecks.io, periodenya 1 menit dan masa tenggangnya 3 menit. Sinyal hanya dikirim setelah pemeriksaan berhasil. Log proses berbentuk JSON dan membawa ID aksi yang sama dengan audit.
 
 ## Reasoning
 
-Satu menit selang dan empat menit batas tunggu menyisakan waktu sebelum batas 5 menit NFR-005. Layanan luar tetap berjalan saat laptop mati.
+Layanan yang mati tepat setelah mengirim sinyal terdeteksi 4 menit kemudian. Sisa 1 menit sebelum batas NFR-005 dipakai untuk pengiriman kabar. Layanan luar tetap berjalan saat laptop mati.
 
 ## Consequences
 

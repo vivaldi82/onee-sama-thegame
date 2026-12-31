@@ -22,7 +22,7 @@ Bot dan situs memakai aturan permainan serta akses data yang sama. Satu orang me
 
 ## Decision
 
-Kode disimpan di satu repo npm workspaces: `apps/bot`, `apps/web`, `packages/game-core`, `packages/db` dan `packages/platform`.
+Kode disimpan di satu repo npm workspaces: `apps/bot`, `apps/web`, `apps/admin` (ADR-016), `packages/game-core`, `packages/db` dan `packages/platform`.
 
 ## Reasoning
 
