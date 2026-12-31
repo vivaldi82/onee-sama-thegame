@@ -54,6 +54,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
 
+### 2026-12-31 20:53 — Claude — Tempat menyimpan urutan cerita per pemain
+- Instruksi PO: (20:51) "Turunkan lagi ke 10 persen untuk peluang muncul ceritanya, [...] setelah diacak sekali seperti itu, player mulai dari cerita 5, selanjutnya cerita 2, dan terus hingga angka terakhir, baru di acak lagi,".
+- Dikerjakan oleh Claude: menulis rancangan data di OS-ARC-001 §8 dan mengukur ukurannya. Codex tidak dilibatkan karena bagian ini kecil dan TASK-057 sudah dijadwalkan untuknya.
+- Berkas berubah: OS-ARC-001, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: aturan ceritanya masuk CR dari pekerjaan Phase 10.
+- Berikutnya: hasil TASK-057.
+
 ### 2026-12-31 20:06 — Claude — Bonus server PO ditunda
 - Instruksi PO: (20:05) "Ok bonus kecil di serverku sendiri kita tunda agar angkanya bisa ditentukan dari data uji nanti".
 - Dikerjakan oleh Claude: mencatat keputusan di register, arsitektur dan bahan Gate 4. Codex tidak dilibatkan karena perubahannya hanya beberapa baris.
