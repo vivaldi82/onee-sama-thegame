@@ -175,6 +175,7 @@ Rancangan waktu ada di [ADR-011](../14-adr/ADR-011-waktu-basis-data.md) dan peng
 | Tarif pekan | Aksi pertama pekan baru atau pekerja, mana yang lebih dahulu | Kunci unik per pekan. Tarif selesai ditetapkan sebelum aksi pertama berlaku |
 | Akhir pembekuan dan bonus tertahan | Status dibaca dari waktu. Pekerja memberi bonus yang sah | Kunci hak bonus mencegah pemberian kedua |
 | Mengirim pemberitahuan | Outbox | Dikirim ulang. Pesan ganda mungkin terjadi |
+| Menyimpan ringkasan harian dashboard | 10 menit setelah hari permainan berganti | Dihitung ulang dari ledger dan mengganti baris hari itu |
 | Memadatkan log lama | Pekerja, satu kelompok per transaksi | Log asli tetap ada sampai salinan padat tersimpan |
 | Mencocokkan saldo dengan ledger dan barang dengan riwayat | Setiap malam | Dijalankan ulang. Selisih memberi kabar kepada PO, tanpa koreksi otomatis |
 
@@ -241,6 +242,26 @@ Pemeriksaan sehat bot mencakup koneksi Discord, PostgreSQL dan umur putaran peke
 - selisih waktu PostgreSQL dengan waktu interaksi Discord.
 
 Deteksi laptop mati dijelaskan di [ADR-015](../14-adr/ADR-015-deteksi-gangguan.md).
+
+### Angka untuk dashboard Owner
+
+PO meminta dashboard yang menunjukkan arti setiap angka dan pengaruhnya pada ekonomi (2026-12-31 17:34). Angkanya dihitung tanpa menambah pekerjaan pada aksi pemain:
+
+| Angka | Cara menghitung |
+|---|---|
+| Hari yang sudah lewat | Ringkasan harian per sumber uang, profesi dan jenis barang. Baris dibuat pekerja dari ledger dan riwayat |
+| Hari ini | Dihitung dari ledger saat dashboard dibuka, lalu dipakai ulang selama 60 detik. Layar menampilkan waktu perhitungannya |
+| Uang beredar | Jumlah saldo saat ini. Nilai akhir tiap hari disimpan di ringkasan |
+| Pemain aktif 7 hari | Daftar akun yang bekerja per hari. Jumlah harian tidak boleh dijumlahkan, karena satu pemain dapat aktif beberapa hari |
+| Perbandingan mingguan | Hari ini dan 6 hari sebelumnya terhadap 7 hari sebelumnya. Hari yang belum selesai diberi tanda |
+
+- Rata-rata mingguan dihitung dari jumlah dan banyaknya data, bukan dari rata-rata harian.
+- Ledger tetap menjadi acuan. Pemeriksaan malam mencocokkan ringkasan hari terakhir dengan ledger. Ringkasan dapat dihapus dan dibuat ulang.
+- Kueri dashboard hanya membaca, dibatasi 3 detik dan memakai pool admin. Kueri yang terlalu lama dibatalkan. Bila itu terjadi, layar menampilkan angka terakhir beserta waktunya.
+- Perubahan pengaturan, maintenance, tombol fitur dan quest Onee-sama diambil dari audit sebagai penanda di grafik. Penanda membantu melihat keadaan sebelum dan sesudahnya, tetapi tidak membuktikan penyebab.
+- Batas "aman" atau "perlu diperhatikan" berasal dari Economy Design Document di Phase 7. Sebelum ada, dashboard hanya menunjukkan naik atau turun.
+
+[Uji awal](../../drafts/uji-ringan/HASIL.md#ringkasan-dashboard) dengan 100.000 baris ledger per hari: satu hari terbaca dalam 47 ms, tujuh hari 311 ms dan 90 hari 6,3 detik. Karena itu grafik panjang memakai ringkasan.
 
 ## 13. Batas sumber daya
 

@@ -51,5 +51,4 @@ Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31
 | OQ-012, bonus server PO | Rancangan memuat kedua pilihan |
 | OQ-128, salinan cadangan | Sebelum uji dengan pemain |
 | Login Discord dari aplikasi Owner ke `127.0.0.1` | Dicoba di Phase 9 |
-| OQ-139, letak menu aplikasi Owner | Sebelum OS-UX-004 disetujui |
 | Cara memeriksa pengundang bot (FR-154) | Phase 8 dan 9 |

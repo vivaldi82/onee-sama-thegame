@@ -95,4 +95,4 @@ Bila CR-014 juga disetujui, NFR-009 menambahkan batas 100 MB untuk layanan admin
 
 ## Contoh gaya
 
-Claude hanya melihat gambar diam dari video contoh: aplikasi macOS dengan animasi pembuka, menu di kiri, tiga kartu angka, grafik batang dan cincin serta daftar pekerjaan. Gaya akhirnya ditentukan di Phase 10. OQ-139 menanyakan letak menu, karena PO sebelumnya memilih menu di atas.
+Claude hanya melihat gambar diam dari video contoh: aplikasi macOS dengan animasi pembuka, menu di kiri, tiga kartu angka, grafik batang dan cincin serta daftar pekerjaan. Gaya akhirnya ditentukan di Phase 10. PO memilih menu di kiri (OQ-139) dan meminta dashboard yang "modern dan data driven" serta menunjukkan pengaruh tiap angka (17:34). Cara menghitungnya ada di OS-ARC-001 §12.

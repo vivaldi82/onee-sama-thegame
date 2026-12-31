@@ -32,6 +32,19 @@ Jumlah uang tetap sama setelah semua uji. Satu koneksi memakai sekitar 1,6 MB me
 
 Sepuluh koneksi cukup untuk 20 command serentak. Dua puluh tidak lebih cepat secara berarti. Angka ini dari satu putaran, tanpa Docker, Discord atau bot sungguhan, sehingga bukan bukti NFR-001 sampai NFR-003.
 
+## Ringkasan dashboard
+
+PostgreSQL 16 di mesin cloud, 9 juta baris ledger sintetis selama 90 hari dan 500 akun. Setiap kueri dijalankan sekali.
+
+| Kueri | Waktu |
+|---|---:|
+| Jumlah semua saldo | 0,9 ms |
+| Uang masuk dan keluar per sumber, satu hari | 47 ms |
+| Jumlah per sumber, tujuh hari | 311 ms |
+| Jumlah per hari dan sumber, 90 hari | 6.316 ms |
+
+Uji ini tidak memuat aksi pemain yang berjalan bersamaan, sehingga pengaruhnya pada bot belum terbukti. Skripnya `ringkasan.sql`.
+
 ## Mengulang
 
 `rss.mjs`, `ringan.cjs`, `beban.mjs` dan `pool.mjs` memakai path serta porta uji di `/tmp`. Sesuaikan sebelum dijalankan di tempat lain.
