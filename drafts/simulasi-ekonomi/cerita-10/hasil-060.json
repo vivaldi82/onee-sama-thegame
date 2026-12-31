@@ -1,0 +1,162 @@
+{
+  "awal": {
+    "0.2": {
+      "pasar": 40,
+      "sehat": 40,
+      "gagalPerSyarat": {
+        "uang": 0,
+        "event": 0,
+        "pasar": 0,
+        "barang": 0,
+        "setara": 0,
+        "insentif": 0
+      },
+      "unitBuilder": 0.9586670000672433,
+      "kitLaku": 9874,
+      "bersihK": 12566,
+      "bersihPerKit": 1.272635203564918,
+      "pembeli": 2960,
+      "pembeliUntung": 2260,
+      "pasarUntung": 40
+    },
+    "0.1": {
+      "pasar": 40,
+      "sehat": 40,
+      "gagalPerSyarat": {
+        "uang": 0,
+        "event": 0,
+        "pasar": 0,
+        "barang": 0,
+        "setara": 0,
+        "insentif": 0
+      },
+      "unitBuilder": 0.9527192316119952,
+      "kitLaku": 6064,
+      "bersihK": 7797,
+      "bersihPerKit": 1.2857849604221636,
+      "pembeli": 2678,
+      "pembeliUntung": 1900,
+      "pasarUntung": 40
+    }
+  },
+  "matang": {
+    "0.2": {
+      "pasar": 40,
+      "sehat": 39,
+      "gagalPerSyarat": {
+        "uang": 0,
+        "event": 0,
+        "pasar": 0,
+        "barang": 0,
+        "setara": 0,
+        "insentif": 1
+      },
+      "unitBuilder": 0.9560570238992444,
+      "kitLaku": 10109,
+      "bersihK": 12358,
+      "bersihPerKit": 1.2224750222573944,
+      "pembeli": 2964,
+      "pembeliUntung": 2231,
+      "pasarUntung": 40
+    },
+    "0.1": {
+      "pasar": 40,
+      "sehat": 40,
+      "gagalPerSyarat": {
+        "uang": 0,
+        "event": 0,
+        "pasar": 0,
+        "barang": 0,
+        "setara": 0,
+        "insentif": 0
+      },
+      "unitBuilder": 0.9523918157615805,
+      "kitLaku": 6212,
+      "bersihK": 7873,
+      "bersihPerKit": 1.2673857050869286,
+      "pembeli": 2714,
+      "pembeliUntung": 1922,
+      "pasarUntung": 40
+    }
+  },
+  "praktik25": {
+    "0.2": {
+      "pasar": 40,
+      "sehat": 38,
+      "gagalPerSyarat": {
+        "uang": 0,
+        "event": 0,
+        "pasar": 0,
+        "barang": 2,
+        "setara": 0,
+        "insentif": 1
+      },
+      "unitBuilder": 0.9492998323848159,
+      "kitLaku": 9368,
+      "bersihK": 10147,
+      "bersihPerKit": 1.0831554227156277,
+      "pembeli": 2969,
+      "pembeliUntung": 2128,
+      "pasarUntung": 40
+    },
+    "0.1": {
+      "pasar": 40,
+      "sehat": 39,
+      "gagalPerSyarat": {
+        "uang": 0,
+        "event": 0,
+        "pasar": 0,
+        "barang": 1,
+        "setara": 0,
+        "insentif": 0
+      },
+      "unitBuilder": 0.9347424967107691,
+      "kitLaku": 5983,
+      "bersihK": 6598,
+      "bersihPerKit": 1.1027912418519137,
+      "pembeli": 2736,
+      "pembeliUntung": 1838,
+      "pasarUntung": 40
+    }
+  },
+  "panjang": {
+    "0.2": {
+      "pasar": 40,
+      "sehat": 24,
+      "gagalPerSyarat": {
+        "uang": 16,
+        "event": 0,
+        "pasar": 0,
+        "barang": 0,
+        "setara": 0,
+        "insentif": 0
+      },
+      "unitBuilder": 0.9871401790950326,
+      "kitLaku": 30479,
+      "bersihK": 48714,
+      "bersihPerKit": 1.598280783490272,
+      "pembeli": 3000,
+      "pembeliUntung": 2914,
+      "pasarUntung": 40
+    },
+    "0.1": {
+      "pasar": 40,
+      "sehat": 26,
+      "gagalPerSyarat": {
+        "uang": 14,
+        "event": 0,
+        "pasar": 0,
+        "barang": 0,
+        "setara": 0,
+        "insentif": 0
+      },
+      "unitBuilder": 0.9866608825861448,
+      "kitLaku": 19142,
+      "bersihK": 31272,
+      "bersihPerKit": 1.6336850903771811,
+      "pembeli": 2997,
+      "pembeliUntung": 2716,
+      "pasarUntung": 40
+    }
+  }
+}

@@ -28,8 +28,8 @@ Sesi yang tidak memperbarui HANDOFF dianggap belum selesai. Ini yang membuat AI 
 ## 1. Konteks proyek (ringkas, Playbook §1.4)
 
 - Produk: Discord Game Bot dengan ekonomi berbasis pemain dan profesi saling bergantung: Miner, Blacksmith, Jewelcraft, Alchemy, Builder.
-- Stack terkunci: Node.js, JavaScript (JSDoc + pemeriksaan tipe, bukan TypeScript), discord.js v14 slash command, PostgreSQL 16 + Drizzle ORM, Redis 7 + BullMQ, Next.js web admin (proses terpisah), monorepo npm workspaces (`apps/bot`, `apps/web`, `packages/db`, nanti `packages/game-core`).
-- Lingkungan: WSL2 Ubuntu, Docker Compose untuk PostgreSQL dan Redis. Produksi: satu EC2 ARM/Graviton tanpa managed database.
+- Stack terkunci: Node.js, JavaScript (JSDoc + pemeriksaan tipe, bukan TypeScript), discord.js v14 slash command, PostgreSQL 16 + Drizzle ORM, Next.js untuk situs pemain (proses terpisah), aplikasi Owner Windows dengan Tauri dan layanan admin sendiri (CR-016), monorepo npm workspaces menurut ADR-002. Rilis pertama tanpa Redis dan BullMQ (CR-015).
+- Lingkungan: WSL2 Ubuntu, Docker Compose untuk PostgreSQL. Produksi: satu EC2 ARM/Graviton tanpa managed database.
 - Pengembang tunggal (Product Owner: Vivaldi) dibantu AI, dengan vibecode penuh. Belajar JavaScript/AWS bukan target (keputusan PO 2026-12-20, OQ-018); target utama MVP ter-deliver dengan baik.
 - Dilarang mengusulkan pergantian stack atau bahasa kecuali sebagai Change Request terpisah dengan alasan kuat.
 
@@ -95,19 +95,19 @@ Setiap OPEN QUESTION dipindahkan ke Open Questions Register (`docs/00-project/`,
 Status OQ penting saat rulebook ditulis (cek register untuk status terbaru):
 - OQ-001 (ekonomi global vs per-guild) dan OQ-002 (multi-profesi): terbuka, blocking G0 / G1.
 - OQ-003 (posisi gambling): terbuka, blocking sebelum pekerjaan desain rinci atau implementasi gambling di fase mana pun.
-- OQ-005/OQ-007: diputuskan, web admin masuk MVP dengan cakupan terbatas (lihat Catatan Keputusan OQ-007 di §15).
+- OQ-005/OQ-007: diputuskan, fungsi admin masuk MVP dengan cakupan terbatas (lihat Catatan Keputusan OQ-007 di §15) dan berada di aplikasi Owner (CR-016).
 - OQ-006: gambling Post-MVP; angkanya wajib final sebelum desain rinci atau implementasi gambling.
 
 ## 5. Aturan desain dan kode (Lampiran D Commandments, §10.4)
 
 Arsitektur:
 1. Seluruh aturan permainan hidup di `packages/game-core`. game-core tidak boleh mengimpor discord.js atau Next.js. Command handler hanya: parse, cek permission, panggil service, format hasil.
-2. PostgreSQL satu-satunya sumber kebenaran nilai. Redis hanya antrian, cache, koordinasi; tidak pernah memegang saldo atau kepemilikan item.
+2. PostgreSQL satu-satunya sumber kebenaran nilai. Antrian dan batas permintaan juga di PostgreSQL (CR-015). Bila Redis ditambahkan nanti, perannya hanya antrian, cache, koordinasi; tidak pernah memegang saldo atau kepemilikan item.
 3. Waktu (cooldown, kedaluwarsa) berasal dari basis data, bukan dari proses Node.
-4. Bot dan web admin proses terpisah: baca lewat basis data bersama, perintah ke bot lewat antrian. Tidak ada dua penulis untuk data yang sama.
+4. Bot, situs dan layanan admin proses terpisah dengan basis data bersama. Ketiganya mengubah permainan hanya lewat aksi `packages/game-core` dan pembungkus transaksi yang sama (ADR-005, ADR-010). Tidak ada jalur tulis kedua untuk data yang sama. Pesan ke Discord lewat antrian.
 
 Nilai dan ekonomi:
-5. Setiap mutasi nilai: atomik, row lock, idempoten (command: ID interaksi Discord; scheduler dan antrian web admin: sumber kunci sesuai Concurrency & Transaction Design, Phase 6 §E.10), lewat satu pembungkus transaksi terpusat, dan menulis ledger serta audit log dalam transaksi yang sama.
+5. Setiap mutasi nilai: atomik, row lock, idempoten (command: ID interaksi Discord; situs, layanan admin dan scheduler: sumber kunci sesuai Concurrency & Transaction Design, Phase 6 §E.10), lewat satu pembungkus transaksi terpusat, dan menulis ledger serta audit log dalam transaksi yang sama.
 6. Tidak ada angka ekonomi di kode yang tidak bisa ditelusuri ke Economy Design Document. Angka di konfigurasi terpusat, bukan konstanta tersebar.
 7. Ekonomi tidak diubah tanpa impact analysis dan simulasi. Setiap faucet adalah target eksploit; rancang pencegahannya bersamaan.
 
@@ -154,7 +154,7 @@ Kualitas:
 
 ## 9. Definition of Ready / Done (§11) — ringkas
 
-Fitur boleh dimulai hanya bila: ada Requirement ID dan acceptance criteria; UX ada di Command/Message Catalogue (atau OS-UX-004 untuk web admin); dampak DB, ekonomi, dan security sudah dianalisis; angka ada di Economy Doc; permission ada di Permission Matrix; skenario uji ada; prasyarat selesai; kondisi gate tertunda untuk sistem itu sudah ditutup.
+Fitur boleh dimulai hanya bila: ada Requirement ID dan acceptance criteria; UX ada di Command/Message Catalogue (atau OS-UX-004 untuk situs dan aplikasi Owner); dampak DB, ekonomi, dan security sudah dianalisis; angka ada di Economy Doc; permission ada di Permission Matrix; skenario uji ada; prasyarat selesai; kondisi gate tertunda untuk sistem itu sudah ditutup.
 Fitur selesai hanya bila: semua acceptance criteria teruji; unit dan integrasi lulus di CI; abuse subset test dijalankan dan dicatat; uji bersamaan lulus bila menyentuh nilai; review checklist di sesi terpisah; mutasi nilai tercatat di audit log; dokumen dan traceability diperbarui; uji terima manual; kompromi tercatat di TD Register.
 PR: satu tujuan, deskripsi menyebut ID requirement/CR, CI lulus, tanpa rahasia, commit mengikuti konvensi.
 

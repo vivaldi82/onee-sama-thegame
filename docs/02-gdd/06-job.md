@@ -36,7 +36,7 @@ GAME-223 Command `work` memerlukan profesi aktif dan memberi EXP pemain, EXP pro
 
 GAME-224 Hasil langsung `work` hanya uang dan EXP menurut GAME-223. Bahan terikat hanya mungkin dari pilihan berikutnya menurut GAME-236. Latihan GAME-239 tidak mengubah upah (USULAN, CR-005).
 
-GAME-232 Pekerjaan graf biasa dan `work` yang berhasil dapat memunculkan cerita pendek menurut `PELUANG_KEJADIAN`, dengan pilihan aman dan berisiko. Ujian, boss, Mahakarya, barang tambahan Builder, praktik, sketsa, latihan dan pameran tidak memicu cerita tersendiri (USULAN, CR-005).
+GAME-232 Pekerjaan graf biasa dan `work` yang berhasil dapat memunculkan cerita pendek menurut `PELUANG_KEJADIAN`, dengan pilihan aman dan berisiko. Ujian, boss, Mahakarya, barang tambahan Builder, praktik, sketsa, latihan dan pameran tidak memicu cerita tersendiri. Cerita diambil dari urutan acak milik pemain untuk profesi dan kelompok asalnya, yaitu `work` atau cabang pekerjaan. Setelah semua cerita dalam kelompok itu muncul, urutannya diacak lagi. Cerita pertama pada urutan baru tidak sama dengan cerita terakhir yang muncul, selama kelompok itu memiliki lebih dari satu cerita (USULAN, CR-005, OQ-140, CR-018).
 
 GAME-233 Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul dan tidak berkurang karena pilihan pemain. Pilihan aman memberi `BONUS_AMAN`. Pilihan berisiko memberi `BONUS_BERISIKO` yang lebih besar saat sukses dan tidak memberi bonus saat gagal. Cerita memberi petunjuk peluang dan menampilkan akibat penggunaan kit sebelum pemain menjawab. Pada cerita pekerjaan graf, peluang berhasil pilihan berisiko adalah `PELUANG_TANPA_KIT` dan kit tidak dapat dipakai (USULAN, CR-005, OQ-083, CR-008).
 
@@ -120,7 +120,7 @@ Bandingkan pemain menetap dengan pemain yang pindah setiap kali jeda berakhir, t
 | `JENDELA_AKTIF` (usulan) | Hari | Pola kembali bekerja menurut Session Model dan pasokan aktual |
 | `BONUS_AWAL` (usulan) | EXP profesi per pemain baru yang memenuhi syarat | Simulasi manfaat bagi pemain baru dan risiko RSK-017 di Phase 7 |
 | `MUTU_ALAT_LANJUTAN` | Tingkat mutu | Bab 08, peluang dan harga alat yang memenuhi syarat ketika pemain lulus ujian pertama |
-| `PELUANG_KEJADIAN` | Persen per pekerjaan | Beberapa cerita per minggu tanpa terasa berulang, sesi Bersambung |
+| `PELUANG_KEJADIAN` | Persen per pekerjaan | 10%, keputusan PO 2026-12-31. Phase 7 memeriksa dampaknya pada permintaan kit dan bonus cerita. |
 | `BONUS_AMAN` | Unit atau EXP pemain | Porsi kecil dari satu pekerjaan dasar |
 | `BONUS_BERISIKO` | Unit atau EXP pemain | Nilai harapan sedikit di atas pilihan aman bila petunjuk dibaca |
 | `MASA_KEJADIAN` | Jam | Jarak antarsesi Bersambung |
