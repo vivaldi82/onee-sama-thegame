@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-SRS-001 |
 | Title | Software Requirements Specification |
-| Version | 1.4 |
+| Version | 1.4.1 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
@@ -775,7 +775,7 @@ Sistem harus membedakan kesempatan cerita dari manfaat latihan. FR-007 menguji h
 - GIVEN pemain yang sudah menikah dengan profesi di bawah Legendary dengan sisa jatah EXP pernikahan WHEN ia menyertakan latihan sah pada `work` THEN jumlah undian cerita, tambahan hitungan kerja dan EXP pernikahan sama dengan satu `work` tanpa latihan. Ulangi saat jatah pernikahan habis dan periksa EXP pernikahan tetap.
 - GIVEN profesi sudah Legendary dan alat latihan tersedia WHEN pemain meminta latihan bersama `work` THEN tidak ada EXP latihan atau keausan alat sukarela.
 - GIVEN kelompok berisi n cerita dan urutan pemain baru dimulai WHEN n cerita dari kelompok itu muncul THEN setiap cerita muncul tepat sekali. Ulangi pada kelompok `work` dan kelompok cabang.
-- GIVEN cerita terakhir pada urutan sudah muncul WHEN cerita berikutnya dari kelompok yang sama muncul THEN urutannya diacak lagi dan cerita itu berbeda dari cerita sebelumnya. Uji juga kelompok berisi dua cerita.
+- GIVEN cerita terakhir pada urutan sudah muncul WHEN cerita berikutnya dari kelompok yang sama muncul THEN urutannya diacak lagi dan cerita itu berbeda dari cerita sebelumnya, selama kelompok berisi lebih dari satu cerita. Uji juga kelompok berisi dua cerita. Pada kelompok yang tinggal berisi satu cerita, cerita yang sama boleh muncul lagi (GAME-232).
 - GIVEN sebuah aksi memunculkan cerita WHEN aksi itu dikirim ulang THEN cerita yang sama tetap terbuka dan urutan hanya maju satu. Urutan maju saat cerita muncul, termasuk bila cerita kemudian tidak dijawab.
 - GIVEN dua pemain memulai kelompok yang sama WHEN sistem mengacak urutannya THEN urutan masing-masing tersimpan terpisah dan kemajuan satu pemain tidak mengubah milik pemain lain.
 - GIVEN pemain berada di tengah urutan WHEN ia pindah profesi lalu kembali, atau bot dimulai ulang THEN urutan lama berlanjut dari tempat terakhir.

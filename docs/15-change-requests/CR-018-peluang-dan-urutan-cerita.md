@@ -47,3 +47,7 @@
 
 - Dengan 6 sampai 15 aksi sehari, pemain rata-rata menemui 0,6 sampai 1,5 cerita sehari, atau sekitar 4 sampai 10 cerita sepekan.
 - Kelompok cabang hanya berisi dua cerita, sehingga keduanya selalu bergantian. Menambah cerita cabang mengurangi pola itu dan tidak memerlukan perubahan aturan.
+
+## Koreksi setelah persetujuan
+
+- 2026-12-31, Minor, SRS 1.4.1: kriteria kedua FR-045 kini memuat pengecualian untuk kelompok yang tinggal berisi satu cerita. Pengecualian itu sudah ada di teks GAME-232 yang disetujui PO, tetapi terlewat di kriterianya. Ditemukan TASK-060 (T11). Tidak ada aturan atau angka yang berubah.

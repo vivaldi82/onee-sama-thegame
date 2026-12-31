@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-006 |
 | Title | Story Catalogue |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -17,6 +17,8 @@
 Dokumen ini berisi 45 cerita untuk rilis pertama dan arti setiap kalimat peluang. Dasarnya jawaban Product Owner pada 2026-12-31 19:58: "Saya lebih suka dijabarkan dengan kalimat, meski terlihat tidak jujur, ini akan lebih berasa petualangannya tanpa berpaku dengan angka angka" (OQ-135).
 
 Versi 0.2 menulis ulang semua cerita atas masukan Product Owner pada 2026-12-31 20:23: "Kalimat ceritanya masih terlalu kaku dan kurang POV". Rujukan gayanya narasi Dungeon Master di permainan Dungeons & Dragons.
+
+Versi 0.5 memperbaiki temuan [TASK-060](../ai/tasks/TASK-060-periksa-cerita.md#hasil-diisi-pelaksana). Gaya ceritanya tetap, dan hanya sembilan cerita yang berubah.
 
 Aturan permainan tetap di GAME-232 sampai GAME-238, FR-007 dan FR-046. Dokumen ini tidak menambah hadiah, aturan atau angka ekonomi. Bila keduanya berbeda, GDD dan SRS yang berlaku.
 
@@ -36,9 +38,9 @@ Pemain tidak melihat persentase. Sistem memilih kalimat dari peluang yang sebena
 
 | Tingkat | Peluang berhasil sebenarnya (USULAN) | Kata baku `{peluang}` | Ucapan Onee-sama |
 |---|---|---|---|
-| 1 | di bawah 15% | jarang sekali berhasil | Jarang sekali ada yang berhasil. Aku tidak akan melarangmu. |
+| 1 | di atas 0% dan di bawah 15% | jarang sekali berhasil | Jarang sekali ada yang berhasil. Aku tidak akan melarangmu. |
 | 2 | 15% sampai di bawah 40% | lebih sering gagal | Yang mencobanya lebih sering gagal. Pikirkan dulu. |
-| 3 | 40% sampai 60% | sama seringnya berhasil dan gagal | Berhasil dan gagal sama seringnya. Aku pun tidak berani menebak. |
+| 3 | 40% sampai 60% | hampir seimbang antara berhasil dan gagal | Peluangmu hampir seimbang. Aku pun tidak berani menebak. |
 | 4 | di atas 60% sampai di bawah 85% | lebih sering berhasil | Lebih sering berhasil daripada gagal. Tetap hati-hati. |
 | 5 | 85% sampai di bawah 100% | hampir selalu berhasil | Hampir selalu berhasil. Hampir, ingat itu. |
 
@@ -48,30 +50,51 @@ Pemain tidak melihat persentase. Sistem memilih kalimat dari peluang yang sebena
 - Peluang 0% dan 100% tidak memiliki kalimat, karena pilihannya tidak lagi berisiko. Phase 7 perlu menjaga nilainya di antara keduanya.
 - Tabel arti kata ini tidak ditampilkan dalam pesan cerita. Letaknya di `/help` atau situs dapat diputuskan kemudian.
 
-Kit menaikkan peluang (GAME-236), sehingga kalimat dengan kit tidak pernah lebih buruk daripada kalimat tanpa kit. Bila kenaikannya masih di tingkat yang sama, pemain diberi tahu dengan kalimat berikut.
+Kit menaikkan peluang (GAME-236), sehingga tingkat dengan kit tidak pernah lebih rendah daripada tingkat tanpa kit. Kalimatnya tidak menyebut besar kenaikan, karena dua peluang di tingkat yang sama pun dapat berselisih jauh.
 
-| Keadaan | Kalimat |
-|---|---|
-| Kit menaikkan tingkat | Dengan kit, pilihan ini {peluang_kit}. |
-| Tingkatnya tetap sama | Dengan kit, peluangmu sedikit lebih baik, tetapi pilihan ini masih {peluang_kit}. |
+| Tingkat dengan kit | Dibanding tanpa kit | Kalimat |
+|---|---|---|
+| 1 atau 2 | Naik atau tetap | Dengan kit, peluangmu naik, tetapi pilihan ini masih {peluang_kit}. |
+| 3, 4 atau 5 | Naik | Dengan kit, peluangmu naik dan pilihan ini menjadi {peluang_kit}. |
+| 3, 4 atau 5 | Tetap | Dengan kit, peluangmu naik. Pilihan ini tetap {peluang_kit}. |
 
 ## 3. Susunan pesan
 
-Teks ini sudah dipindahkan ke OS-UX-003 0.3 bagian 5 pada cabang `claude/phase10-perbaikan-ux`. Bila keduanya berbeda, OS-UX-003 yang berlaku.
+Teks ini sama dengan OS-UX-003 0.4 bagian 5 pada cabang `claude/phase10-perbaikan-ux`. Bila keduanya berbeda, OS-UX-003 yang berlaku.
 
 Isi cerita dan akhirnya tampil di channel. Pilihan, petunjuk peluang dan semua kalimat tentang kit hanya terlihat oleh pemain, supaya orang lain tidak mengetahui isi tasnya (OQ-129, temuan T10 di TASK-058).
 
 | Kunci | Teks |
 |---|---|
-| `cerita.pilihan` | {pilihan_aman}: bonus kecil yang pasti kamu dapat. {pilihan_berisiko}: bonusnya lebih besar, tetapi pilihan ini {peluang}. Kalau gagal, tidak ada bonus. |
+| `cerita.pilihan` | {pilihan_aman}: kamu pasti mendapat sedikit {jenis_bonus}. {pilihan_berisiko}: kamu bisa mendapat lebih banyak {jenis_bonus}, tetapi pilihan ini {peluang}. Kalau gagal, tidak ada bonus. |
 | `cerita.kit` | {kalimat_kit} Kalau berhasil, kamu juga mendapat {bahan} yang terikat padamu dan tidak bisa dijual. Satu kit habis, berhasil atau tidak. |
+| `cerita.kit_builder` | Pilih bahan yang kamu terima kalau berhasil. Bahan itu terikat padamu dan tidak bisa dijual. Kitmu baru terpakai setelah kamu memilih. |
+| `cerita.kit_belum_pilih` | Pilih bahannya dahulu. Kitmu belum terpakai. |
+| `cerita.kit_habis` | Kitmu sudah tidak ada. Pilihan yang lain masih berlaku. |
 | `cerita.aman` | {hasil_aman} Kamu menerima {bonus}. |
 | `cerita.sukses` | {hasil_berhasil} Kamu menerima {bonus}. |
-| `cerita.sukses_kit` | Kitmu berguna: {bahan} masuk ke tasmu dan terikat padamu. Kitnya sudah habis. |
+| `cerita.sukses_kit` | Kitmu berguna: {bahan} masuk ke tasmu dan terikat padamu. Satu kit terpakai. |
 | `cerita.gagal` | {hasil_gagal} Tidak ada bonus kali ini. Hasil kerjamu tetap utuh. |
+| `cerita.gagal_kit` | Satu kit terpakai dalam percobaan ini. |
 | `cerita.habis_waktu` | Waktu memilih sudah habis, jadi kamu mengambil jalan aman. {hasil_aman} Kamu menerima {bonus}. |
+| `cerita.ditahan` | Waktu memilih sudah habis, jadi jalan aman yang berlaku. Bonusmu, {bonus}, masih ditahan. Kamu menerimanya setelah semua pembatasan akunmu berakhir. |
+| `cerita.ditahan_cair` | Pembatasan akunmu sudah berakhir. {hasil_aman} Kamu menerima {bonus}. |
 
-Pesan di channel hanya memiliki tombol **Jawab cerita**. Tombol pada pilihan pribadi memuat tulisan pada kolom Aman dan Berisiko, ditambah **Pakai kit** untuk cerita `work` bila pemain memilikinya. Pada saat memilih, jumlah bonus tidak ditulis. Jumlahnya tampil setelah hasil keluar. Ini tafsir Claude atas permintaan supaya cerita tidak berpaku pada angka.
+Pesan di channel hanya memiliki tombol **Jawab cerita**. Tombol pada pilihan pribadi memuat tulisan pada kolom Aman dan Berisiko, ditambah tombol **{pilihan_berisiko}, pakai kit** untuk cerita `work` bila pemain memilikinya. Pada saat memilih, pemain melihat jenis bonusnya, tetapi bukan jumlahnya. Jumlahnya tampil setelah hasil keluar. Ini tafsir Claude atas permintaan supaya cerita tidak berpaku pada angka (OQ-148).
+
+`{jenis_bonus}` berisi EXP pemain untuk cerita `work`, atau barang pada tabel di bagian 5.2 untuk cerita graf. `{bahan}` mengikuti profesi saat bekerja (GAME-236):
+
+| Profesi | `{bahan}` |
+|---|---|
+| Miner | ekstraktan |
+| Blacksmith | logam |
+| Jewelcraft | kristal |
+| Alchemy | mineral murni |
+| Builder | kristal potong atau pengikat pilihanmu |
+
+Builder menekan tombol kit, lalu memilih **Kristal potong** atau **Pengikat**. Kit baru terpakai dan undian baru berjalan setelah pilihan itu.
+
+Bonus yang masih ditahan tidak pernah ditulis sebagai sudah diterima. `cerita.ditahan` dan `cerita.ditahan_cair` hanya terlihat pemain, supaya orang lain tidak mengetahui pembatasan akunnya. Akhir cerita baru diceritakan saat bonusnya diberikan, karena teksnya dapat menyebut barang yang masuk ke tas.
 
 Contoh lengkap, dengan peluang tingkat 2 yang hanya dipakai sebagai contoh:
 
@@ -85,9 +108,9 @@ Di channel:
 
 Hanya terlihat pemain, setelah tombol itu ditekan:
 
-> **Lewat lorong kiri**: bonus kecil yang pasti kamu dapat.
+> **Lewat lorong kiri**: kamu pasti mendapat sedikit EXP pemain.
 >
-> **Masuk lorong kanan**: bonusnya lebih besar, tetapi pilihan ini lebih sering gagal. Kalau gagal, tidak ada bonus.
+> **Masuk lorong kanan**: kamu bisa mendapat lebih banyak EXP pemain, tetapi pilihan ini lebih sering gagal. Kalau gagal, tidak ada bonus.
 >
 > *Yang mencobanya lebih sering gagal. Pikirkan dulu.*
 
@@ -283,7 +306,7 @@ Bonusnya setara hasil dasar dan mengikuti FR-046.
 
 - Aman, **Kumpulkan sisa di lantai**: Kamu berlutut dan mengayak kerikil dengan jari. Di antara debu, butiran logam berkedip kena cahaya lampu. Kamu memasukkannya ke tas dan meninggalkan dinding itu dengan rahasianya.
 - Berisiko, **Pukul dindingnya**
-  - Berhasil: Kamu mengayunkan beliung, dan dinding itu runtuh seperti tirai. Di baliknya, urat logam berkilau dari lantai sampai ke atas kepalamu. Kamu mengambil sebanyak yang sanggup kamu genggam.
+  - Berhasil: Kamu mengayunkan beliung, dan dinding itu runtuh seperti tirai. Di baliknya, urat logam berkilau dari lantai sampai ke atas kepalamu. Kamu menadah logam yang rontok dari dinding.
   - Gagal: Kamu mengayunkan beliung, dan dinding itu runtuh. Puluhan pasang mata kecil menatapmu dari dalam gelap. Kelelawar. Mereka lebih terkejut daripada kamu, tetapi tidak banyak.
 
 **Cahaya di dasar kolam** (`cerita.graf.tambang_kristal.1`)
@@ -344,18 +367,18 @@ Bonusnya setara hasil dasar dan mengikuti FR-046.
 
 > Ekstraktanmu sudah masuk botol, dan kamu hendak membuang daun sisanya. Aromanya menahanmu, tajam dan segar, seperti hutan setelah petir. Kamu menekan sehelai daun di antara jari. Cairan hijau tua merembes keluar dan membuat ujung jarimu kesemutan. Panci rebusan masih hangat.
 
-- Aman, **Peras daunnya**: Kamu membungkus daun itu dengan kain dan memerasnya kuat-kuat. Perasannya encer, tetapi ujung jarimu masih kesemutan. Artinya masih manjur.
+- Aman, **Peras daunnya**: Kamu membungkus daun itu dengan kain dan memerasnya kuat-kuat. Ekstraktan menetes dari kain, dan ujung jarimu masih kesemutan. Artinya masih manjur.
 - Berisiko, **Rebus sekali lagi**
-  - Berhasil: Kamu mengembalikan daun itu ke panci dan menunggu. Airnya menggelap, lalu mengental, dan hutan memenuhi ruangan. Rebusan ini lebih pekat daripada dugaanmu.
+  - Berhasil: Kamu mengembalikan daun itu ke panci dan menunggu. Airnya menggelap, lalu mengental, dan hutan memenuhi ruangan. Ekstraktan yang kamu tuang dari panci lebih banyak daripada dugaanmu.
   - Gagal: Kamu mengembalikan daun itu ke panci dan menoleh sebentar. Hanya sebentar. Saat kamu kembali, airnya habis, dan ruang racikmu berbau hutan yang kebakaran.
 
 **Kristal di celah** (`cerita.graf.konstruksi_tambang.1`)
 
-> Penyangga tambangmu berdiri kokoh. Kamu mundur selangkah untuk mengaguminya, dan terdengar bunyi gemerincing di bawah sepatumu. Sisa kristal pemasangan tercecer di lantai. Kamu berjongkok tepat saat salah satunya menggelinding, berputar di tepi celah batu, lalu jatuh. Dari dalam sana, ia masih berkilau.
+> Penyangga tambangmu berdiri kokoh. Kamu mundur selangkah untuk mengaguminya, dan terdengar bunyi gemerincing di bawah sepatumu. Sisa kristal potong tercecer di lantai. Kamu berjongkok tepat saat salah satunya menggelinding, berputar di tepi celah batu, lalu jatuh. Dari dalam sana, ia masih berkilau.
 
 - Aman, **Pungut yang tercecer**: Kamu memunguti kristal yang masih tergeletak di sekitar kakimu dan meniup debunya. Dari celah, kilau yang tadi mengedip selamat tinggal.
 - Berisiko, **Rogoh celahnya**
-  - Berhasil: Kamu berbaring dan memasukkan lengan sampai ke bahu. Jarimu menyentuh batu, debu, lalu sesuatu yang licin dan bersudut. Kamu menariknya keluar, masih berkilau.
+  - Berhasil: Kamu berbaring dan memasukkan lengan sampai ke bahu. Jarimu menyentuh batu, debu, lalu tumpukan yang licin dan bersudut. Rupanya sudah banyak kristal potong yang jatuh ke sini sebelum milikmu.
   - Gagal: Kamu berbaring dan memasukkan lengan sampai ke bahu. Ujung jarimu menyentuhnya, dan kristal itu bergeser lebih dalam. Kini hanya tambang yang memilikinya.
 
 **Kaca di atap lama** (`cerita.graf.konstruksi_bengkel.1`)
@@ -506,21 +529,21 @@ Bonusnya setara hasil dasar dan mengikuti FR-046.
 
 - Aman, **Lepas bagian yang longgar**: Kamu mencabut paku dan pelat yang sudah goyah. Karatnya kamu gosok, dan logam di bawahnya ternyata masih berguna.
 - Berisiko, **Bongkar porosnya**
-  - Berhasil: Kamu memasang kaki, menggenggam poros itu, lalu menyentaknya. Karatnya menjerit, dan poros itu lepas ke pelukanmu. Berat, hitam, dan padat sampai ke tengah.
+  - Berhasil: Kamu memasang kaki, menggenggam poros itu, lalu menyentaknya. Karatnya menjerit, dan poros itu lepas ke pelukanmu. Di balik karatnya, kamu menemukan logam yang masih bagus sampai ke tengah.
   - Gagal: Kamu memasang kaki dan menyentaknya. Tidak bergerak. Kamu mencoba lagi sampai kakimu tergelincir dan kamu duduk di rumput. Gerobak itu berderit, seperti sedang tertawa.
 
 **Toples yang bernapas** (`cerita.graf.pemurnian_mineral.2`)
 
 > Kamu membuka lemari untuk menyimpan alat, dan sudut matamu menangkap gerakan. Ada dua toples endapan tanpa catatan di rak bawah. Yang kiri diam dan jernih. Yang kanan naik, turun, lalu naik lagi, seperti dada orang yang sedang tidur. Kamu mendekatkan saringan, dan napasnya berhenti.
 
-- Aman, **Saring yang jernih**: Kamu menuangkan toples kiri dengan hati-hati. Airnya lewat, dan mineral halus tertinggal di kertas saring. Di rak, toples yang satu lagi mulai bernapas kembali.
+- Aman, **Saring yang jernih**: Kamu menuangkan toples kiri dengan hati-hati. Airnya lewat, dan mineral murni tertinggal di kertas saring. Di rak, toples yang satu lagi mulai bernapas kembali.
 - Berisiko, **Saring yang bernapas**
-  - Berhasil: Kamu menuangkannya perlahan. Isinya menghela napas panjang, lalu diam. Yang tertinggal di saringan adalah mineral paling bersih yang kamu lihat hari ini.
+  - Berhasil: Kamu menuangkannya perlahan. Isinya menghela napas panjang, lalu diam. Mineral murni menumpuk di saringan, hampir setinggi tepinya.
   - Gagal: Kamu menuangkannya perlahan. Isinya merayap melewati tepi saringan, turun dari meja, dan menyelinap ke sela lantai. Kamu memutuskan untuk tidak menceritakan ini.
 
 **Kain yang berat** (`cerita.graf.pemotongan_kristal.2`)
 
-> Kamu melepas kain kerja dan hendak melipatnya, tetapi kain itu terasa lebih berat daripada biasanya. Kamu mengangkatnya ke jendela. Di sepanjang lipatan, serpihan kristal berkelip seperti kunang-kunang yang tersangkut jaring. Angin dari luar menggoyangkannya, dan terdengar denting halus.
+> Kamu melepas kain kerja dan hendak melipatnya, tetapi kain itu terasa lebih berat daripada biasanya. Kamu mengangkatnya ke jendela. Di sepanjang lipatan, serpihan kristal potong berkelip seperti kunang-kunang yang tersangkut jaring. Angin dari luar menggoyangkannya, dan terdengar denting halus.
 
 - Aman, **Petik yang terlihat**: Kamu duduk di dekat jendela dan memetiknya dengan pinset. Lehermu pegal, tetapi serpihan yang bagus kini berbaris di mejamu.
 - Berisiko, **Kibaskan kuat-kuat**
@@ -540,14 +563,14 @@ Bonusnya setara hasil dasar dan mengikuti FR-046.
 
 > Kamu meletakkan dua botol sisa percobaan berdampingan dan menoleh untuk mengambil kain. Terdengar bunyi gelas bersentuhan. Kamu berbalik. Kedua botol itu kini menempel, dan cairan di dalamnya memanjat dinding kaca, saling mendekat. Kamu memisahkannya, dan keduanya bergeser lagi.
 
-- Aman, **Saring masing-masing**: Kamu menyaring keduanya di ujung meja yang berjauhan. Endapannya tertinggal, dan cairan yang lolos masih bisa dipakai.
+- Aman, **Saring masing-masing**: Kamu menyaring keduanya di ujung meja yang berjauhan. Endapannya tertinggal, dan ekstraktan yang lolos masih bisa dipakai.
 - Berisiko, **Campurkan keduanya**
   - Berhasil: Kamu menuangkan keduanya ke wadah yang sama. Mereka berpelukan dalam pusaran hijau, lalu tenang. Ekstraktan yang siap pakai berkilau di hadapanmu.
   - Gagal: Kamu menuangkan keduanya ke wadah yang sama. Mereka saling mengenal sebentar, bertengkar, lalu meletup. Kamu berkedip. Di cermin, alismu kini hijau.
 
 **Penanda lama** (`cerita.graf.konstruksi_tambang.2`)
 
-> Pekerjaanmu selesai, dan kamu berjalan ke mulut tambang. Cahaya sore mengenai penanda lama yang sudah tidak dipakai, lalu berkas warna-warni jatuh di dadamu. Kamu mendekat. Kristal di rangka kayunya masih utuh. Saat kamu menyentuhnya, kristal itu bergoyang seperti gigi yang hampir tanggal.
+> Pekerjaanmu selesai, dan kamu berjalan ke mulut tambang. Cahaya sore mengenai penanda lama yang sudah tidak dipakai, lalu berkas warna-warni jatuh di dadamu. Kamu mendekat. Kristal potong di rangka kayunya masih utuh. Saat kamu menyentuhnya, kristal itu bergoyang seperti gigi yang hampir tanggal.
 
 - Aman, **Lepas yang longgar**: Kamu menggoyangkan kristal yang longgar, dan kristal itu lepas tanpa melawan. Sisanya kamu biarkan menangkap cahaya sore.
 - Berisiko, **Cungkil semuanya sekaligus**
@@ -556,7 +579,7 @@ Bonusnya setara hasil dasar dan mengikuti FR-046.
 
 **Peti yang dipaku** (`cerita.graf.konstruksi_bengkel.2`)
 
-> Kamu mengunci pintu bengkel yang baru selesai, lalu melihat peti kayu di dekat tangga. Namamu tertulis di tutupnya. Kamu mengangkat salah satu ujungnya dan mendengar gemerincing kristal di dalam. Tutupnya dipaku rapat dari segala sisi, tetapi di sampingnya ada celah, dan dari sana keluar kilau tipis.
+> Kamu mengunci pintu bengkel yang baru selesai, lalu melihat peti kayu di dekat tangga. Namamu tertulis di tutupnya. Kamu mengangkat salah satu ujungnya dan mendengar gemerincing kristal potong di dalam. Tutupnya dipaku rapat dari segala sisi, tetapi di sampingnya ada celah, dan dari sana keluar kilau tipis.
 
 - Aman, **Ambil lewat celah**: Kamu menyelipkan jari ke celah dan menarik kristal dari lapisan teratas. Jerami menggelitik tanganmu, dan sisanya tetap tersimpan di luar jangkauan.
 - Berisiko, **Hantam tutupnya**
@@ -569,9 +592,17 @@ Product Owner memutuskan keduanya pada 2026-12-31 20:51 (OQ-140). Aturannya ada 
 
 - Peluang cerita muncul 10% untuk setiap aksi yang memenuhi syarat GAME-232.
 - Setiap pemain memiliki urutan acak sendiri untuk tiap kelompok: lima cerita `work` per profesi dan dua cerita per cabang. Contoh urutan `work` seorang Miner adalah 4, 2, 5, 1, 3.
-- Pemain menjalani urutan itu sampai habis, lalu urutannya diacak lagi. Cerita pertama pada urutan baru tidak sama dengan cerita terakhir.
+- Pemain menjalani urutan itu sampai habis, lalu urutannya diacak lagi. Cerita pertama pada urutan baru tidak sama dengan cerita terakhir, selama kelompok itu berisi lebih dari satu cerita.
 - Kelompok cabang hanya berisi dua cerita, sehingga keduanya bergantian. Cerita cabang tambahan dapat ditulis kemudian tanpa mengubah aturan.
 
 ## 8. Yang belum diputuskan
 
-Batas tingkat di bagian 2 dan kalimatnya masih usulan. Teks Inggris ditulis setelah nada bahasa Indonesia disetujui (OQ-020).
+Batas tingkat di bagian 2 dan kalimatnya masih usulan. Tiga pertanyaan berikut memakai usul Claude sampai Product Owner mengubahnya. Barisnya ada di OS-OQ-001 pada cabang `claude/phase10-perbaikan-ux`.
+
+| ID | Pertanyaan | Bawaan |
+|---|---|---|
+| OQ-148 | Apakah jumlah bonus terlihat sebelum memilih? | Tidak. Jenisnya terlihat, jumlahnya tampil setelah hasil keluar. |
+| OQ-149 | Bagaimana nasib cerita yang sedang terbuka bila ditarik dari katalog? | Naskah dan bonusnya tetap berlaku sampai cerita itu selesai. Penarikan hanya mencegah kemunculan baru. |
+| OQ-150 | Apa akibatnya bila cerita dimatikan terpisah (OQ-126)? | Pekerjaan tetap dibayar tanpa undian cerita, dan urutan tidak maju. Cerita yang terbuka berhenti waktunya, lalu dapat dijawab lagi setelah fitur menyala (FR-153). |
+
+Teks Inggris ditulis setelah nada bahasa Indonesia disetujui (OQ-020).
