@@ -53,7 +53,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
 
-### 2026-12-31 16:45 — Claude — Phase 5: dokumen arsitektur, diagram dan 15 ADR
+### 2026-12-31 16:27 — Claude — Phase 5: dokumen arsitektur, diagram dan 15 ADR
 - Instruksi PO: (16:21) "Ok kerjakan apa yang bisa kamu kerjakan saja terlebih dahulu karna tokenmu masi banyak,"
 - Dikerjakan oleh Claude: menulis dokumen arsitektur, diagram, ADR-001 sampai ADR-015, bahan Gate 4 dan brief TASK-057. Codex belum mengerjakan apa pun karena batas pemakaiannya habis sampai 20:09. TASK-057 (uji transaksi dan pemulihan) menjadi bagiannya.
 - Berkas berubah: `docs/04-architecture/`, `docs/14-adr/`, TASK-057, OS-OQ-001, OS-RSK-001 0.7, `docs/ai/HANDOFF.md`.
