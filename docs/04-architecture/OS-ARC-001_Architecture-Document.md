@@ -120,6 +120,15 @@ Angka acak dibuat di server oleh fungsi yang diberikan kepada aksi, dan hasilnya
 
 Bila laptop mati sebelum langkah 6 selesai, aksi dianggap tidak terjadi. Bila mati sesudahnya, hasil sudah tersimpan dan pengulangan menampilkannya. Tombol konfirmasi membawa ID pengajuan. Pemain yang menekannya lagi setelah layanan pulih mendapat hasil pembelian pertama.
 
+Pola respons di Discord, menjawab hal yang menunggu Phase 5 di [OS-UX-001](../09-ux/OS-UX-001_Discord-UX-Specification.md):
+
+- Semua command dan tombol yang memanggil aksi ditunda lebih dahulu, tanpa daftar pengecualian. Formulir harus dibuka sebagai respons pertama, sehingga tombol pembuka formulir tidak ditunda dan tidak memanggil aksi.
+- Penundaan bersifat pribadi. Setelah aksi selesai, bot lebih dahulu mengubah pesan pribadi itu menjadi hasil atau penolakan, lalu mengirim hasil umum sebagai pesan lanjutan. Urutannya penting karena pesan lanjutan pertama mengganti pesan yang ditunda dan tetap mengikuti sifat pribadinya ([Discord](https://docs.discord.com/developers/interactions/receiving-and-responding)).
+- Tombol hanya membawa ID. Isi, pemilik dan batas waktunya disimpan di PostgreSQL, sehingga tombol lama tetap dijawab setelah bot dimulai ulang.
+- Token interaksi berlaku 15 menit. Pesan cerita yang berlaku lebih lama adalah pesan umum, sehingga bot dapat mengubahnya lewat izin channel. Bila gagal diubah, tombolnya tetap ditolak dengan alasan setelah masa habis.
+
+Pola ini perlu dicoba di Discord sebelum OS-UX-001 disetujui.
+
 Bot memeriksa status server saat menerima interaksi. Interaksi dari server yang belum disetujui ditolak sebelum aksi permainan dipanggil.
 
 ## 8. Pemilik tulisan dan peran Redis
