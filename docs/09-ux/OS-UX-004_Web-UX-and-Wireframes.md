@@ -2,55 +2,55 @@
 |---|---|
 | Document ID | OS-UX-004 |
 | Title | Web Admin UX Specification & Wireframes |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
 | Approved By | Belum ada |
-| Related ADR | Belum ada |
-| Related CR | CR-012, CR-013. CR-016, CR-017 dan CR-019 di luar draf ini |
+| Related ADR | ADR-016 |
+| Related CR | CR-012, CR-013, CR-016 dan CR-017. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
-# Rancangan situs dan panel admin
+# Rancangan situs dan aplikasi Owner
 
 ## 1. Kedudukan dan cakupan
 
-Dokumen ini memuat halaman pemain dan panel Owner karena keduanya berada di situs yang sama (OQ-013). Kedudukan draf mengikuti [OS-UX-001 bagian 1](OS-UX-001_Discord-UX-Specification.md#1-kedudukan-draf). Arah layout berasal dari [catatan situs](../01-product/website-layout-notes.md) dan lingkup rilis dari OS-MVP-001.
+Dokumen ini memuat halaman pemain di situs dan halaman Owner di aplikasi Windows terpisah ([CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md)). Kedudukan draf mengikuti [OS-UX-001 bagian 1](OS-UX-001_Discord-UX-Specification.md#1-kedudukan-draf). Arah layout berasal dari [catatan situs](../01-product/website-layout-notes.md) dan lingkup rilis dari OS-MVP-001.
 
 Gambar kotak di bawah menunjukkan isi dan urutan, bukan ukuran atau gaya akhir. Contoh memakai `...` untuk data supaya tidak dibaca sebagai angka permainan.
 
-Product Owner menyetujui pemindahan semua fungsi Owner ke aplikasi terpisah di laptop. CR-016 yang mengaturnya baru dinilai di Gate 4. Sampai CR itu disahkan, sembilan halaman Owner di bagian 5 tetap ditulis di sini. Isi dan pengamanannya berlaku sama di tempat baru.
+Aplikasi Owner hanya berjalan di laptop dan memakai layanan admin yang tidak dapat dicapai dari internet (SEC-010). Situs tidak memiliki halaman Owner, tautan ke sana atau pesan yang menyebut keberadaannya. Panel staf di situs dibuat setelah rilis pertama. Layar Ringkasan dan gaya aplikasi Owner diatur OS-UX-005.
 
 ## 2. Peta halaman
 
-| Wilayah | Halaman | Akses |
+| Tempat | Halaman | Akses |
 |---|---|---|
-| Publik | Landing page | Semua orang |
-| Pemain | Beranda, Pasar, Tas, Toko, Profil, Cari pemain | Pemain yang masuk dengan Discord |
-| Admin | Ringkasan, Ekonomi, Pemain, Kasus, Quest Onee-sama, Server, Fitur, Pengaturan, Log | Owner |
+| Situs | Landing page | Semua orang |
+| Situs | Beranda, Pasar, Tas, Toko, Profil, Cari pemain | Pemain yang masuk dengan Discord |
+| Aplikasi Owner | Ringkasan, Ekonomi, Pemain, Kasus, Quest Onee-sama, Server, Fitur, Pengaturan, Log | Owner dengan login Discord dan PIN |
 
-Menu admin disusun menurut pekerjaan:
+Menu aplikasi Owner disusun menurut pekerjaan:
 
 1. Melihat keadaan: Ringkasan, Ekonomi.
 2. Mengurus orang: Pemain, Kasus.
 3. Menjalankan permainan: Quest Onee-sama, Server, Fitur, Pengaturan.
 4. Memeriksa jejak: Log.
 
-Menu berada di atas. Butir yang tidak muat masuk ke tombol titik tiga dengan nama Menu lainnya. Hak akses staf tidak muncul pada rilis pertama karena hanya ada Owner.
+Menu berada di kiri (OQ-139). Kesembilan halaman selalu terlihat. Hak akses staf tidak muncul pada rilis pertama karena hanya ada Owner.
 
 ## 3. Aturan bersama
 
 | Hal | Aturan |
 |---|---|
 | Ponsel | Halaman pemain dirancang mulai lebar 360 px. Navigasi utama berada di bawah: Beranda, Pasar, Tas, Toko dan Profil |
-| Komputer | Navigasi pemain berada di atas. Panel admin mengutamakan laptop, tetapi tetap tidak melebar keluar layar |
+| Komputer | Navigasi situs berada di atas. Aplikasi Owner dirancang untuk jendela 1360 × 700 piksel |
 | Ukuran sentuh | Tombol sedikitnya 44 px |
 | Memuat | Kerangka bagian tetap tampil dengan tulisan Memuat |
 | Kosong | Menyebut keadaan dan satu langkah berikutnya |
 | Gagal | Menyebut data belum dimuat dan menyediakan Muat ulang. Data lama diberi waktu pembaruan |
 | Transaksi | Tombol terkunci setelah ditekan. Hasil ditampilkan setelah server menjawab |
-| Batas permintaan | Perubahan oleh pemain di situs berbagi jatah dengan command Discord. Perubahan di panel memakai jatah sendiri. Membaca halaman tidak memakai jatah. Pesan penolakan menyebut sisa tunggu (SEC-009) |
+| Batas permintaan | Perubahan oleh pemain di situs berbagi jatah dengan command Discord. Perubahan di aplikasi Owner memakai jatah sendiri. Membaca halaman tidak memakai jatah. Pesan penolakan menyebut sisa tunggu (SEC-009) |
 | Sebelum setuju | Beli, pasang permintaan dan penuhi permintaan menampilkan potongan saat ini, pihak yang menanggung dan aturan pekan penyelesaian, sama seperti di Discord |
 | Data pemain lain | Hanya isi profil publik yang dikirim ke peramban, termasuk saat alamat halaman dibuka langsung |
 | Papan ketik | Semua kontrol dapat dicapai dengan Tab, dengan garis fokus yang jelas |
@@ -202,25 +202,26 @@ Dua bagian tampil terpisah: Barang umum dan Kosmetik. Barang umum menampilkan ha
 - Pemain yang tidak ditemukan dan pengunjung yang belum masuk mendapat pesan sesuai OS-UX-003.
 - Penggunaan foto profil Discord **menunggu** daftar data pribadi Phase 9.
 
-## 5. Panel admin
+## 5. Aplikasi Owner
 
 Nama permission di seluruh bagian ini **menunggu Phase 9**. Tabel hanya menyebut wewenang yang dibutuhkan, dan server tetap wajib memeriksanya.
 
+### 5.0 Membuka aplikasi
+
+| Keadaan | Yang tampil |
+|---|---|
+| Belum masuk | Satu tombol, Masuk dengan Discord. Akun selain Owner ditolak tanpa menampilkan data |
+| Sudah masuk, PIN belum diisi | Kolom PIN. Tidak ada angka atau nama pemain di belakangnya |
+| Lama tidak dipakai | Layar terkunci dan PIN diminta lagi. Pembaruan angka otomatis tidak dihitung sebagai pemakaian. Isian formulir yang belum dikirim tetap ada setelah PIN benar |
+| PIN salah | Sisa percobaan sebelum terkunci. Setelah terkunci, waktu dibuka kembali tampil dan Owner menerima DM |
+| Lupa PIN | Keterangan bahwa PIN diatur ulang lewat perintah di mesin server. Aplikasi tidak memiliki tombol atur ulang |
+| Layanan admin mati | Pesan untuk memeriksa server dan tombol Coba lagi |
+
+Panjang PIN, lama tidak dipakai dan lama terkunci memakai nilai awal SEC-011 yang dikunci di Phase 9. Isian yang bertahan setelah PIN benar adalah USULAN.
+
 ### 5.1 Ringkasan
 
-```
-+------------------------------------------------------------+
-| Ringkasan Ekonomi Pemain Kasus Quest Server Fitur  [...]    |
-+------------------------------------------------------------+
-| Perlu keputusan                                            |
-| Kasus menunggu ...  [Buka kasus]                           |
-+------------------------------------------------------------+
-| Uang beredar ... | Masuk hari ini ... | Keluar hari ini ... |
-+------------------------------------------------------------+
-| Uang masuk dan keluar per hari                             |
-| (grafik dengan tabel data)                                 |
-+------------------------------------------------------------+
-```
+Susunan, rumus dan keadaan layar ini mengikuti OS-UX-005. Tabel berikut hanya mencatat wewenang dan sumbernya.
 
 | Hal | Isi |
 |---|---|
@@ -238,6 +239,7 @@ Peringatan lonjakan uang dan transaksi mencurigakan menunggu ambang Telemetry Ph
 | Data | Pemain aktif dan pendapatan rata-rata tujuh hari untuk tiap profesi. Harga rata-rata menurut jenis, tahap, tingkat dan mutu |
 | Kosong | belum ada data, dibedakan dari nol |
 | Keterangan cara hitung | Periodenya tujuh hari menurut WIB. Pemain aktif dan pendapatan dibagi menurut profesi yang aktif saat kejadian. Harga rata-rata adalah jumlah harga pembelian sebelum potongan dibagi jumlah unit yang terjual dari penawaran |
+| Tab | Uang, Profesi, Harga pasar dan Barang laku. Isi dan rumusnya ada di OS-UX-005 |
 | Tindakan | Mengurutkan dan membaca keterangan cara hitung |
 | Wewenang | Baca ekonomi |
 | Sumber | FR-143, UC-010 |
@@ -297,6 +299,8 @@ Blokir permanen menarik penawaran dan permintaan yang masih terbuka. Transaksi y
 
 Setiap putusan memakai dua konfirmasi, termasuk penolakan keluhan dan banding (FR-158). Pemain baru dikabari bahwa penggantian sudah masuk setelah koreksinya tersimpan dan cocok dengan bukti.
 
+Saat maintenance, kasus baru tetap masuk dan dapat dibaca. Tombol keputusan, penggantian dan pencabutan sanksi terkunci dengan keterangan bahwa kasus ditindak setelah maintenance (FR-150). Kasus yang masuk selama maintenance diberi tanda.
+
 Tombol blokir permanen tidak tersedia pada dugaan yang belum terbukti. Wewenang: baca dan putuskan kasus. Sumber: FR-116 sampai FR-118, FR-120, FR-123, FR-158 dan UC-025.
 
 ### 5.5 Quest Onee-sama
@@ -337,7 +341,7 @@ Tombol blokir permanen tidak tersedia pada dugaan yang belum terbukti. Wewenang:
 |---|---|
 | Data | Status, waktu perubahan terakhir dan fitur yang bergantung |
 | Tindakan | Aktifkan atau akhiri maintenance. Matikan atau nyalakan satu fitur |
-| Konfirmasi | Akibat pada aksi baru, tenggat, penarikan dan fitur lain. Daftar fitur yang bergantung sudah tampil sebelum langkah pertama |
+| Konfirmasi | Akibat pada aksi baru, tenggat, penarikan dan fitur lain. Untuk maintenance, halaman menyebut bahwa keluhan dan banding tetap masuk dan keputusannya menunggu. Daftar fitur yang bergantung sudah tampil sebelum langkah pertama |
 | Bila keduanya aktif | Tenggat berjalan lagi setelah maintenance dan penghentian fitur sama-sama berakhir. Waktu tumpang tindih dihitung sekali |
 | Wewenang | Kelola maintenance dan kelola fitur, sebagai dua hak terpisah |
 | Sumber | FR-150, FR-153, UC-017, UC-022 |
@@ -364,6 +368,8 @@ Setiap perubahan nilai atau hak memakai urutan yang sama (FR-006, UC-021):
 
 Kedua konfirmasi harus dilakukan akun yang sama untuk tindakan yang sama. Konfirmasi pertama tidak mengubah apa pun.
 
+Tindakan berat memakai PIN sebagai konfirmasi kedua, bukan sebagai langkah tambahan (SEC-011). Tindakan berat adalah koreksi uang atau barang dan blokir permanen. Pada langkah 3, layar menampilkan ringkasan yang sama beserta kolom PIN. PIN salah tidak mengubah apa pun. Tindakan lain memakai dua konfirmasi biasa.
+
 Fokus awal tidak ditempatkan pada tombol akhir. Menekan Enter pada formulir tidak boleh melewati langkah kedua.
 
 ### 6.1 Persetujuan koreksi
@@ -372,7 +378,7 @@ Koreksi saldo dan barang memerlukan satu persetujuan Owner sebelum kedua konfirm
 
 1. Owner menyetujui isi koreksi: kasus, akun, arah, unit tertentu dan jumlah.
 2. Pelaksana membuka koreksi dari persetujuan itu, mengisi alasan dan menekan konfirmasi pertama.
-3. Pelaksana yang sama menekan konfirmasi akhir. Server mencocokkan koreksi dengan persetujuannya. Unit atau jumlah yang berbeda memerlukan persetujuan baru.
+3. Pelaksana yang sama memasukkan PIN sebagai konfirmasi akhir. Server mencocokkan koreksi dengan persetujuannya. Unit atau jumlah yang berbeda memerlukan persetujuan baru.
 
 ## 7. Menunggu fase lain
 
@@ -383,7 +389,5 @@ Koreksi saldo dan barang memerlukan satu persetujuan Owner sebelum kedua konfirm
 | Ambang peringatan ekonomi | Phase 7 |
 | Daftar fitur dengan tombol mati | OQ-126 |
 | Jejak audit yang lebih luas | OQ-011 |
-| Bonus server Product Owner | OQ-012. Belum ada tempatnya dalam rancangan ini |
-| Tempat halaman Owner | CR-016 di Gate 4 |
+| Tambahan angka di Ringkasan dan Ekonomi | CR-020 |
 | Klaim hadiah tujuh hari di situs | CR-019 |
-| Keluhan dan banding saat maintenance | CR-017 di Gate 4 |
