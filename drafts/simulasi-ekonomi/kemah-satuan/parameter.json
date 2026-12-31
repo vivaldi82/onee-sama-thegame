@@ -1,0 +1,15 @@
+{
+  "status": "Eksperimen TASK-056 setelah rilis pertama. Besaran dan perilaku pemain hanya asumsi.",
+  "skala": 100,
+  "latih": 560091,
+  "validasi": 9560091,
+  "isi": [1,2,3,4,5,6,7,8],
+  "hargaTengah": [2,200],
+  "langkahHarga": "Bulatkan 10% harga tengah ke atas. Seluruh harga harus melebihi potongan penuh. Harga rendah di bawah potongan hanya untuk uji batas.",
+  "capPerSeribu": {"awal":80,"akhir":150,"jarakTengah":1,"langkah":5},
+  "selamatPerSeribu": [40,45],
+  "resep": "Satu bahan baru per pemasok. Hasil kelipatan isi paket, dari satu pesanan hingga jumlah peminat sedang terbesar per pasar. Harus mengganti lebih dari kehilangan harapan terburuk per pemasok.",
+  "batas": "TASK-053 dan TASK-054. Tambahkan harga utuh tanpa mengurangi penghematan, maksimal 15% biaya laga termurah. Wajib lulus untuk 5 dan 15 laga. Uji ujung selera dan nilai untuk setiap blok sebelum simulasi pasar.",
+  "pilih": "Untuk setiap peluang penyelamatan, pilih satu blok yang lulus penuh. Utamakan jumlah minimum pasar aktif pada minat sedang, lalu lebih sedikit pesanan per resep, harga tengah lebih rendah, lalu bonus lebih kecil. Jika semua gagal pilih skor terbanyak.",
+  "luar": "Satu langkah harga dan bonus di luar blok serta tetangga satu satuan uang. Uji semua nilai, selera dan durasi tanpa memilih ulang."
+}

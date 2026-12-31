@@ -1,0 +1,276 @@
+{
+  "files": {
+    "parameter.json": "1abe586ec14246a3b52d74233219fbbb0da900aef165376fc8d0df9fd2fccced",
+    "model.mjs": "91b4b40f9fd68e6c31a34c3013e433a53f2b1299235b8dbe4854718e1e42aa2c",
+    "uji.mjs": "66ad514098ec1f60705a38dc17d33a3b14852a3ed15c6ef61b837e22b6ef0865",
+    "../kemah-kokoh/model.mjs": "0f6028415b5b73a43778f2020b9754def6475d1540d943f913ebb4e7b7e21985",
+    "../kemah-kokoh/parameter.json": "cebc1bec66924654e87be1b89b56564ff0c154c59a9d75e60c34d38ba7afec7a",
+    "../kemah/model.mjs": "cf80178192fb87b187380ee612aeaf237500ee92dd9d09afe98edadde1444c16",
+    "../kemah/parameter.json": "ab9e587c9de61e2c4d57d5d046c0213a1dcec131f2d2316d66d2b0d475afedfa",
+    "../boss/pasar.mjs": "97f1cbc22be372d49c71dd37533a6564f1ece5d5708737a31b9faa5e1d043ea3",
+    "../boss/peluang.mjs": "e6a35889247001723bd5162daa70ecbc4ce7d78c005f3422f36b3dea8f5dc319",
+    "../boss/beku.json": "d634d0d976c906b42d9a328ba77d61fc2aee8f8a487d146d4e747906b96f2ba9",
+    "../boss/parameter.json": "ad1c7e5cd061691c90f898d642a7352b958b5a1a2ac80427c8a2ab327993c88f",
+    "../builder-inti/model.mjs": "29add2dcbb89aa37dff76cf5bab179f0a92601c01516572b54af32c56bba778e"
+  },
+  "input": "82780b9a034ac2489681b8706730e013cf43e6393c6cb581b64ccd1bcd92a404",
+  "meta": {
+    "seeds": [
+      560091,
+      560092
+    ],
+    "markets": [
+      17,
+      43
+    ],
+    "count": 8,
+    "cost": [
+      1346.7591791308632,
+      1469.4760987688146,
+      1653.5514782257414
+    ],
+    "saved": 441.38368620416577,
+    "recipe": [
+      830.8700322234156,
+      818.0147058823529,
+      808.8070306656693,
+      809.9362874937361,
+      837.5,
+      828.7937301226716,
+      814.4730005196051,
+      809.9233529028049
+    ],
+    "reserve": 7000,
+    "wage": 200,
+    "stamp": 600,
+    "fee": 100,
+    "capacity": 20
+  },
+  "survey": [
+    {
+      "pack": 1,
+      "save": 40,
+      "maxOrders": 20,
+      "minLow": 141,
+      "maxLow": 31,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    },
+    {
+      "pack": 2,
+      "save": 40,
+      "maxOrders": 20,
+      "minLow": 141,
+      "maxLow": 63,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    },
+    {
+      "pack": 3,
+      "save": 40,
+      "maxOrders": 20,
+      "minLow": 141,
+      "maxLow": 97,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    },
+    {
+      "pack": 4,
+      "save": 40,
+      "maxOrders": 20,
+      "minLow": 141,
+      "maxLow": 128,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    },
+    {
+      "pack": 5,
+      "save": 40,
+      "maxOrders": 16,
+      "minLow": 151,
+      "maxLow": 162,
+      "screened": 88,
+      "passed": 7,
+      "byOrders": [
+        {
+          "orders": 16,
+          "checked": 50,
+          "passed": 0
+        },
+        {
+          "orders": 15,
+          "checked": 27,
+          "passed": 0
+        },
+        {
+          "orders": 14,
+          "checked": 11,
+          "passed": 7
+        }
+      ]
+    },
+    {
+      "pack": 6,
+      "save": 40,
+      "maxOrders": 13,
+      "minLow": 163,
+      "maxLow": 153,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    },
+    {
+      "pack": 7,
+      "save": 40,
+      "maxOrders": 11,
+      "minLow": 174,
+      "maxLow": 144,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    },
+    {
+      "pack": 8,
+      "save": 40,
+      "maxOrders": 10,
+      "minLow": 181,
+      "maxLow": 138,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    },
+    {
+      "pack": 1,
+      "save": 45,
+      "maxOrders": 20,
+      "minLow": 141,
+      "maxLow": 32,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    },
+    {
+      "pack": 2,
+      "save": 45,
+      "maxOrders": 20,
+      "minLow": 141,
+      "maxLow": 64,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    },
+    {
+      "pack": 3,
+      "save": 45,
+      "maxOrders": 20,
+      "minLow": 141,
+      "maxLow": 99,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    },
+    {
+      "pack": 4,
+      "save": 45,
+      "maxOrders": 18,
+      "minLow": 145,
+      "maxLow": 133,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    },
+    {
+      "pack": 5,
+      "save": 45,
+      "maxOrders": 14,
+      "minLow": 158,
+      "maxLow": 164,
+      "screened": 22,
+      "passed": 20,
+      "byOrders": [
+        {
+          "orders": 14,
+          "checked": 20,
+          "passed": 18
+        },
+        {
+          "orders": 13,
+          "checked": 2,
+          "passed": 2
+        }
+      ]
+    },
+    {
+      "pack": 6,
+      "save": 45,
+      "maxOrders": 12,
+      "minLow": 168,
+      "maxLow": 153,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    },
+    {
+      "pack": 7,
+      "save": 45,
+      "maxOrders": 10,
+      "minLow": 181,
+      "maxLow": 146,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    },
+    {
+      "pack": 8,
+      "save": 45,
+      "maxOrders": 9,
+      "minLow": 190,
+      "maxLow": 142,
+      "screened": 0,
+      "passed": 0,
+      "byOrders": []
+    }
+  ],
+  "selected": [
+    {
+      "d": {
+        "pack": 5,
+        "orders": 14,
+        "save": 40,
+        "prices": [
+          158,
+          176,
+          194
+        ],
+        "bonuses": [
+          113,
+          118,
+          123
+        ]
+      },
+      "active": 1
+    },
+    {
+      "d": {
+        "pack": 5,
+        "orders": 13,
+        "save": 45,
+        "prices": [
+          163,
+          182,
+          201
+        ],
+        "bonuses": [
+          116,
+          121,
+          126
+        ]
+      },
+      "active": 2
+    }
+  ]
+}

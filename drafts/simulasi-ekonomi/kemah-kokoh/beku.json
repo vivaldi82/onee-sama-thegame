@@ -1,0 +1,2209 @@
+{
+  "files": {
+    "parameter.json": "cebc1bec66924654e87be1b89b56564ff0c154c59a9d75e60c34d38ba7afec7a",
+    "model.mjs": "0f6028415b5b73a43778f2020b9754def6475d1540d943f913ebb4e7b7e21985",
+    "uji.mjs": "98d5e21bf144b4fed26684e99b21ee20e517e27dbd9a9cfafbc0af05350586cb",
+    "../kemah/model.mjs": "cf80178192fb87b187380ee612aeaf237500ee92dd9d09afe98edadde1444c16",
+    "../kemah/parameter.json": "ab9e587c9de61e2c4d57d5d046c0213a1dcec131f2d2316d66d2b0d475afedfa",
+    "../boss/pasar.mjs": "97f1cbc22be372d49c71dd37533a6564f1ece5d5708737a31b9faa5e1d043ea3",
+    "../boss/peluang.mjs": "e6a35889247001723bd5162daa70ecbc4ce7d78c005f3422f36b3dea8f5dc319",
+    "../boss/beku.json": "d634d0d976c906b42d9a328ba77d61fc2aee8f8a487d146d4e747906b96f2ba9",
+    "../boss/parameter.json": "ad1c7e5cd061691c90f898d642a7352b958b5a1a2ac80427c8a2ab327993c88f",
+    "../builder-inti/model.mjs": "29add2dcbb89aa37dff76cf5bab179f0a92601c01516572b54af32c56bba778e"
+  },
+  "meta": {
+    "seeds": [
+      540091,
+      540092
+    ],
+    "markets": [
+      17,
+      43
+    ],
+    "count": 8,
+    "cost": [
+      13.467591791308632,
+      14.694760987688145,
+      16.535514782257415
+    ],
+    "saved": 4.4138368620416575,
+    "input": "82780b9a034ac2489681b8706730e013cf43e6393c6cb581b64ccd1bcd92a404"
+  },
+  "separate": [
+    {
+      "name": "awal",
+      "d": {
+        "price": 2,
+        "w": 0.04,
+        "l": 0.2,
+        "stamp": false,
+        "board": false,
+        "pack": 1,
+        "yield": 12
+      },
+      "fail": [],
+      "net": 0.024068027427858407,
+      "cash": 0.1452272731225643,
+      "gross": 0.02633333333333332,
+      "low": [
+        {
+          "orders": 204,
+          "sales": 204,
+          "used": 204,
+          "stock": 48,
+          "profit": 32.25751048278069,
+          "lost": 2.6785840000000007,
+          "batches": 21,
+          "extra": 7.088566399999983,
+          "worst": 0
+        },
+        {
+          "orders": 203,
+          "sales": 203,
+          "used": 203,
+          "stock": 49,
+          "profit": 31.257510482780685,
+          "lost": 2.548813333333334,
+          "batches": 21,
+          "extra": 7.100474666666651,
+          "worst": 0
+        },
+        {
+          "orders": 318,
+          "sales": 306,
+          "used": 306,
+          "stock": 18,
+          "profit": 85.3580294069123,
+          "lost": 4.996000000000002,
+          "batches": 27,
+          "extra": 10.241599999999993,
+          "worst": 0
+        }
+      ],
+      "medium": [
+        {
+          "orders": 774,
+          "sales": 384,
+          "used": 384,
+          "stock": 0,
+          "profit": 122.82726981615679,
+          "lost": 4.870000000000002,
+          "batches": 32,
+          "extra": 13.411999999999912,
+          "worst": 0
+        },
+        {
+          "orders": 765,
+          "sales": 384,
+          "used": 384,
+          "stock": 0,
+          "profit": 122.82726981615679,
+          "lost": 4.670000000000003,
+          "batches": 32,
+          "extra": 13.491999999999909,
+          "worst": 0
+        },
+        {
+          "orders": 1209,
+          "sales": 384,
+          "used": 384,
+          "stock": 0,
+          "profit": 122.82726981615679,
+          "lost": 6.146000000000004,
+          "batches": 32,
+          "extra": 12.901599999999988,
+          "worst": 0
+        }
+      ]
+    },
+    {
+      "name": "resep",
+      "d": {
+        "price": 2,
+        "w": 0.04,
+        "l": 0.2,
+        "stamp": false,
+        "board": false,
+        "pack": 1,
+        "yield": 75
+      },
+      "fail": [
+        "pemasok"
+      ],
+      "net": 0.024068027427858407,
+      "cash": 0.1452272731225643,
+      "gross": 0.02633333333333332,
+      "low": [
+        {
+          "orders": 204,
+          "sales": 204,
+          "used": 204,
+          "stock": 396,
+          "profit": 138.41681860189743,
+          "lost": 2.6785840000000007,
+          "batches": 8,
+          "extra": 7.088566399999983,
+          "worst": 0
+        },
+        {
+          "orders": 203,
+          "sales": 203,
+          "used": 203,
+          "stock": 397,
+          "profit": 137.41681860189743,
+          "lost": 2.548813333333334,
+          "batches": 8,
+          "extra": 7.100474666666651,
+          "worst": 0
+        },
+        {
+          "orders": 318,
+          "sales": 318,
+          "used": 318,
+          "stock": 282,
+          "profit": 252.41681860189746,
+          "lost": 5.195000000000002,
+          "batches": 8,
+          "extra": 10.641999999999994,
+          "worst": 0
+        }
+      ],
+      "medium": [
+        {
+          "orders": 774,
+          "sales": 774,
+          "used": 774,
+          "stock": 126,
+          "profit": 675.9854218860794,
+          "lost": 9.820512,
+          "batches": 12,
+          "extra": 27.031795200000246,
+          "worst": 0
+        },
+        {
+          "orders": 765,
+          "sales": 765,
+          "used": 765,
+          "stock": 135,
+          "profit": 666.9854218860794,
+          "lost": 9.300000000000004,
+          "batches": 12,
+          "extra": 26.880000000000173,
+          "worst": 0
+        },
+        {
+          "orders": 1209,
+          "sales": 1209,
+          "used": 1209,
+          "stock": 291,
+          "profit": 1045.4022404879765,
+          "lost": 19.449999999999978,
+          "batches": 20,
+          "extra": 40.58000000000051,
+          "worst": 0
+        }
+      ]
+    },
+    {
+      "name": "cap",
+      "d": {
+        "price": 2,
+        "w": 0.39999999999999997,
+        "l": 0.2,
+        "stamp": true,
+        "board": false,
+        "pack": 1,
+        "yield": 12
+      },
+      "fail": [],
+      "net": 0.024068027427858407,
+      "cash": 0.1452272731225643,
+      "gross": 0.02633333333333332,
+      "low": [
+        {
+          "orders": 204,
+          "sales": 204,
+          "used": 204,
+          "stock": 48,
+          "profit": 32.25751048278069,
+          "lost": 2.6785840000000007,
+          "batches": 21,
+          "extra": 70.88566399999988,
+          "worst": 0
+        },
+        {
+          "orders": 203,
+          "sales": 203,
+          "used": 203,
+          "stock": 49,
+          "profit": 31.257510482780685,
+          "lost": 2.548813333333334,
+          "batches": 21,
+          "extra": 71.00474666666666,
+          "worst": 0
+        },
+        {
+          "orders": 318,
+          "sales": 306,
+          "used": 306,
+          "stock": 18,
+          "profit": 85.3580294069123,
+          "lost": 4.996000000000002,
+          "batches": 27,
+          "extra": 102.41599999999998,
+          "worst": 0
+        }
+      ],
+      "medium": [
+        {
+          "orders": 774,
+          "sales": 384,
+          "used": 384,
+          "stock": 0,
+          "profit": 122.82726981615679,
+          "lost": 4.870000000000002,
+          "batches": 32,
+          "extra": 134.11999999999992,
+          "worst": 0
+        },
+        {
+          "orders": 765,
+          "sales": 384,
+          "used": 384,
+          "stock": 0,
+          "profit": 122.82726981615679,
+          "lost": 4.670000000000003,
+          "batches": 32,
+          "extra": 134.92000000000021,
+          "worst": 0
+        },
+        {
+          "orders": 1209,
+          "sales": 384,
+          "used": 384,
+          "stock": 0,
+          "profit": 122.82726981615679,
+          "lost": 6.146000000000004,
+          "batches": 32,
+          "extra": 129.01600000000008,
+          "worst": 0
+        }
+      ]
+    },
+    {
+      "name": "papan",
+      "d": {
+        "price": 2,
+        "w": 0.04,
+        "l": 0.2,
+        "stamp": false,
+        "board": true,
+        "pack": 1,
+        "yield": 12
+      },
+      "fail": [
+        "pasar"
+      ],
+      "net": 0.024068027427858407,
+      "cash": 0.1452272731225643,
+      "gross": 0.02633333333333332,
+      "low": [
+        {
+          "orders": 204,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        },
+        {
+          "orders": 203,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        },
+        {
+          "orders": 318,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        }
+      ],
+      "medium": [
+        {
+          "orders": 774,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        },
+        {
+          "orders": 765,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        },
+        {
+          "orders": 1209,
+          "sales": 264,
+          "used": 264,
+          "stock": 0,
+          "profit": 85.59892354077583,
+          "lost": 4.137000000000002,
+          "batches": 22,
+          "extra": 8.90519999999999,
+          "worst": 0
+        }
+      ]
+    },
+    {
+      "name": "paket",
+      "d": {
+        "price": 30,
+        "w": 0.04,
+        "l": 0.2,
+        "stamp": false,
+        "board": false,
+        "pack": 15,
+        "yield": 12
+      },
+      "fail": [
+        "bekal"
+      ],
+      "net": 0.024068027427858407,
+      "cash": 0.1452272731225643,
+      "gross": 0.05999999999999999,
+      "low": [
+        {
+          "orders": 10,
+          "sales": 10,
+          "used": 150,
+          "stock": 66,
+          "profit": 142.58954432366147,
+          "lost": 1.425,
+          "batches": 18,
+          "extra": 5.42999999999999,
+          "worst": 0
+        },
+        {
+          "orders": 10,
+          "sales": 10,
+          "used": 150,
+          "stock": 66,
+          "profit": 142.58954432366147,
+          "lost": 1.425,
+          "batches": 18,
+          "extra": 5.42999999999999,
+          "worst": 0
+        },
+        {
+          "orders": 22,
+          "sales": 19,
+          "used": 285,
+          "stock": 39,
+          "profit": 330.3580294069123,
+          "lost": 4.645000000000003,
+          "batches": 27,
+          "extra": 9.542,
+          "worst": 0
+        }
+      ],
+      "medium": [
+        {
+          "orders": 58,
+          "sales": 22,
+          "used": 330,
+          "stock": 30,
+          "profit": 393.0713626962902,
+          "lost": 3.155000000000001,
+          "batches": 30,
+          "extra": 11.937999999999926,
+          "worst": 0
+        },
+        {
+          "orders": 58,
+          "sales": 22,
+          "used": 330,
+          "stock": 30,
+          "profit": 393.0713626962902,
+          "lost": 3.155000000000001,
+          "batches": 30,
+          "extra": 11.937999999999926,
+          "worst": 0
+        },
+        {
+          "orders": 108,
+          "sales": 22,
+          "used": 330,
+          "stock": 30,
+          "profit": 393.0713626962902,
+          "lost": 5.120000000000003,
+          "batches": 30,
+          "extra": 11.152000000000001,
+          "worst": 0
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "name": "gabungan",
+      "d": {
+        "price": 4,
+        "w": 0.1,
+        "l": 0.04,
+        "stamp": true,
+        "board": true,
+        "pack": 15,
+        "yield": 75
+      },
+      "fail": [],
+      "net": 0.023178680486801752,
+      "cash": 0.01914514465080393,
+      "gross": 0.011999999999999997,
+      "low": [
+        {
+          "orders": 100,
+          "sales": 20,
+          "used": 300,
+          "stock": 0,
+          "profit": 27.568603284181847,
+          "lost": 1.9167168000000008,
+          "batches": 4,
+          "extra": 20.416415999999984,
+          "worst": 0
+        },
+        {
+          "orders": 100,
+          "sales": 20,
+          "used": 300,
+          "stock": 0,
+          "profit": 27.568603284181847,
+          "lost": 1.748895999999999,
+          "batches": 4,
+          "extra": 21.25551999999997,
+          "worst": 0
+        },
+        {
+          "orders": 109,
+          "sales": 20,
+          "used": 300,
+          "stock": 0,
+          "profit": 27.568603284181847,
+          "lost": 1.4350000000000014,
+          "batches": 4,
+          "extra": 22.82499999999998,
+          "worst": 0
+        }
+      ],
+      "medium": [
+        {
+          "orders": 120,
+          "sales": 120,
+          "used": 1800,
+          "stock": 0,
+          "profit": 163.9708437721586,
+          "lost": 11.180102399999996,
+          "batches": 24,
+          "extra": 124.09948800000116,
+          "worst": 0
+        },
+        {
+          "orders": 120,
+          "sales": 120,
+          "used": 1800,
+          "stock": 0,
+          "profit": 163.9708437721586,
+          "lost": 10.274000000000017,
+          "batches": 24,
+          "extra": 128.63000000000198,
+          "worst": 0
+        },
+        {
+          "orders": 120,
+          "sales": 120,
+          "used": 1800,
+          "stock": 0,
+          "profit": 163.9708437721586,
+          "lost": 8.371000000000002,
+          "batches": 24,
+          "extra": 138.14500000000012,
+          "worst": 0
+        }
+      ]
+    },
+    {
+      "name": "tanpaResep",
+      "d": {
+        "price": 4,
+        "w": 0.1,
+        "l": 0.04,
+        "stamp": true,
+        "board": true,
+        "pack": 15,
+        "yield": 12
+      },
+      "fail": [
+        "pasar"
+      ],
+      "net": 0.023178680486801752,
+      "cash": 0.01914514465080393,
+      "gross": 0.011999999999999997,
+      "low": [
+        {
+          "orders": 212,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        },
+        {
+          "orders": 212,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        },
+        {
+          "orders": 236,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        }
+      ],
+      "medium": [
+        {
+          "orders": 800,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        },
+        {
+          "orders": 800,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        },
+        {
+          "orders": 885,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        }
+      ]
+    },
+    {
+      "name": "tanpaCap",
+      "d": {
+        "price": 4,
+        "w": 0.010000000000000002,
+        "l": 0.04,
+        "stamp": false,
+        "board": true,
+        "pack": 15,
+        "yield": 75
+      },
+      "fail": [],
+      "net": 0.023178680486801752,
+      "cash": 0.01914514465080393,
+      "gross": 0.011999999999999997,
+      "low": [
+        {
+          "orders": 100,
+          "sales": 20,
+          "used": 300,
+          "stock": 0,
+          "profit": 27.568603284181847,
+          "lost": 1.9167168000000008,
+          "batches": 4,
+          "extra": 2.041641599999992,
+          "worst": 0
+        },
+        {
+          "orders": 100,
+          "sales": 20,
+          "used": 300,
+          "stock": 0,
+          "profit": 27.568603284181847,
+          "lost": 1.748895999999999,
+          "batches": 4,
+          "extra": 2.125552,
+          "worst": 0
+        },
+        {
+          "orders": 109,
+          "sales": 20,
+          "used": 300,
+          "stock": 0,
+          "profit": 27.568603284181847,
+          "lost": 1.4350000000000014,
+          "batches": 4,
+          "extra": 2.282499999999996,
+          "worst": 0
+        }
+      ],
+      "medium": [
+        {
+          "orders": 120,
+          "sales": 120,
+          "used": 1800,
+          "stock": 0,
+          "profit": 163.9708437721586,
+          "lost": 11.180102399999996,
+          "batches": 24,
+          "extra": 12.409948799999974,
+          "worst": 0
+        },
+        {
+          "orders": 120,
+          "sales": 120,
+          "used": 1800,
+          "stock": 0,
+          "profit": 163.9708437721586,
+          "lost": 10.274000000000017,
+          "batches": 24,
+          "extra": 12.863000000000016,
+          "worst": 0
+        },
+        {
+          "orders": 120,
+          "sales": 120,
+          "used": 1800,
+          "stock": 0,
+          "profit": 163.9708437721586,
+          "lost": 8.371000000000002,
+          "batches": 24,
+          "extra": 13.814500000000248,
+          "worst": 0
+        }
+      ]
+    },
+    {
+      "name": "tanpaPapan",
+      "d": {
+        "price": 4,
+        "w": 0.1,
+        "l": 0.04,
+        "stamp": true,
+        "board": false,
+        "pack": 15,
+        "yield": 75
+      },
+      "fail": [],
+      "net": 0.023178680486801752,
+      "cash": 0.01914514465080393,
+      "gross": 0.011999999999999997,
+      "low": [
+        {
+          "orders": 32,
+          "sales": 32,
+          "used": 480,
+          "stock": 120,
+          "profit": 30.416818601897447,
+          "lost": 3.0347168000000013,
+          "batches": 8,
+          "extra": 32.82641599999998,
+          "worst": 0
+        },
+        {
+          "orders": 32,
+          "sales": 32,
+          "used": 480,
+          "stock": 120,
+          "profit": 30.416818601897447,
+          "lost": 2.7738959999999984,
+          "batches": 8,
+          "extra": 34.13052,
+          "worst": 0
+        },
+        {
+          "orders": 32,
+          "sales": 32,
+          "used": 480,
+          "stock": 120,
+          "profit": 30.416818601897447,
+          "lost": 2.274000000000002,
+          "batches": 8,
+          "extra": 36.630000000000045,
+          "worst": 0
+        }
+      ],
+      "medium": [
+        {
+          "orders": 120,
+          "sales": 120,
+          "used": 1800,
+          "stock": 0,
+          "profit": 163.9708437721586,
+          "lost": 11.180102399999996,
+          "batches": 24,
+          "extra": 124.09948800000116,
+          "worst": 0
+        },
+        {
+          "orders": 120,
+          "sales": 120,
+          "used": 1800,
+          "stock": 0,
+          "profit": 163.9708437721586,
+          "lost": 10.274000000000017,
+          "batches": 24,
+          "extra": 128.63000000000198,
+          "worst": 0
+        },
+        {
+          "orders": 120,
+          "sales": 120,
+          "used": 1800,
+          "stock": 0,
+          "profit": 163.9708437721586,
+          "lost": 8.371000000000002,
+          "batches": 24,
+          "extra": 138.14500000000012,
+          "worst": 0
+        }
+      ]
+    },
+    {
+      "name": "satuan",
+      "d": {
+        "price": 2,
+        "w": 0.1,
+        "l": 0.04,
+        "stamp": true,
+        "board": true,
+        "pack": 1,
+        "yield": 75
+      },
+      "fail": [
+        "profil",
+        "pasar"
+      ],
+      "net": 0,
+      "cash": 0,
+      "gross": 0,
+      "low": [
+        {
+          "orders": 0,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        },
+        {
+          "orders": 0,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        },
+        {
+          "orders": 0,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        }
+      ],
+      "medium": [
+        {
+          "orders": 0,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        },
+        {
+          "orders": 0,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        },
+        {
+          "orders": 0,
+          "sales": 0,
+          "used": 0,
+          "stock": 0,
+          "profit": 0,
+          "lost": 0,
+          "batches": 0,
+          "extra": 0,
+          "worst": 0
+        }
+      ]
+    }
+  ],
+  "survey": [
+    {
+      "price": 2,
+      "bonus": 8,
+      "pass": 0,
+      "failures": [
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar"
+      ],
+      "sales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "price": 2,
+      "bonus": 8.5,
+      "pass": 0,
+      "failures": [
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar"
+      ],
+      "sales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "price": 2,
+      "bonus": 9,
+      "pass": 0,
+      "failures": [
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar"
+      ],
+      "sales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "price": 2,
+      "bonus": 9.5,
+      "pass": 0,
+      "failures": [
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar"
+      ],
+      "sales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "price": 2,
+      "bonus": 10,
+      "pass": 0,
+      "failures": [
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar"
+      ],
+      "sales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "price": 2,
+      "bonus": 10.5,
+      "pass": 0,
+      "failures": [
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "manfaat+pasar"
+      ],
+      "sales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "price": 2,
+      "bonus": 11,
+      "pass": 0,
+      "failures": [
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "manfaat+pasar"
+      ],
+      "sales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "price": 2,
+      "bonus": 11.5,
+      "pass": 0,
+      "failures": [
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "manfaat+pasar",
+        "manfaat+pasar"
+      ],
+      "sales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "price": 2,
+      "bonus": 12,
+      "pass": 0,
+      "failures": [
+        "pasar",
+        "pasar",
+        "pasar",
+        "pasar",
+        "manfaat+pasar",
+        "manfaat+pasar"
+      ],
+      "sales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "price": 3,
+      "bonus": 8,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 3,
+      "bonus": 8.5,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 3,
+      "bonus": 9,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 3,
+      "bonus": 9.5,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 3,
+      "bonus": 10,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 3,
+      "bonus": 10.5,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 3,
+      "bonus": 11,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 3,
+      "bonus": 11.5,
+      "pass": 5,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "manfaat"
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 3,
+      "bonus": 12,
+      "pass": 5,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "manfaat"
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 4,
+      "bonus": 8,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 4,
+      "bonus": 8.5,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 4,
+      "bonus": 9,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 4,
+      "bonus": 9.5,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 4,
+      "bonus": 10,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 4,
+      "bonus": 10.5,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 4,
+      "bonus": 11,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 4,
+      "bonus": 11.5,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 4,
+      "bonus": 12,
+      "pass": 5,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "manfaat"
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 5,
+      "bonus": 8,
+      "pass": 4,
+      "failures": [
+        "profil",
+        "profil",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        20,
+        15,
+        120,
+        110,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 5,
+      "bonus": 8.5,
+      "pass": 4,
+      "failures": [
+        "profil",
+        "profil",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        20,
+        45,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 5,
+      "bonus": 9,
+      "pass": 5,
+      "failures": [
+        "",
+        "profil",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        60,
+        60,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 5,
+      "bonus": 9.5,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        60,
+        80,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 5,
+      "bonus": 10,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        85,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 5,
+      "bonus": 10.5,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        100,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 5,
+      "bonus": 11,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 5,
+      "bonus": 11.5,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 5,
+      "bonus": 12,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 6,
+      "bonus": 8,
+      "pass": 3,
+      "failures": [
+        "profil+pasar",
+        "profil+pasar",
+        "",
+        "profil",
+        "",
+        ""
+      ],
+      "sales": [
+        0,
+        0,
+        60,
+        50,
+        120,
+        110
+      ]
+    },
+    {
+      "price": 6,
+      "bonus": 8.5,
+      "pass": 3,
+      "failures": [
+        "profil+pasar",
+        "profil+pasar",
+        "",
+        "profil",
+        "",
+        ""
+      ],
+      "sales": [
+        0,
+        0,
+        60,
+        60,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 6,
+      "bonus": 9,
+      "pass": 4,
+      "failures": [
+        "profil+pasar",
+        "profil",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        0,
+        5,
+        60,
+        80,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 6,
+      "bonus": 9.5,
+      "pass": 4,
+      "failures": [
+        "profil",
+        "profil",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        20,
+        5,
+        120,
+        85,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 6,
+      "bonus": 10,
+      "pass": 4,
+      "failures": [
+        "profil",
+        "profil",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        20,
+        20,
+        120,
+        110,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 6,
+      "bonus": 10.5,
+      "pass": 5,
+      "failures": [
+        "",
+        "profil",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        60,
+        50,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 6,
+      "bonus": 11,
+      "pass": 5,
+      "failures": [
+        "",
+        "profil",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        60,
+        55,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 6,
+      "bonus": 11.5,
+      "pass": 5,
+      "failures": [
+        "",
+        "profil",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        60,
+        70,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 6,
+      "bonus": 12,
+      "pass": 6,
+      "failures": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        60,
+        80,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 7,
+      "bonus": 8,
+      "pass": 1,
+      "failures": [
+        "profil+pasar",
+        "profil+pasar",
+        "profil+pasar",
+        "profil",
+        "",
+        "profil"
+      ],
+      "sales": [
+        0,
+        0,
+        0,
+        5,
+        60,
+        60
+      ]
+    },
+    {
+      "price": 7,
+      "bonus": 8.5,
+      "pass": 2,
+      "failures": [
+        "profil+pasar",
+        "profil+pasar",
+        "profil",
+        "profil",
+        "",
+        ""
+      ],
+      "sales": [
+        0,
+        0,
+        20,
+        10,
+        60,
+        80
+      ]
+    },
+    {
+      "price": 7,
+      "bonus": 9,
+      "pass": 2,
+      "failures": [
+        "profil+pasar",
+        "profil+pasar",
+        "profil",
+        "profil",
+        "",
+        ""
+      ],
+      "sales": [
+        0,
+        0,
+        20,
+        35,
+        120,
+        85
+      ]
+    },
+    {
+      "price": 7,
+      "bonus": 9.5,
+      "pass": 3,
+      "failures": [
+        "profil+pasar",
+        "profil+pasar",
+        "",
+        "profil",
+        "",
+        ""
+      ],
+      "sales": [
+        0,
+        0,
+        60,
+        55,
+        120,
+        100
+      ]
+    },
+    {
+      "price": 7,
+      "bonus": 10,
+      "pass": 3,
+      "failures": [
+        "profil+pasar",
+        "profil+pasar",
+        "",
+        "profil",
+        "",
+        ""
+      ],
+      "sales": [
+        0,
+        0,
+        60,
+        60,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 7,
+      "bonus": 10.5,
+      "pass": 4,
+      "failures": [
+        "profil+pasar",
+        "profil+pasar",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        0,
+        0,
+        60,
+        75,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 7,
+      "bonus": 11,
+      "pass": 4,
+      "failures": [
+        "profil+pasar",
+        "profil",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        0,
+        5,
+        60,
+        80,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 7,
+      "bonus": 11.5,
+      "pass": 4,
+      "failures": [
+        "profil",
+        "profil",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        20,
+        15,
+        120,
+        90,
+        120,
+        120
+      ]
+    },
+    {
+      "price": 7,
+      "bonus": 12,
+      "pass": 4,
+      "failures": [
+        "profil",
+        "profil",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "sales": [
+        20,
+        35,
+        120,
+        105,
+        120,
+        120
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "price": 4,
+      "bonus": 10,
+      "score": 54
+    },
+    {
+      "price": 4,
+      "bonus": 10.5,
+      "score": 54
+    },
+    {
+      "price": 4,
+      "bonus": 9.5,
+      "score": 53
+    },
+    {
+      "price": 4,
+      "bonus": 11,
+      "score": 53
+    },
+    {
+      "price": 4,
+      "bonus": 9,
+      "score": 51
+    },
+    {
+      "price": 5,
+      "bonus": 11,
+      "score": 51
+    },
+    {
+      "price": 4,
+      "bonus": 11.5,
+      "score": 51
+    },
+    {
+      "price": 5,
+      "bonus": 11.5,
+      "score": 51
+    },
+    {
+      "price": 5,
+      "bonus": 10.5,
+      "score": 50
+    },
+    {
+      "price": 4,
+      "bonus": 8.5,
+      "score": 49
+    },
+    {
+      "price": 5,
+      "bonus": 10,
+      "score": 49
+    },
+    {
+      "price": 5,
+      "bonus": 9.5,
+      "score": 47
+    },
+    {
+      "price": 6,
+      "bonus": 11.5,
+      "score": 46
+    },
+    {
+      "price": 6,
+      "bonus": 11,
+      "score": 45
+    },
+    {
+      "price": 5,
+      "bonus": 9,
+      "score": 44
+    },
+    {
+      "price": 6,
+      "bonus": 10.5,
+      "score": 43
+    },
+    {
+      "price": 5,
+      "bonus": 8.5,
+      "score": 41
+    },
+    {
+      "price": 6,
+      "bonus": 10,
+      "score": 41
+    },
+    {
+      "price": 6,
+      "bonus": 9.5,
+      "score": 37
+    },
+    {
+      "price": 3,
+      "bonus": 8.5,
+      "score": 36
+    },
+    {
+      "price": 3,
+      "bonus": 9,
+      "score": 36
+    },
+    {
+      "price": 3,
+      "bonus": 9.5,
+      "score": 36
+    },
+    {
+      "price": 3,
+      "bonus": 10,
+      "score": 36
+    },
+    {
+      "price": 3,
+      "bonus": 10.5,
+      "score": 36
+    },
+    {
+      "price": 3,
+      "bonus": 11,
+      "score": 35
+    },
+    {
+      "price": 6,
+      "bonus": 9,
+      "score": 33
+    },
+    {
+      "price": 3,
+      "bonus": 11.5,
+      "score": 33
+    },
+    {
+      "price": 6,
+      "bonus": 8.5,
+      "score": 28
+    }
+  ],
+  "selected": {
+    "d": {
+      "price": 4,
+      "w": 0.1,
+      "l": 0.04,
+      "stamp": true,
+      "board": true,
+      "pack": 15,
+      "yield": 75
+    },
+    "price": 4,
+    "bonus": 10,
+    "score": 54,
+    "prices": [
+      3,
+      4,
+      5
+    ],
+    "bonuses": [
+      9.5,
+      10,
+      10.5
+    ]
+  }
+}
