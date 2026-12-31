@@ -6,12 +6,12 @@
 | Tanggal Diajukan | 2026-12-31 |
 | Pengaju | PO, ditulis Claude |
 | Kelas | Major. Lingkup rilis pertama yang dibekukan di Gate 3 berubah, dan Tauri menambah teknologi di luar RULEBOOK §1. |
-| Requested Change | Semua fungsi yang memerlukan hak Owner pindah dari situs ke aplikasi Windows. Situs hanya memuat halaman pemain. Panel staf di situs menyusul setelah rilis pertama. |
-| Reason | PO (17:01): "Bagaimana kalau dashboard Master Administrator dipisah dari website, dan dibuat aplikasi executable seperti dashboard ini? saya rasa ini akan menjadi jalur security sendiri, jadi di website hanya ada panel untuk staff". PO (17:03): "Ok ini bagus, seluruh rangkaian yang butuh privilege adminstrator dari bot owner dipisahkan ke program executable diluar dari website, kerugian itu saya pahami, karna pada dasarnya security memang selalu merepotkan". |
+| Requested Change | Semua fungsi yang memerlukan hak Owner pindah dari situs ke aplikasi Windows. Situs hanya memuat halaman pemain. Panel staf di situs menyusul setelah rilis pertama. Aplikasi Owner memerlukan login Discord dan PIN. |
+| Reason | PO (17:01): "Bagaimana kalau dashboard Master Administrator dipisah dari website, dan dibuat aplikasi executable seperti dashboard ini? saya rasa ini akan menjadi jalur security sendiri, jadi di website hanya ada panel untuk staff". PO (17:03): "Ok ini bagus, seluruh rangkaian yang butuh privilege adminstrator dari bot owner dipisahkan ke program executable diluar dari website, kerugian itu saya pahami, karna pada dasarnya security memang selalu merepotkan". PO (17:07): "Ok, lalu kalau bisa ditambahkan layer security tambahan seperti Pin untuk masuk, dan apakah panel admin itu tetap perlu login Akun Discord saya selaku pemilik bot?" |
 | Affected Systems | Situs, layanan admin baru, aplikasi Windows dan Docker Compose. |
 | Affected Documents | OS-CHT-001, OS-MVP-001, OS-MVP-002, OS-SRS-001, OS-RTM-001, OS-SRS-002, OS-OQ-001 (OQ-007 dan OQ-013), OS-UX-004, OS-ARC-001, OS-ARC-002 dan RULEBOOK §1. |
-| Affected Requirements | FR-005, FR-006, FR-143 sampai FR-155, FR-158, SEC-002 dan SEC-003. SEC-010 baru. Isi fungsinya tidak berubah. |
-| Database Impact | Tidak ada tabel baru dari CR ini. Hak akun basis data untuk situs dinilai di Phase 6 dan 9. |
+| Affected Requirements | FR-005, FR-006, FR-143 sampai FR-155, FR-158, SEC-002 dan SEC-003. SEC-010 dan SEC-011 baru. Isi fungsinya tidak berubah. |
+| Database Impact | Hash PIN, hitungan salah dan waktu kunci disimpan di PostgreSQL. Bentuknya dirancang di Phase 6. Hak akun basis data untuk situs dinilai di Phase 6 dan 9. |
 | Economy Impact | Tidak ada. |
 | Security Impact | Fungsi Owner tidak lagi dapat dicapai dari internet. Izin, dua konfirmasi dan audit tetap diperiksa server. |
 | Migration Required | Tidak ada. Belum ada implementasi. |
@@ -48,6 +48,30 @@ Pada OS-SRS-001, "Web admin" untuk fungsi Owner diganti "aplikasi Owner". Kriter
 - GIVEN halaman dari situs lain dibuka di laptop yang sama saat sesi Owner aktif WHEN halaman itu mengirim permintaan ke layanan admin THEN permintaan ditolak tanpa perubahan.
 - GIVEN berkas aplikasi yang sudah terpasang WHEN isinya diperiksa THEN tidak ada kata sandi basis data, token bot atau rahasia login.
 
+**SEC-011 · PIN aplikasi Owner** (Must, MVP). Layanan admin mensyaratkan login Discord akun Owner dan PIN yang benar. Angka berikut usulan dan dikunci di Phase 9.
+
+| Hal | Usulan |
+|---|---|
+| Panjang | Minimal 6 angka |
+| Diminta saat | Aplikasi dibuka, setelah 10 menit tidak dipakai, dan pada konfirmasi kedua tindakan berat |
+| Tindakan berat | Koreksi uang atau barang dan blokir permanen |
+| Salah 5 kali berturut-turut | Terkunci 15 menit dan Owner diberi tahu lewat DM |
+| Penyimpanan | Hash lambat dengan garam acak, hanya di server |
+| Lupa PIN | Diatur ulang lewat perintah di mesin server, tercatat di audit dan diberitahukan lewat DM |
+
+Untuk tindakan berat, PIN menjadi cara memberi konfirmasi kedua FR-006, bukan langkah ketiga:
+
+1. Owner mengisi alasan, memeriksa sasaran serta jumlahnya, lalu memberi konfirmasi pertama.
+2. Layar terakhir menampilkan ringkasan yang sama. Owner memasukkan PIN, dan itu menjadi konfirmasi kedua.
+
+Tindakan lain memakai dua konfirmasi biasa tanpa PIN.
+
+- GIVEN login Discord Owner yang sah tanpa PIN, atau PIN benar dengan akun Discord lain (uji terpisah) WHEN fungsi Owner diminta langsung ke layanan THEN permintaan ditolak tanpa data atau perubahan.
+- GIVEN sesi yang sudah dibuka dengan PIN WHEN tidak ada tindakan Owner selama 10 menit THEN permintaan berikutnya ditolak sampai PIN dimasukkan lagi. Pembaruan layar otomatis tidak dihitung sebagai tindakan.
+- GIVEN empat PIN salah berturut-turut WHEN PIN kelima juga salah THEN layanan menolak semua PIN selama 15 menit menurut waktu basis data, termasuk PIN benar dan setelah layanan dimulai ulang. Satu DM dikirim.
+- GIVEN konfirmasi pertama tindakan berat sudah sah WHEN konfirmasi kedua dikirim tanpa PIN atau dengan PIN salah THEN tidak ada nilai atau hak yang berubah. Dengan PIN benar, tindakan berlaku sekali menurut FR-006 dan SEC-004.
+- GIVEN PIN diatur ulang di mesin server WHEN perintah selesai THEN PIN lama dan semua sesi Owner tidak berlaku, dan audit mencatatnya. PIN tidak pernah tampil di log atau audit.
+
 ## Biaya
 
 | | Tambahan |
@@ -62,6 +86,7 @@ Bila CR-014 juga disetujui, NFR-009 menambahkan batas 100 MB untuk layanan admin
 ## Kerugian yang diterima PO
 
 - Tidak ada panel dari ponsel. Saat jauh dari laptop, PO tidak dapat menyalakan maintenance atau membekukan akun.
+- PIN perlu diketik beberapa kali saat bekerja lama.
 - Satu program lagi untuk dibangun dan diperbarui.
 
 ## Contoh gaya

@@ -41,6 +41,7 @@ Pembungkus jendela:
 - `.exe` dibangun di GitHub Actions, sehingga Rust dan Build Tools tidak dipasang di laptop.
 - `apps/admin` memakai server HTTP Node.js kecil dengan tampilan React statis, tanpa Next.js.
 - Login, izin, alasan, dua konfirmasi dan audit tetap diperiksa server. Berada di laptop yang sama tidak dianggap sebagai bukti bahwa pemakainya Owner.
+- Masuk memerlukan dua hal: login Discord akun Owner dan PIN yang diperiksa server. Untuk tindakan berat, PIN menjadi konfirmasi kedua FR-006. Syarat dan angkanya ada di CR-016 (SEC-011).
 - Panel staf dibuat setelah rilis pertama, di situs dan hanya dengan izin staf. Keputusan yang menjadi hak Owner tetap diambil di aplikasi.
 
 ## Akses
@@ -68,7 +69,8 @@ Negatif: ada satu proses lagi, sekitar 100 MB menurut target. Tauri menambah Rus
 
 ## Risks
 
-- Laptop yang terkena malware tetap dapat memakai sesi Owner. Sesi dibuat singkat dan dua konfirmasi tetap berlaku. Lamanya ditentukan di Phase 9.
+- Selama server berada di laptop, orang yang menguasai akun Windows PO dapat mengatur ulang PIN dari mesin itu. PIN melindungi saat akun Discord PO diambil orang atau aplikasi ditinggal terbuka, bukan pengganti kunci layar Windows. Setelah pindah ke AWS, pengaturan ulang memerlukan akses ke server.
+- Laptop yang terkena malware dapat membaca PIN dan memakai sesi Owner. Sesi dibuat singkat dan dua konfirmasi tetap berlaku. Lamanya ditentukan di Phase 9.
 - Situs masih memakai basis data yang sama. Penyerang yang menguasai proses situs dapat mencoba menulis langsung. Phase 6 dan 9 perlu menilai akun basis data terpisah dengan hak lebih sedikit untuk situs.
 - Dokumentasi OAuth2 Discord yang diperiksa tidak menyebut alamat kembali `http://127.0.0.1`. Login ini harus dicoba di Phase 9 sebelum rancangannya dikunci.
 - `.exe` tanpa sertifikat penanda tangan dapat memunculkan peringatan Windows.
