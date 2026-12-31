@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-005 |
 | Title | Onee-sama Owner Dashboard |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
@@ -108,10 +108,14 @@ Profesi tanpa pemain aktif menampilkan "belum ada data", sedangkan pemain aktif 
 ## 5. Tampilan
 
 - Menu berada di kiri dengan sembilan halaman OS-UX-004, masing-masing dengan ikon.
-- Warna dasar mengikuti OQ-134. Setiap kartu punya warna tetap: merah anggur `#722F37` untuk uang beredar, merah muda `#E08E9A` untuk uang masuk, cokelat pasir `#C2A88E` untuk uang keluar dan krem `#F2E8DC` untuk pemain aktif. Grafik memakai warna yang sama untuk uang masuk dan keluar.
-- `#E08E9A` dan `#C2A88E` adalah usulan di luar tiga warna yang disetujui PO. Warna kartu tidak menunjukkan baik atau buruk.
+- Arahan PO (18:20): "ok ini lebih nyaman dibaca, paling perlu dipercantik lagi UI nya agar terlihat modern". Susunan dan isi layar tetap. Hanya gayanya yang berubah.
+- Warna dasar mengikuti OQ-134. Setiap kartu punya warna tetap dengan gradasi gelap dan tulisan terang: merah anggur `#8E3444` untuk uang beredar, merah mawar `#B0465C` untuk uang masuk, cokelat pasir `#7D6450` untuk uang keluar dan abu keunguan `#55434A` untuk pemain aktif. Garis grafik memakai `#F59AAA` untuk uang masuk dan `#D5C0A8` untuk uang keluar.
+- Warna di luar tiga warna OQ-134 adalah usulan. Warna kartu tidak menunjukkan baik atau buruk. Kartu yang perlu diperiksa mendapat garis tepi kuning `#F2BE63`.
+- Hiasan mawar kertas berlapis di kanan atas merujuk pada nama Rosa Coins. Gambarnya SVG di dalam halaman, tanpa berkas gambar, dan diabaikan pembaca layar.
+- Grafik kecil menempel di dasar kartu. Grafik utama memakai garis halus dan menampilkan angka hari itu saat ditunjuk.
+- Gerakan hanya saat grafik pertama muncul dan saat panel dibuka. Keduanya mati bila Windows diatur mengurangi animasi.
 - Keadaan memakai label gelap dengan tanda dan kata: hijau untuk Dalam batas, kuning untuk Perlu diperiksa.
-- Huruf memakai Segoe UI dan Georgia yang sudah ada di Windows, sehingga tidak menambah ukuran aplikasi (NFR-012 usulan).
+- Huruf memakai Segoe UI, Sitka dan Georgia yang sudah ada di Windows, sehingga tidak menambah ukuran aplikasi (NFR-012 usulan).
 - Tidak ada animasi pembuka seperti pada video contoh. Dari video itu diambil menu kiri, kartu berwarna, ikon dan grafik di layar pertama. Claude hanya melihat gambar diamnya.
 
 ## 6. Open Questions
