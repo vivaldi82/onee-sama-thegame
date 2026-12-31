@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-008 |
 | Title | Satu berkas konfigurasi dan satu modul pembaca |
-| Status | Retroactive, menunggu tinjauan PO |
+| Status | Accepted (retroaktif) |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | RULEBOOK §5.6, §5.10 dan §5.13, FR-144, OQ-110 |
 
 # ADR-008: Satu berkas konfigurasi dan satu modul pembaca

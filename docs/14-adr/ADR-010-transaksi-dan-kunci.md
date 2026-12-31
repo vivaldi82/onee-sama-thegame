@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-010 |
 | Title | Satu pembungkus transaksi dengan kunci baris dan dua kunci unik |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | NFR-004, SEC-005 sampai SEC-008, FR-004, FR-018, FR-019, FR-078, FR-150, FR-153, RSK-003, RSK-008, ADR-003, ADR-005 |
 
 # ADR-010: Satu pembungkus transaksi dengan kunci baris dan dua kunci unik

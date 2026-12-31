@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-014 |
 | Title | Situs di laptop dibuka lewat Tailscale Funnel |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | FR-009, NFR-004, OQ-017, OQ-128, RSK-016, ADR-006, ADR-007 |
 
 # ADR-014: Situs di laptop dibuka lewat Tailscale Funnel

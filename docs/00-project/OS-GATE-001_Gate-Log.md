@@ -16,6 +16,26 @@
 
 Format mengikuti OS-PLAYBOOK-001 v2.3 §12.1. Entri hanya ditambah, terbaru di paling atas.
 
+## G4: penutupan Phase 5
+
+| Field | Nilai |
+|---|---|
+| Gate | G4 |
+| Tanggal | 2026-12-31 |
+| Fase Tercakup | Phase 5 |
+| Status | GO WITH CONDITIONS |
+| Deliverables | OS-ARC-001 1.0, OS-ARC-002 1.0, ADR-001 sampai ADR-016 (Accepted) |
+| Conditions | Uji pembukaan pekan dan kunci sinyal di bawah beban: Codex, sebelum Gate 5. Pemeriksaan pengundang bot (FR-154) dan login Discord dari aplikasi Owner: Claude, sebelum Gate 6. Pola cerita dengan balasan pribadi di Discord: Claude, sebelum Gate 7. NFR-001 dan NFR-009 sampai NFR-011 dengan aturan sebenarnya: Codex, akhir irisan pertama. Akun Tailscale dan Healthchecks serta OQ-128: PO, sebelum uji dengan pemain. Uji listrik laptop putus: PO dan Claude, Phase 16. OQ-003 (tujuan gambling): PO, sebelum gambling dikerjakan |
+| Open Questions | Blocking terbuka dengan jadwal: OQ-003, OQ-009a, OQ-009b, OQ-010. Non-blocking: OQ-011, 023, 024, 030, 081, 082, 084, 087, 097, 098, 114, 115, 120, 126, 128, 135, 136, 138 |
+| Jeda Tinjau | revisi terakhir dan tinjau 2026-12-31. Jeda satu hari §12.2 tidak dipenuhi. PO meminta pengesahan dipercepat (15:11), dan kartu Gate 4 menyebutnya |
+| Approved By | Vivaldi (Product Owner), 2026-12-31 23:28 (UTC+9) |
+
+Catatan:
+- PO memilih "Sahkan dan masukkan ke main". Pilihan itu juga mengesahkan CR-014 sampai CR-017, penilaian RSK-023 sampai RSK-026 dan penggabungan ke `main`.
+- Situs dan layanan admin boleh mengubah permainan langsung lewat `game-core` (ADR-005). RULEBOOK §5.4 disesuaikan.
+- Codex menguji pembukaan pekan dan penundaan tenggat (TASK-064). Claude menulis perbaikannya di ADR-010 dan ADR-011, dan Codex belum membaca kalimat akhirnya.
+- Rincian: `docs/04-architecture/phase5-exit-review.md`. Pemeriksaan AI adalah masukan; keputusan oleh PO.
+
 ## G3: penutupan Phase 4
 
 | Field | Nilai |

@@ -2,19 +2,20 @@
 |---|---|
 | Document ID | OS-ARC-001 |
 | Title | Architecture Document |
-| Version | 0.9 |
-| Status | Review |
+| Version | 1.0 |
+| Status | Approved |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4 |
+| Approval Date | 2026-12-31 |
 | Related ADR | ADR-001 sampai ADR-016 |
-| Related CR | CR-014, CR-015, CR-016, CR-017 (Proposed) |
+| Related CR | CR-014, CR-015, CR-016, CR-017 |
 | Supersedes | — |
 
 # Architecture Document
 
-[Diagram](OS-ARC-002_Architecture-Diagrams.md) · [SRS 1.3](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md) · [Lingkup rilis pertama](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) · [ADR](../14-adr/)
+[Diagram](OS-ARC-002_Architecture-Diagrams.md) · [SRS 1.4](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md) · [Lingkup rilis pertama](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) · [ADR](../14-adr/)
 
 ## 1. Ringkasan
 
@@ -208,7 +209,7 @@ Pekerja berada di proses bot pada rilis pertama, dengan berkas masuk sendiri. Ku
 
 ### Layanan terputus dan maintenance
 
-PO menyetujui aturan berikut pada 2026-12-31 19:58. Pengesahannya lewat [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md).
+PO menyetujui aturan berikut pada 2026-12-31 19:58 dan mengesahkannya di Gate 4 lewat [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md).
 
 - Selama tersambung ke Discord, bot menyimpan satu sinyal waktu di PostgreSQL setiap 10 detik.
 - Bila sinyal terakhir lebih tua dari 60 detik, waktu permainan dianggap berhenti sejak sinyal itu. Fungsi tenggat di bot dan situs memakai aturan yang sama. Pasar di situs tetap dapat dipakai bila hanya bot yang mati.
@@ -318,7 +319,7 @@ PO memilih menambah dua angka (2026-12-31 17:59). Keduanya masih usulan sampai C
 
 ## 13. Batas sumber daya
 
-Angka di bagian ini adalah usulan sampai diukur di laptop dengan aturan permainan yang sebenarnya. Dasarnya [pengukuran awal](../../drafts/uji-ringan/HASIL.md) pada contoh kosong. Target memori menjadi kebutuhan resmi bila [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) disetujui.
+Angka di bagian ini adalah usulan sampai diukur di laptop dengan aturan permainan yang sebenarnya. Dasarnya [pengukuran awal](../../drafts/uji-ringan/HASIL.md) pada contoh kosong. Target memori menjadi NFR-009 lewat [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md).
 
 | Layanan | Target pada beban NFR-001 | Batas keras kontainer | Koneksi PostgreSQL |
 |---|---:|---:|---:|
@@ -371,10 +372,8 @@ Hal yang sudah disiapkan: tidak ada keadaan permainan di memori, waktu berasal d
 | Keputusan | Ruang yang disediakan |
 |---|---|
 | OQ-012, bonus di server PO | PO menunda bonus sampai ada data uji (2026-12-31 20:05), sehingga langkah bonus tidak dibuat pada rilis pertama. Setiap aksi dari Discord tetap mencatat ID server. Bonus nanti menjadi langkah terpisah dengan sumber ledger sendiri dan batas menurut RSK-017. Aksi situs tidak memiliki server |
-| CR-016, aplikasi Owner terpisah | Rancangan ini sudah memakainya karena PO menyetujui arahnya. Bila tidak disahkan, layanan admin kembali menjadi bagian situs, sedangkan aksi Owner tetap |
 | CR-015, menambahkan Redis nanti | Antrian dan batas permintaan hanya berada di `platform`, sehingga dapat dipindahkan ke Redis tanpa mengubah `game-core` |
 | OQ-126, daftar tombol fitur | Tiap aksi membawa kelompok fitur. Daftar kelompok ditetapkan sebelum Gate 7 |
-| CR-017, waktu saat layanan terputus | Rancangan §9 sudah memakainya karena PO menyetujui isinya. Bila tidak disahkan, pencatatan rentang gangguan dihapus dan tenggat berjalan terus |
 | OQ-128, salinan cadangan | Tujuan salinan hanya nilai konfigurasi |
 | OQ-011, akses audit yang lebih luas | Pembacaan log memakai izin sendiri |
 

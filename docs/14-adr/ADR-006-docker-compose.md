@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-006 |
 | Title | Docker Compose menjalankan layanan |
-| Status | Retroactive, menunggu tinjauan PO. Pemakaian untuk bot dan situs selama uji adalah usulan baru |
+| Status | Accepted (retroaktif) |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | NFR-004, RSK-011, RSK-014, ADR-007, ADR-014 |
 
 # ADR-006: Docker Compose menjalankan layanan

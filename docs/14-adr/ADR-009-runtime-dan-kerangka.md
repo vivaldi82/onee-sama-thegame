@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-009 |
 | Title | Node.js, JavaScript, discord.js dan Next.js |
-| Status | Retroactive, menunggu tinjauan PO |
+| Status | Accepted (retroaktif) |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | RULEBOOK §1, NFR-006, ADR-001, ADR-004 |
 
 # ADR-009: Node.js, JavaScript, discord.js dan Next.js

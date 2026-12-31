@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-001 |
 | Title | Pemain memakai slash command, bot tidak membaca isi pesan |
-| Status | Retroactive, menunggu tinjauan PO |
+| Status | Accepted (retroaktif) |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | GAME-001, GAME-902, SRS §8, ADR-009 |
 
 # ADR-001: Pemain memakai slash command, bot tidak membaca isi pesan

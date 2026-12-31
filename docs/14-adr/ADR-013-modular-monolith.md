@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-013 |
 | Title | Modular monolith dengan aturan permainan di game-core |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | NFR-006, SEC-008, RSK-007, ADR-002, ADR-005, ADR-010 |
 
 # ADR-013: Modular monolith dengan aturan permainan di game-core

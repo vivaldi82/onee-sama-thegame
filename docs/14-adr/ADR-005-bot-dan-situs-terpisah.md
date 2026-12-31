@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-005 |
 | Title | Bot dan situs berjalan terpisah dengan satu jalur tulis |
-| Status | Retroactive, menunggu tinjauan PO. Bagian penulis nilai diperjelas dan perlu keputusan PO |
+| Status | Accepted (retroaktif) |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | RULEBOOK §5.4, OQ-021, FR-009, FR-154, SEC-008, ADR-010, ADR-012 |
 
 # ADR-005: Bot dan situs berjalan terpisah dengan satu jalur tulis

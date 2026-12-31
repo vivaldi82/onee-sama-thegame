@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-004 |
 | Title | Drizzle ORM untuk akses data dan migrasi |
-| Status | Retroactive, menunggu tinjauan PO |
+| Status | Accepted (retroaktif) |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | RULEBOOK §5.8, NFR-004, ADR-009, ADR-010 |
 
 # ADR-004: Drizzle ORM untuk akses data dan migrasi

@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-015 |
 | Title | Pengawas di luar laptop mendeteksi layanan mati |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | NFR-005, FR-148, RSK-016, ADR-014 |
 
 # ADR-015: Pengawas di luar laptop mendeteksi layanan mati

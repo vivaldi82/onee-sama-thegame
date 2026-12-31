@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-011 |
 | Title | Waktu berasal dari basis data dan tenggat dapat berhenti |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | FR-020, FR-059, FR-060, FR-078, FR-150, FR-153, OQ-111, OQ-125, OQ-127, CR-017, RULEBOOK §5.3, ADR-010 |
 
 # ADR-011: Waktu berasal dari basis data dan tenggat dapat berhenti

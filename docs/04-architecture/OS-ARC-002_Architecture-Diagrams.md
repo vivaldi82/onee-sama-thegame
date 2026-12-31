@@ -2,14 +2,15 @@
 |---|---|
 | Document ID | OS-ARC-002 |
 | Title | Architecture Diagrams |
-| Version | 0.9 |
-| Status | Review |
+| Version | 1.0 |
+| Status | Approved |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4 |
+| Approval Date | 2026-12-31 |
 | Related ADR | ADR-003, ADR-005, ADR-010, ADR-012, ADR-013, ADR-014, ADR-015, ADR-016 |
-| Related CR | CR-015, CR-016 (Proposed) |
+| Related CR | CR-015, CR-016 |
 | Supersedes | — |
 
 # Architecture Diagrams

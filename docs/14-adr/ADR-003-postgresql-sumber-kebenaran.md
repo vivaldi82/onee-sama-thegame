@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-003 |
 | Title | PostgreSQL menyimpan nilai dan antrian, tanpa Redis |
-| Status | Retroactive, menunggu tinjauan PO |
+| Status | Accepted (retroaktif) |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | NFR-004, SEC-006, SEC-007, SEC-009, RULEBOOK §5.2, ADR-010, ADR-012 |
 
 # ADR-003: PostgreSQL menyimpan nilai dan antrian, tanpa Redis

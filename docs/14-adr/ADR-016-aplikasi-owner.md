@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-016 |
 | Title | Fungsi Owner dipisah dari situs ke aplikasi Windows |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | arah disetujui PO 2026-12-31 17:03 UTC+9, rincian menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | CR-016, OQ-007, OQ-013, FR-006, FR-143 sampai FR-158, SEC-002 sampai SEC-004, ADR-005, ADR-009, ADR-014 |
 
 # ADR-016: Fungsi Owner dipisah dari situs ke aplikasi Windows

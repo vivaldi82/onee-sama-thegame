@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-RSK-001 |
 | Title | Onee-sama Risk Register |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | Working Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-20 |
@@ -60,5 +60,5 @@ Owner: PO = Product Owner, GD = Game Designer, ARC = Architect, ENG = Engineer, 
 ## Catatan peninjauan
 
 - RSK-014 berasal dari lingkungan lama yang diabaikan (keputusan start fresh 2026-12-20). Risikonya tetap mungkin muncul di lingkungan baru; P perlu dinilai ulang saat Phase 12.
-- Cakupan kategori saat ini: Scope, Economy, Database, Security, Game design, Architecture, AI-generated code, Infrastructure, Operational, Product (10 kategori, 26 entri; RSK-023 s.d. RSK-026 dari Phase 5, penilaiannya menunggu PO; RSK-022 dari keputusan produk spesialti; RSK-021 dari keputusan OQ-029; RSK-018 s.d. RSK-020 ditambahkan 2026-12-21 dari TASK-002, Phase 1). Syarat Phase 0 (≥10 entri, ≥5 kategori) terpenuhi; penilaian P/I disetujui PO 2026-12-20.
+- Cakupan kategori saat ini: Scope, Economy, Database, Security, Game design, Architecture, AI-generated code, Infrastructure, Operational, Product (10 kategori, 26 entri; RSK-023 s.d. RSK-026 dari Phase 5, penilaiannya disetujui PO di Gate 4 2026-12-31; RSK-022 dari keputusan produk spesialti; RSK-021 dari keputusan OQ-029; RSK-018 s.d. RSK-020 ditambahkan 2026-12-21 dari TASK-002, Phase 1). Syarat Phase 0 (≥10 entri, ≥5 kategori) terpenuhi; penilaian P/I disetujui PO 2026-12-20.
 - RSK-010, RSK-011, RSK-012 (AWS) belum aktif selama operasi lokal; ditinjau ulang sebelum perpindahan ke AWS.

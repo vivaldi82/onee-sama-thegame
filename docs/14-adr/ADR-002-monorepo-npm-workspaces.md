@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-002 |
 | Title | Satu repositori dengan npm workspaces |
-| Status | Retroactive, menunggu tinjauan PO |
+| Status | Accepted (retroaktif) |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | RULEBOOK §1, ADR-013 |
 
 # ADR-002: Satu repositori dengan npm workspaces

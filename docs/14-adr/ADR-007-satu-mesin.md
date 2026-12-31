@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-007 |
 | Title | Satu mesin: laptop dahulu, lalu satu EC2 ARM |
-| Status | Retroactive, menunggu tinjauan PO |
+| Status | Accepted (retroaktif) |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
-| Approved By | menunggu PO di Gate 4 |
+| Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |
 | Related | OQ-017, OQ-024, NFR-007, RSK-010, RSK-012, RSK-016, ADR-006, ADR-014 |
 
 # ADR-007: Satu mesin: laptop dahulu, lalu satu EC2 ARM
