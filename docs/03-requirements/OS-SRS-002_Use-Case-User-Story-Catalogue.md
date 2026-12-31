@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-SRS-002 |
 | Title | Use Case & User Story Catalogue |
-| Version | 1.2 |
+| Version | 1.3 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-013 |
+| Approved By | Vivaldi (Product Owner), CR-016 dan CR-017 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-012, CR-013 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-012, CR-013, CR-016, CR-017 |
 | Supersedes | — |
 
 # Katalog use case dan user story
@@ -157,7 +157,7 @@ Sebagai pemain, saya ingin mengetahui akibat pengikatan alat sebelum memakainya 
 
 ## Fungsi web admin
 
-Sumber seluruh alur berikut ialah [OQ-005 dan Catatan Keputusan OQ-007](../00-project/OS-OQ-001_Open-Questions-Register.md). OQ-109 sampai OQ-112 memperinci fungsi terkait. Setiap aktor memerlukan sesi sah dan izin untuk tindakan yang diminta (SEC-002 dan SEC-003). Pemilik juga mengikuti UC-021 untuk perubahan nilai atau hak akses. Rincian izin mengikuti Phase 9.
+Sumber seluruh alur berikut ialah [OQ-005 dan Catatan Keputusan OQ-007](../00-project/OS-OQ-001_Open-Questions-Register.md). OQ-109 sampai OQ-112 memperinci fungsi terkait. Setiap aktor memerlukan sesi sah dan izin untuk tindakan yang diminta (SEC-002 dan SEC-003). Semua alur dijalankan di aplikasi Owner setelah login Discord dan PIN (SEC-010, SEC-011, CR-016). Pada rilis pertama aktornya hanya Owner. Alur untuk staf lain berlaku saat panel staf di situs dibuat. Pemilik juga mengikuti UC-021 untuk perubahan nilai atau hak akses. Rincian izin mengikuti Phase 9.
 
 ### UC-010 · Memeriksa kesehatan ekonomi
 
@@ -166,7 +166,7 @@ Sebagai peninjau ekonomi, saya ingin membandingkan peredaran uang dengan kegiata
 | Unsur | Rincian |
 |---|---|
 | Aktor | Staf berwenang. |
-| Prasyarat | Peninjau sudah masuk ke situs dengan izin dashboard. |
+| Prasyarat | Peninjau sudah masuk ke aplikasi Owner dengan izin dashboard. |
 | Alur utama | Staf membuka dashboard, membaca jumlah uang beredar, lalu membandingkan uang masuk dan keluar per hari dengan harga rata-rata barang di pasar. |
 | Alternatif | Staf memeriksa tiap profesi selama 7 hari permainan terakhir. Akun aktif menjalankan sedikitnya satu pekerjaan. Pendapatan rata-rata ialah jumlah uang yang diterima dari pemain lain dan Onee-sama selama periode itu dibagi jumlah pemain aktif di profesi yang sama (OQ-109, OQ-117). Pekerjaan dan uang masuk ke profesi yang aktif saat kejadian, dan profesi tanpa pemain aktif menampilkan “belum ada data” (OQ-122). Harga rata-rata barang dihitung dari pembelian penawaran pasar dalam periode yang sama (OQ-123, FR-143). |
 | Kegagalan | Jika izin dicabut, permintaan berikutnya tidak mengungkap data panel. |
@@ -265,10 +265,10 @@ Sebagai pengelola layanan, saya ingin menghentikan aksi baru sementara pekerjaan
 |---|---|
 | Aktor | Staf berwenang dan pemain yang terdampak. |
 | Prasyarat | Staf telah memeriksa status awal. Untuk mengaktifkan maintenance, status harus nonaktif. Untuk mengakhirinya, status harus aktif. |
-| Alur utama | Staf mengaktifkan maintenance melalui UC-021 dan memeriksa status. Aksi berjalan selesai, pemain mendapat pemberitahuan saat aksi baru ditolak dan staf tetap dapat memakai panel. |
+| Alur utama | Staf mengaktifkan maintenance melalui UC-021 dan memeriksa status. Aksi berjalan selesai, pemain mendapat pemberitahuan saat aksi baru ditolak dan staf tetap dapat memakai panel. Keluhan dan banding tetap diterima, lalu diputus setelah maintenance berakhir (CR-017). |
 | Alternatif | Dari keadaan aktif, staf menonaktifkan maintenance dengan pengaman yang sama dan memeriksa status kembali. |
 | Kegagalan | Tanpa kewenangan atau konfirmasi lengkap, status tidak berubah. |
-| Hasil | Tenggat lelang, party, temuan dan permintaan bertambah sebesar durasi maintenance (OQ-111). Sisa waktu cerita, penawaran pasar, spesialti aktif dan musim ikut berhenti lalu berlanjut (OQ-125). Pengulangan keputusan tidak membalikkan status. |
+| Hasil | Tenggat lelang, party, temuan dan permintaan bertambah sebesar durasi maintenance (OQ-111). Sisa waktu cerita, penawaran pasar, spesialti aktif dan musim ikut berhenti lalu berlanjut (OQ-125). Waktu yang sama juga berhenti saat layanan terputus lebih dari `BATAS_SINYAL` (OQ-127). Pengulangan keputusan tidak membalikkan status. |
 | FR terkait | FR-150, FR-006 |
 
 ### UC-018 · Mencari dan memeriksa profil
@@ -321,7 +321,7 @@ Sebagai pelaksana, saya ingin memeriksa sasaran dan alasan sebelum perubahan ber
 |---|---|
 | Aktor | Staf berwenang atau pemilik bot. |
 | Prasyarat | Tindakan dan sasaran jelas. Untuk koreksi, pemilik sudah menyetujui selisih yang terbukti. |
-| Alur utama | Pelaksana memberi alasan dan menjalankan konfirmasi pertama. Keadaan masih tetap. Pelaksana memeriksa kembali tindakan lalu menyelesaikan konfirmasi kedua. |
+| Alur utama | Pelaksana memberi alasan dan menjalankan konfirmasi pertama. Keadaan masih tetap. Pelaksana memeriksa kembali tindakan lalu menyelesaikan konfirmasi kedua. Untuk koreksi uang atau barang dan blokir permanen, konfirmasi kedua memakai PIN (SEC-011). |
 | Alternatif | Jika berhenti setelah langkah pertama, pelaksana belum mengubah nilai atau hak. |
 | Kegagalan | Alasan kosong, perubahan sasaran, sesi berakhir atau pelaku berbeda menggagalkan penyelesaian. |
 | Hasil | Hanya perubahan yang diperiksa berlaku sekali. Log membedakan pelaku dan hasil setiap tahap, termasuk saat pemilik bertindak. |
@@ -379,6 +379,6 @@ Sebagai Owner, saya ingin meninjau keluhan, pelanggaran dan banding di satu hala
 | Prasyarat | Kasus sudah masuk, atau pelanggaran sudah terbukti. |
 | Alur utama | Owner membuka kasus, memeriksa riwayat pemain, memilih keputusan dan menuntaskan UC-021. |
 | Alternatif | Untuk kehilangan yang terbukti, Owner melanjutkan ke UC-012 atau UC-013. Banding yang dikabulkan mengakhiri sanksi. |
-| Kegagalan | Bila bukti atau konfirmasi kurang, status akun dan kasus tetap. |
+| Kegagalan | Bila bukti atau konfirmasi kurang, status akun dan kasus tetap. Selama maintenance, kasus dapat dibaca tetapi belum dapat diputus. |
 | Hasil | Kasus memiliki satu keputusan beserta alasannya, dan sanksi mengikuti urutan pelanggaran. |
 | FR terkait | FR-158, FR-006, FR-116, FR-117, FR-118, FR-145, FR-146, FR-148 |

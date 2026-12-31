@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-MVP-002 |
 | Title | Out of Scope Register |
-| Version | 1.0 |
-| Status | Approved |
+| Version | 1.1 |
+| Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner) |
+| Approved By | Vivaldi (Product Owner), CR-016 |
 | Approval Date | 2026-12-31 |
 | Related ADR | Tidak ada |
-| Related CR | CR-005 sampai CR-012 |
+| Related CR | CR-005 sampai CR-012, CR-016 |
 | Supersedes | Tidak ada |
 
 # Fitur di luar rilis pertama
@@ -44,7 +44,7 @@
 | Sketsa dan galeri (FR-026, 076) | Pengikatan untuk pajangan menambah kebutuhan profil. Ruang belajar praktik tetap pribadi. | Ukur minat koleksi dan dampak penarikan stok sebelum membuka keduanya. |
 | Jual beli langsung, ulang tahun dan hadiah pribadi (FR-015, 088–090) | Pasar memenuhi kebutuhan barang. Tanpa jalur langsung, tidak ada persetujuan privat dan batas pengiriman hadiah. | Tinjau OQ-120, syarat harga GAME-580, persetujuan, kuota serta data tanggal lahir OQ-009a. |
 | Event berhadiah dan paket tertunda (FR-110–112) | Menambah sumber EXP dan barang khas musim termasuk bahan yang belum punya pemakai. | Saat musim masuk, periksa tenggat, saldo hak saat beku, penyerahan utuh dan penggunaan hadiah. |
-| Moderator, pengelola event, jatah terpisah dan perubahan jeda (FR-086, 118–119, 121, 144, 147) | Rilis pertama memakai jalur keluhan langsung ke Owner. Seluruh beban pemeriksaan jatuh pada Owner. | Penundaan disahkan lewat CR-012. Sebelum membukanya, periksa pemisahan pengusul, pemberi persetujuan, peninjau banding dan anggaran pengelola. |
+| Moderator, pengelola event, jatah terpisah dan perubahan jeda (FR-086, 118–119, 121, 144, 147) | Rilis pertama memakai jalur keluhan langsung ke Owner. Seluruh beban pemeriksaan jatuh pada Owner. Panel staf di situs dibuat bersama peran ini (CR-016). | Penundaan disahkan lewat CR-012. Sebelum membukanya, periksa pemisahan pengusul, pemberi persetujuan, peninjau banding dan anggaran pengelola. |
 | Pengumuman umum bot untuk aktivitas situs | PO menunda pengumuman umum (OQ-021). Pemberitahuan transaksi pribadi FR-084 tetap tersedia. | PO menetapkan peristiwa, penerima dan batas data yang boleh diumumkan. |
 
 ## Batas lain dan penolakan
