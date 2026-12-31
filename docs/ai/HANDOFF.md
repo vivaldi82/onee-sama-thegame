@@ -54,6 +54,20 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
 
+### 2026-12-31 21:41 — Claude — Tinjauan TASK-064
+- Instruksi PO: tidak ada yang baru. TASK-064 diminta untuk melengkapi bahan Gate 4.
+- Dikerjakan oleh Claude: mengulang ketujuh skenario, menguji kunci advisory sebagai pengganti kunci baris sinyal, dan menerima hasilnya. Codex menulis skrip, menjalankan uji dan mengusulkan kalimat ADR.
+- Berkas berubah: TASK-064, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: tidak ada.
+- Berikutnya: memperbarui ADR-010 dan ADR-011 menurut Hasil dan Tinjauan TASK-064, lalu PO menilai Gate 4.
+
+### 2026-12-31 21:39 — Codex — TASK-064, pembukaan pekan dan penundaan tenggat
+- Instruksi: brief TASK-064 dari Claude
+- Dikerjakan oleh Codex: menjalankan tujuh skenario pada PostgreSQL 16.14 dan menguji perbaikan pada urutan yang sama. Situs dapat menjual paket kedaluwarsa ketika sinyal belum commit. Kunci bersama bagi pembaca dan waktu sinyal yang diambil setelah bot mendapat kunci mencegah kesalahan pada kedua urutan. Claude menyusun brief.
+- Berkas berubah: [skrip uji](../../drafts/uji-pekan-tenggat/uji.mjs), [hasil TASK-064](tasks/TASK-064-periksa-pekan-dan-tenggat.md#hasil-diisi-pelaksana), `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: tidak ada. Kontainer dan volume uji sudah dibersihkan.
+- Berikutnya: Claude meninjau usulan ADR-010 dan ADR-011 untuk kartu Gate 4, termasuk pembacaan saldo setelah kunci, periode tarif dan energi, serta awal maintenance.
+
 ### 2026-12-31 21:29 — Claude — Hasil TASK-057 masuk ke rancangan
 - Instruksi PO: tidak ada yang baru. Lanjutan dari "Ok kerjakan apa yang bisa kamu kerjakan saja terlebih dahulu" (16:21).
 - Dikerjakan oleh Claude: menggabungkan cabang `claude/task-057-uji-transaksi`, menyesuaikan ADR-003 dan ADR-010 sampai ADR-012, OS-ARC-001, CR-017 dan bahan Gate 4. Codex mengerjakan uji TASK-057.
