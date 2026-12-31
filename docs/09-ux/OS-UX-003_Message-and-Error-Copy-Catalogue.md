@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-003 |
 | Title | Message & Error Copy Catalogue |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | CR-017, CR-018 dan CR-019, semuanya di luar draf ini |
+| Related CR | CR-016, CR-017 dan CR-018. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
 # Katalog pesan rilis pertama
@@ -55,9 +55,9 @@ Teks Inggris ditulis setelah Product Owner menyetujui nada bahasa Indonesia. Set
 | `umum.sudah_diproses` | Permintaan ini sudah selesai sebelumnya. Hasilnya tetap satu. | Lihat hasil | FR terkait |
 | `umum.terlalu_cepat` | Pelan-pelan. Command berikutnya bisa dipakai {waktu}. | | SEC-009 |
 | `situs.terlalu_cepat` | Terlalu banyak perubahan dalam waktu singkat. Kamu bisa mengubah lagi {waktu}, di sini maupun di Discord. Halaman tetap bisa dibaca. | | SEC-009 |
-| `admin.terlalu_cepat` | Terlalu banyak perubahan dari panel. Perubahan berikutnya diterima {waktu}. Data tetap bisa dibaca. | | SEC-009 |
+| `admin.terlalu_cepat` | Terlalu banyak perubahan dari aplikasi Owner. Perubahan berikutnya diterima {waktu}. Data tetap bisa dibaca. | | SEC-009 |
 | `umum.gangguan` | Ada gangguan di pihak kami. Periksa keadaanmu sebelum mencoba lagi. | Lihat keadaanku | NFR-004 |
-| `umum.maintenance` | Permainan sedang dirawat. Sisa waktu pasar, permintaan dan cerita berhenti sampai perawatan selesai. Jeda kerja tetap berjalan. | | FR-150 |
+| `umum.maintenance` | Permainan sedang dirawat. Sisa waktu pasar, permintaan dan cerita berhenti sampai perawatan selesai. Jeda kerja tetap berjalan. Keluhan dan banding masih bisa dikirim. | Kirim keluhan | FR-150 |
 | `umum.fitur_mati` | {fitur} sedang ditutup sementara. Fitur lain tetap berjalan. | | FR-153 |
 | `umum.fitur_mati_tarik` | {fitur} sedang ditutup sementara. Milikmu tetap aman, dan sisa waktunya {sisa} berhenti sampai dibuka lagi. Kamu boleh menariknya sekarang. | Lihat milikku | FR-153 |
 | `umum.akun_dibekukan` | Akunmu sedang dibatasi, jadi tindakan ini belum bisa dilakukan. Uang dan barangmu tetap tersimpan. | Kirim keluhan | FR-115, FR-118 |
@@ -263,6 +263,9 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `akun.penangguhan_berakhir` | Penangguhanmu sudah berakhir. {status_akses} | A | FR-116, FR-152 |
 | `akun.diblokir` | Aku sudah cukup melihat. Akunmu diblokir permanen karena {pelanggaran}. | C | FR-116, FR-117 |
 | `akun.keluhan_diterima` | Ceritamu sudah kuterima dan akan ditinjau. Belum ada keputusan sampai peninjauan selesai. | A | FR-118 |
+| `akun.keluhan_diterima_maintenance` | Ceritamu sudah kuterima. Permainan sedang dirawat, jadi peninjauannya menunggu sampai perawatan selesai. | A | FR-150 |
+| `akun.banding_diterima` | Bandingmu sudah kuterima dan akan ditinjau. Penangguhannya tetap berlaku sampai ada keputusan atau masanya berakhir. | A | FR-118 |
+| `akun.banding_diterima_maintenance` | Bandingmu sudah kuterima. Keputusannya menunggu sampai perawatan selesai, dan masa penangguhanmu tetap berjalan. | A | FR-150 |
 | `akun.keluhan_dikabulkan` | Keluhanmu diterima. {penggantian} sudah masuk. | A | FR-158 |
 | `akun.keluhan_menunggu_koreksi` | Keluhanmu diterima. Penggantiannya sedang diproses, dan aku akan mengabarimu lagi. | A | FR-158 |
 | `akun.keluhan_ditolak` | Keluhanmu sudah ditinjau, tetapi penggantian tidak diberikan. Alasannya: {alasan}. | A | FR-158 |
@@ -279,7 +282,7 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 
 `akun.keluhan_dikabulkan` baru dikirim setelah entri penggantiannya tersimpan dan cocok dengan buktinya. `akun.ditangguhkan_berat` hanya dipakai bila Owner memilih pelanggaran paling parah yang terbukti. Tombol banding menyertai kedua pesan penangguhan. GAME-822 hanya menyebut banding bagi pemain yang ditangguhkan, sehingga pesan blokir permanen tidak menjanjikannya.
 
-## 10. Panel dan situs
+## 10. Situs dan aplikasi Owner
 
 | Kunci | Teks | Tombol | Sumber |
 |---|---|---|---|
@@ -292,6 +295,15 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `situs.data_pribadi` | Bagian ini hanya bisa dilihat pemiliknya. | Lihat profil publik | FR-157, SEC-001 |
 | `admin.langkah_satu` | Periksa perubahan ini. Belum ada yang berlaku. | Lanjut ke konfirmasi / Batal | FR-006 |
 | `admin.langkah_dua` | {tindakan} untuk {sasaran}: {sebelum} menjadi {sesudah}. | {tindakan} sekarang / Batal | FR-006 |
+| `admin.langkah_dua_pin` | {tindakan} untuk {sasaran}: {sebelum} menjadi {sesudah}. Masukkan PIN untuk menerapkannya. | {tindakan} sekarang / Batal | FR-006, SEC-011 |
+| `admin.pin_diminta` | Masukkan PIN untuk membuka aplikasi. | Buka | SEC-011 |
+| `admin.pin_tidak_aktif` | Aplikasi terkunci karena lama tidak dipakai. Masukkan PIN untuk melanjutkan. | Lanjutkan | SEC-011 |
+| `admin.pin_salah` | PIN salah. Tidak ada perubahan yang diterapkan. Sisa percobaan: {sisa}. | Coba lagi | SEC-011 |
+| `admin.pin_terkunci` | PIN salah terlalu sering. Aplikasi bisa dibuka lagi {waktu}. | | SEC-011 |
+| `admin.dm_pin_terkunci` | PIN aplikasi Owner salah beberapa kali berturut-turut, jadi aplikasi terkunci sampai {waktu}. Bila bukan kamu yang mencoba, periksa laptopmu. | | SEC-011 |
+| `admin.dm_pin_diatur_ulang` | PIN aplikasi Owner diatur ulang dari mesin server pada {waktu}. Semua sesi lama berakhir. | | SEC-011 |
+| `admin.layanan_mati` | Layanan admin tidak menjawab. Pastikan server berjalan, lalu coba lagi. | Coba lagi | CR-016 |
+| `admin.kasus_menunggu_maintenance` | Maintenance masih aktif. Kasus ini bisa dibaca, dan keputusannya baru bisa diambil setelah maintenance berakhir. | Buka halaman Fitur | FR-150 |
 | `admin.data_berubah` | Data sasaran berubah sejak langkah pertama. Tidak ada perubahan yang diterapkan. | Periksa ulang | FR-006 |
 | `admin.alasan_wajib` | Tulis alasan sebelum melanjutkan. | | FR-006 |
 | `admin.tidak_berwenang` | Akunmu tidak memiliki izin untuk tindakan ini. Percobaan ini dicatat. | | FR-006, FR-148 |

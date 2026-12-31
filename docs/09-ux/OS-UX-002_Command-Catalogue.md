@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-002 |
 | Title | Command Catalogue |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | CR-017 dan CR-019, keduanya di luar draf ini |
+| Related CR | CR-016 dan CR-017. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
 # Katalog command rilis pertama
@@ -20,7 +20,7 @@
 - Nama command, subcommand dan opsi memakai bahasa Inggris (OQ-130). Deskripsi dan pesan tetap memakai bahasa Indonesia sebagai bahasa utama (OQ-020). Discord dapat menampilkan nama lain menurut bahasa aplikasinya, tetapi pilihan itu terpisah dari bahasa permainan pada FR-010.
 - Semua command memerlukan server yang disetujui (FR-154) dan tunduk pada batas SEC-009, termasuk command yang hanya membaca. Perubahan yang dilakukan pemain di situs berbagi jatah yang sama. Penolakan karena batas ini menyebut sisa tunggu.
 - Setiap command ditunda secara pribadi lebih dahulu. Kolom Jawaban sukses menyebut tempat hasil akhirnya tampil. Urutannya ada di [OS-UX-001 bagian 3](OS-UX-001_Discord-UX-Specification.md#3-siapa-yang-melihat-jawaban-bot).
-- Tidak ada command khusus admin. Tindakan Owner berada di situs.
+- Tidak ada command khusus admin. Tindakan Owner berada di aplikasi Owner ([CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md)).
 - Izin seluruh command adalah pemain biasa. Nama izin **menunggu Phase 9**.
 - Kolom operasi layanan dan kode kesalahan **menunggu Phase 8**, sehingga tidak diisi dengan nama karangan.
 - Pendaftaran command global menunggu Phase 10 selesai.
@@ -226,7 +226,7 @@ Penolakan: barang tidak ada, bengkel sudah maksimal, bengkel belum maksimal untu
 | `complaint` | Formulir jenis masalah dan cerita | Semua pemain, termasuk yang dibekukan |
 | `appeal` | Sanksi yang sedang berlaku dan formulir alasan | Pemain yang ditangguhkan. Banding yang sudah masuk tetap ditinjau setelah masanya berakhir |
 
-Sumber: FR-115, FR-116, FR-118. Saat maintenance, keduanya diterima dan ditindak setelah maintenance selesai (OQ-137). Aturan ini berlaku setelah CR-017 disahkan. Sebelum itu FR-150 masih menolaknya dan bot memakai pesan `umum.maintenance`.
+Sumber: FR-115, FR-116, FR-118. Saat maintenance, keduanya diterima dan ditindak setelah maintenance selesai (OQ-137, FR-150). Bot membalas dengan `akun.keluhan_diterima_maintenance` atau `akun.banding_diterima_maintenance`.
 
 ### `/help`
 

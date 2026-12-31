@@ -60,7 +60,7 @@ Kit menaikkan peluang (GAME-236), sehingga tingkat dengan kit tidak pernah lebih
 
 ## 3. Susunan pesan
 
-Teks ini sama dengan OS-UX-003 0.4 bagian 5 pada cabang `claude/phase10-perbaikan-ux`. Bila keduanya berbeda, OS-UX-003 yang berlaku.
+Teks ini sama dengan OS-UX-003 bagian 5. Bila keduanya berbeda, OS-UX-003 yang berlaku.
 
 Isi cerita dan akhirnya tampil di channel. Pilihan, petunjuk peluang dan semua kalimat tentang kit hanya terlihat oleh pemain, supaya orang lain tidak mengetahui isi tasnya (OQ-129, temuan T10 di TASK-058).
 
@@ -597,7 +597,7 @@ Product Owner memutuskan keduanya pada 2026-12-31 20:51 (OQ-140). Aturannya ada 
 
 ## 8. Yang belum diputuskan
 
-Batas tingkat di bagian 2 dan kalimatnya masih usulan. Tiga pertanyaan berikut memakai usul Claude sampai Product Owner mengubahnya. Barisnya ada di OS-OQ-001 pada cabang `claude/phase10-perbaikan-ux`.
+Batas tingkat di bagian 2 dan kalimatnya masih usulan. Tiga pertanyaan berikut memakai usul Claude sampai Product Owner mengubahnya. Barisnya ada di OS-OQ-001.
 
 | ID | Pertanyaan | Bawaan |
 |---|---|---|
