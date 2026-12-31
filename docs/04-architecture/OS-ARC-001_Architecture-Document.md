@@ -249,11 +249,19 @@ PO meminta dashboard yang menunjukkan arti setiap angka dan pengaruhnya pada eko
 
 | Angka | Cara menghitung |
 |---|---|
-| Hari yang sudah lewat | Ringkasan harian per sumber uang, profesi dan jenis barang. Baris dibuat pekerja dari ledger dan riwayat |
+| Hari yang sudah lewat | Tiga ringkasan harian di bawah. Baris dibuat pekerja dari ledger dan riwayat |
 | Hari ini | Dihitung dari ledger saat dashboard dibuka, lalu dipakai ulang selama 60 detik. Layar menampilkan waktu perhitungannya |
-| Uang beredar | Jumlah saldo saat ini. Nilai akhir tiap hari disimpan di ringkasan |
-| Pemain aktif 7 hari | Daftar akun yang bekerja per hari. Jumlah harian tidak boleh dijumlahkan, karena satu pemain dapat aktif beberapa hari |
-| Perbandingan mingguan | Hari ini dan 6 hari sebelumnya terhadap 7 hari sebelumnya. Hari yang belum selesai diberi tanda |
+| Uang beredar | Jumlah saldo bebas, saldo beku dan uang yang disisihkan saat ini. Nilai akhir tiap hari disimpan di ringkasan |
+| Pemain aktif 7 hari | Akun berbeda dari ringkasan per akun. Jumlah harian tidak boleh dijumlahkan, karena satu pemain dapat aktif beberapa hari |
+| Perbandingan mingguan | Hari ini dan 6 hari sebelumnya, terhadap periode yang sama digeser 7 hari dan berhenti pada jam yang sama. Potongan hari pembanding itu dihitung langsung dari ledger, riwayat pekerjaan dan pembelian. Hari yang belum selesai diberi tanda |
+
+| Ringkasan harian | Satu baris untuk | Isi |
+|---|---|---|
+| Uang | Hari dan sumber atau tujuan uang | Jumlah masuk, keluar dan koreksi |
+| Akun dan profesi | Hari, akun dan profesi yang aktif saat kejadian | Penanda pernah bekerja dan uang yang diterima dari pemain lain serta Onee-sama |
+| Harga | Hari, jenis, tahap, tingkat dan mutu | Jumlah harga sebelum potongan dan jumlah unit dari pembelian penawaran pasar |
+
+Pendapatan rata-rata per profesi (FR-143) dihitung dari ringkasan kedua. Akun yang tidak bekerja di profesi itu selama periode dikeluarkan bersama penerimaannya. Dua angka usulan di OS-UX-005 §3, yaitu barang buatan yang laku dan uang di 10% pemain teratas, menunggu keputusan PO dan belum memiliki ringkasan.
 
 - Rata-rata mingguan dihitung dari jumlah dan banyaknya data, bukan dari rata-rata harian.
 - Ledger tetap menjadi acuan. Pemeriksaan malam mencocokkan ringkasan hari terakhir dengan ledger. Ringkasan dapat dihapus dan dibuat ulang.
