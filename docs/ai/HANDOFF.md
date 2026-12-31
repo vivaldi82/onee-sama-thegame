@@ -9,7 +9,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Keadaan saat ini
 
 - Terakhir diperbarui: 2026-12-31 oleh Claude
-- Draf 45 cerita rilis pertama ada di [OS-UX-006](../09-ux/OS-UX-006_Story-Catalogue.md) 0.3, cabang `claude/phase10-cerita`. OQ-135 sampai OQ-138 dan OQ-140 diputuskan PO. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menunggu persetujuan PO. [TASK-060](tasks/TASK-060-periksa-cerita.md) untuk Codex belum dijalankan. Draf UX lain di `main` tidak diubah sampai TASK-058 selesai.
+- Draf 45 cerita rilis pertama ada di [OS-UX-006](../09-ux/OS-UX-006_Story-Catalogue.md) 0.3, cabang `claude/phase10-cerita`. OQ-135 sampai OQ-138 dan OQ-140 diputuskan PO. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) disetujui PO dan diterapkan di cabang itu: GDD 1.9, Rule Index 1.8, SRS dan RTM 1.4 (805 blok). Belum ada di `main`. [TASK-060](tasks/TASK-060-periksa-cerita.md) untuk Codex belum dijalankan. Draf UX lain di `main` tidak diubah sampai TASK-058 selesai.
 - **Gate 3: GO WITH CONDITIONS, 2026-12-31 16:16 (PO).** Lingkup rilis pertama dibekukan. OS-MVP-001, OS-MVP-002, OS-DOD-001 dan OS-IDEA-001 Approved 1.0. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) disetujui: FR-158 dan UC-025 baru, SRS dan RTM 1.3 (158 FR), OS-SRS-002 1.2. Kondisi: OQ-012 dan OQ-022 sebelum Gate 5, OQ-003 sebelum gambling dikerjakan. Temuan di chat menyusul setelah rilis pertama. Penambahan fitur rilis pertama perlu CR Major.
 - Draf Phase 10 untuk rilis pertama ada di [`docs/09-ux/`](../09-ux/OS-UX-001_Discord-UX-Specification.md), versi 0.2 berstatus Draft. PO memutuskan OQ-129 sampai OQ-134 (16:35): nama command berbahasa Inggris, uang bernama Rosa Coins, kabar lewat DM, batas nada Onee-sama dan warna situs. Draf ini belum boleh menjadi dasar kode karena masukan Phase 8 dan 9 belum ada. OQ-135 sampai OQ-138 terbuka. [TASK-058](tasks/TASK-058-periksa-draf-ux.md) untuk Codex belum dijalankan. OQ-127 dan OQ-128 dipakai cabang `claude/phase5-arsitektur`.
 - [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) Major disetujui PO pada 2026-12-31 15:50 dan diterapkan Claude. Charter 1.1, GDD 1.8 dengan bagian Pengecualian rilis pertama, inventaris 1.3, SRS dan RTM 1.2 (157 FR, 793 blok), OS-SRS-002 1.1. Rule Index tetap 1.7. Angka versi SRS, RTM dan katalog di baris ini sudah digantikan CR-013.
@@ -54,7 +54,14 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
 
-### 2026-12-31 21:00 — Claude — CR-018, peluang dan urutan cerita
+### 2026-12-31 20:55 — Claude — CR-018 disetujui dan diterapkan
+- Instruksi PO: (20:54) memilih "Sahkan" pada kartu CR-018.
+- Dikerjakan oleh Claude: menerapkan CR-018 pada GDD, Rule Index, SRS dan RTM. Codex belum mengerjakan bagian ini. Pemeriksaannya ada di TASK-060.
+- Berkas berubah: Bab 06, OS-GDD-001, OS-GDD-002, OS-SRS-001, OS-RTM-001, OS-OQ-001, OS-UX-006, CR-018, `docs/ai/HANDOFF.md`, di cabang `claude/phase10-cerita`.
+- Keputusan / OQ baru: peluang cerita 10% dan urutan acak per pemain berlaku.
+- Berikutnya: penggabungan ke `main` memerlukan izin PO dan menunggu TASK-058. Codex mengerjakan TASK-060 setelah TASK-059.
+
+### 2026-12-31 20:54 — Claude — CR-018, peluang dan urutan cerita
 - Instruksi PO: (20:51) "Turunkan lagi ke 10 persen untuk peluang muncul ceritanya, agar cerita ini menjadi lebih langka, lalu setiap player tercatat ceritanya agar random, namun berurutan agar player tidak terlalu cepat terkena cerita yang sama 2 kali [...] dan terus hingga angka terakhir, baru di acak lagi,". (20:53) "Ok saya setuju, dampak ke builder saya rasa masih oke, silahkan tulis perubahan aturannya untuk disahkan".
 - Dikerjakan oleh Claude: menulis CR-018, mencatat keputusan dan menguji dampak 10% pada penjualan kit dengan model TASK-050. Codex belum mengerjakan bagian ini. Pemeriksaan CR dan uji pasar lainnya ditambahkan ke TASK-060.
 - Berkas berubah: CR-018, OS-UX-006 0.3, OS-OQ-001, TASK-060, `drafts/simulasi-ekonomi/cerita-10/`, `docs/ai/HANDOFF.md`, di cabang `claude/phase10-cerita`. GDD dan SRS belum diubah.

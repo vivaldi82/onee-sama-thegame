@@ -16,13 +16,13 @@
 | Security Impact | Kiriman ulang tidak boleh memajukan urutan atau mengganti cerita. |
 | Migration Required | Tidak ada. Belum ada implementasi. |
 | Player Communication | Belum ada rilis. |
-| Decision | Proposed |
-| Decision Date | — |
-| Decision Rationale | — |
+| Decision | Approved |
+| Decision Date | 2026-12-31 |
+| Decision Rationale | PO memilih "Sahkan" pada kartu yang memuat teks aturan ini, 2026-12-31 20:54 UTC+9. |
 | Related ADR | — |
-| Implemented In | — |
+| Implemented In | Dokumen pada 2026-12-31: GDD 1.9, Rule Index 1.8, SRS dan RTM 1.4. Belum ada implementasi bot. |
 
-## Teks usulan
+## Teks yang disetujui
 
 | Tempat | Perubahan |
 |---|---|
@@ -41,7 +41,7 @@
 ## Asal rincian
 
 - PO memberi contoh satu urutan berisi sembilan cerita. Sembilan cerita tiap profesi terbagi menjadi lima cerita `work` dan dua untuk setiap cabang, dan teksnya harus cocok dengan aksinya. Karena itu urutannya dibuat per kelompok. PO menyetujui pembagian ini pada 2026-12-31 20:53.
-- Urutan yang maju saat cerita muncul, cerita yang ditarik dan ditambahkan, serta urutan yang bertahan saat pindah profesi belum disebut PO. Butir-butir ini diusulkan supaya pengulangan tetap lambat.
+- Urutan yang maju saat cerita muncul, cerita yang ditarik dan ditambahkan, serta urutan yang bertahan saat pindah profesi tidak ada dalam permintaan awal PO. Claude mengusulkannya supaya pengulangan tetap lambat, dan PO menyetujuinya bersama CR ini.
 
 ## Akibat yang perlu diketahui
 

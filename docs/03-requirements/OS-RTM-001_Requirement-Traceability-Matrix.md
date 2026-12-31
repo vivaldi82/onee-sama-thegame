@@ -2,24 +2,24 @@
 |---|---|
 | Document ID | OS-RTM-001 |
 | Title | Requirement Traceability Matrix |
-| Version | 1.3 |
+| Version | 1.4 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-013 |
+| Approved By | Vivaldi (Product Owner), CR-018 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-018 |
 | Supersedes | — |
 
 # Requirement Traceability Matrix
 
-[SRS 1.3](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.7](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan web admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
+[SRS 1.4](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.8](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan web admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
 
 ## Cakupan awal
 
-Dari 544 ID Rule Index 1.7, sebanyak 533 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Lingkup MVP ada di kolom Rilis.
+Dari 544 ID Rule Index 1.8, sebanyak 533 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Lingkup MVP ada di kolom Rilis.
 
 Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memuat 150 termasuk GAME-580, dan Bab 21–25 memuat 91. Matriks Bab 01–25 memuat 869 pasangan GAME dan FR. [Hasil TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) merinci pemeriksaan dua arah dan batas cakupan.
 
@@ -30,6 +30,8 @@ Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memua
 [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) menambah FR-153 sampai FR-157 dari keputusan OQ-007, OQ-013 dan OQ-021. Pasangan GAME dan FR tidak berubah.
 
 [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158 untuk halaman keluhan dan sanksi. Aturan GAME yang menjadi sumbernya tetap ditautkan ke FR-115 sampai FR-118 di Bab 21, dan fungsi panelnya di bagian Web admin.
+
+[CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) mengubah GAME-232. FR-045 menguji urutan cerita per pemain. Pasangan GAME dan FR tidak berubah.
 
 Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) (Gate 3, 2026-12-31). Bila satu baris memuat beberapa FR dengan klasifikasi berbeda, urutannya mengikuti urutan FR. Pada MVP sebagian, periksa batas blok di §2 karena satu aturan dapat termasuk bagian yang ditunda. Penanda NFR dan SEC ada di SRS.
 

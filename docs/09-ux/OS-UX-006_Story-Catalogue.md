@@ -9,7 +9,7 @@
 | Last Updated | 2026-12-31 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) (Proposed) |
+| Related CR | [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) |
 | Supersedes | Contoh isi cerita di OS-UX-003 bagian 5, setelah dokumen ini disetujui |
 
 # Katalog cerita rilis pertama
@@ -557,7 +557,7 @@ Bonusnya setara hasil dasar dan mengikuti FR-046.
 
 ## 7. Kemunculan dan urutan cerita
 
-Product Owner memutuskan keduanya pada 2026-12-31 20:51 (OQ-140). Aturannya berlaku setelah [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) disetujui.
+Product Owner memutuskan keduanya pada 2026-12-31 20:51 (OQ-140). Aturannya ada di GAME-232 dan diuji FR-045 sejak [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) disetujui.
 
 - Peluang cerita muncul 10% untuk setiap aksi yang memenuhi syarat GAME-232.
 - Setiap pemain memiliki urutan acak sendiri untuk tiap kelompok: lima cerita `work` per profesi dan dua cerita per cabang. Contoh urutan `work` seorang Miner adalah 4, 2, 5, 1, 3.

@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-SRS-001 |
 | Title | Software Requirements Specification |
-| Version | 1.3 |
+| Version | 1.4 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-013 |
+| Approved By | Vivaldi (Product Owner), CR-018 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-018 |
 | Supersedes | — |
 
 # Software Requirements Specification
@@ -28,7 +28,7 @@ Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan enam belas fungsi w
 
 ## 2. Ruang lingkup dan acuan
 
-SRS mengikuti GDD 1.8 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
+SRS mengikuti GDD 1.9 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah enam kriteria pada FR-045. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
 
 Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Baris Rilis pada tiap kebutuhan adalah penanda dari Gate 3. Untuk rilis pertama, blok yang berlaku mengikuti [OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) §2 dan [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) (OQ-021, OQ-034, OQ-051, OQ-054). FR-036 pada rilis pertama menguji alat yang keluar permanen saat daya tahannya habis, tanpa jatah perbaikan. OQ-022 jatuh tempo sebelum G5. PO menetapkan `UNTUNG_MINIMAL` sebesar 5% untuk jual beli langsung (OQ-100). Pengujian parameter ekonomi tetap di Phase 7.
 
@@ -774,6 +774,12 @@ Sistem harus membedakan kesempatan cerita dari manfaat latihan. FR-007 menguji h
 - GIVEN ujian, boss, Mahakarya, resep tambahan Builder, praktik, sketsa atau pameran WHEN masing-masing selesai THEN tidak ada undian cerita untuk kegiatan itu sendiri.
 - GIVEN pemain yang sudah menikah dengan profesi di bawah Legendary dengan sisa jatah EXP pernikahan WHEN ia menyertakan latihan sah pada `work` THEN jumlah undian cerita, tambahan hitungan kerja dan EXP pernikahan sama dengan satu `work` tanpa latihan. Ulangi saat jatah pernikahan habis dan periksa EXP pernikahan tetap.
 - GIVEN profesi sudah Legendary dan alat latihan tersedia WHEN pemain meminta latihan bersama `work` THEN tidak ada EXP latihan atau keausan alat sukarela.
+- GIVEN kelompok berisi n cerita dan urutan pemain baru dimulai WHEN n cerita dari kelompok itu muncul THEN setiap cerita muncul tepat sekali. Ulangi pada kelompok `work` dan kelompok cabang.
+- GIVEN cerita terakhir pada urutan sudah muncul WHEN cerita berikutnya dari kelompok yang sama muncul THEN urutannya diacak lagi dan cerita itu berbeda dari cerita sebelumnya. Uji juga kelompok berisi dua cerita.
+- GIVEN sebuah aksi memunculkan cerita WHEN aksi itu dikirim ulang THEN cerita yang sama tetap terbuka dan urutan hanya maju satu. Urutan maju saat cerita muncul, termasuk bila cerita kemudian tidak dijawab.
+- GIVEN dua pemain memulai kelompok yang sama WHEN sistem mengacak urutannya THEN urutan masing-masing tersimpan terpisah dan kemajuan satu pemain tidak mengubah milik pemain lain.
+- GIVEN pemain berada di tengah urutan WHEN ia pindah profesi lalu kembali, atau bot dimulai ulang THEN urutan lama berlanjut dari tempat terakhir.
+- GIVEN satu cerita ditarik dan satu cerita baru ditambahkan WHEN urutan yang sedang berjalan dilanjutkan THEN cerita yang ditarik dilewati, sedangkan cerita baru ikut pada pengacakan berikutnya. Bila seluruh cerita dalam kelompok ditarik, aksi selesai tanpa cerita.
 
 ### FR-046 · Penyelesaian cerita pekerjaan graf
 
