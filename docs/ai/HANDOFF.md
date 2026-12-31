@@ -10,6 +10,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 - Terakhir diperbarui: 2026-12-31 oleh Claude
 - **Gate 3: GO WITH CONDITIONS, 2026-12-31 16:16 (PO).** Lingkup rilis pertama dibekukan. OS-MVP-001, OS-MVP-002, OS-DOD-001 dan OS-IDEA-001 Approved 1.0. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) disetujui: FR-158 dan UC-025 baru, SRS dan RTM 1.3 (158 FR), OS-SRS-002 1.2. Kondisi: OQ-012 dan OQ-022 sebelum Gate 5, OQ-003 sebelum gambling dikerjakan. Temuan di chat menyusul setelah rilis pertama. Penambahan fitur rilis pertama perlu CR Major.
+- Draf Phase 10 untuk rilis pertama ada di [`docs/09-ux/`](../09-ux/OS-UX-001_Discord-UX-Specification.md), versi 0.2 berstatus Draft. PO memutuskan OQ-129 sampai OQ-134 (16:35): nama command berbahasa Inggris, uang bernama Rosa Coins, kabar lewat DM, batas nada Onee-sama dan warna situs. Draf ini belum boleh menjadi dasar kode karena masukan Phase 8 dan 9 belum ada. OQ-135 sampai OQ-138 terbuka. [TASK-058](tasks/TASK-058-periksa-draf-ux.md) untuk Codex belum dijalankan. OQ-127 dan OQ-128 dipakai cabang `claude/phase5-arsitektur`.
 - [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) Major disetujui PO pada 2026-12-31 15:50 dan diterapkan Claude. Charter 1.1, GDD 1.8 dengan bagian Pengecualian rilis pertama, inventaris 1.3, SRS dan RTM 1.2 (157 FR, 793 blok), OS-SRS-002 1.1. Rule Index tetap 1.7. Angka versi SRS, RTM dan katalog di baris ini sudah digantikan CR-013.
 - [TASK-056](tasks/TASK-056-kemah-satuan-uang-halus.md#hasil) dan [TASK-054](tasks/TASK-054-kemah-lebih-kokoh.md#hasil) sudah ditinjau dan diterima Claude. [Paket isi 5 kemah](../../drafts/simulasi-ekonomi/kemah-satuan/HASIL.md) lolos 54/54 kombinasi untuk 5 dan 15 laga dengan pembayaran penuh di muka, memakai uang uji yang dikalikan 100. Rancangan ini memerlukan 14 pesanan per pekan, sehingga tidak ada penjualan pada minat 5%. Paket isi 15 dari TASK-054 tidak dipakai. Eksplorasi setelah rilis pertama. Penalaan berhenti sampai Phase 7.
 - [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) Major disetujui PO pada 2026-12-31 15:33 dan diterapkan Claude. GDD dan Rule Index 1.7, inventaris 1.2, kedua Loop 1.5, SRS dan RTM 1.1.
@@ -51,6 +52,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2026-12-31 16:40 — Claude — Draf Phase 10 dan keputusan tampilan
+- Instruksi PO: (16:21) "Ok kerjakan apa yang bisa kamu kerjakan saja terlebih dahulu karna tokenmu masi banyak,". (16:35) "Keputusan tampilan: 2. Command saya rasa bagus dibuat berbahasa inggris 5. Nama Mata uang Rosa Coins saya sepakat Sisanya saya setuju", termasuk menyimpan draf ke `main`.
+- Dikerjakan oleh Claude: menulis empat draf UX, menerapkan keputusan PO dan menulis brief TASK-058. Codex belum mengerjakan apa pun karena kuotanya habis sampai 20:09.
+- Berkas berubah: OS-UX-001 sampai OS-UX-004, OS-OQ-001, TASK-058, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: OQ-129 sampai OQ-134 diputuskan. OQ-135 sampai OQ-138 dibuka dan tidak memblokir.
+- Berikutnya: Codex mengerjakan TASK-058 dari `main` setelah TASK-057, lalu Claude memperbaiki draf.
 
 ### 2026-12-31 16:20 — Claude — Gate 3: lingkup rilis pertama dibekukan
 - Instruksi PO: (15:54) "Silahkan disimpan dan dinilai hari ini juga". (16:16) memilih "Sahkan, temuan chat menyusul" pada kartu Gate 3.
