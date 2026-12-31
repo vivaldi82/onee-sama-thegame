@@ -223,3 +223,61 @@ Pelanggaran paling parah, misalnya sengaja menggandakan uang lewat bug, dapat la
 Catatan untuk review (Claude):
 
 - **A10. Jeda event dan OQ-007.** Catatan Keputusan OQ-007 menyatakan angka ekonomi hanya berubah lewat CR. Perlu ditegaskan bahwa jeda event adalah pengaturan operasional yang boleh diubah Owner di panel. Usulan: perubahan berlaku mulai event berikutnya dan tercatat di log admin.
+
+## Lingkup versi pertama (pembahasan 2026-12-31)
+
+Bagian ini memperbarui daftar 2026-12-23 di atas bila keduanya berbeda. Isinya masih bahan mentah sampai Phase 4 membuat OS-MVP-001. Daftar ini berasal dari pembahasan PO di chat proyek dan dicatat menurut ringkasan Claude. Kutipan hanya dicantumkan bila teks asli PO tersedia.
+
+### Arahan PO (verbatim)
+
+- 13:15 (UTC+9): "Ok 4 fitur besar itu bisa menyusul tapi tetap kita kerjakan sedikit sedikit, saya mau fokus ke Builder lagi, kalo furnitur sepi pembeli saya rasa perlu di tambahkan lagi corenya yang orang pasti beli barang di Builder,"
+- 14:47: "Ok saya setuju, silahkan dilanjutkan" (lapak dagang dan perlengkapan kerja untuk kelima profesi)
+- 14:54: "oke saya setuju dengan 3 ide tersebut, untuk tingkat kesulitan sendiri saya serahkan kepadamu simulasinya, yang saya pikirkan adalah, player yang sudah mempersiapkan dengan baik sebelum melawan boss itu baiknya lebih dimudahkan untuk menang, karna itu rumus dasar RPG, banyak orang yang farming dulu sebelum lawan boss agar bossnya lebih mudah dikalahkan bukan?"
+- 14:55: "Saya setuju dengan batas levelnya"
+- 15:06: "Ok saya setuju dengan web versi pertama, Pada landing page juga saya mau tetap ada penjelasan how to play, invite bot to server, login"
+- 15:10: "Ok saya setuju dengan rekomendasimu, hanya server yang saya setujui yang bisa mengundang bot, lalu terkait panel admin juga saya setuju, itu memang wajib ada"
+- 15:20, di thread penilaian Gate 2: "[...] terkait perlengkapan kerja bisa dilanjut, lapak dagang kalau memang tidak efektif, tidak perlu di implementasikan"
+- 15:33: "CR-011 saya setuju, terkait kemah mungkin perlu didesain ulang kegunaan utamanya agar tetap laku terjual"
+- 15:36, atas usulan kemah memberi peluang hasil tambahan saat menang dan menyelamatkan sebagian bekal saat kalah: "Ok saya sepakat, coba simulasikan agar kemah ini tidak terasa terlalu OP bonusnya dan tidak melukai penjualan profesi lain"
+- 15:50, atas enam pertanyaan lingkup rilis pertama: "Hmm, nomor 4 ya, itu memang bisa bikin ramai, tapi bener bener nambah kerjaan pemain, pemain yang cuma mau main chill sendirian jadi berasa ketinggalan, fitur ini bener bener pedang bermata dua sebenernya, well untuk saat ini saya rasa tidak apa dan melihat reaksi playernya dulu baru disesuaikan, untuk hal lainnya saya oke saja". Dibaca sebagai: temuan menyusul, hal lain dan CR-012 disetujui.
+- 15:50: "Terkait simulasi kemah, lolos tapi masih rapuh kah, saya rasa perlu ditingkatkan sedikit lagi agar tidak terlalu rapuh"
+
+### Permainan
+
+| Hal | Versi pertama | Menyusul |
+|---|---|---|
+| Sistem besar | — | Boss, Mahakarya, pernikahan, rumah dan pencurian. Tetap dicicil. |
+| Level profesi | Sampai level 50, dengan satu ujian di level 25. Kelebihan EXP disimpan. | Ujian level 50 dan tingkat sesudahnya |
+| Barang graf | Sampai lanjutan tingkat 1, akibat batas level (GAME-448, GAME-460) | Lanjutan tingkat 2 dan 3 |
+| Builder | Perlengkapan kerja (kit) untuk kelima profesi, menurut hasil [TASK-050](../ai/tasks/TASK-050-simulasi-lapak-dan-perlengkapan.md). Lapak dagang tidak dibuat. Aturannya masuk GDD 1.7 lewat [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) | Kemah untuk boss |
+| Lainnya | — | Lelang, produk khas profesi, perbaikan alat dan quest mingguan |
+
+### Website dan panel admin
+
+- **Halaman pemain versi pertama:**
+  - Landing page: sambutan, cara bermain, tombol undang bot ke server dan login Discord.
+  - Beranda: energi, hadiah dan barang yang laku.
+  - Pasar dan papan permintaan.
+  - Tas: lihat, jual dan kunci barang.
+  - Profil sederhana dan pencarian pemain.
+  - Toko: barang dasar dari bot dan sedikit kosmetik.
+- **Panel admin versi pertama:** ringkasan ekonomi, data pemain, log semua aktivitas, tombol mematikan fitur, quest dari pemilik, keluhan dan sanksi, koreksi uang dan barang pemain, riwayat uang per pemain, pembekuan akun, dan halaman pengaturan. PO menyebut empat fungsi terakhir wajib ada.
+- **Undangan bot selama masa uji:** pengundang harus pemilik server, dan servernya sudah disetujui PO di panel admin. Selain itu bot memberi pesan lalu keluar dari server. Alur yang diusulkan: pemain menekan tombol di website, login Discord, lalu akunnya dicocokkan dengan pemilik server. Pemeriksaan ini dibuat sendiri karena Discord hanya menyediakan pilihan bot publik atau privat. Persetujuan server adalah fungsi panel baru yang belum ada di OQ-007 dan SRS.
+- **Menyusul:** papan peringkat dan musim, dinding aktivitas dan pertemanan, kosmetik musiman, tema dan banner, pajangan barang langka, halaman lelang, dan halaman hak akses staf.
+
+### Rancangan fitur yang menyusul
+
+- **Pernikahan, momen berdua:** sekali sehari, kedua pasangan memilih jawaban tanpa melihat pilihan pasangannya. Jawaban sama memberi EXP pernikahan lebih banyak, dan jawaban berbeda tetap memberi sedikit.
+- **Pernikahan, upacara di chat:** teman menekan tombol untuk memberi restu, dan namanya tersimpan di halaman pernikahan. Ini hanya gengsi, tanpa manfaat ekonomi.
+- **Boss:** pertarungan tiga babak dengan petunjuk, boss yang berganti tiap minggu, dan kemah dari Builder. Persiapan yang baik harus jelas memudahkan kemenangan. Angkanya diuji di [TASK-051](../ai/tasks/TASK-051-simulasi-kesulitan-boss.md). Kegunaan kemah didesain ulang atas arahan PO (15:33) dan diuji di [TASK-053](../ai/tasks/TASK-053-simulasi-ulang-kemah.md).
+
+### Yang perlu diselesaikan di Phase 4 (catatan Claude)
+
+1. **Latihan dan pameran tidak dapat dipakai di versi pertama.** Keduanya mensyaratkan barang lanjutan tingkat 3 (GAME-184, GAME-776). Pilihannya menyusul, atau syaratnya diubah lewat CR.
+2. **Panel admin melampaui OQ-007.** Tombol mematikan fitur ditunda oleh OQ-007 dan hanya boleh masuk lewat CR (A1 di atas). Quest dari pemilik dan persetujuan server juga belum disebut OQ-007.
+3. **Halaman hak akses staf menyusul, sedangkan OQ-007 memasukkan peran staf ke MVP (FR-147).** Versi pertama dapat hanya memakai peran Owner, tetapi pemeriksaan hak akses di server tetap wajib.
+4. **Halaman lelang menyusul, sedangkan OQ-013 memasukkannya ke situs MVP.** Register diperbarui saat Phase 4.
+5. **Perbaikan alat menyusul, sedangkan GDD mengandalkannya.** Umur alat tanpa perbaikan perlu ditetapkan supaya alat tidak lebih cepat habis. PO menolak alat yang lebih cepat aus.
+6. **Rancangan pernikahan dan boss di atas belum ada di GDD.** Penambahannya memerlukan CR setelah Gate 2.
+7. **Batas level mengikuti masa uji.** Level 50 tercapai sekitar minggu ke-4 (GAME-462), sama dengan lama uji. Pemain tercepat dapat mencapai batas sebelum uji selesai.
+8. **Undangan bot tetap tunduk pada batas fase.** Bot tidak dibuka ke server publik sebelum Phase 9 selesai, dan pemain Phase 14–15 dibatasi pada kelompok penguji (RULEBOOK §3).
