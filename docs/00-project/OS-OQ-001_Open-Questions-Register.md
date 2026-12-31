@@ -6,7 +6,7 @@
 | Status | Aktif |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-20 |
-| Last Updated | 2026-12-30 |
+| Last Updated | 2026-12-31 |
 | Approved By | — |
 | Related ADR | — |
 | Related CR | CR-005 |
@@ -138,6 +138,11 @@ Entri dengan kolom Decision terisi sudah ditutup. Pertanyaan baru ditambahkan di
 | OQ-113 | Dari mana alasan penolakan jual beli dan ajakan berasal? | OQ-075, SRS §4 dan §6, TASK-044. Saran Claude: penolakan oleh sistem memakai alasan sistem. Pemain yang menolak memilih dari daftar pendek yang memuat "tanpa alasan", tanpa isian bebas. | Ya | PO | Sebelum Gate 2 | DIPUTUSKAN 2026-12-30 (PO, 23:50 UTC+9): sesuai saran Claude. Diterapkan pada SRS. | OS-SRS-001, OS-UX-001 |
 | OQ-114 | Bagaimana membandingkan laju hadiah boss solo dan party? | GAME-947/948, FR-136, TASK-044. Ukuran gabungan bahan dan barang berefek serta arti "sedikit lebih lambat" belum ada. | Tidak | PO | Sebelum parameter Phase 7 dinilai | — | OS-GDD-001, OS-SRS-001 |
 | OQ-115 | Bagaimana kelangkaan potret dan sebaran jenis temuan diukur? | GAME-907/919, FR-129, TASK-044. Peluang kecil per klaim belum membatasi jumlah yang beredar. | Tidak | PO | Sebelum parameter Phase 7 dinilai | — | OS-GDD-001, OS-SRS-001 |
+| OQ-116 | Berapa banyak permintaan yang boleh dikirim satu akun dalam waktu singkat, dan bagaimana menghitungnya? | SEC-009, TASK-045. Batas ini mencegah pengiriman perintah beruntun dan terpisah dari jeda permainan. Saran Claude: paling banyak 10 permintaan per 10 detik bergulir untuk setiap akun, dihitung bersama di semua server. Perintah pemain dan panel admin dihitung terpisah. Angka ini belum diuji. | Ya | PO | Sebelum Gate 2 | — | OS-SRS-001 |
+| OQ-117 | Periode dan definisi apa yang dipakai untuk panel ekonomi dan uji kecepatan? | OQ-074/109, FR-143, NFR-001 s.d. NFR-003, TASK-045. Saran Claude: pemain aktif adalah akun yang menjalankan sedikitnya satu pekerjaan dalam 7 hari permainan terakhir. Pendapatan rata-rata adalah uang yang diterima dari pemain lain dan Onee-sama selama 7 hari itu, dibagi jumlah pemain aktif di profesi yang sama. Uji kecepatan diukur selama 1 jam pada beban NFR-001. | Ya | PO | Sebelum Gate 2 | — | OS-SRS-001, OS-UX-004 |
+| OQ-118 | Biaya produksi mana yang dipakai saat alat hasil penggabungan dijual langsung? | GAME-285/290/580, FR-088, TASK-046. Satu alat gabungan menghabiskan beberapa alat, sedangkan GAME-580 tidak menghitung mutu hasil. Saran Claude: pakai biaya resep satu alat pada tahap yang diwariskan. Batas ini hanya harga terendah, sehingga penjual tetap bebas memasang harga lebih tinggi. | Ya | PO | Sebelum Gate 2 | — | OS-GDD-001, OS-SRS-001 |
+| OQ-119 | Apa yang terjadi pada lelang bila penawar tertinggi diblokir permanen sebelum tenggat? | GAME-543/821, FR-080/081/117, TASK-046. Penjual masih aktif. Saran Claude: tawaran itu gugur, uangnya dibebaskan, dan lelang berjalan lagi dari harga awal sampai tenggat yang sama. | Ya | PO | Sebelum Gate 2 | — | OS-GDD-001, OS-SRS-001 |
+| OQ-120 | Bagaimana mencegah satu pembelian mahal mengubah harga acuan bahan? | GAME-554/580, `JUMLAH_ACUAN`, TASK-047. Harga acuan sekarang berupa rata-rata. Dalam eksperimen, satu pembelian seharga sepuluh kali lipat menaikkan penolakan usulan dari 30,8% ke 99,5% pada 5 penjualan, dan dari 30,3% ke 77,5% pada 20 penjualan. Saran Claude: uji nilai tengah (median) sebagai pengganti rata-rata di Phase 7. Cara ini belum disimulasikan dan memerlukan CR bila dipilih. | Tidak | PO | Sebelum parameter Phase 7 dinilai | — | OS-GDD-001, OS-SRS-001 |
 
 ## Catatan
 
