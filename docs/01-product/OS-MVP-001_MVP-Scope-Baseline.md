@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-MVP-001 |
 | Title | MVP Scope Baseline |
-| Version | 1.0 |
-| Status | Approved |
+| Version | 1.1 |
+| Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner) |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-015, CR-016 dan CR-017 |
 | Approval Date | 2026-12-31 |
 | Related ADR | Tidak ada |
-| Related CR | CR-005 sampai CR-013 |
+| Related CR | CR-005 sampai CR-013, CR-014, CR-015, CR-016, CR-017 |
 | Supersedes | Tidak ada |
 | Scope freeze | 2026-12-31 |
 
@@ -20,7 +20,7 @@
 
 **Kelima profesi bisa mencapai pekerjaan lanjutan tingkat 1 dengan saling membeli hasil produksi.** Setiap profesi memerlukan dua pemasok. Jika satu cabang hilang, satu konsumen kehilangan masukan wajib. Karena itu kesepuluh cabang dipertahankan, dan kedalaman permainan dibatasi pada satu ujian per profesi.
 
-**Pilihan PO pada 31 Desember.** Pemain mulai di Discord, berdagang lewat pasar dan papan permintaan, lulus ujian 25, lalu melanjutkan profesi sampai level 50. Kelebihan EXP tetap tersimpan. Builder menjual kit untuk kelima profesi tanpa lapak dagang. Situs pemain dan panel admin tetap masuk. Selama uji, hanya pemilik server yang disetujui PO boleh mengundang bot.
+**Pilihan PO pada 31 Desember.** Pemain mulai di Discord, berdagang lewat pasar dan papan permintaan, lulus ujian 25, lalu melanjutkan profesi sampai level 50. Kelebihan EXP tetap tersimpan. Builder menjual kit untuk kelima profesi tanpa lapak dagang. Situs pemain dan aplikasi Owner tetap masuk. Selama uji, hanya pemilik server yang disetujui PO boleh mengundang bot.
 
 **Pelengkap yang disetujui PO (15:50).** Cerita kerja, hadiah tujuh hari, quest harian, pencapaian dan gelar ujian, praktik, produksi massal terbatas, peningkatan bengkel dan perawatan masuk. Temuan beserta potret, galeri, penggabungan mutu, jual beli langsung, hadiah ulang tahun, event, musim, latihan dan pameran menyusul. Temuan disesuaikan nanti menurut reaksi pemain, dan pemain santai yang bermain sendirian tidak boleh merasa tertinggal. Dari 158 FR, rilis pertama memakai 33 secara utuh dan 67 sebagian. Sebanyak 56 menyusul dan 2 menunggu kondisi lain.
 
@@ -37,14 +37,14 @@
 
 ### Acuan dan keputusan
 
-[Charter 1.1](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.8](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.3](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.3](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
+[Charter 1.2](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.8](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.4](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.4](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
 
 | Keputusan | Isi yang masih berlaku |
 |---|---|
-| OQ-005 | Web admin masuk MVP dengan batas OQ-007. |
+| OQ-005 | Fungsi admin masuk MVP dengan batas OQ-007, di aplikasi Owner (CR-016). |
 | OQ-006 | Gambling masuk Post-MVP. Angka boleh belum final di G5 lewat GO WITH CONDITIONS. Sebelum desain rinci atau implementasi di fase mana pun, tutup OQ-003, turunkan dan uji angka sampai final, catat di Gate Log dan ikuti CR menurut klarifikasi Playbook §15. Bab 13 tetap draf. |
 | OQ-007 | MVP mencakup dashboard dan kesehatan ekonomi, konfigurasi, koreksi saldo dan persediaan, peran dan kewenangan staf, log staf dan Owner, statistik pemain, maintenance, pencarian dan profil pemain, ledger per pemain hanya baca, pembekuan dan penangguhan. Perubahan nilai atau hak perlu alasan dan dua konfirmasi. Koreksi melalui entri kompensasi, angka ekonomi hanya melalui CR, peran mengikuti Permission Matrix dan sesi admin wajib aman. Status teknis bot dan penanganan permintaan data pemain ditunda sampai ada CR. [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) mengubah rilis pertama: hanya peran Owner, dan penghentian per fitur, quest pemilik, keluhan dan sanksi serta persetujuan server masuk. |
-| OQ-013, OQ-021 | Situs MVP memuat profil sendiri dan orang lain serta Toko. Situs yang sama menyediakan panel untuk Owner. Pasar, papan permintaan barang, Toko, sebagian kosmetik dan klaim quest tersedia di situs dan Discord. Lelang dan pengumuman umum bot menyusul ([CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md)). |
+| OQ-013, OQ-021 | Situs MVP memuat profil sendiri dan orang lain serta Toko. Fungsi Owner berada di aplikasi Windows terpisah ([CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md)). Pasar, papan permintaan barang, Toko, sebagian kosmetik dan klaim quest tersedia di situs dan Discord. Lelang dan pengumuman umum bot menyusul ([CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md)). |
 | OQ-016 | Sistem menilai profesi sepi secara otomatis untuk bonus pilihan pertama. |
 | OQ-034, OQ-051, OQ-054 | Kesepuluh cabang masuk. Boss dan temuan menyusul. |
 
@@ -52,15 +52,15 @@ Pengecualian perubahan langsung `JEDA_EVENT` tercantum di GAME-823 dan FR-144. P
 
 ## 2. Klasifikasi rilis
 
-Satu baris memakai judul dan ID SRS. **MVP** memakai seluruh perilaku pada kondisi yang tersedia. **MVP sebagian** memakai bagian yang disebut beserta blok lain yang tidak dikecualikan. **Post-MVP** menunda seluruh blok. **Future** menunggu kondisi yang belum dijadwalkan. B1 berarti butir pertama yang dimulai dengan GIVEN dalam ID itu, sesuai urutan SRS 1.3. B2,4 berarti blok kedua dan keempat. Jika didahului ID lain, nomor blok merujuk ID tersebut. Bila satu blok mencampur beberapa jalur, hanya contoh atau syarat yang dikecualikan yang ditunda. Penggantian perilaku mengikuti [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) di GDD.
+Satu baris memakai judul dan ID SRS. **MVP** memakai seluruh perilaku pada kondisi yang tersedia. **MVP sebagian** memakai bagian yang disebut beserta blok lain yang tidak dikecualikan. **Post-MVP** menunda seluruh blok. **Future** menunggu kondisi yang belum dijadwalkan. B1 berarti butir pertama yang dimulai dengan GIVEN dalam ID itu, sesuai urutan SRS 1.4. B2,4 berarti blok kedua dan keempat. Jika didahului ID lain, nomor blok merujuk ID tersebut. Bila satu blok mencampur beberapa jalur, hanya contoh atau syarat yang dikecualikan yang ditunda. Penggantian perilaku mengikuti [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) di GDD.
 
 Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut hanya mencakup tahap terbuka. Uji bersyarat plafon dan kapasitas menunggu plafon atau kapasitas diberlakukan sesuai OQ-040/041. Rilis pertama memakai Owner sebagai satu-satunya pelaksana berwenang. Tetap uji izin terbatas, hilangnya kewenangan dalam sesi dan penolakan akses langsung. Tidak ada pembebasan pengamanan karena suatu contoh ditunda. Semua kriteria lintas fitur SRS §4, §6–8 tetap berlaku untuk aksi aktif. Label USULAN asal tidak berubah.
 
 | Kelompok | MVP | MVP sebagian | Post-MVP | Future | Jumlah |
 |---|---:|---:|---:|---:|---:|
 | FR | 33 | 67 | 56 | 2 | 158 |
-| NFR | 7 | 0 | 0 | 1 | 8 |
-| SEC | 5 | 4 | 0 | 0 | 9 |
+| NFR | 11 | 0 | 0 | 1 | 12 |
+| SEC | 7 | 4 | 0 | 0 | 11 |
 
 ### Akun, uang, persediaan dan alat
 
@@ -224,7 +224,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 | FR-141 | Profil dan batas pemakaian Mahakarya | Post-MVP | Tampilan dan batas penggunaan perlu karya yang sudah diakui. |
 | FR-142 | Seri pengganti Mahakarya | Post-MVP | Seri pengganti memerlukan karya dan penggabungan yang ditunda. |
 
-### Panel admin
+### Aplikasi Owner
 
 | ID | Requirement | Klasifikasi | Alasan, dependensi dan batas blok |
 |---|---|---|---|
@@ -235,7 +235,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 | FR-147 | Peran dan kewenangan staf | MVP sebagian | Peran Owner saja. Tunda B1–2 pemberian dan pencabutan peran staf. B3 perlu uji pengganti yang menolak pemberian hak oleh akun tanpa izin. Menurut CR-012. |
 | FR-148 | Log aktivitas staf dan pemilik | MVP sebagian | Tampilkan hasil nyata setiap percobaan. B1 hanya Owner tanpa staf tambahan. B3 uji izin yang sudah tidak berlaku tanpa menu peran. SEC-005. |
 | FR-149 | Statistik pemain | MVP | Statistik sepanjang waktu termasuk perintah ditolak membantu peninjauan. SEC-005 dan SEC-009. |
-| FR-150 | Mode maintenance | MVP sebagian | Maintenance global tetap. B5 hanya permintaan pemain dan Owner, tanpa lelang, party dan temuan. B6 hanya cerita dan penawaran, tanpa spesialti atau musim. B7 sesuai OQ-125. |
+| FR-150 | Mode maintenance | MVP sebagian | Maintenance global tetap. B5 hanya permintaan pemain dan Owner, tanpa lelang, party dan temuan. B6 hanya cerita dan penawaran, tanpa spesialti atau musim. B7 sesuai OQ-125. B8–14 tentang layanan terputus serta keluhan dan banding saat maintenance mengikuti CR-017, dengan batas B5–6 yang sama. |
 | FR-151 | Pencarian dan profil pemain | MVP | Pencarian dan rincian akun sesuai izin diperlukan untuk penyelidikan. Pisahkan dari profil publik FR-010. |
 | FR-152 | Pembekuan dan penangguhan melalui panel | MVP | Owner membatasi akun yang tepat tanpa menimpa pembatasan lain. FR-006 dan FR-115–116. |
 | FR-153 | Mematikan dan menyalakan satu fitur | MVP | Owner menangani gangguan tanpa menghentikan seluruh permainan. FR-006 dan FR-150. Daftar tombol menunggu OQ-126. |
@@ -257,6 +257,10 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 | NFR-006 | Maintainability | MVP | Telusuri dan jalankan uji seluruh FR Must pada versi yang diuji, termasuk bagian aktif. SRS §5 dan RTM. |
 | NFR-007 | Ketersediaan | Future | Berlaku setelah pindah ke AWS. Selama operasi lokal tidak ada sasaran ketersediaan bulanan. |
 | NFR-008 | Ukuran dan keutuhan log (OQ-077) | MVP | Pulihkan seluruh catatan dan periksa ukuran rata-rata. SRS §6.3, termasuk percobaan ditolak. |
+| NFR-009 | Memori | MVP | Program ringan di laptop PO. CR-014 dan CR-016. |
+| NFR-010 | Ukuran halaman | MVP | Halaman pemain ringan pada kunjungan pertama. CR-014. |
+| NFR-011 | Waktu buka halaman | MVP | Situs terbuka lancar dari ponsel. CR-014. |
+| NFR-012 | Ukuran aplikasi Owner | MVP | Permintaan PO di bawah 10 MB. CR-016. |
 
 ### Keamanan
 
@@ -271,6 +275,8 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 | SEC-007 | Kesatuan perubahan dan bukti | MVP | Nilai dan bukti harus berubah bersama atau seluruhnya batal. NFR-004. |
 | SEC-008 | Persaingan lintas kanal | MVP sebagian | Cegah pembelanjaan ganda lintas kanal dan periksa pembekuan. Tunda B3 khusus lelang. FR-078. |
 | SEC-009 | Batas permintaan | MVP | Satukan jatah pemain lintas kanal dan pisahkan hitungan admin. B10 memakai akun pembanding dalam uji isolasi tanpa membuka pengelolaan staf. OQ-116 dan OQ-121. |
+| SEC-010 | Fungsi Owner tertutup dari internet | MVP | Layanan admin hanya dapat dicapai dari laptop atau jaringan pribadi. CR-016. |
+| SEC-011 | PIN aplikasi Owner | MVP | Lapisan kedua setelah login Discord. CR-016, angka dikunci di Phase 9. |
 
 ## 3. Ketergantungan yang menentukan laju permainan
 
@@ -381,10 +387,10 @@ PO menyetujui seluruh baris berikut pada 2026-12-31 15:50, kecuali baris Kandida
 | Komponen | Lingkup rilis pertama | Ditunda atau menunggu keputusan |
 |---|---|---|
 | Bot Discord dan aturan permainan di game-core | Akun global, profesi, resep, kerja, progres, pasar, quest, pemberitahuan dan layanan pemain sesuai §2. | Sistem dalam [OS-MVP-002](OS-MVP-002_Out-of-Scope-Register.md), sharding dan API publik. |
-| Data dan operasi | PostgreSQL untuk keadaan dan riwayat nilai, Redis dan BullMQ untuk tugas yang memerlukannya sesuai batas RULEBOOK §5. Sertakan audit, pengujian pemulihan, cadangan, pemantauan bot dan situs. Operasi awal lokal. | Perpindahan AWS dan pengukuran NFR-007 sesudah pindah. Halaman status teknis bot tetap ditunda. |
+| Data dan operasi | PostgreSQL untuk keadaan dan riwayat nilai, antrian serta batas permintaan, tanpa Redis dan BullMQ ([CR-015](../15-change-requests/CR-015-tanpa-bullmq-dan-redis.md)). Sertakan audit, pengujian pemulihan, cadangan, pemantauan bot dan situs. Operasi awal lokal. | Redis bila bot mulai lambat. Perpindahan AWS dan pengukuran NFR-007 sesudah pindah. Halaman status teknis bot tetap ditunda. |
 | Situs pemain | Pilihan PO meliputi sambutan, cara bermain, undangan, login Discord, beranda energi, hadiah dan barang laku, pasar dan permintaan barang, tas untuk melihat dan menjual, profil sederhana, pencarian pemain dan Toko barang umum serta sebagian kosmetik. Transaksi serta klaim quest aktif tersedia di kedua kanal (OQ-021). | Kunci barang dan pencarian mengikuti FR-156 dan FR-157. Saring undangan masa uji berdasarkan pemilik server dan persetujuan PO di panel. Bila gagal, bot memberi pesan lalu keluar (FR-154). Tunda lelang dan fitur sosial lanjutan. |
-| Panel admin pada situs yang sama | Fungsi OQ-007 menurut CR-012, hanya untuk Owner: ringkasan ekonomi, data pemain, log aktivitas, statistik, ledger, pengaturan, maintenance, koreksi uang dan barang, keluhan, sanksi, pembekuan, quest Onee-sama, persetujuan server dan penghentian per fitur. | Halaman peran staf, moderator, pengelola event, status teknis bot dan penanganan permintaan data. |
-| Keamanan bot dan situs | Identitas, sesi, izin per tindakan di server, alasan dan konfirmasi, riwayat yang hanya bertambah, penelusuran transaksi serta batas permintaan mengikuti SEC-001–009. | Rincian kebijakan data menunggu OQ-009a, pembukaan publik menunggu OQ-009b. Penundaan menu permintaan data tidak meniadakan kewajiban data. |
+| Aplikasi Owner untuk Windows, terpisah dari situs (CR-016) | Fungsi OQ-007 menurut CR-012, hanya untuk Owner: ringkasan ekonomi, data pemain, log aktivitas, statistik, ledger, pengaturan, maintenance, koreksi uang dan barang, keluhan, sanksi, pembekuan, quest Onee-sama, persetujuan server dan penghentian per fitur. | Panel staf di situs, halaman peran staf, moderator, pengelola event, status teknis bot dan penanganan permintaan data. |
+| Keamanan bot dan situs | Identitas, sesi, izin per tindakan di server, alasan dan konfirmasi, riwayat yang hanya bertambah, penelusuran transaksi serta batas permintaan mengikuti SEC-001–011. | Rincian kebijakan data menunggu OQ-009a, pembukaan publik menunggu OQ-009b. Penundaan menu permintaan data tidak meniadakan kewajiban data. |
 
 Selama pengujian, persetujuan server tidak memberi akses di luar kelompok penguji. Batas Phase 9, 14–15 dan 16–17 tetap berlaku. Batas komponen ini hanya untuk penilaian lingkup. Phase 5 merancang arsitektur untuk lingkup ini dan menyediakan ruang untuk kedua kemungkinan bonus server PO.
 
@@ -407,6 +413,7 @@ Selama pengujian, persetujuan server tidak memberi akses di luar kelompok penguj
 | Kit lima profesi | Disahkan dan diterapkan lewat [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md). Penggantian pembelian dari pemasok dan pilihan bebas bahan Builder diuji di Phase 7. |
 | Umur alat tanpa perbaikan, satu ujian, tahap barang, tiga barang tambahan Builder, sumber EXP dan peran Owner | Disahkan lewat [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) dan ditulis di [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama). Simulasi umur alat wajib di Phase 7, termasuk pendapatan Blacksmith dan Builder, penjualan bahan perbaikan serta uang yang tidak lagi keluar. |
 | Situs, panel, undangan, kunci barang dan pencarian | Disahkan lewat CR-012. FR-153 sampai FR-157 memuat kriterianya. |
+| Batas ringan, tanpa Redis, aplikasi Owner terpisah dan waktu saat layanan terputus | Disahkan di Gate 4 lewat CR-014 sampai CR-017. Tidak ada fitur permainan baru. |
 | Halaman keluhan dan sanksi | Fungsinya disahkan lewat CR-012. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambahkan kriterianya sebagai FR-158. |
 | Hak membaca seluruh log (OQ-011) dan daftar tombol fitur (OQ-126) | Terbuka, jatuh tempo sebelum Gate 7. Keduanya tidak memblokir Gate 3. |
 | Penilaian uji (OQ-023) | Terbuka, jatuh tempo sebelum Test Strategy Phase 15. Bila penilaian resmi dipindah ke akhir uji ulang, Charter §Success Criteria diubah lewat CR. |
@@ -417,7 +424,7 @@ Penanda lingkup resmi ada di SRS (baris Rilis) dan RTM (kolom Rilis). Bila berbe
 
 | Butir | Hasil | Bukti atau kekurangan |
 |---|---|---|
-| Setiap FR memiliki klasifikasi | Terpenuhi | §2 mencakup 158 FR, 8 NFR dan 9 SEC. MVP sebagian merinci bagian aktif dan sisanya. |
+| Setiap FR memiliki klasifikasi | Terpenuhi | §2 mencakup 158 FR, 12 NFR dan 11 SEC. MVP sebagian merinci bagian aktif dan sisanya. |
 | Tidak ada ketergantungan MVP ke luar MVP | Terpenuhi pada tingkat dokumen | §2–3 memisahkan jalur, dan GDD memuat pengecualian untuk perbaikan, ujian, barang tambahan dan peran staf. Kesetaraan umur alat dibuktikan di Phase 7. |
 | Putaran tertutup dapat dimainkan | Terpenuhi pada tingkat graf | §4 menunjukkan urutan dari stok kosong sampai pengulangan tingkat 1, dengan asumsi eksplisit. Kecukupan ekonomi dan uji pemain belum terbukti. |
 | Out of Scope beralasan | Terpenuhi | [OS-MVP-002](OS-MVP-002_Out-of-Scope-Register.md) memuat alasan dan syarat membuka kembali. |

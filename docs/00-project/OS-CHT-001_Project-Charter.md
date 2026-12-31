@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-CHT-001 |
 | Title | Onee-sama Project Charter |
-| Version | 1.1 |
+| Version | 1.2 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-20 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-012 |
+| Approved By | Vivaldi (Product Owner), CR-016 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-012 |
+| Related CR | CR-012, CR-016 |
 | Supersedes | — |
 
 # Project Charter
@@ -30,7 +30,7 @@ Dasar rumusan ini adalah [jawaban PO](phase0-po-input.md) Q1 dan Q9. Menurut PO,
 
 **OQ-001 diputuskan PO pada 2026-12-20 (Q3).** Semua server Discord berbagi satu ekonomi agar pemain lintas server berpartisipasi dalam sirkulasi yang sama. PO menginginkan bonus kecil di server miliknya untuk menarik pemain ke sana. Nilai tambahan yang diperoleh di satu server dapat memengaruhi pemain di semua server. Bentuk, besaran, dan pencegahan penyalahgunaan bonus ditunda PO dan wajib diputuskan sebelum Gate 5 (OQ-012).
 
-Web admin masuk MVP sebatas OQ-005 dan OQ-007. Situs pemain juga masuk MVP (OQ-013, diputuskan PO 2026-12-20): pemain melihat profil sendiri, store, dan profil pemain lain; situs yang sama menjadi admin panel bila akun admin login. Lelang dan halamannya menyusul setelah rilis pertama. Pasar, papan permintaan, store, sebagian kosmetik dan klaim quest dapat dipakai di situs dan Discord (OQ-021, [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md)).
+Fungsi admin masuk MVP sebatas OQ-005 dan OQ-007, dalam aplikasi Windows khusus Owner yang terpisah dari situs ([CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md)). Situs pemain juga masuk MVP (OQ-013, diputuskan PO 2026-12-20): pemain melihat profil sendiri, store, dan profil pemain lain. Panel staf di situs menyusul setelah rilis pertama. Lelang dan halamannya menyusul setelah rilis pertama. Pasar, papan permintaan, store, sebagian kosmetik dan klaim quest dapat dipakai di situs dan Discord (OQ-021, [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md)).
 
 ## Non-Goals
 
@@ -69,7 +69,7 @@ Catatan: kriteria MVP berhasil menuntut nol bug di semua tingkat. Bila satu bug 
 
 ## Konflik visi dengan batas proyek
 
-- **Rilis cepat dan luasnya cakupan.** MVP kini mencakup bot, web admin, situs pemain, dan penyeimbangan profesi otomatis (OQ-007, OQ-013, OQ-016), dikerjakan satu orang dengan sekitar 2 jam per hari kerja. Ini menaikkan RSK-001 dan RSK-013. Rincian OQ-021 menentukan seberapa besar bebannya.
+- **Rilis cepat dan luasnya cakupan.** MVP kini mencakup bot, aplikasi Owner, situs pemain, dan penyeimbangan profesi otomatis (OQ-007, OQ-013, OQ-016), dikerjakan satu orang dengan sekitar 2 jam per hari kerja. Ini menaikkan RSK-001 dan RSK-013. Rincian OQ-021 menentukan seberapa besar bebannya.
 - **Keadilan dan bonus.** Bonus server PO dan insentif profesi sepi dapat menguntungkan kelompok tertentu dalam ekonomi bersama. Dampak terhadap pemain lain perlu dinilai sebelum menjanjikan hasil yang adil (OQ-012, OQ-016).
 - **Permainan berkelanjutan dan operasi lokal.** Ketika komputer PO tidak tersedia, teman di seluruh server kehilangan akses ke bot. Belum ada jaminan ketersediaan.
 
@@ -82,6 +82,6 @@ Catatan: kriteria MVP berhasil menuntut nol bug di semua tingkat. Bila satu bug 
 | RSK-001 — Lingkup terus bertambah hingga MVP tertunda | Tetapkan tanggal pembekuan lingkup dan pisahkan ide baru ke Idea Backlog. |
 | RSK-002 — Nilai baru melebihi nilai yang keluar dari ekonomi | Modelkan arus masuk dan keluar, lakukan simulasi sebelum rilis, lalu pantau setiap hari. |
 | RSK-008 — Kode AI melanggar aturan transaksi | Tinjau pada sesi terpisah dan uji transaksi bersamaan. |
-| RSK-013 — Kelelahan atau pekerjaan utama menghentikan proyek | Batasi web admin sesuai OQ-007 dan sesuaikan ritme kerja dengan kapasitas PO. |
+| RSK-013 — Kelelahan atau pekerjaan utama menghentikan proyek | Batasi aplikasi Owner sesuai OQ-007 dan sesuaikan ritme kerja dengan kapasitas PO. |
 
 Rujukan pertanyaan terdaftar ada di [OS-OQ-001](OS-OQ-001_Open-Questions-Register.md).

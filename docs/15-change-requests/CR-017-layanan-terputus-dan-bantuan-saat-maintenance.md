@@ -16,11 +16,11 @@
 | Security Impact | Keluhan dan banding tetap memakai batas permintaan SEC-009 dan dicatat di audit. |
 | Migration Required | Tidak ada. Belum ada implementasi. |
 | Player Communication | Pesan maintenance menyebut bahwa keluhan dan banding tetap diterima. |
-| Decision | Proposed. Isinya disetujui PO 2026-12-31 19:58 UTC+9, pengesahannya di Gate 4 |
-| Decision Date | — |
-| Decision Rationale | — |
+| Decision | Approved |
+| Decision Date | 2026-12-31 |
+| Decision Rationale | PO memilih "Sahkan dan masukkan ke main" pada kartu Gate 4, 2026-12-31 23:28 UTC+9. Kartu itu menyebut isi CR ini dalam daftar yang disahkan. |
 | Related ADR | ADR-011 |
-| Implemented In | — |
+| Implemented In | Dokumen pada 2026-12-31: SRS dan RTM 1.4, OS-SRS-002 1.3, OS-MVP-001 1.1, OS-ARC-001 1.0. GDD tidak menyebut maintenance, jadi tidak berubah. OS-UX-002 dan OS-UX-003 menyusul dari cabang Phase 10. Belum ada implementasi. |
 
 ## Teks usulan untuk FR-150
 

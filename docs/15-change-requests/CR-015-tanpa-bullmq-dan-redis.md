@@ -16,11 +16,11 @@
 | Security Impact | Serangan permintaan beruntun membebani PostgreSQL. Pencegahan sebelum mencapai aplikasi tetap dirancang di Phase 9. |
 | Migration Required | Tidak ada. Belum ada implementasi. |
 | Player Communication | Belum ada rilis. |
-| Decision | Proposed. Pilihannya dibuat PO 2026-12-31 17:12 UTC+9, pengesahannya di Gate 4 |
-| Decision Date | — |
-| Decision Rationale | — |
+| Decision | Approved |
+| Decision Date | 2026-12-31 |
+| Decision Rationale | PO memilih "Sahkan dan masukkan ke main" pada kartu Gate 4, 2026-12-31 23:28 UTC+9. Kartu itu menyebut isi CR ini dalam daftar yang disahkan. |
 | Related ADR | ADR-003, ADR-012 |
-| Implemented In | — |
+| Implemented In | Dokumen pada 2026-12-31: RULEBOOK §1 dan §5, OS-MVP-001 1.1, OS-ARC-001 dan OS-ARC-002 1.0. Belum ada implementasi. |
 
 ## Untung dan rugi
 

@@ -16,11 +16,11 @@
 | Security Impact | Tidak ada. |
 | Migration Required | Tidak ada. |
 | Player Communication | Belum ada rilis. |
-| Decision | Proposed |
-| Decision Date | — |
-| Decision Rationale | — |
+| Decision | Approved |
+| Decision Date | 2026-12-31 |
+| Decision Rationale | PO memilih "Sahkan dan masukkan ke main" pada kartu Gate 4, 2026-12-31 23:28 UTC+9. Kartu itu menyebut isi CR ini dalam daftar yang disahkan. |
 | Related ADR | ADR-006, ADR-009 |
-| Implemented In | — |
+| Implemented In | Dokumen pada 2026-12-31: SRS dan RTM 1.4, OS-MVP-001 1.1. Belum ada implementasi. |
 
 ## Teks usulan
 

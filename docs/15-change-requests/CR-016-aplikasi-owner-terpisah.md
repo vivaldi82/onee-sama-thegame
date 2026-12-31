@@ -16,11 +16,11 @@
 | Security Impact | Fungsi Owner tidak lagi dapat dicapai dari internet. Izin, dua konfirmasi dan audit tetap diperiksa server. |
 | Migration Required | Tidak ada. Belum ada implementasi. |
 | Player Communication | Belum ada rilis. Pemain tidak merasakan perubahan. |
-| Decision | Proposed. Arah dan PIN disetujui PO 2026-12-31 17:03 dan 17:08 UTC+9, pengesahannya di Gate 4 |
-| Decision Date | — |
-| Decision Rationale | — |
+| Decision | Approved |
+| Decision Date | 2026-12-31 |
+| Decision Rationale | PO memilih "Sahkan dan masukkan ke main" pada kartu Gate 4, 2026-12-31 23:28 UTC+9. Kartu itu menyebut isi CR ini dalam daftar yang disahkan. |
 | Related ADR | ADR-016 |
-| Implemented In | — |
+| Implemented In | Dokumen pada 2026-12-31: Charter 1.2, OS-MVP-001 dan OS-MVP-002 1.1, SRS dan RTM 1.4, OS-SRS-002 1.3, OS-OQ-001, RULEBOOK §1. OS-UX-004 menyusul dari cabang Phase 10. Belum ada implementasi. |
 
 ## Pembagian fungsi
 
