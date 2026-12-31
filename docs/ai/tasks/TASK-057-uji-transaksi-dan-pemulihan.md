@@ -53,7 +53,9 @@ Setelah setiap skenario, periksa: saldo awal ditambah semua ledger sama dengan s
 
 **Bandingkan** `READ COMMITTED` dengan kunci baris terhadap `SERIALIZABLE` pada skenario 1 s.d. 6: jumlah pengulangan, waktu p95 dan kerumitan kode. Pilih satu dan tulis alasannya.
 
-**Beban.** 100 akun, 20 aksi serentak setiap 10 detik selama 10 menit di laptop. Laporkan p95 per aksi. Ini perkiraan awal, bukan bukti NFR-001.
+**Beban.** 100 akun, 20 aksi serentak setiap 10 detik selama 10 menit di laptop. Laporkan p95 per aksi, waktu menunggu koneksi dan memori PostgreSQL. Ulangi dengan pool 5, 10 dan 20 per proses. `connectionTimeoutMillis` dan `lock_timeout` masing-masing 2 detik. Pembanding dari Claude di mesin cloud ada di `drafts/uji-ringan/HASIL.md`. Ini perkiraan awal, bukan bukti NFR-001.
+
+**Tambahan bila waktu cukup.** Uji pengambilan pesan keluar langsung dari PostgreSQL dengan `FOR UPDATE SKIP LOCKED` oleh dua pekerja, serta batas 5 command per 10 detik per akun yang dihitung di PostgreSQL. Bandingkan dengan skenario 9 yang memakai Redis. Hasilnya menjadi bahan CR-015.
 
 ## Alat
 - Periksa dahulu Node.js, Docker dan PostgreSQL yang sudah ada. Pakai kontainer dan volume baru bernama `onee-uji-057`, dengan porta yang tidak terpakai. Jangan menyentuh kontainer atau volume lain.

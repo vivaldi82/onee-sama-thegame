@@ -36,7 +36,7 @@ Negatif: Docker dan WSL2 memakai memori laptop. Docker Desktop biasanya baru ber
 
 ## Risks
 
-Data PostgreSQL di folder Windows dapat lambat dan menangani penulisan ke cakram dengan cara lain. Simpan di volume Docker, bukan di folder `H:`. Bangun citra untuk amd64 dan arm64 sejak CI pertama.
+Batas memori yang terlalu rendah dapat mematikan kontainer. Batas PostgreSQL dibuat lebih longgar karena satu proses yang dimatikan memaksa seluruh PostgreSQL memulihkan diri. Angkanya di OS-ARC-001 §13. Data PostgreSQL di folder Windows dapat lambat dan menangani penulisan ke cakram dengan cara lain. Simpan di volume Docker, bukan di folder `H:`. Bangun citra untuk amd64 dan arm64 sejak CI pertama.
 
 ## Revisit condition
 

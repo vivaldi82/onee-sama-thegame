@@ -24,6 +24,8 @@ Uang dan barang tidak boleh hilang atau ganda setelah proses mati. Redis yang di
 
 PostgreSQL 16 menjadi satu-satunya sumber kebenaran. Redis 7 dipakai untuk antrian BullMQ, pembatas laju SEC-009 dan cache baca bila pengukuran menunjukkan kebutuhan.
 
+Bot dan situs masing-masing memakai pool paling banyak 10 koneksi dengan batas tunggu. Rinciannya di OS-ARC-001 §13. PgBouncer tidak dipakai pada rilis pertama.
+
 ## Reasoning
 
 Satu transaksi PostgreSQL dapat mencakup saldo, barang, ledger dan audit. Seluruh isi Redis harus boleh dihapus tanpa mengubah hak pemain.
@@ -32,7 +34,7 @@ Satu transaksi PostgreSQL dapat mencakup saldo, barang, ledger dan audit. Seluru
 
 Positif: kehilangan Redis tidak mengubah uang, barang, tenggat atau izin.
 
-Negatif: dua layanan harus dijalankan. Saat Redis mati, batas laju tidak dapat dihitung, sehingga command dan aksi pengubah data ditolak sementara. Pesan keluar tertunda sampai Redis pulih.
+Negatif: setiap koneksi PostgreSQL adalah proses sendiri, sehingga menambah proses aplikasi juga menambah koneksi. dua layanan harus dijalankan. Saat Redis mati, batas laju tidak dapat dihitung, sehingga command dan aksi pengubah data ditolak sementara. Pesan keluar tertunda sampai Redis pulih.
 
 ## Risks
 
@@ -40,4 +42,4 @@ Cache dapat menunjukkan data lama. Setiap keputusan nilai harus membaca PostgreS
 
 ## Revisit condition
 
-Beban baca memerlukan replika, atau Redis terbukti hanya dipakai untuk pembatas laju setelah rilis pertama.
+Jumlah koneksi semua pool mendekati 30, atau [CR-015](../15-change-requests/CR-015-tanpa-bullmq-dan-redis.md) disetujui. Beban baca memerlukan replika, atau Redis terbukti hanya dipakai untuk pembatas laju setelah rilis pertama.

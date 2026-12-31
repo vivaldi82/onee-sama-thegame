@@ -28,6 +28,8 @@ Bot memakai Node.js dan discord.js v14, situs memakai Next.js, antrian memakai B
 
 Satu bahasa memungkinkan bot dan situs memakai `game-core` yang sama.
 
+Pada 2026-12-31 PO meminta program inti sekecil dan seringan mungkin. Tinjauan memori ada di [pengukuran awal](../../drafts/uji-ringan/HASIL.md). Next.js memakai 220 MB setelah beban, sedangkan server React kecil 61 MB. Next.js tetap diusulkan karena pilihan kecil itu mengharuskan proyek menulis dan merawat sendiri navigasi, formulir, sesi dan pembangunan halaman. Selisih sekitar 160 MB tidak sebanding dengan kode tambahan itu. BullMQ mungkin tidak diperlukan, lihat [CR-015](../15-change-requests/CR-015-tanpa-bullmq-dan-redis.md).
+
 ## Consequences
 
 Positif: satu bahasa dan satu cara menguji untuk seluruh proyek.
@@ -40,4 +42,4 @@ Pada 2026-12-31 npm mencatat discord.js 14.29.0 sebagai versi terbaru dan versi 
 
 ## Revisit condition
 
-discord.js v14 berhenti menerima perbaikan keamanan, atau jalur kenaikan ke v15 stabil.
+Situs melewati 300 MB pada beban NFR-001, atau JavaScript halaman pemain melewati 250 KB terkompresi. discord.js v14 berhenti menerima perbaikan keamanan, atau jalur kenaikan ke v15 stabil.

@@ -9,7 +9,7 @@
 | Last Updated | 2026-12-31 |
 | Approved By | menunggu PO di Gate 4 |
 | Related ADR | ADR-001 sampai ADR-015 |
-| Related CR | — |
+| Related CR | CR-014, CR-015 (Proposed) |
 | Supersedes | — |
 
 # Architecture Document
@@ -30,6 +30,7 @@ Dokumen ini menentukan komponen mana yang boleh memanggil komponen lain. Alasan 
 | Situs dan Discord dapat memakai saldo yang sama bersamaan | SEC-008 | Kedua kanal memakai aksi dan kunci yang sama |
 | 20 command serentak, respons awal p95 1 detik dan hasil p95 3 detik | NFR-001 sampai NFR-003 | Bot menunda respons lebih dahulu. Tidak ada panggilan ke Discord di dalam transaksi |
 | Laptop dapat mati mendadak dan biayanya Rp0 | RSK-016, OQ-017 | Tidak ada nilai yang hanya hidup di memori atau Redis. Pengawas berada di luar laptop |
+| Program inti sekecil dan seringan mungkin, tetap dapat diperbesar | PO 2026-12-31, OQ-077 | Batas memori dan koneksi di §13. Fitur di luar rilis pertama tidak dibuat |
 | Pindah ke satu EC2 ARM | Charter, SRS §8 | Citra dan konfigurasi yang sama di kedua tempat |
 | Satu pengembang dibantu AI | SRS §8 | Proses sesedikit mungkin dan batas lapisan diperiksa otomatis |
 
@@ -211,22 +212,51 @@ Pemeriksaan sehat bot mencakup koneksi Discord, PostgreSQL, Redis dan umur putar
 
 Deteksi laptop mati dijelaskan di [ADR-015](../14-adr/ADR-015-deteksi-gangguan.md).
 
-## 13. Jalur saat pemain bertambah
+## 13. Batas sumber daya
+
+Angka di bagian ini adalah usulan sampai diukur di laptop dengan aturan permainan yang sebenarnya. Dasarnya [pengukuran awal](../../drafts/uji-ringan/HASIL.md) pada contoh kosong. Target memori menjadi kebutuhan resmi bila [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) disetujui.
+
+| Layanan | Target pada beban NFR-001 | Batas keras kontainer | Koneksi PostgreSQL |
+|---|---:|---:|---:|
+| Bot dan pekerja | 200 MB | 384 MB | Pool 10, ditambah 1 untuk kunci satu instans |
+| Situs | 300 MB | 512 MB | Pool 10 |
+| PostgreSQL | 300 MB, termasuk `shared_buffers` 128 MB | 768 MB | `max_connections` 40 |
+| Redis | 32 MB | 96 MB, `maxmemory` 64 MB | — |
+| Jumlah | 832 MB | 1.760 MB | 21 terpakai, 19 cadangan untuk migrasi, cadangan data dan pemeriksaan |
+
+WSL2 dan Docker Desktop memakai memori tambahan di luar jumlah itu. Laptop memiliki 15,6 GB, tetapi hanya 2,5 GB kosong saat diperiksa pada 2026-12-31, sehingga program lain perlu ditutup saat uji beban.
+
+Aturan supaya program tetap ringan:
+
+- Hanya bagian untuk rilis pertama yang dibuat. Pustaka baru perlu alasan tertulis, ukuran memorinya dan persetujuan PO.
+- Bot hanya meminta intent `Guilds`. Cache pesan, anggota, pengguna, kehadiran dan reaksi `discord.js` dimatikan. Cache server, channel dan role tetap ada karena pustaka memerlukannya.
+- Halaman situs dibuat di server. Komponen yang berjalan di peramban hanya dipakai untuk bagian yang memang berinteraksi.
+- Daftar panjang dibaca per halaman, tidak dimuat seluruhnya ke memori.
+
+Aturan koneksi:
+
+- Koneksi dibuka saat proses mulai dan dipakai bergantian. Permintaan yang tidak mendapat koneksi dalam 2 detik ditolak dengan pesan mencoba lagi, karena `pg` menunggu tanpa batas bila tidak diatur ([node-postgres](https://node-postgres.com/apis/pool)). `lock_timeout` juga diusulkan 2 detik.
+- Satu aksi memakai satu koneksi. Aksi tidak meminta koneksi kedua saat memegang yang pertama, supaya pool tidak saling menunggu. Pekerja memakai paling banyak dua koneksi dari pool bot.
+- Kunci satu instans memakai koneksi langsung yang selalu terbuka. Kunci ini tidak bertahan lewat PgBouncer dalam mode transaksi. Gerbang ADR-010 aman karena berlaku per transaksi.
+- PgBouncer belum dipakai. Tinjau bila jumlah pool semua proses mendekati 30.
+
+## 14. Jalur saat pemain bertambah
 
 | Tahap | Tanda | Perubahan |
 |---|---|---|
 | 1. Satu bot dan satu situs | Rilis pertama | Rancangan dokumen ini |
 | 2. Pekerja terpisah | Pekerja mengganggu NFR-001, atau antrian tertinggal lebih dari 5 menit | Jalankan berkas pekerja sebagai kontainer sendiri |
-| 3. Beberapa shard | Discord mewajibkannya, atau satu koneksi tidak lagi memenuhi NFR-001 | Pakai ShardingManager. Kunci instans dipindahkan dari bot ke tiap shard |
+| 3. Beberapa shard | Discord mewajibkannya, atau satu koneksi tidak lagi memenuhi NFR-001 | Pakai ShardingManager. Kunci instans dipindahkan dari bot ke tiap shard. Hitung ulang pool, atau pasang PgBouncer |
 | 4. Beberapa mesin | Mesin terbesar sesuai anggaran tidak cukup | ADR baru dan perubahan constraint satu mesin |
 
 Hal yang sudah disiapkan: tidak ada keadaan permainan di memori, waktu berasal dari PostgreSQL, batas permintaan dihitung bersama di Redis, dan pesan keluar membawa server tujuan. Hal yang akan menyulitkan: menyimpan cerita di memori, memakai cache anggota Discord untuk keputusan, dan menganggap pekerja selalu satu proses dengan bot. Ketiganya dilarang.
 
-## 14. Keputusan yang belum ada
+## 15. Keputusan yang belum ada
 
 | Keputusan | Ruang yang disediakan |
 |---|---|
 | OQ-012, bonus di server PO | Setiap aksi dari Discord mencatat ID server. Bonus, bila ada, menjadi langkah terpisah dengan sumber ledger sendiri dan batas menurut RSK-017. Tanpa bonus, langkah itu tidak dibuat. Aksi situs tidak memiliki server |
+| CR-015, rilis pertama tanpa BullMQ dan Redis | Pekerja dan batas permintaan berada di `platform`. Bila disetujui, isi `platform`, §8 dan Compose berubah, sedangkan `game-core` tetap |
 | OQ-126, daftar tombol fitur | Tiap aksi membawa kelompok fitur. Daftar kelompok ditetapkan sebelum Gate 7 |
 | OQ-127, laptop mati tanpa maintenance | Daftar rentang penghentian dapat menampung rentang dari sinyal terakhir sampai layanan pulih |
 | OQ-128, salinan cadangan | Tujuan salinan hanya nilai konfigurasi |
@@ -237,14 +267,14 @@ Dua bagian perlu dibuktikan sebelum rancangan rincinya selesai:
 - FR-154 mensyaratkan pengundang adalah pemilik server. Peristiwa bot masuk server tidak menyebut pengundangnya. Phase 8 dan 9 perlu menguji pemasangan lewat OAuth2 situs, yang memberi identitas pengundang dan server, atau pembacaan audit log Discord, yang memerlukan izin tambahan.
 - Pola transaksi dan pemulihan menunggu [TASK-057](../ai/tasks/TASK-057-uji-transaksi-dan-pemulihan.md).
 
-## 15. Penerusan
+## 16. Penerusan
 
 | Fase | Yang dipakai dari dokumen ini |
 |---|---|
 | 6, data | §7 sampai §9, ADR-003, ADR-004 dan ADR-010 sampai ADR-012 |
-| 7, ekonomi | §11 dan §14 |
+| 7, ekonomi | §11 dan §15 |
 | 8, kontrak | §4 sampai §8 |
 | 9, keamanan | §8, §10 dan §11, serta ADR-008 dan ADR-014 |
 | 10, tampilan | Kode hasil pada §5, penundaan respons pada §7 dan batas SRS §8 |
 | 11, standar | §5, ADR-002 dan ADR-009 |
-| 16 dan 17, operasi | §10 dan §12, ADR-006, ADR-007, ADR-014 dan ADR-015 |
+| 16 dan 17, operasi | §10, §12 dan §13, ADR-006, ADR-007, ADR-014 dan ADR-015 |

@@ -22,7 +22,7 @@ Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31
 | Waktu dari basis data | OS-ARC-001 §9, ADR-011 | Terpenuhi dalam draf |
 | Sedikitnya enam ADR dengan akibat negatif dan syarat tinjau ulang | 15 ADR | Tertulis, belum Accepted |
 | ADR untuk keputusan lama | ADR-001 sampai ADR-009 | Tertulis, belum Accepted |
-| Jalur menuju sharding | OS-ARC-001 §13 | Terpenuhi dalam draf |
+| Jalur menuju sharding | OS-ARC-001 §14 | Terpenuhi dalam draf |
 | Dokumen Approved 1.0 | — | Belum, menunggu PO |
 
 ## Yang ikut disetujui bila PO memilih GO
@@ -30,7 +30,9 @@ Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31
 - Situs boleh mengubah permainan langsung lewat `game-core`, tanpa menunggu bot (ADR-005). Ini menafsirkan larangan dua penulis di RULEBOOK §5.4.
 - Situs dibuka lewat Tailscale Funnel selama berjalan di laptop (ADR-014). PO perlu membuat akun sebelum uji dengan pemain.
 - Kabar gangguan dikirim oleh Healthchecks.io paket gratis (ADR-015). PO perlu membuat akun sebelum uji dengan pemain.
-- Bila Redis mati, pemain tidak dapat bertindak sampai Redis pulih (ADR-003).
+- [CR-015](../15-change-requests/CR-015-tanpa-bullmq-dan-redis.md), pilihan PO: rilis pertama tanpa BullMQ dan Redis (disarankan), atau tetap memakai keduanya. Bila tetap dipakai, pemain tidak dapat bertindak saat Redis mati.
+- [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md): batas memori dan ukuran halaman menjadi kebutuhan resmi. Angkanya diuji pada irisan pertama.
+- Pool 10 koneksi untuk bot dan 10 untuk situs, tanpa PgBouncer (OS-ARC-001 §13).
 - Penilaian RSK-023 sampai RSK-026.
 
 ## Yang tetap terbuka sesudah Gate 4
