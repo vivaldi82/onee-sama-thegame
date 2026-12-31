@@ -20,7 +20,7 @@
 | Decision Date | 2026-12-31 |
 | Decision Rationale | PO memilih "Sahkan" pada kartu yang memuat teks aturan ini, 2026-12-31 20:54 UTC+9. |
 | Related ADR | — |
-| Implemented In | Dokumen pada 2026-12-31: GDD 1.9, Rule Index 1.8, SRS dan RTM 1.4. Belum ada implementasi bot. |
+| Implemented In | Dokumen pada 2026-12-31: GDD 1.9, Rule Index 1.8, SRS dan RTM 1.5 (di cabang sempat bernomor 1.4 dan 1.4.1, lalu disesuaikan setelah CR-014 sampai CR-017). Belum ada implementasi bot. |
 
 ## Teks yang disetujui
 
@@ -50,4 +50,4 @@
 
 ## Koreksi setelah persetujuan
 
-- 2026-12-31, Minor, SRS 1.4.1: kriteria kedua FR-045 kini memuat pengecualian untuk kelompok yang tinggal berisi satu cerita. Pengecualian itu sudah ada di teks GAME-232 yang disetujui PO, tetapi terlewat di kriterianya. Ditemukan TASK-060 (T11). Tidak ada aturan atau angka yang berubah.
+- 2026-12-31, Minor, SRS 1.5: kriteria kedua FR-045 kini memuat pengecualian untuk kelompok yang tinggal berisi satu cerita. Pengecualian itu sudah ada di teks GAME-232 yang disetujui PO, tetapi terlewat di kriterianya. Ditemukan TASK-060 (T11). Tidak ada aturan atau angka yang berubah.

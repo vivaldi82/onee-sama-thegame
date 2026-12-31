@@ -2,20 +2,20 @@
 |---|---|
 | Document ID | OS-RTM-001 |
 | Title | Requirement Traceability Matrix |
-| Version | 1.4 |
+| Version | 1.5 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-018 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017 dan CR-018 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-018 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018 |
 | Supersedes | — |
 
 # Requirement Traceability Matrix
 
-[SRS 1.4](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.8](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan web admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
+[SRS 1.5](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.8](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan fungsi admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
 
 ## Cakupan awal
 
@@ -30,6 +30,8 @@ Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memua
 [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) menambah FR-153 sampai FR-157 dari keputusan OQ-007, OQ-013 dan OQ-021. Pasangan GAME dan FR tidak berubah.
 
 [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158 untuk halaman keluhan dan sanksi. Aturan GAME yang menjadi sumbernya tetap ditautkan ke FR-115 sampai FR-118 di Bab 21, dan fungsi panelnya di bagian Web admin.
+
+[CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) menambah NFR-009 sampai NFR-011. [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md) memindahkan fungsi admin ke aplikasi Owner serta menambah SEC-010, SEC-011 dan NFR-012. [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md) menambah kriteria pada FR-150. Pasangan GAME dan FR tidak berubah.
 
 [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) mengubah GAME-232. FR-045 menguji urutan cerita per pemain. Pasangan GAME dan FR tidak berubah.
 
@@ -708,7 +710,7 @@ Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-pro
 
 ## Web admin
 
-OQ-005 dan OQ-007 menjadi sumber enam belas fungsi web admin, termasuk empat tambahan dari CR-012 dan CR-013. Seluruh baris memiliki tautan awal. FR-006 juga berlaku pada setiap perubahan nilai atau hak akses. FR-115–121 menguji aturan moderasi terkait di GDD secara terpisah. Cakupan log mengikuti OQ-075. OQ-013 dan OQ-021 membahas situs pemain. OQ-109 sampai OQ-112 memperinci indikator, konfigurasi, maintenance dan pencarian. OQ-117 menetapkan periode 7 hari permainan untuk pemain aktif dan pendapatan rata-rata per profesi (FR-143, UC-010). OQ-122 menetapkan pengelompokan pendapatan per profesi dan OQ-123 menetapkan harga rata-rata barang di pasar. Lihat [pemetaan panel](#alur-panel) untuk SEC dan use case tiap fungsi.
+OQ-005 dan OQ-007 menjadi sumber enam belas fungsi aplikasi Owner (CR-016), termasuk empat tambahan dari CR-012 dan CR-013. Seluruh baris memiliki tautan awal. FR-006 juga berlaku pada setiap perubahan nilai atau hak akses. FR-115–121 menguji aturan moderasi terkait di GDD secara terpisah. Cakupan log mengikuti OQ-075. OQ-013 dan OQ-021 membahas situs pemain. OQ-109 sampai OQ-112 memperinci indikator, konfigurasi, maintenance dan pencarian. OQ-117 menetapkan periode 7 hari permainan untuk pemain aktif dan pendapatan rata-rata per profesi (FR-143, UC-010). OQ-122 menetapkan pengelompokan pendapatan per profesi dan OQ-123 menetapkan harga rata-rata barang di pasar. Lihat [pemetaan panel](#alur-panel) untuk SEC dan use case tiap fungsi.
 
 | Sumber dan fungsi | Requirement | Rilis | Status | Komponen | Entitas DB | Endpoint / Command | Test Case |
 |---|---|---|---|---|---|---|---|
@@ -719,7 +721,7 @@ OQ-005 dan OQ-007 menjadi sumber enam belas fungsi web admin, termasuk empat tam
 | OQ-005/OQ-007 · Role dan kewenangan staf | FR-147 | MVP sebagian | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Log aktivitas staf dan pemilik | FR-148 | MVP sebagian | Awal | — | — | — | — |
 | OQ-005/OQ-007, OQ-075, OQ-109 · Statistik pemain | FR-149 | MVP | Awal | — | — | — | — |
-| OQ-005/OQ-007, OQ-111, OQ-125 · Switch maintenance | FR-150 | MVP sebagian | Awal | — | — | — | — |
+| OQ-005/OQ-007, OQ-111, OQ-125, OQ-127, OQ-137, CR-017 · Switch maintenance dan layanan terputus | FR-150 | MVP sebagian | Awal | — | — | — | — |
 | OQ-005/OQ-007, OQ-112 · Pencarian dan profil pemain | FR-151 | MVP | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Riwayat ledger per pemain (hanya baca) | FR-005 | MVP sebagian | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Freeze/suspend pemain | FR-152 | MVP | Awal | — | — | — | — |
@@ -738,6 +740,8 @@ OQ-005 dan OQ-007 menjadi sumber enam belas fungsi web admin, termasuk empat tam
 | OQ-074, OQ-117 | NFR-001, NFR-002, NFR-003 | Beban dan ambang menurut OQ-074. Ukur selama 1 jam menurut OQ-117. |
 | OQ-074 | NFR-004, NFR-005, NFR-006, NFR-007 | Pemulihan nilai, deteksi gangguan, cakupan uji otomatis dan ketersediaan menurut [SRS §5](OS-SRS-001_Software-Requirements-Specification.md#5-non-functional-requirements). |
 | OQ-077 | NFR-008 | Ukuran log setelah kompresi dan keutuhan catatan menurut [SRS §5](OS-SRS-001_Software-Requirements-Specification.md#5-non-functional-requirements) dan SEC-005. |
+| CR-014 | NFR-009, NFR-010, NFR-011 | Memori, ukuran dan waktu buka halaman menurut [SRS §5](OS-SRS-001_Software-Requirements-Specification.md#5-non-functional-requirements). |
+| CR-016 | NFR-012 | Ukuran `.exe` dan pemasang aplikasi Owner menurut [SRS §5](OS-SRS-001_Software-Requirements-Specification.md#5-non-functional-requirements). |
 
 ## Kontrol keamanan
 
@@ -754,6 +758,8 @@ OQ-005 dan OQ-007 menjadi sumber enam belas fungsi web admin, termasuk empat tam
 | [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti) | Perubahan dan bukti tidak terpisah | Setiap mutasi nilai, termasuk FR-004, FR-018, FR-120 |
 | [SEC-008](OS-SRS-001_Software-Requirements-Specification.md#sec-008--persaingan-lintas-kanal) | Persaingan dan pembekuan | FR-004, FR-019, FR-078, FR-081, FR-115, FR-117, FR-124 |
 | [SEC-009](OS-SRS-001_Software-Requirements-Specification.md#sec-009--batas-permintaan) | OQ-116 dan OQ-121. Tiap akun memiliki dua jatah terpisah, masing-masing 5 aksi per 10 detik bergulir. Uji keduanya pada staf yang juga bermain. | FR-007, FR-009, FR-046, FR-061, FR-149 dan seluruh alur panel. Bedakan dari FR-060, FR-082 dan FR-125 |
+| [SEC-010](OS-SRS-001_Software-Requirements-Specification.md#sec-010--fungsi-owner-tertutup-dari-internet) | Layanan admin tidak dapat dicapai dari alamat publik (CR-016) | Seluruh alur panel |
+| [SEC-011](OS-SRS-001_Software-Requirements-Specification.md#sec-011--pin-aplikasi-owner) | PIN saat masuk dan pada tindakan berat (CR-016) | FR-006, FR-117, FR-145, FR-146, FR-158 dan seluruh alur panel |
 
 ## Alur pemain
 
@@ -773,7 +779,7 @@ OQ-005 dan OQ-007 menjadi sumber enam belas fungsi web admin, termasuk empat tam
 
 ## Alur panel
 
-Setiap fungsi OQ-005/OQ-007 memakai SEC-002, SEC-003 dan SEC-005. Menurut SEC-009 (OQ-116 dan OQ-121), hanya aksi panel yang mengubah data yang memakai jatah admin. Membaca halaman tidak memakai jatah. Batas panel dan pemain berlaku sendiri-sendiri untuk akun yang sama. Kolom terakhir menambahkan kontrol khusus. FR utama mengikuti urutan tabel [Web admin](#web-admin). FR pendukung tercantum pada tiap use case.
+Setiap fungsi OQ-005/OQ-007 memakai SEC-002, SEC-003, SEC-005, SEC-010 dan SEC-011. Menurut SEC-009 (OQ-116 dan OQ-121), hanya aksi panel yang mengubah data yang memakai jatah admin. Membaca halaman tidak memakai jatah. Batas panel dan pemain berlaku sendiri-sendiri untuk akun yang sama. Kolom terakhir menambahkan kontrol khusus. FR utama mengikuti urutan tabel [Web admin](#web-admin). FR pendukung tercantum pada tiap use case.
 
 | Use case | Fungsi | FR utama | Kontrol tambahan |
 |---|---|---|---|

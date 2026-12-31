@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-001 |
 | Title | Discord UX Specification |
-| Version | 0.2 |
+| Version | 0.4 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | Tidak ada |
+| Related CR | CR-017, CR-018 dan CR-019, semuanya di luar draf ini |
 | Supersedes | Tidak ada |
 
 # Rancangan pengalaman di Discord
@@ -33,6 +33,8 @@ Penanda berikut dipakai di keempat dokumen UX:
 
 Dokumen pasangan: [katalog command](OS-UX-002_Command-Catalogue.md), [katalog pesan](OS-UX-003_Message-and-Error-Copy-Catalogue.md) dan [rancangan situs](OS-UX-004_Web-UX-and-Wireframes.md).
 
+Versi 0.3 memperbaiki temuan [TASK-058](../ai/tasks/TASK-058-periksa-draf-ux.md#hasil-diisi-pelaksana). Isi cerita ada di OS-UX-006 pada cabang `claude/phase10-cerita`. Rujukan ke OS-ARC-001 berarti draf arsitektur pada cabang `claude/phase5-arsitektur`, yang belum disetujui dan belum dicoba di Discord.
+
 ## 2. Prinsip
 
 1. Pemain cukup mengingat empat command untuk bermain setiap hari: `/work`, `/craft`, `/market` dan `/quest`. Command lain muncul sebagai tombol atau saran saat dibutuhkan.
@@ -47,15 +49,21 @@ Diputuskan Product Owner (OQ-129). Aturan ini menjaga channel tetap ramai oleh k
 
 | Jenis jawaban | Terlihat oleh | Contoh |
 |---|---|---|
-| Hasil bermain | Semua orang di channel | Hasil `/work`, produksi, cerita dan kelulusan ujian |
+| Hasil bermain | Semua orang di channel | Hasil `/work`, produksi, isi dan akhir cerita, serta kelulusan ujian |
 | Data pribadi | Pemain itu saja | Saldo, tas, energi, ruang belajar, keluhan dan banding |
-| Pilihan dan konfirmasi | Pemain itu saja | Pratinjau produksi, pembelian dan pindah profesi |
+| Pilihan dan konfirmasi | Pemain itu saja | Pilihan cerita, pratinjau produksi, pembelian dan pindah profesi |
 | Penolakan | Pemain itu saja | Energi kurang, bahan kurang dan jeda belum selesai |
 | Daftar pasar dan permintaan | Pemain itu saja | `/market browse`, `/request browse` |
 
-Pesan hasil yang terlihat semua orang tidak pernah menyebut saldo, isi tas atau riwayat. Profil orang lain hanya memuat data publik menurut FR-010.
+Pesan hasil yang terlihat semua orang tidak pernah menyebut saldo, isi tas atau riwayat. Tombolnya juga tidak boleh berubah menurut isi tas, misalnya karena pemain memiliki kit. Profil orang lain hanya memuat data publik menurut FR-010.
 
-`/work` langsung menampilkan hasil di channel. Bila ditolak, jawaban pribadi menggantikannya. Karena Discord menetapkan sifat pribadi atau umum pada respons awal, jawaban sementara dibuat pribadi dan hasil sukses dikirim sebagai pesan umum lanjutan. Kelayakan pola ini **menunggu Phase 5**.
+Urutan jawaban mengikuti OS-ARC-001 bagian 7:
+
+1. Bot menunda respons secara pribadi untuk setiap command dan tombol yang menjalankan aksi. Tombol pembuka formulir tidak ditunda, karena formulir harus menjadi respons pertama.
+2. Setelah aksi selesai, bot mengubah respons pribadi itu menjadi hasil atau penolakan.
+3. Bila hasilnya untuk umum, bot baru mengirimnya sebagai pesan terpisah di channel.
+
+Langkah 2 tidak boleh dilewati. Pesan lanjutan pertama mengganti respons yang ditunda dan ikut menjadi pribadi. Pola ini harus dicoba di Discord sebelum dokumen ini disetujui.
 
 ## 4. Bentuk pesan
 
@@ -88,30 +96,42 @@ Warna pasti menyusul arah warna situs di OS-UX-004. Pembaca tetap dapat membedak
 |---|---|---|
 | Pemilik interaksi | Hanya pemanggil yang dapat memakai tombol atau menu. Orang lain menerima pesan pribadi `umum.bukan_pemilik` | USULAN, FR-007 dan FR-046 untuk cerita |
 | Klik ganda | Satu tindakan hanya berlaku sekali dan klik berikutnya menampilkan hasil yang sama | FR terkait |
-| Umur konfirmasi | 60 detik. Setelah itu tombol mati dan tidak ada yang berubah | USULAN |
+| Umur konfirmasi | 60 detik. Setelah itu tombol mati. Bila aksinya sempat tersimpan, tombol menampilkan hasil itu | USULAN |
 | Umur daftar | 10 menit, di bawah batas tindak lanjut Discord 15 menit | USULAN |
-| Tombol cerita | Berlaku sampai `MASA_KEJADIAN`, walaupun lebih lama dari 15 menit | GAME-235 |
-| Pemeriksaan ulang | Harga, stok, saldo, energi dan jeda diperiksa lagi saat tombol ditekan | FR-003, FR-078 |
-| Setelah bot dimulai ulang | Tombol lama tetap dijawab, dengan hasil atau pesan `umum.tombol_kedaluwarsa` | **Menunggu Phase 5** |
+| Hak menjawab cerita | Berlaku sampai `MASA_KEJADIAN`, walaupun respons Discord hanya dapat ditindaklanjuti selama 15 menit. Pilihan pribadi yang sudah kedaluwarsa dibuka lagi lewat tombol Jawab cerita | GAME-235 |
+| Pemeriksaan ulang | Hak, harga, barang, saldo, energi dan jeda diperiksa lagi saat tombol ditekan. Bagian 6 menjelaskan perubahan yang membatalkan | FR-003, FR-078 |
+| Setelah bot dimulai ulang | Tombol lama tetap dijawab, karena isi, pemilik dan batas waktunya tersimpan di PostgreSQL | OS-ARC-001 bagian 7 |
 
-Tombol Kerja lagi dan Buat lagi muncul setelah hasil sukses. Keduanya baru dapat dipakai setelah jeda bersama berakhir. Karena memulai aksi baru, tombol ini diusulkan ikut memakai jatah command SEC-009. Tombol lanjutan dan jawaban cerita tidak memakainya.
+Tombol Kerja lagi dan Buat lagi muncul setelah hasil sukses. Keduanya baru dapat dipakai setelah jeda bersama berakhir. Karena memulai aksi baru, keduanya diusulkan ikut memakai jatah SEC-009 (OQ-144). Tombol yang melanjutkan command terbuka dan jawaban cerita tidak memakai jatah itu.
 
 ## 6. Konfirmasi
 
 | Tindakan | Konfirmasi | Yang harus terlihat |
 |---|---|---|
-| `/work` dan produksi dasar | Tidak ada | Jumlah energi ada di hasil |
+| `/work` dan satu pelaksanaan produksi dasar | Tidak ada | Jumlah energi ada di hasil |
 | Produksi dengan masukan buatan pemain | Satu langkah | Bahan, asal, alat dan pemakaian tersisa, energi, hasil |
-| Produksi massal | Satu langkah | Jumlah pelaksanaan serta seluruh bahan, energi dan keausan |
-| Beli, jual, pasang dan penuhi permintaan | Satu langkah | Paket utuh, harga, potongan dan mutu |
+| Produksi massal, termasuk produksi dasar | Satu langkah | Jumlah pelaksanaan dan jumlah unit hasil secara terpisah. Total bahan, energi dan keausan. Satu jeda, satu kesempatan cerita dan satu hitungan per target |
+| Beli, jual, pasang dan penuhi permintaan pemain | Satu langkah | Paket utuh, harga, tahap, tingkat lanjutan, mutu bila ada, potongan saat ini, pihak yang menanggung dan aturan pekan penyelesaian |
+| Penuhi permintaan Onee-sama | Satu langkah | Barang yang keluar dan hadiah utuh tanpa potongan |
+| Beli di Toko | Satu langkah | Jumlah, total harga dan sisa jatah |
 | Pindah profesi | Satu langkah | Biaya, jeda berikutnya dan progres yang tetap tersimpan |
-| Praktik | Satu langkah | Harga, hitungan, energi, potongan dan nasib barang. Alat menyebut kata terikat permanen (FR-026) |
+| Praktik | Satu langkah | Harga, hitungan, energi, potongan saat ini dan aturan pekan penyelesaian, serta nasib barang. Alat menyebut kata terikat permanen (FR-026) |
 | Ujian | Satu langkah | Masukan yang terpakai dan akses yang didapat |
 | Peningkatan dan perawatan bengkel | Satu langkah | Satu barang habis dan kelompok yang mendapat perawatan |
 | Tarik penawaran atau permintaan | Tidak ada | Seluruh isi kembali |
 | Kunci dan buka kunci | Tidak ada | Dapat dibalik |
 
-Bila data berubah sebelum konfirmasi, tindakan lama batal dan pemain melihat pratinjau baru.
+Tarif potongan mengikuti pekan saat transaksi selesai. Pratinjau menampilkan tarif saat itu dan menyebut bahwa tarif dapat berubah pada pekan berikutnya. Untuk batas harga terendah, sistem memakai biaya penuh. Potongan yang benar-benar dibayar dapat lebih kecil, bahkan nol (FR-020).
+
+Perubahan berikut menentukan nasib persetujuan yang sudah tampil:
+
+| Perubahan sebelum tombol ditekan | Akibat |
+|---|---|
+| Harga, unit, jumlah atau syarat transaksi berbeda | Tidak ada yang berlaku. Pemain melihat pratinjau baru dan menyetujuinya lagi |
+| Praktik: biaya hitungan kerja berbeda | Sama dengan baris di atas |
+| Praktik: stok di pasar berubah, tetapi harga, unit dan biaya hitungannya tetap | Tetap berlaku (FR-003) |
+| Hanya tarif potongan yang berganti pekan | Tetap berlaku dengan tarif pekan penyelesaian (FR-020) |
+| Saldo, energi, barang atau hak tidak lagi cukup | Ditolak dengan sebab yang sesuai |
 
 ## 7. Lima menit pertama
 
@@ -119,11 +139,11 @@ Acuan: FR-011, FR-016, FR-041 dan FR-102.
 
 1. Pemain memakai `/start`, atau command lain sebelum punya profil. Bot membuat profil lalu menampilkan sambutan dan satu kalimat tentang permainan.
 2. Bot menampilkan lima profesi. Setiap pilihan memuat pekerjaannya dan pembeli hasil kedua cabang dasarnya.
-3. Pemain memilih satu profesi dari menu dan melihat rinciannya. Profesi sepi diberi keterangan bonus EXP. Tombolnya berbunyi Pilih, diikuti nama profesi.
-4. Profesi aktif tanpa biaya. Bagian pertama uang quest pemula masuk otomatis.
+3. Pemain memilih satu profesi dari menu dan melihat rinciannya. Profesi sepi diberi keterangan bonus EXP profesi. Hak bonus ditentukan saat pilihan berhasil dan tetap milik profesi pertama itu, walaupun pemain sempat berpindah. Tombolnya berbunyi Pilih, diikuti nama profesi.
+4. Profesi aktif tanpa biaya. Bagian pertama uang quest pemula masuk otomatis. EXP quest pemula hanya untuk akun, terpisah dari EXP pekerjaan.
 5. Bot menawarkan dua pekerjaan dasar sebagai tombol. Pemain menekan salah satu dan langsung menerima barang.
 6. Bagian kedua uang quest masuk otomatis dan produksi lintas profesi terbuka.
-7. Pesan penutup menunjukkan bahwa `/work` tersedia setelah jeda, hasil pertama dapat dijual, dan `/quest` menyimpan hadiah hari pertama.
+7. Pesan penutup menunjukkan bahwa `/work` tersedia setelah jeda, hasil pertama dapat dijual, dan `/quest` menyimpan hadiah hari pertama bila belum diambil.
 
 | Profesi | Pekerjaan dasar | Pembeli hasilnya |
 |---|---|---|
@@ -140,30 +160,39 @@ Bila pemain berhenti di tengah, `/start` melanjutkan dari langkah terakhir. Prof
 ### 8.1 `/work` dan cerita
 
 1. Bot memeriksa profesi, energi dan jeda, lalu memberi uang, EXP pemain, EXP profesi dan satu hitungan kerja.
-2. Bila cerita muncul, pesan hasil lebih dahulu menyatakan bahwa upah sudah diterima. Cerita tampil di bawahnya dengan pilihan Aman dan Berisiko.
-3. Pilihan Berisiko memuat petunjuk peluang dan bonus. Bila pemain memiliki kit, muncul tombol terpisah Berisiko dengan kit. Teksnya menyebut kit habis juga saat gagal.
-4. Builder yang memilih kit menentukan Pemotongan kristal atau Peracikan pengikat sebelum undian.
-5. Tanpa jawaban sampai batas waktu, cerita berakhir aman tanpa kit.
+2. Bila cerita muncul, pesan hasil di channel menyatakan bahwa upah sudah diterima, lalu memuat isi cerita dan satu tombol, Jawab cerita. Tombol ini sama bagi pemain yang memiliki kit maupun tidak.
+3. Jawab cerita membuka pilihan pribadi: Aman, Berisiko dan petunjuk peluang dalam kalimat tanpa angka (OQ-135). Bila pemain memiliki kit dan ceritanya dari `/work`, pilihan dengan kit ikut tampil di sini.
+4. Pilihan dengan kit menyebut dua hal sebelum undian: kit habis juga saat gagal, dan bahan yang didapat terikat pada pemain. Ini berlaku bagi kelima profesi. Builder juga memilih kristal potong atau pengikat setelah menekan tombol kit. Kit baru terpakai setelah pilihan itu.
+5. Bila kit terakhir terpakai di tempat lain, pilihan lain tetap dapat dipakai. Bot meminta pemain memilih lagi dan belum menjalankan undian.
+6. Akhir cerita tampil di channel tanpa menyebut kit. Rincian kit dan bahan terikat hanya ada di jawaban pribadi.
+7. Tanpa jawaban sampai batas waktu, cerita berakhir aman tanpa kit. Selama akun dibatasi, bonusnya ditahan (FR-007). Pemberitahuannya pribadi, dan akhir ceritanya baru tampil bersama bonusnya.
 
-Cerita pekerjaan graf memakai susunan yang sama tanpa tombol kit. Jika pesan cerita tertimbun, `/profile` menampilkan tombol Jawab cerita selama masih berlaku.
+Cerita tetap mengikuti profesi saat pekerjaan dilakukan, walaupun pemain sudah berpindah. Setiap cerita dijawab sendiri. Cerita pekerjaan graf memakai susunan yang sama tanpa pilihan kit.
+
+`/profile` memuat semua cerita yang masih berlaku, sehingga pesan yang tertimbun, bot yang dimulai ulang dan maintenance tidak menghilangkan hak menjawab. Bila haknya sudah selesai, tombol lama menampilkan hasil amannya, atau keterangan bahwa bonusnya masih ditahan.
 
 ### 8.2 `/craft`
 
 1. Pemain memilih barang dari saran otomatis. Resep yang belum terbuka tetap terlihat di `/help`, dengan syarat pembukanya, tetapi tidak dapat dijalankan.
-2. Produksi dasar langsung berjalan. Produksi lain menampilkan pratinjau dua masukan, sumber setiap unit dan alat.
-3. Bila tersedia beberapa tumpukan atau alat, pemain memilih dari menu. Barang terkunci tampak sebagai tidak tersedia. Mutu masukan terendah memengaruhi hasil, sehingga pratinjau menyebutnya.
-4. Bila alat berada pada pemakaian terakhir, pratinjau mengatakan alat akan hilang setelah pekerjaan selesai.
-5. Setelah sukses, bot menampilkan hasil, mutu dan nomor seri bila ada, serta tambahan dari bengkel secara terpisah.
+2. Satu pelaksanaan produksi dasar langsung berjalan. Produksi lain menampilkan pratinjau dua masukan, sumber setiap unit dan alat.
+3. Bila tersedia beberapa tumpukan atau alat, pemain memilih dari menu. Barang terkunci tampak sebagai tidak tersedia. Pratinjau menandai cabang, tahap atau asal yang tidak sah. Bahan dan barang habis pakai tidak memiliki mutu.
+4. Mutu hanya diperiksa pada alat untuk pekerjaan lanjutan, dengan batas `MUTU_ALAT_LANJUTAN`. Alat dan struktur yang dihasilkan mendapat undian mutu sendiri per unit menurut `PELUANG_MUTU`. Mutu bahan tidak menjadi faktor karena bahan tidak bermutu.
+5. Bila alat berada pada pemakaian terakhir, pratinjau mengatakan alat akan hilang setelah pekerjaan selesai.
+6. Setelah sukses, bot menampilkan hasil, mutu dan nomor seri tiap alat atau struktur, serta tambahan dari bengkel secara terpisah.
+
+Produksi massal pada rilis pertama hanya untuk pemain Intermediate, pada resep dasar dan lintas profesi. Pratinjau membedakan jumlah pelaksanaan dari jumlah unit hasil. Bila sisa pemakaian alat tidak cukup sampai pelaksanaan terakhir, seluruh aksi ditolak dan tidak ada bahan yang terpakai.
+
+Resep tambahan Builder tidak memberi EXP, tidak memunculkan cerita dan tidak menambah hitungan target. Pratinjaunya menyebut hal itu.
 
 Saat bahan kurang, bot menyebut barang yang kurang, jumlahnya dan profesi pembuatnya. Tombolnya Cari di pasar dan Pasang permintaan. Untuk produksi lintas profesi, Toko juga ditawarkan bila barang jenis itu tersedia. Untuk pekerjaan lanjutan dan ujian, Toko tidak ditawarkan karena barangnya tidak sah.
 
 ### 8.3 Pasar dan papan permintaan
 
-1. `/market browse` menampilkan daftar dengan nama barang, jumlah, harga seluruh paket, asal produksi, tahap dan mutu.
+1. `/market browse` menampilkan daftar dengan nama barang, jumlah, harga seluruh paket, asal produksi dan tahap. Mutu hanya tampil pada alat dan struktur. Hasil lanjutan selalu menyebut tingkatnya, yaitu tingkat 1 pada rilis pertama.
 2. Pemain membuka satu penawaran, memeriksa rincian, lalu menekan Beli paket ini.
-3. Penjual memilih barang bebas, jumlah dan harga. Pratinjau menampilkan potongan minggu ini, uang bersih perkiraan, serta aturan bahwa tarif mengikuti pekan penyelesaian.
-4. `/request post` menahan bayaran sejak permintaan aktif. Pemenuh harus menyerahkan seluruh jumlah sekaligus.
-5. Permintaan Onee-sama tampil paling atas dengan sisa kuota dan tenggat.
+3. Penjual memilih barang bebas, jumlah dan harga. Pratinjau menampilkan potongan minggu ini, uang bersih perkiraan, serta aturan bahwa tarif mengikuti pekan penyelesaian. Aturan yang sama tampil bagi pembeli, peminta dan pemenuh, beserta pihak yang menanggungnya.
+4. `/request post` menahan bayaran sejak permintaan aktif. Pemenuh harus menyerahkan seluruh jumlah sekaligus. Bot memilih atau meminta pemain memilih unit yang cocok sampai jumlahnya lengkap. Permintaan tetap dapat dipenuhi walaupun pemintanya sudah keluar dari server.
+5. Permintaan Onee-sama tampil paling atas dengan sisa kuota dan tenggat. Permintaan barang memakai tombol Serahkan. Permintaan jumlah pekerjaan menampilkan hitungan yang sudah dicapai.
 
 Barang milik sendiri diberi label Milikmu dan tidak memiliki tombol beli atau penuhi.
 
@@ -171,26 +200,28 @@ Barang milik sendiri diberi label Milikmu dan tidak memiliki tombol beli atau pe
 
 `/exam` hanya menampilkan ujian level 25 untuk profesi aktif. Pemain memilih salah satu dari dua pekerjaan lanjutan tingkat 1. Daftar periksa menunjukkan masukan yang sah dan yang belum. Bila sebuah unit tidak sah, bot menyebut sebabnya, misalnya buatan sendiri, dari Toko atau tanpa pembuat pemain. Kegagalan pemeriksaan tidak memakai barang.
 
-Setelah lulus, bot menampilkan tingkat Intermediate, EXP tertahan yang masuk dan pekerjaan yang terbuka. Pada level 50, profil menjelaskan bahwa EXP berikutnya disimpan untuk ujian yang belum dibuka.
+Setelah lulus, bot menampilkan tingkat Intermediate, EXP tertahan yang masuk dan pekerjaan yang terbuka. Pencapaian ujian tersimpan di profil untuk tiap profesi. EXP akun dari pencapaian, EXP profesi dari ujian dan EXP tertahan ditulis di baris terpisah. Syarat level tiap resep lanjutan tetap berlaku. Pada level 50, profil menjelaskan bahwa EXP berikutnya disimpan untuk ujian yang belum dibuka.
 
 ### 8.5 Keluhan dan banding
 
-`/report complaint` membuka formulir berisi jenis masalah dan cerita pemain. `/report appeal` hanya tersedia bagi akun yang sedang ditangguhkan. Keduanya tetap dapat dipakai saat akun dibekukan. Jawaban menyatakan bahwa Owner akan meninjau, tanpa menjanjikan hasil atau lama tunggu.
+`/report complaint` membuka formulir berisi jenis masalah dan cerita pemain. `/report appeal` hanya tersedia bagi akun yang sedang ditangguhkan. Keduanya tetap dapat dipakai saat akun dibekukan. Product Owner memutuskan keduanya juga diterima saat maintenance dan ditindak setelahnya (OQ-137). Perubahan FR-150 diusulkan di CR-017. Sampai CR itu disahkan, SRS yang berlaku masih menolaknya. Jawaban menyatakan bahwa Owner akan meninjau, tanpa menjanjikan hasil atau lama tunggu.
+
+Bila satu pembatasan berakhir, pesannya menyebut pembatasan itu dan yang masih berlaku. Akun baru dinyatakan bebas bila tidak ada pembatasan lain.
 
 ## 9. Jeda, energi dan keadaan khusus
 
 | Keadaan | Tampilan |
 |---|---|
 | Jeda belum selesai | Waktu selesai dan tindakan yang tidak memakai energi, misalnya pasar |
-| Energi hari ini kurang | Kebutuhan, sisa harian dan mingguan, serta waktu isi ulang |
+| Energi kurang | Kebutuhan, jatah yang membatasi (harian atau mingguan) dan waktu jatah itu terisi menurut WIB. Bila jatah mingguan habis, waktu yang tampil adalah awal pekan berikutnya |
 | Akhir pekan | Hanya sisa jatah mingguan yang ditampilkan |
-| Terlalu banyak command | Sisa waktu tunggu sampai command berikutnya diterima |
+| Jatah permintaan habis | Sisa waktu tunggu. Command Discord dan perubahan di situs berbagi satu jatah. Membaca situs tetap bisa |
 | Maintenance | Tindakan baru belum diterima dan tenggat pasar serta cerita dihentikan sementara |
-| Satu fitur dimatikan | Nama fitur, serta hak menarik penawaran atau permintaan bila berlaku |
-| Akun dibekukan | Profil dan keluhan tetap tersedia. Tindakan yang mengubah nilai berhenti |
+| Satu fitur dimatikan | Nama fitur dan sisa tenggat yang dihentikan. Penawaran dan permintaan dapat ditarik oleh akun tanpa pembatasan, selama maintenance tidak aktif. Bila keduanya aktif, tenggat berjalan lagi setelah kedua penghentian berakhir |
+| Akun dibekukan atau ditangguhkan | Profil dan keluhan tetap tersedia. Tindakan yang mengubah nilai berhenti, termasuk menarik penawaran |
 | Bot ditambahkan ke server yang belum disetujui | Alasan bila bot dapat menulis, lalu bot keluar |
 
-Proses yang mungkin melewati batas respons awal Discord menampilkan keadaan sedang diproses. Penetapan command yang memakainya **menunggu Phase 5** dan pengukuran NFR-001 serta NFR-002.
+Semua command dan tombol yang menjalankan aksi menampilkan keadaan sedang diproses lebih dahulu (bagian 3). Batas lamanya diuji lewat NFR-001 dan NFR-002.
 
 ## 10. Bantuan bertingkat
 
@@ -244,16 +275,34 @@ Use case pemain yang aktif, yaitu UC-001, UC-002 dan UC-009, tersedia lewat `/cr
 
 ## 13. Pemberitahuan
 
-Diputuskan Product Owner (OQ-131). Pemain menerima kabar barang laku dan permintaan terpenuhi lewat DM, dan dapat mematikannya di `/settings`. Putusan keluhan, banding dan sanksi juga dikirim lewat DM. Kabar transaksi tetap tersimpan di Beranda, sehingga pemain yang menutup DM masih dapat melihatnya. DM yang gagal terkirim tidak membatalkan transaksi atau putusan.
+Diputuskan Product Owner (OQ-131). Pemain menerima kabar barang laku dan permintaan terpenuhi lewat DM, dan dapat mematikannya di `/settings`. Putusan keluhan, banding dan sanksi juga dikirim lewat DM. Barang yang laku dan permintaan yang terpenuhi tetap tersimpan di Beranda, sehingga pemain yang mematikan DM masih dapat melihatnya. Setiap pemain mengatur kabarnya sendiri, dan membuka Beranda tidak mengirim ulang DM. DM yang gagal terkirim tidak membatalkan transaksi atau putusan.
 
 ## 14. Keputusan dan pertanyaan terbuka
 
-Product Owner memutuskan OQ-129 sampai OQ-134 pada 2026-12-31 16:35 (UTC+9). [Register](../00-project/OS-OQ-001_Open-Questions-Register.md) memuat rinciannya. Pertanyaan yang tersisa ialah OQ-135 sampai OQ-138.
+Product Owner memutuskan OQ-129 sampai OQ-138 pada 2026-12-31. [Register](../00-project/OS-OQ-001_Open-Questions-Register.md) memuat rinciannya. OQ-137 dan OQ-138 baru berlaku setelah CR masing-masing disahkan.
+
+Tiga pertanyaan dari TASK-058 memakai saran Claude sebagai pegangan sampai Product Owner mengoreksinya.
 
 ```
-OPEN QUESTION (OQ-135): Apakah petunjuk peluang cerita memakai persentase atau kata?
-Context : FR-007 dan FR-046 mewajibkan petunjuk, tanpa bentuk pasti.
+OPEN QUESTION (OQ-144): Apakah tombol Kerja lagi dan Buat lagi memakai jatah 5 permintaan per 10 detik?
+Context : SEC-009 membebaskan tombol lanjutan dari command yang masih terbuka. Kedua tombol ini memulai pekerjaan baru.
 Blocking: Tidak
-Options : (a) persentase; (b) kata seperti sering atau jarang
-Impact  : Persentase lebih jujur dan mudah dibandingkan dengan peluang memakai kit. Kata menjaga suasana cerita tetapi mudah ditafsirkan berbeda. Usulan Claude adalah (a).
+Options : (a) dihitung seperti command; (b) tidak dihitung
+Impact  : (b) memberi jalan melewati batas permintaan. (a) memakai satu jatah untuk setiap penekanan. Usulan Claude adalah (a).
+```
+
+```
+OPEN QUESTION (OQ-145): Apa yang terjadi bila pemain membeli kosmetik yang sudah dimiliki?
+Context : FR-021 dan FR-022 mengatur pengiriman ulang, bukan pembelian baru.
+Blocking: Tidak
+Options : (a) ditolak tanpa biaya; (b) dibolehkan dan uang berkurang lagi
+Impact  : (b) menghabiskan uang tanpa menambah apa pun. Usulan Claude adalah (a).
+```
+
+```
+OPEN QUESTION (OQ-146): Apa jawaban bot bila pemain memilih profesi yang sudah aktif?
+Context : FR-040 mengatur perpindahan ke profesi lain.
+Blocking: Tidak
+Options : (a) memberi tahu bahwa profesi itu sudah aktif; (b) memprosesnya sebagai perpindahan
+Impact  : (b) memungut biaya dan memulai jeda tanpa perubahan. Usulan Claude adalah (a).
 ```

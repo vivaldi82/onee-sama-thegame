@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-004 |
 | Title | Web Admin UX Specification & Wireframes |
-| Version | 0.2 |
+| Version | 0.3 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | CR-012, CR-013 |
+| Related CR | CR-012, CR-013. CR-016, CR-017 dan CR-019 di luar draf ini |
 | Supersedes | Tidak ada |
 
 # Rancangan situs dan panel admin
@@ -19,6 +19,8 @@
 Dokumen ini memuat halaman pemain dan panel Owner karena keduanya berada di situs yang sama (OQ-013). Kedudukan draf mengikuti [OS-UX-001 bagian 1](OS-UX-001_Discord-UX-Specification.md#1-kedudukan-draf). Arah layout berasal dari [catatan situs](../01-product/website-layout-notes.md) dan lingkup rilis dari OS-MVP-001.
 
 Gambar kotak di bawah menunjukkan isi dan urutan, bukan ukuran atau gaya akhir. Contoh memakai `...` untuk data supaya tidak dibaca sebagai angka permainan.
+
+Product Owner menyetujui pemindahan semua fungsi Owner ke aplikasi terpisah di laptop. CR-016 yang mengaturnya baru dinilai di Gate 4. Sampai CR itu disahkan, sembilan halaman Owner di bagian 5 tetap ditulis di sini. Isi dan pengamanannya berlaku sama di tempat baru.
 
 ## 2. Peta halaman
 
@@ -48,6 +50,9 @@ Menu berada di atas. Butir yang tidak muat masuk ke tombol titik tiga dengan nam
 | Kosong | Menyebut keadaan dan satu langkah berikutnya |
 | Gagal | Menyebut data belum dimuat dan menyediakan Muat ulang. Data lama diberi waktu pembaruan |
 | Transaksi | Tombol terkunci setelah ditekan. Hasil ditampilkan setelah server menjawab |
+| Batas permintaan | Perubahan oleh pemain di situs berbagi jatah dengan command Discord. Perubahan di panel memakai jatah sendiri. Membaca halaman tidak memakai jatah. Pesan penolakan menyebut sisa tunggu (SEC-009) |
+| Sebelum setuju | Beli, pasang permintaan dan penuhi permintaan menampilkan potongan saat ini, pihak yang menanggung dan aturan pekan penyelesaian, sama seperti di Discord |
+| Data pemain lain | Hanya isi profil publik yang dikirim ke peramban, termasuk saat alamat halaman dibuka langsung |
 | Papan ketik | Semua kontrol dapat dicapai dengan Tab, dengan garis fokus yang jelas |
 | Status | Selalu ditulis dengan kata, tidak hanya warna |
 
@@ -103,10 +108,12 @@ Batas yang dipakai adalah 4,5:1 untuk teks biasa dan 3:1 untuk garis penanda. Sa
 | Kerja berikutnya: ...                |
 +--------------------------------------+
 | Hadiah siap diambil                  |
-| Quest harian ...       [Ambil]       |
+| Harian, tanggal ... untuk ... [Ambil]|
+| Hari ke-n, sampai ...         [Ambil]|
 +--------------------------------------+
-| Baru laku                            |
-| Barang ... uang bersih ... waktu ... |
+| Baru selesai                         |
+| Laku: barang ... uang bersih ...     |
+| Terpenuhi: permintaan ... waktu ...  |
 +--------------------------------------+
 ```
 
@@ -119,15 +126,14 @@ Satu langkah berikutnya dipilih menurut urutan berikut. Urutan ini USULAN.
 5. Energi dan jeda memungkinkan bekerja.
 6. Lihat pasar.
 
-Langkah yang hanya berjalan di Discord menyebut command yang harus dipakai. Hadiah tujuh hari ikut tampil. GAME-705 memastikan klaim quest harian di kedua kanal, sedangkan tempat klaim tujuh hari perlu ditegaskan.
+Langkah yang hanya berjalan di Discord menyebut command yang harus dipakai.
 
-```
-OPEN QUESTION (OQ-138): Apakah hadiah tujuh hari dapat diambil di situs?
-Context : GAME-705 menyebut quest harian dan mingguan. GAME-001 menyebut hadiah quest. FR-106 tidak menyebut kanal.
-Blocking: Tidak
-Options : (a) di kedua kanal; (b) hanya di Discord
-Impact  : Perbedaan tempat klaim membuat Beranda membingungkan. Usulan Claude adalah (a).
-```
+- Energi menampilkan jatah harian dan mingguan pada hari kerja. Pada akhir pekan hanya jatah mingguan yang tampil. Bila energi kurang, halaman menyebut jatah yang membatasi dan waktu terisinya menurut WIB.
+- Setiap hak hadiah harian tampil di baris sendiri dengan tanggal dan profesi penerima EXP. Pemain memilih urutan pengambilannya. Hak ini tidak hangus. Kemajuan target hari ini tampil terpisah dari hak yang sudah siap.
+- Hadiah tujuh hari menyebut batas pengambilannya, yaitu pergantian hari WIB. Tanggal, urutan dan profesi diperiksa lagi saat tombol ditekan. Setelah hadiah ketujuh, baris ini hilang.
+- Baru selesai memuat barang laku dan permintaan yang terpenuhi. Isinya tetap ada walaupun kabar DM dimatikan, dan membukanya tidak mengirim DM lagi.
+
+Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (OQ-138). FR-106 belum menyebut kanalnya, sehingga penegasannya disiapkan lewat CR-019. Sebelum CR itu disahkan, baris ini hanya mengarahkan ke `/quest`.
 
 ### 4.3 Pasar dan papan permintaan
 
@@ -142,11 +148,14 @@ Impact  : Perbedaan tempat klaim membuat Beranda membingungkan. Usulan Claude ad
 +------------------------------------------+
 ```
 
-- Lihat paket membuka rincian, potongan yang ditanggung penjual dan tombol Beli paket ini.
+- Lihat paket membuka cabang, tahap, asal, potongan yang ditanggung penjual dan tombol Beli paket ini. Hasil lanjutan menyebut tingkatnya. Mutu hanya tampil pada alat dan struktur.
 - Papan permintaan menempatkan permintaan Onee-sama paling atas dengan hadiah, sisa kuota dan tenggat.
+- Penuhi permintaan membuka tiga langkah: periksa syarat, pilih unit yang cocok sampai jumlahnya lengkap, lalu setujui penyerahan. Permintaan tetap dapat dipenuhi walaupun pemintanya sudah keluar dari server.
+- Permintaan pekerjaan dari Onee-sama menampilkan hitungan, tanpa tombol Serahkan.
+- Formulir permintaan mewajibkan mutu minimal untuk alat dan struktur. Kolom itu tidak ada untuk barang tanpa mutu.
 - Milikku memuat penawaran dan permintaan aktif, masa tersisa serta tombol Tarik.
 - Jual barang dimulai dari Tas atau Milikku. Pasang permintaan dimulai dari papan permintaan.
-- Bila fitur dimatikan, daftar tetap dapat dibaca. Tombol transaksi hilang, sedangkan Tarik tetap tersedia menurut FR-153.
+- Bila fitur dimatikan, daftar tetap dapat dibaca. Tombol transaksi hilang, dan sisa tenggat yang dihentikan tetap terlihat. Tarik tersedia untuk penawaran dan permintaan milik akun tanpa pembatasan, selama maintenance tidak aktif (FR-153).
 
 ### 4.4 Tas
 
@@ -156,12 +165,15 @@ Impact  : Perbedaan tempat klaim membuat Beranda membingungkan. Usulan Claude ad
 | Cari ...                             |
 +--------------------------------------+
 | Nama x jumlah       Terkunci/Terikat |
-| Tahap ... mutu ... pemakaian ...     |
+| Tahap ...  (alat: mutu, pemakaian)   |
 +--------------------------------------+
 | Rincian: pembuat, seri, asal         |
-| [Jual] [Kunci] [Pecah tumpukan]      |
+| [Jual] [Kunci/Buka kunci]            |
+| [Pecah tumpukan] [Satukan]           |
 +--------------------------------------+
 ```
+
+Satukan hanya tampil bila ada tumpukan dengan jenis, cabang, tahap, tingkat, pembuat, asal, kegunaan dan ikatan yang sama. Alat dan struktur tetap satu per satu. Buka kunci melepas kunci yang dipasang pemain, sedangkan ikatan permanen tetap ada.
 
 Tombol yang tidak tersedia digantikan keterangan sebabnya. Barang terikat tidak memiliki tombol Jual. Barang yang sedang ditawarkan mengarah ke Milikku. Memakai barang untuk pekerjaan, bengkel atau praktik tetap dilakukan di Discord.
 
@@ -169,7 +181,7 @@ Menghancurkan barang, saringan profesi pada pencarian pemain dan peringatan khus
 
 ### 4.5 Toko
 
-Dua bagian tampil terpisah: Barang umum dan Kosmetik. Barang umum menampilkan harga satuan, sisa jatah hari ini dan batas penggunaannya. Kosmetik menampilkan harga dan status sudah dimiliki. Pratinjau pada profil sendiri membantu pemain sebelum membeli, tetapi masih USULAN dari catatan situs. Tidak ada edisi musiman.
+Dua bagian tampil terpisah: Barang umum dan Kosmetik. Barang umum menampilkan harga satuan, sisa jatah hari ini dan batas penggunaannya. Kosmetik menampilkan harga dan status sudah dimiliki. Kosmetik yang sudah dimiliki tidak punya tombol beli (OQ-145). Setiap pembelian memakai satu konfirmasi berisi jumlah, total harga dan sisa jatah. Bila jumlahnya melebihi sisa jatah, tidak ada yang terbeli. Pratinjau pada profil sendiri membantu pemain sebelum membeli, tetapi masih USULAN dari catatan situs. Tidak ada edisi musiman.
 
 ### 4.6 Profil dan pencarian
 
@@ -183,8 +195,10 @@ Dua bagian tampil terpisah: Barang umum dan Kosmetik. Barang umum menampilkan ha
 +--------------------------------------+
 ```
 
-- Profil sendiri menambahkan pilihan gelar, kosmetik, bahasa dan pemberitahuan. Saldo tampil di Beranda dan kepala halaman, tidak pada profil publik.
-- Pencarian memuat satu kolom nama. Hasil memuat nama, foto dan profesi aktif supaya dua nama yang sama dapat dibedakan.
+- Level pemain dan level profesi memakai label terpisah.
+- Profil sendiri memuat pencapaian ujian tiap profesi, EXP yang tertahan dan jalan ke ruang belajar. Bila level profesi berhenti di 50, sisa EXP yang disimpan tetap terlihat.
+- Profil sendiri menambahkan pilihan gelar, kosmetik, bahasa dan pemberitahuan. Gelar dan kosmetik dapat dilepas lewat pilihan Tanpa gelar dan Tanpa kosmetik. Saldo tampil di Beranda dan kepala halaman, tidak pada profil publik.
+- Pencarian memuat satu kolom nama dan menampilkan semua yang cocok. Setiap hasil membuka profil publik orang itu. Hasil memuat nama, foto dan profesi aktif supaya dua nama yang sama dapat dibedakan.
 - Pemain yang tidak ditemukan dan pengunjung yang belum masuk mendapat pesan sesuai OS-UX-003.
 - Penggunaan foto profil Discord **menunggu** daftar data pribadi Phase 9.
 
@@ -223,6 +237,7 @@ Peringatan lonjakan uang dan transaksi mencurigakan menunggu ambang Telemetry Ph
 |---|---|
 | Data | Pemain aktif dan pendapatan rata-rata tujuh hari untuk tiap profesi. Harga rata-rata menurut jenis, tahap, tingkat dan mutu |
 | Kosong | belum ada data, dibedakan dari nol |
+| Keterangan cara hitung | Periodenya tujuh hari menurut WIB. Pemain aktif dan pendapatan dibagi menurut profesi yang aktif saat kejadian. Harga rata-rata adalah jumlah harga pembelian sebelum potongan dibagi jumlah unit yang terjual dari penawaran |
 | Tindakan | Mengurutkan dan membaca keterangan cara hitung |
 | Wewenang | Baca ekonomi |
 | Sumber | FR-143, UC-010 |
@@ -245,9 +260,11 @@ Peringatan lonjakan uang dan transaksi mencurigakan menunggu ambang Telemetry Ph
 | Ringkasan | Progres, saldo, pembatasan aktif | Tidak ada | Baca profil pemain | FR-151, UC-018 |
 | Barang | Unit, asal, ikatan, penawaran | Koreksi barang | Baca dan koreksi persediaan | FR-146, UC-013 |
 | Riwayat uang | Entri ledger dengan saringan waktu dan jenis | Hanya baca | Baca ledger | FR-005, UC-019 |
-| Statistik | Jumlah pemakaian tiap command sepanjang waktu | Hanya baca | Baca statistik | FR-149, UC-016 |
-| Sanksi | Urutan pelanggaran, masa dan kasus terkait | Bekukan untuk pemeriksaan, cabut pembekuan | Batasi akun | FR-115, FR-152, UC-020 |
+| Statistik | Jumlah pemakaian tiap command sepanjang waktu di semua server, termasuk command baca dan pemakaian yang ditolak | Hanya baca | Baca statistik | FR-149, UC-016 |
+| Sanksi | Urutan pelanggaran, masa dan kasus terkait | Bekukan untuk pemeriksaan, cabut pembekuan. Sebelum pencabutan, halaman menyebut pembatasan lain yang masih berlaku | Batasi akun | FR-115, FR-152, UC-020 |
 | Koreksi saldo | Selisih terbukti, saldo sebelum dan sesudah, kasus | Tambah atau kurangi | Koreksi saldo | FR-145, UC-012 |
+
+Kedua koreksi mengikuti bagian 6.1. Bila uang atau barang sudah berpindah ke pemain lain, halaman menautkan riwayat perpindahannya, sisa selisih dan entri kompensasi yang sudah ada. Bila saldo atau stok sasaran tidak cukup, tidak ada penarikan sebagian. Bila selisihnya sudah nol, tombol koreksi tidak tersedia. Koreksi tidak memulihkan hak hadiah yang sudah dipakai.
 
 ### 5.4 Kasus
 
@@ -263,9 +280,22 @@ Peringatan lonjakan uang dan transaksi mencurigakan menunggu ambang Telemetry Ph
 
 | Jenis | Tindakan | Yang tampil sebelum konfirmasi |
 |---|---|---|
-| Keluhan | Tolak, atau lanjut ke koreksi yang tertaut | Selisih terbukti dan akibatnya |
-| Banding | Kabulkan atau tolak | Sanksi, sisa masa dan urutan setelah putusan |
+| Keluhan | Tolak, atau terima lalu lanjut ke koreksi yang tertaut | Selisih terbukti dan akibatnya. Putusan kasus dan hasil koreksi tampil sebagai dua status terpisah |
+| Banding | Kabulkan atau tolak, juga setelah masa penangguhan berakhir | Sanksi, sisa masa bila ada, urutan setelah putusan dan pembatasan lain yang tetap berlaku. Bila dikabulkan, pelanggaran keluar dari hitungan dan catatannya tetap ada |
 | Pelanggaran | Nyatakan tidak terbukti, tangguhkan, atau blokir permanen bila memenuhi syarat | Urutan pelanggaran, masa 1, 7 atau 30 hari, serta akibat pada pasar |
+
+Keadaan akun pada kasus pelanggaran:
+
+| Keadaan kasus | Akun | Pilihan Owner |
+|---|---|---|
+| Masih dugaan | Dibekukan bila sedang diperiksa | Nyatakan terbukti atau tidak terbukti |
+| Terbukti, pelanggaran pertama sampai ketiga | Ditangguhkan 1, 7 atau 30 hari penuh | Tangguhkan |
+| Terbukti, pelanggaran keempat atau berikutnya | Tetap dibekukan sampai ada putusan | Blokir permanen, atau tangguhkan 30 hari sejak putusan |
+| Terbukti dan paling parah, sejak pelanggaran pertama | Tetap dibekukan sampai ada putusan | Blokir permanen, atau sanksi menurut urutan pelanggarannya. Pilihan kedua adalah tafsir, karena FR-116 tidak menyebutnya |
+
+Blokir permanen menarik penawaran dan permintaan yang masih terbuka. Transaksi yang sudah selesai tidak berubah.
+
+Setiap putusan memakai dua konfirmasi, termasuk penolakan keluhan dan banding (FR-158). Pemain baru dikabari bahwa penggantian sudah masuk setelah koreksinya tersimpan dan cocok dengan bukti.
 
 Tombol blokir permanen tidak tersedia pada dugaan yang belum terbukti. Wewenang: baca dan putuskan kasus. Sumber: FR-116 sampai FR-118, FR-120, FR-123, FR-158 dan UC-025.
 
@@ -276,7 +306,9 @@ Tombol blokir permanen tidak tersedia pada dugaan yang belum terbukti. Wewenang:
 | Data | Sisa anggaran minggu ini, permintaan aktif, pemenuhan, kuota dan tenggat |
 | Formulir | Barang atau jumlah pekerjaan, syarat, hadiah, kuota dan tenggat |
 | Tindakan | Pasang atau batalkan. Permintaan yang sudah terpasang tidak dapat disunting |
-| Konfirmasi | Hadiah maksimum bila kuota penuh dan sisa anggaran setelahnya |
+| Pemeriksaan saat mengisi | Hadiah uang untuk barang tidak di bawah acuan per pemenuh. Hadiah untuk seluruh kuota muat di anggaran. Jenis hadiah diperbolehkan. Setiap syarat yang gagal disebut di samping kolomnya |
+| Konfirmasi | Hadiah maksimum bila kuota penuh, sisa anggaran setelahnya dan acuan harga yang dipakai |
+| Setelah terpasang | Acuan dan hadiah tetap seperti saat dipasang. Pembatalan tidak menarik hadiah yang sudah diterima pemain |
 | Wewenang | Kelola quest Onee-sama |
 | Sumber | FR-085 sampai FR-087, FR-155, UC-024 |
 
@@ -305,7 +337,8 @@ Tombol blokir permanen tidak tersedia pada dugaan yang belum terbukti. Wewenang:
 |---|---|
 | Data | Status, waktu perubahan terakhir dan fitur yang bergantung |
 | Tindakan | Aktifkan atau akhiri maintenance. Matikan atau nyalakan satu fitur |
-| Konfirmasi | Akibat pada aksi baru, tenggat, penarikan dan fitur lain |
+| Konfirmasi | Akibat pada aksi baru, tenggat, penarikan dan fitur lain. Daftar fitur yang bergantung sudah tampil sebelum langkah pertama |
+| Bila keduanya aktif | Tenggat berjalan lagi setelah maintenance dan penghentian fitur sama-sama berakhir. Waktu tumpang tindih dihitung sekali |
 | Wewenang | Kelola maintenance dan kelola fitur, sebagai dua hak terpisah |
 | Sumber | FR-150, FR-153, UC-017, UC-022 |
 
@@ -317,7 +350,7 @@ Owner melihat nama, nilai berlaku dan CR asal setiap pengaturan. Semuanya hanya 
 
 ### 5.9 Log
 
-Log menampilkan waktu, pelaku, tindakan, sasaran, hasil dan alasan. Saringan mencakup rentang waktu, pelaku, tindakan dan hasil. Tidak ada tombol ubah atau hapus. Wewenang: baca log admin. Sumber: FR-148 dan UC-015. Akses ke jejak yang lebih luas menunggu OQ-011.
+Log menampilkan waktu, pelaku, tindakan, sasaran, hasil dan alasan. Saringan mencakup rentang waktu, pelaku, tindakan dan hasil. Satu tindakan dapat memiliki beberapa catatan. Log membedakan tahap konfirmasi, percobaan ulang dan satu perubahan yang benar-benar berlaku, beserta rujukan ke entri kompensasinya. Tidak ada tombol ubah atau hapus. Wewenang: baca log admin. Sumber: FR-148 dan UC-015. Akses ke jejak yang lebih luas menunggu OQ-011.
 
 ## 6. Pengaman perubahan
 
@@ -329,7 +362,17 @@ Setiap perubahan nilai atau hak memakai urutan yang sama (FR-006, UC-021):
 4. Server memeriksa ulang izin, sesi dan data. Bila ada yang berubah, tindakan batal.
 5. Halaman menampilkan hasil dan tautan ke log.
 
+Kedua konfirmasi harus dilakukan akun yang sama untuk tindakan yang sama. Konfirmasi pertama tidak mengubah apa pun.
+
 Fokus awal tidak ditempatkan pada tombol akhir. Menekan Enter pada formulir tidak boleh melewati langkah kedua.
+
+### 6.1 Persetujuan koreksi
+
+Koreksi saldo dan barang memerlukan satu persetujuan Owner sebelum kedua konfirmasi di atas. Ketiganya tampil sebagai langkah yang berbeda, walaupun pada rilis pertama dilakukan oleh orang yang sama.
+
+1. Owner menyetujui isi koreksi: kasus, akun, arah, unit tertentu dan jumlah.
+2. Pelaksana membuka koreksi dari persetujuan itu, mengisi alasan dan menekan konfirmasi pertama.
+3. Pelaksana yang sama menekan konfirmasi akhir. Server mencocokkan koreksi dengan persetujuannya. Unit atau jumlah yang berbeda memerlukan persetujuan baru.
 
 ## 7. Menunggu fase lain
 
@@ -341,3 +384,6 @@ Fokus awal tidak ditempatkan pada tombol akhir. Menekan Enter pada formulir tida
 | Daftar fitur dengan tombol mati | OQ-126 |
 | Jejak audit yang lebih luas | OQ-011 |
 | Bonus server Product Owner | OQ-012. Belum ada tempatnya dalam rancangan ini |
+| Tempat halaman Owner | CR-016 di Gate 4 |
+| Klaim hadiah tujuh hari di situs | CR-019 |
+| Keluhan dan banding saat maintenance | CR-017 di Gate 4 |

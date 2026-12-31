@@ -2,22 +2,22 @@
 |---|---|
 | Document ID | OS-SRS-001 |
 | Title | Software Requirements Specification |
-| Version | 1.4.1 |
+| Version | 1.5 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-018 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017 dan CR-018 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-018 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018 |
 | Supersedes | — |
 
 # Software Requirements Specification
 
 ## 1. Pendahuluan dan pemeriksaan masuk
 
-Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan enam belas fungsi web admin. PO menilai G2 pada 2026-12-31 ([Gate Log](../00-project/OS-GATE-001_Gate-Log.md)).
+Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan enam belas fungsi aplikasi Owner. PO menilai G2 pada 2026-12-31 ([Gate Log](../00-project/OS-GATE-001_Gate-Log.md)).
 
 | Phase 3 §C | Hasil 29 Desember 2026 | Bukti lokal |
 |---|---|---|
@@ -28,13 +28,14 @@ Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan enam belas fungsi w
 
 ## 2. Ruang lingkup dan acuan
 
-SRS mengikuti GDD 1.9 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah enam kriteria pada FR-045. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
+SRS mengikuti GDD 1.9 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) menambah NFR-009 sampai NFR-011, [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md) memindahkan fungsi admin ke aplikasi Owner dan menambah SEC-010, SEC-011 serta NFR-012, dan [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md) mengubah FR-150. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah enam kriteria pada FR-045. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
 
 Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Baris Rilis pada tiap kebutuhan adalah penanda dari Gate 3. Untuk rilis pertama, blok yang berlaku mengikuti [OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) §2 dan [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) (OQ-021, OQ-034, OQ-051, OQ-054). FR-036 pada rilis pertama menguji alat yang keluar permanen saat daya tahannya habis, tanpa jatah perbaikan. OQ-022 jatuh tempo sebelum G5. PO menetapkan `UNTUNG_MINIMAL` sebesar 5% untuk jual beli langsung (OQ-100). Pengujian parameter ekonomi tetap di Phase 7.
 
 ## 3. Definisi
 
 - FR menyatakan perilaku sistem. NFR menyatakan mutu dengan ambang terukur. SEC menyatakan kontrol keamanan beserta uji keberhasilan dan penolakan.
+- Aplikasi Owner adalah aplikasi Windows terpisah dari situs, dengan layanan admin sendiri. Kata "panel" dan "fungsi admin" di dokumen ini merujuk ke aplikasi itu. Kriteria yang menyebut staf selain Owner berlaku saat panel staf di situs dibuat setelah rilis pertama. Pada rilis pertama Owner adalah satu-satunya pelaksana (CR-016).
 - Hitungan kerja berasal dari work yang berhasil. Praktik menggunakan hitungan untuk memperoleh EXP pemain. Latihan memberi EXP profesi (GAME-239, GAME-240, GAME-469, GAME-470).
 - Setiap blok memuat ID unik, deskripsi, sumber, prioritas usulan Must/Should/Could dan kriteria GIVEN–WHEN–THEN. PO memvalidasi maksudnya. Klasifikasi rilis mengikuti Phase 4.
 
@@ -60,7 +61,7 @@ Bedakan jatah permainan dari batas permintaan SEC-009. Command yang ditolak kare
 | Quest, achievement dan event | 18–20 | FR-009, FR-012–013, FR-016, FR-030, FR-032, FR-039, FR-052, FR-060, FR-065, FR-068, FR-070–071, FR-074, FR-076, FR-102–114 |
 | Moderasi dan anti-exploit | 21–22 | FR-002, FR-004–007, FR-019, FR-026, FR-033, FR-039, FR-041, FR-054–055, FR-074, FR-076, FR-078, FR-086, FR-098, FR-103, FR-110, FR-112–124 |
 | Temuan, boss dan Mahakarya | 23–25 | FR-030–033, FR-050, FR-060, FR-064, FR-066, FR-070, FR-125–142 |
-| Web admin | OQ-005/007, OQ-075, OQ-103, OQ-109–112, OQ-117, OQ-122, OQ-123, CR-012 dan CR-013 | FR-005–006, FR-143–155, FR-158 |
+| Aplikasi Owner | OQ-005/007, OQ-075, OQ-103, OQ-109–112, OQ-117, OQ-122, OQ-123, CR-012, CR-013 dan CR-016 | FR-005–006, FR-143–155, FR-158 |
 | Situs pemain | OQ-013/021 dan CR-012 | FR-009–010, FR-156–157 |
 
 ### FR-001 · Profil lintas server
@@ -132,7 +133,7 @@ Gunakan permintaan Discord yang masing-masing sah bila dijalankan sendiri. Pemai
 
 ### FR-005 · Riwayat ledger
 
-Web admin harus menyediakan riwayat ledger per pemain dalam mode hanya baca.
+Aplikasi Owner harus menyediakan riwayat ledger per pemain dalam mode hanya baca.
 
 - Sumber: GAME-802, GAME-811, GAME-816, GAME-817, OQ-005/OQ-007
 - Prioritas usulan: Must
@@ -145,7 +146,7 @@ Web admin harus menyediakan riwayat ledger per pemain dalam mode hanya baca.
 
 ### FR-006 · Pengaman perubahan administratif
 
-Web admin harus mensyaratkan alasan dan konfirmasi dua langkah untuk setiap aksi yang mengubah nilai atau hak akses.
+Aplikasi Owner harus mensyaratkan alasan dan konfirmasi dua langkah untuk setiap aksi yang mengubah nilai atau hak akses.
 
 - Sumber: GAME-802, GAME-803, GAME-809, GAME-810, GAME-811, GAME-813, GAME-816, GAME-818, OQ-005/OQ-007
 - Prioritas usulan: Must
@@ -1819,6 +1820,7 @@ Sistem harus meneruskan keluhan dan banding dari perintah bot kepada peninjau ya
 - Prioritas usulan: Must
 - Rilis: MVP sebagian
 - Memuat USULAN: GAME-822
+- Pengajuan saat maintenance diuji pada FR-150 (CR-017).
 - GIVEN pemain menjelaskan kehilangan uang atau barang melalui perintah bot WHEN moderator menilai keluhan layak dan meneruskannya THEN pemilik menerima kasus yang sama untuk diputuskan tanpa penggantian saat pengajuan.
 - GIVEN belum ada moderator WHEN pemain mengajukan keluhan atau pemain yang ditangguhkan mengajukan banding THEN masing-masing langsung sampai kepada pemilik bot tanpa penggantian atau pencabutan sanksi otomatis.
 - GIVEN pemain ditangguhkan dan masih dibekukan WHEN ia mengajukan banding saat hanya ada satu moderator THEN banding sampai langsung kepada pemilik bot.
@@ -2141,12 +2143,12 @@ Sistem harus mengganti seri masukan dengan satu karya bermutu lebih tinggi. FR-0
 
 ### FR-143 · Dashboard dan kesehatan ekonomi
 
-Web admin harus menampilkan indikator ekonomi pada dashboard. Menurut OQ-117, pemain aktif ialah akun yang menjalankan sedikitnya satu pekerjaan dalam 7 hari permainan terakhir. Untuk setiap profesi, bagi jumlah uang yang diterima dari pemain lain dan Onee-sama selama 7 hari itu dengan jumlah pemain aktif pada profesi tersebut. Definisi untuk panel ini tidak mengubah penilaian profesi sepi dengan `JENDELA_AKTIF` di FR-041.
+Aplikasi Owner harus menampilkan indikator ekonomi pada dashboard. Menurut OQ-117, pemain aktif ialah akun yang menjalankan sedikitnya satu pekerjaan dalam 7 hari permainan terakhir. Untuk setiap profesi, bagi jumlah uang yang diterima dari pemain lain dan Onee-sama selama 7 hari itu dengan jumlah pemain aktif pada profesi tersebut. Definisi untuk panel ini tidak mengubah penilaian profesi sepi dengan `JENDELA_AKTIF` di FR-041.
 
 - Sumber: OQ-005/OQ-007, OQ-109, OQ-117, OQ-122 dan OQ-123
 - Prioritas usulan: Must
 - Rilis: MVP sebagian
-- GIVEN akun berwenang masuk ke situs yang sama dengan pemain (OQ-013) WHEN ia membuka dashboard admin THEN panel kesehatan ekonomi tersedia tanpa mengubah nilai pemain.
+- GIVEN Owner masuk ke aplikasi Owner WHEN Owner membuka dashboard THEN panel kesehatan ekonomi tersedia tanpa mengubah nilai pemain.
 - GIVEN saldo dan arus uang harian diketahui WHEN staf memeriksa panel THEN jumlah uang beredar cocok dengan saldo keseluruhan. Uang masuk dan keluar tampil terpisah untuk tiap hari. Uji dua hari dengan selisih bersih sama tetapi arus berbeda.
 - GIVEN harga pasar pembanding serta beberapa profesi yang masing-masing memiliki pemain aktif, tanpa perpindahan atau penerimaan oleh akun tidak aktif WHEN staf membuka panel THEN harga rata-rata barang sesuai pembanding. Hitung tiap akun aktif sekali meski bekerja di beberapa server. Sertakan pemain aktif tanpa penerimaan dalam pembagi. Cocokkan rata-rata tiap profesi dengan jumlah penerimaan dari kedua sumber dibagi jumlah akun aktifnya, tanpa mengurangi pengeluaran.
 - GIVEN periode 7 hari permainan terakhir dengan batas hari menurut FR-059 WHEN staf memeriksa periode itu THEN pekerjaan dan penerimaan tepat pada pukul 00.00 WIB hari pertama masuk hitungan, sedangkan yang sesaat sebelumnya tidak. Pekerjaan pada hari terakhir juga masuk hitungan. Geser periode satu hari. Akun yang hanya bekerja pada hari pertama keluar dari hitungan aktif, dan penerimaan hari itu keluar dari perhitungan.
@@ -2165,7 +2167,7 @@ Web admin harus menampilkan indikator ekonomi pada dashboard. Menurut OQ-117, pe
 
 ### FR-144 · Konfigurasi yang diizinkan
 
-Web admin harus menampilkan semua pengaturan kepada pembaca berwenang. Hanya pemilik bot dapat mengubah `JEDA_EVENT` secara langsung. Angka lain tetap melalui CR. Penambahan pengaturan memerlukan keputusan PO.
+Aplikasi Owner harus menampilkan semua pengaturan kepada pembaca berwenang. Hanya pemilik bot dapat mengubah `JEDA_EVENT` secara langsung. Angka lain tetap melalui CR. Penambahan pengaturan memerlukan keputusan PO.
 
 - Sumber: OQ-005/OQ-007, OQ-103, OQ-110
 - Prioritas usulan: Must
@@ -2177,7 +2179,7 @@ Web admin harus menampilkan semua pengaturan kepada pembaca berwenang. Hanya pem
 
 ### FR-145 · Koreksi saldo pemain
 
-Web admin harus menerapkan koreksi uang melalui entri ledger kompensasi. Gunakan persetujuan dan uji serentak FR-006, lalu baca kembali melalui FR-005.
+Aplikasi Owner harus menerapkan koreksi uang melalui entri ledger kompensasi. Gunakan persetujuan dan uji serentak FR-006, lalu baca kembali melalui FR-005.
 
 - Sumber: OQ-005/OQ-007
 - Prioritas usulan: Must
@@ -2188,7 +2190,7 @@ Web admin harus menerapkan koreksi uang melalui entri ledger kompensasi. Gunakan
 
 ### FR-146 · Koreksi persediaan pemain
 
-Web admin harus membatasi penyuntingan persediaan pada unit dan jumlah yang disetujui. Gunakan FR-006 untuk penolakan dan pengulangan serta FR-120 untuk pemulihan identitas.
+Aplikasi Owner harus membatasi penyuntingan persediaan pada unit dan jumlah yang disetujui. Gunakan FR-006 untuk penolakan dan pengulangan serta FR-120 untuk pemulihan identitas.
 
 - Sumber: OQ-005/OQ-007
 - Prioritas usulan: Must
@@ -2198,7 +2200,7 @@ Web admin harus membatasi penyuntingan persediaan pada unit dan jumlah yang dise
 
 ### FR-147 · Peran dan kewenangan staf
 
-Web admin harus memungkinkan pemilik mengelola kewenangan menurut peran. Gunakan FR-006 untuk pengesahan dan FR-119 untuk batas fungsi. Pemetaan rinci mengikuti Permission Matrix pada Phase 9.
+Aplikasi Owner harus memungkinkan pemilik mengelola kewenangan menurut peran. Gunakan FR-006 untuk pengesahan dan FR-119 untuk batas fungsi. Pemetaan rinci mengikuti Permission Matrix pada Phase 9.
 
 - Sumber: OQ-005/OQ-007
 - Prioritas usulan: Must
@@ -2209,7 +2211,7 @@ Web admin harus memungkinkan pemilik mengelola kewenangan menurut peran. Gunakan
 
 ### FR-148 · Log aktivitas staf dan pemilik
 
-Web admin harus menampilkan tindakan staf dan pemilik sesuai cakupan §6 dan OQ-075. Akses ke jejak audit yang lebih luas tetap menunggu OQ-011.
+Aplikasi Owner harus menampilkan tindakan staf dan pemilik sesuai cakupan §6 dan OQ-075. Akses ke jejak audit yang lebih luas tetap menunggu OQ-011.
 
 - Sumber: OQ-005/OQ-007
 - Prioritas usulan: Must
@@ -2220,7 +2222,7 @@ Web admin harus menampilkan tindakan staf dan pemilik sesuai cakupan §6 dan OQ-
 
 ### FR-149 · Statistik pemain
 
-Web admin harus menampilkan jumlah pemakaian tiap perintah sepanjang waktu untuk setiap pemain. Cocokkan dengan riwayat SEC-005.
+Aplikasi Owner harus menampilkan jumlah pemakaian tiap perintah sepanjang waktu untuk setiap pemain. Cocokkan dengan riwayat SEC-005.
 
 - Sumber: OQ-005/OQ-007, OQ-075, OQ-109
 - Prioritas usulan: Must
@@ -2231,22 +2233,29 @@ Web admin harus menampilkan jumlah pemakaian tiap perintah sepanjang waktu untuk
 
 ### FR-150 · Mode maintenance
 
-Web admin harus memungkinkan perubahan status maintenance global. Gunakan FR-006 untuk kedua arah perubahan.
+Aplikasi Owner harus memungkinkan perubahan status maintenance global. Gunakan FR-006 untuk kedua arah perubahan. Waktu yang berhenti saat maintenance juga berhenti saat layanan terputus lebih lama dari `BATAS_SINYAL`, dengan nilai awal 60 detik yang dikunci di Phase 6.
 
-- Sumber: OQ-005/OQ-007, OQ-111, OQ-125
+- Sumber: OQ-005/OQ-007, OQ-111, OQ-125, OQ-127, OQ-137, CR-017
 - Prioritas usulan: Must
 - Rilis: MVP sebagian
 - GIVEN status maintenance tidak aktif WHEN pelaku berwenang mengaktifkannya lalu membaca kembali status THEN status aktif. Uji arah sebaliknya dari keadaan aktif.
 - GIVEN pelaku tanpa kewenangan WHEN ia mencoba mengaktifkan atau menonaktifkan maintenance THEN status semula tetap dan percobaan tercatat sebagai penolakan.
 - GIVEN perubahan status diajukan WHEN pelaku belum memenuhi FR-006 THEN status dan hak tetap. Uji pengiriman ulang keputusan sah tanpa pembalikan status kedua.
-- GIVEN aksi pemain sedang berjalan WHEN maintenance mulai berlaku THEN aksi itu selesai sekali. Sistem menolak aksi baru pemain dengan pemberitahuan tanpa biaya atau hasil. Uji di kedua kanal. Staf tetap dapat memakai panel sesuai izin.
+- GIVEN aksi pemain sedang berjalan WHEN maintenance mulai berlaku THEN aksi itu selesai sekali. Sistem menolak aksi baru pemain selain keluhan dan banding dengan pemberitahuan tanpa biaya atau hasil. Uji di kedua kanal. Staf tetap dapat memakai panel sesuai izin.
 - GIVEN lelang, party, temuan, permintaan pemain dan permintaan Onee-sama masih terbuka WHEN maintenance berlangsung lalu berakhir THEN setiap tenggat bertambah sebesar durasi maintenance. Uji tenggat lama yang terlewati selama maintenance. Sisa waktu saat layanan kembali sama dengan saat maintenance dimulai, termasuk setelah pengiriman ulang keputusan. Aksi baru yang sah kembali diterima.
 - GIVEN cerita belum dijawab, penawaran pasar, spesialti aktif dan musim masih berjalan WHEN maintenance berlangsung lalu berakhir THEN masing-masing berlanjut dengan sisa waktu yang sama seperti saat maintenance dimulai. Uji masa yang semula berakhir di tengah maintenance. Cerita tidak terselesaikan otomatis dan paket tidak kembali ke penjual sebelum sisa waktunya habis (OQ-125).
 - GIVEN jeda aksi, jeda pindah profesi, sanksi berwaktu dan hari WIB masih berjalan WHEN maintenance berlangsung melewati akhirnya THEN masing-masing berakhir pada waktu semula (OQ-125).
+- GIVEN tenggat yang berhenti saat maintenance masih berjalan WHEN layanan terputus tanpa maintenance lebih lama dari `BATAS_SINYAL`, lalu pulih THEN sisa waktunya sama dengan saat sinyal terakhir. Uji tenggat yang semula lewat saat layanan terputus.
+- GIVEN tenggat tampak lewat setelah sinyal terakhir WHEN belum ada sinyal pada atau sesudah tenggat itu THEN sistem belum menyelesaikannya secara permanen. Setelah layanan pulih, hasilnya mengikuti sisa waktu yang sudah dihitung.
+- GIVEN gangguan tidak lebih lama dari `BATAS_SINYAL` WHEN layanan pulih THEN waktu tetap berjalan seperti biasa.
+- GIVEN gangguan tumpang tindih dengan maintenance atau fitur yang dimatikan WHEN semuanya berakhir THEN waktu yang sama hanya dihitung sekali.
+- GIVEN jeda aksi, jeda pindah profesi, sanksi berwaktu dan hari WIB masih berjalan WHEN layanan terputus THEN masing-masing berakhir pada waktu semula, sama seperti OQ-125.
+- GIVEN maintenance aktif dan bot masih berjalan WHEN pemain mengirim keluhan atau banding yang sah THEN kasus tersimpan sekali dan pemain diberi tahu bahwa kasus ditindak setelah maintenance. Aksi pemain lain tetap ditolak.
+- GIVEN kasus menunggu saat maintenance WHEN Owner membukanya THEN isi kasus dapat dibaca, tetapi keputusan, penggantian dan pencabutan sanksi baru dapat dilakukan setelah maintenance berakhir.
 
 ### FR-151 · Pencarian dan profil pemain
 
-Web admin harus menerima pencarian berdasarkan ID Discord atau nama dan membatasi isi profil menurut kewenangan staf.
+Aplikasi Owner harus menerima pencarian berdasarkan ID Discord atau nama dan membatasi isi profil menurut kewenangan staf.
 
 - Sumber: OQ-005/OQ-007, OQ-112
 - Prioritas usulan: Must
@@ -2258,7 +2267,7 @@ Web admin harus menerima pencarian berdasarkan ID Discord atau nama dan membatas
 
 ### FR-152 · Pembekuan dan penangguhan melalui panel
 
-Web admin harus menerapkan pembatasan sementara pada akun yang dipilih. Gunakan FR-006 untuk alasan, kedua konfirmasi dan pencabutan izin. FR-115–116 menguji akibat dan durasi dalam permainan.
+Aplikasi Owner harus menerapkan pembatasan sementara pada akun yang dipilih. Gunakan FR-006 untuk alasan, kedua konfirmasi dan pencabutan izin. FR-115–116 menguji akibat dan durasi dalam permainan.
 
 - Sumber: OQ-005/OQ-007
 - Prioritas usulan: Must
@@ -2269,7 +2278,7 @@ Web admin harus menerapkan pembatasan sementara pada akun yang dipilih. Gunakan 
 
 ### FR-153 · Mematikan dan menyalakan satu fitur
 
-Web admin harus memungkinkan Owner menghentikan satu fitur tanpa maintenance global. Gunakan FR-006 untuk kedua arah perubahan. Daftar fitur yang memiliki tombol menunggu OQ-126.
+Aplikasi Owner harus memungkinkan Owner menghentikan satu fitur tanpa maintenance global. Gunakan FR-006 untuk kedua arah perubahan. Daftar fitur yang memiliki tombol menunggu OQ-126.
 
 - Sumber: OQ-005/OQ-007, CR-012
 - Prioritas usulan: Must
@@ -2295,7 +2304,7 @@ Sistem harus membatasi bot pada server yang disetujui Owner dan diundang oleh pe
 
 ### FR-155 · Quest Onee-sama melalui panel
 
-Web admin harus memungkinkan Owner memasang dan membatalkan permintaan Onee-sama. FR-085–087 menguji hadiah, anggaran, kuota dan akhir permintaan. Gunakan FR-006 untuk pemasangan dan pembatalan.
+Aplikasi Owner harus memungkinkan Owner memasang dan membatalkan permintaan Onee-sama. FR-085–087 menguji hadiah, anggaran, kuota dan akhir permintaan. Gunakan FR-006 untuk pemasangan dan pembatalan.
 
 - Sumber: OQ-005/OQ-007, CR-012
 - Prioritas usulan: Must
@@ -2330,7 +2339,7 @@ Situs harus memungkinkan pemain yang sudah masuk mencari pemain lain dengan nama
 
 ### FR-158 · Keluhan dan sanksi melalui panel
 
-Web admin harus memungkinkan Owner membaca serta memutus keluhan, pelanggaran dan banding. FR-116 menguji urutan dan masa sanksi, FR-117 akibat blokir, dan FR-118 pengajuan dari Discord. Gunakan FR-006 untuk setiap keputusan.
+Aplikasi Owner harus memungkinkan Owner membaca serta memutus keluhan, pelanggaran dan banding. FR-116 menguji urutan dan masa sanksi, FR-117 akibat blokir, dan FR-118 pengajuan dari Discord. Gunakan FR-006 untuk setiap keputusan.
 
 - Sumber: GAME-802, GAME-805, GAME-818, GAME-819, GAME-822, GAME-824, OQ-005/OQ-007, CR-012, CR-013
 - Prioritas usulan: Must
@@ -2345,7 +2354,7 @@ Web admin harus memungkinkan Owner membaca serta memutus keluhan, pelanggaran da
 
 ## 5. Non-functional requirements
 
-PO menetapkan ambang NFR-001 sampai NFR-007 melalui OQ-074 dan ambang log melalui OQ-077 pada 2026-12-30. Target untuk beban lebih besar serta batas ukuran bot dan situs belum diputuskan. Ukuran bot dan situs diukur setelah keduanya dibangun.
+PO menetapkan ambang NFR-001 sampai NFR-007 melalui OQ-074 dan ambang log melalui OQ-077 pada 2026-12-30. NFR-009 sampai NFR-012 ditetapkan lewat CR-014 dan CR-016 pada 2026-12-31. Target itu belum pernah diukur pada program sebenarnya. Uji ulang dilakukan saat irisan pertama selesai, dan batas yang tidak tercapai dibawa ke PO. Target untuk beban lebih besar belum diputuskan.
 
 | ID | Aspek | Kondisi uji | Ambang | Rilis |
 |---|---|---|---|---|
@@ -2357,6 +2366,10 @@ PO menetapkan ambang NFR-001 sampai NFR-007 melalui OQ-074 dan ambang log melalu
 | NFR-006 | Maintainability | Seluruh FR berprioritas Must | 100% memiliki uji otomatis yang terlacak | MVP |
 | NFR-007 | Ketersediaan | Setelah pindah ke AWS, per bulan. Tidak ada target selama lokal | Paling sedikit 99% | Future |
 | NFR-008 | Ukuran dan keutuhan log (OQ-077) | Seluruh aksi asal dan catatan §6.3 setelah kompresi dan pemulihan. | Rata-rata paling banyak 40 byte per aksi dan tidak ada catatan yang hilang | MVP |
+| NFR-009 | Memori | Beban NFR-001 selama 1 jam di laptop PO | Bot dan pekerja paling banyak 200 MB, situs 300 MB, PostgreSQL 300 MB, layanan admin 100 MB | MVP |
+| NFR-010 | Ukuran halaman | Kunjungan pertama ke tiap halaman pemain, setelah kompresi | JavaScript paling banyak 250 KB. Seluruh halaman termasuk gambar paling banyak 1 MB | MVP |
+| NFR-011 | Waktu buka halaman | Kunjungan ponsel ke beranda, pasar, papan, quest dan tas lewat alamat publik situs | Pada 75% kunjungan, isi utama terlihat paling lama 2,5 detik dan tanggapan sentuhan paling lama 200 milidetik | MVP |
+| NFR-012 | Ukuran aplikasi Owner | Setiap pembangunan rilis. WebView2 bawaan Windows tidak dihitung dan tidak dibawa pemasang | `.exe` dan pemasangnya masing-masing di bawah 10.000.000 byte | MVP |
 
 ### Cara verifikasi
 
@@ -2372,6 +2385,10 @@ Gunakan data awal dan urutan permintaan yang sama pada pengulangan. Catat beban,
 | Uji NFR-006 | Daftarkan semua ID FR Must pada versi yang diuji. Telusuri tiap ID sampai ke uji otomatis yang memeriksa kriterianya dan jalankan kembali. Hitung persentase ID Must yang memiliki bukti eksekusi yang cocok. Hitung setiap ID sekali. Laporkan ID tanpa bukti dan hasil gagal secara terpisah. Cakupan harus 100%. |
 | Uji NFR-007 | Setelah pindah ke AWS, gunakan satu bulan kalender penuh. Batasi setiap selang gangguan bot atau situs pada bulan itu dan gabungkan waktu yang tumpang tindih. Kurangi durasi bulan dengan total waktu tidak tersedia, lalu bagi hasilnya dengan durasi bulan. Bandingkan persentase tanpa pembulatan dengan 99%. Jangan simpulkan ketersediaan dari periode tanpa data. |
 | Uji NFR-008 | Gunakan kumpulan aksi asal yang sama dengan contoh dari tiap baris §6.3. Catat jumlah aksi dan seluruh catatan awal. Bagi jumlah byte setelah kompresi dengan jumlah aksi asal, lalu pulihkan dan cocokkan setiap catatan beserta atributnya. Tepat 40 byte per aksi lulus bila semua catatan utuh. Uji terpisah rata-rata di atas batas dengan catatan utuh dan satu catatan hilang di bawah batas. Keduanya gagal. |
+| Uji NFR-009 | Jalankan beban NFR-001 selama 1 jam di laptop PO dengan dashboard Owner terbuka. Catat memori tiap proses secara berkala dan bandingkan nilai tertingginya dengan batas masing-masing. |
+| Uji NFR-010 | Buka tiap halaman pemain dengan cache kosong. Jumlahkan byte yang diterima setelah kompresi, terpisah untuk JavaScript dan seluruh halaman. |
+| Uji NFR-011 | Ikuti [cara mengukur di CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md#cara-mengukur-nfr-011). Sasaran yang dikejar 1,5 detik. Hasil di antara 1,5 dan 2,5 detik tetap lulus. |
+| Uji NFR-012 | Catat ukuran `.exe` dan pemasangnya pada setiap pembangunan. Bila salah satunya mencapai 10.000.000 byte, pembangunan gagal dan berkas tidak diterbitkan. |
 
 ## 6. Security requirements dan audit
 
@@ -2507,6 +2524,46 @@ Hanya penolakan karena batas permintaan yang tidak memakai jatah. Sistem menyebu
 
 Perlindungan terhadap banjir permintaan di luar kedua hitungan dibahas pada Phase 9 (OQ-121).
 
+### 6.6 Aplikasi Owner
+
+#### SEC-010 · Fungsi Owner tertutup dari internet
+
+Sistem hanya melayani fungsi Owner lewat layanan admin yang tidak dapat dicapai dari alamat publik (ADR-016).
+
+- Sumber: CR-016
+- Prioritas usulan: Must
+- Rilis: MVP
+- GIVEN alamat publik situs dan sesi Owner yang sah WHEN setiap halaman dan aksi Owner diminta lewat alamat itu THEN tidak ada data yang dikirim dan tidak ada nilai yang berubah.
+- GIVEN perangkat di luar laptop, atau di luar jaringan pribadi setelah pindah ke AWS WHEN perangkat menghubungi porta layanan admin THEN koneksi tidak terbentuk.
+- GIVEN aplikasi berjalan tanpa login, dengan akun pemain, atau dengan sesi yang berakhir (uji terpisah) WHEN fungsi Owner diminta langsung ke layanan THEN permintaan ditolak menurut SEC-002 dan SEC-003.
+- GIVEN halaman dari situs lain dibuka di laptop yang sama saat sesi Owner aktif WHEN halaman itu mengirim permintaan ke layanan admin THEN permintaan ditolak tanpa perubahan.
+- GIVEN berkas aplikasi yang sudah terpasang WHEN isinya diperiksa THEN tidak ada kata sandi basis data, token bot atau rahasia login.
+
+#### SEC-011 · PIN aplikasi Owner
+
+Layanan admin mensyaratkan login Discord akun Owner dan PIN yang benar. Nilai berikut dikunci di Phase 9.
+
+- Sumber: CR-016
+- Prioritas usulan: Must
+- Rilis: MVP
+
+| Hal | Nilai awal |
+|---|---|
+| Panjang | Minimal 6 angka |
+| Diminta saat | Aplikasi dibuka, setelah 10 menit tidak dipakai, dan pada konfirmasi kedua tindakan berat |
+| Tindakan berat | Koreksi uang atau barang dan blokir permanen |
+| Salah 5 kali berturut-turut | Terkunci 15 menit dan Owner diberi tahu lewat DM |
+| Penyimpanan | Hash lambat dengan garam acak, hanya di server |
+| Lupa PIN | Diatur ulang lewat perintah di mesin server, tercatat di audit dan diberitahukan lewat DM |
+
+Untuk tindakan berat, Owner memeriksa sasaran dan jumlah pada konfirmasi pertama. PIN menjadi konfirmasi kedua FR-006, bukan langkah ketiga. Tindakan lain memakai dua konfirmasi biasa tanpa PIN.
+
+- GIVEN login Discord Owner yang sah tanpa PIN, atau PIN benar dengan akun Discord lain (uji terpisah) WHEN fungsi Owner diminta langsung ke layanan THEN permintaan ditolak tanpa data atau perubahan.
+- GIVEN sesi yang sudah dibuka dengan PIN WHEN tidak ada tindakan Owner selama 10 menit THEN permintaan berikutnya ditolak sampai PIN dimasukkan lagi. Pembaruan layar otomatis tidak dihitung sebagai tindakan.
+- GIVEN empat PIN salah berturut-turut WHEN PIN kelima juga salah THEN layanan menolak semua PIN selama 15 menit menurut waktu basis data, termasuk PIN benar dan setelah layanan dimulai ulang. Satu DM dikirim.
+- GIVEN konfirmasi pertama tindakan berat sudah sah WHEN konfirmasi kedua dikirim tanpa PIN atau dengan PIN salah THEN tidak ada nilai atau hak yang berubah. Dengan PIN benar, tindakan berlaku sekali menurut FR-006 dan SEC-004.
+- GIVEN PIN diatur ulang di mesin server WHEN perintah selesai THEN PIN lama dan semua sesi Owner tidak berlaku, dan audit mencatatnya. PIN tidak pernah tampil di log atau audit.
+
 ## 7. Aturan bisnis lintas fitur
 
 Status USULAN pada aturan asal tetap berlaku. Kolom FR menunjukkan tempat pengujian terkait.
@@ -2525,7 +2582,7 @@ Status USULAN pada aturan asal tetap berlaku. Kolom FR menunjukkan tempat penguj
 | Pernikahan tidak memberi kuasa atas aset pasangan. Kedua pihak tetap harus menyetujui isi jual beli yang sama. Hadiah ulang tahun ikut mengurangi batas pengirim. | GAME-561, GAME-562, GAME-566, GAME-576, GAME-603, GAME-610 | FR-088, FR-089, FR-090, FR-092 |
 | Pembekuan lebih dahulu menggagalkan transaksi biasa bagi kedua pihak. Hasil yang sudah lunas tetap berlaku. Lelang pada tenggat mengikuti SEC-008. Bonus aman cerita dan paket event yang tertahan tidak boleh terbit dua kali. | GAME-235, GAME-543, GAME-807, GAME-815, GAME-845 | FR-007, FR-046, FR-078, FR-081, FR-112, FR-115 |
 | Setiap perubahan nilai atau hak oleh staf maupun pemilik memerlukan alasan dan dua langkah konfirmasi. Koreksi memerlukan persetujuan pemilik, menambah entri kompensasi sebesar selisih terbukti dan tidak membuka kembali klaim. | OQ-005/OQ-007, OQ-075, GAME-802, GAME-803, GAME-811, GAME-813, GAME-847 | FR-005, FR-006, FR-120, FR-123, FR-145, FR-146, FR-147, FR-152, FR-153, FR-154, FR-155 |
-| Saat maintenance, aksi baru pemain ditolak dengan pemberitahuan, aksi berjalan diselesaikan dan staf tetap dapat memakai panel. Tenggat lelang, party, temuan dan permintaan bertambah selama maintenance. Sisa waktu cerita, penawaran pasar, spesialti aktif dan musim ikut berhenti lalu berlanjut (OQ-125). Jeda tunggu, sanksi dan pergantian hari atau minggu tetap berjalan. | OQ-005/OQ-007, OQ-111, OQ-125 | FR-150, FR-081, FR-082, FR-087, FR-127, FR-130 |
+| Saat maintenance, aksi baru pemain selain keluhan dan banding ditolak dengan pemberitahuan, aksi berjalan diselesaikan dan staf tetap dapat memakai panel. Tenggat lelang, party, temuan dan permintaan bertambah selama maintenance. Sisa waktu cerita, penawaran pasar, spesialti aktif dan musim ikut berhenti lalu berlanjut (OQ-125). Jeda tunggu, sanksi dan pergantian hari atau minggu tetap berjalan. Aturan waktu yang sama berlaku saat layanan terputus lebih dari `BATAS_SINYAL` (CR-017). | OQ-005/OQ-007, OQ-111, OQ-125, OQ-127, OQ-137 | FR-118, FR-150, FR-081, FR-082, FR-087, FR-127, FR-130 |
 
 ## 8. System Constraints Register
 
