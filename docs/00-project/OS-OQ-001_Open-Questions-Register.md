@@ -162,6 +162,7 @@ Entri dengan kolom Decision terisi sudah ditutup. Pertanyaan baru ditambahkan di
 | OQ-144 | Apakah tombol Kerja lagi dan Buat lagi memakai jatah 5 permintaan per 10 detik? | SEC-009, OS-UX-001 bagian 14, temuan TASK-058. Saran Claude: dihitung, karena keduanya memulai pekerjaan baru. | Tidak | PO | Sebelum OS-UX-001 disetujui | — | OS-UX-001 |
 | OQ-145 | Apa yang terjadi bila pemain membeli kosmetik yang sudah dimiliki? | FR-021, FR-022, temuan TASK-058. Saran Claude: ditolak tanpa biaya. | Tidak | PO | Sebelum OS-UX-003 disetujui | — | OS-UX-002, OS-UX-003, OS-UX-004 |
 | OQ-146 | Apa jawaban bot bila pemain memilih profesi yang sudah aktif? | FR-040, temuan TASK-058. Saran Claude: memberi tahu bahwa profesi itu sudah aktif, tanpa biaya atau jeda. | Tidak | PO | Sebelum OS-UX-003 disetujui | — | OS-UX-002, OS-UX-003 |
+| OQ-147 | Bagaimana masalah ekonomi dihitung dan diurutkan di Ringkasan aplikasi Owner? | OS-UX-005 bagian 1, temuan TASK-059. Saran Claude: uang masuk, uang keluar dan perbandingannya dihitung satu masalah, dan batas satu sisi memakai nilai batas itu sebagai pembagi. | Tidak | PO | Sebelum OS-UX-005 disetujui | — | OS-UX-005 |
 
 ## Catatan
 
