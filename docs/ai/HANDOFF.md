@@ -9,7 +9,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Keadaan saat ini
 
 - Terakhir diperbarui: 2026-12-31 oleh Claude
-- **Phase 5 berjalan di cabang `claude/phase5-arsitektur`.** [OS-ARC-001](../04-architecture/OS-ARC-001_Architecture-Document.md), [OS-ARC-002](../04-architecture/OS-ARC-002_Architecture-Diagrams.md) dan ADR-001 sampai ADR-016 berstatus Review atau Proposed. CR-016 memindahkan fungsi Owner ke aplikasi Windows. TASK-057 menunggu Codex. [Kesiapan Gate 4](../04-architecture/phase5-gate4-prep.md).
+- **Phase 5 berjalan di cabang `claude/phase5-arsitektur`.** [OS-ARC-001](../04-architecture/OS-ARC-001_Architecture-Document.md), [OS-ARC-002](../04-architecture/OS-ARC-002_Architecture-Diagrams.md) dan ADR-001 sampai ADR-016 berstatus Review atau Proposed. CR-016 memindahkan fungsi Owner ke aplikasi Windows. CR-017 mengatur waktu saat layanan terputus. TASK-057 menunggu Codex. [Kesiapan Gate 4](../04-architecture/phase5-gate4-prep.md).
 - **Gate 3: GO WITH CONDITIONS, 2026-12-31 16:16 (PO).** Lingkup rilis pertama dibekukan. OS-MVP-001, OS-MVP-002, OS-DOD-001 dan OS-IDEA-001 Approved 1.0. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) disetujui: FR-158 dan UC-025 baru, SRS dan RTM 1.3 (158 FR), OS-SRS-002 1.2. Kondisi: OQ-012 dan OQ-022 sebelum Gate 5, OQ-003 sebelum gambling dikerjakan. Temuan di chat menyusul setelah rilis pertama. Penambahan fitur rilis pertama perlu CR Major.
 - Draf Phase 10 untuk rilis pertama ada di [`docs/09-ux/`](../09-ux/OS-UX-001_Discord-UX-Specification.md), versi 0.2 berstatus Draft. PO memutuskan OQ-129 sampai OQ-134 (16:35): nama command berbahasa Inggris, uang bernama Rosa Coins, kabar lewat DM, batas nada Onee-sama dan warna situs. Draf ini belum boleh menjadi dasar kode karena masukan Phase 8 dan 9 belum ada. OQ-135 sampai OQ-138 terbuka. [TASK-058](tasks/TASK-058-periksa-draf-ux.md) untuk Codex belum dijalankan. OQ-127 dan OQ-128 dipakai cabang `claude/phase5-arsitektur`.
 - [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) Major disetujui PO pada 2026-12-31 15:50 dan diterapkan Claude. Charter 1.1, GDD 1.8 dengan bagian Pengecualian rilis pertama, inventaris 1.3, SRS dan RTM 1.2 (157 FR, 793 blok), OS-SRS-002 1.1. Rule Index tetap 1.7. Angka versi SRS, RTM dan katalog di baris ini sudah digantikan CR-013.
@@ -53,6 +53,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2026-12-31 20:02 — Claude — Phase 5: waktu saat layanan terputus dan panel staf
+- Instruksi PO: (19:58) "[...] 5. Keluhan dan banding tetap diterima saat maintenance, tapi akan tetap di aksi setelah maintenance selesai [...] yang lain saya sudah sepakat". Pertanyaan yang disepakati mencakup panel staf menyusul dan waktu permainan berhenti saat laptop mati.
+- Dikerjakan oleh Claude: menulis CR-017, menyesuaikan arsitektur, ADR-011, CR-016 dan bahan Gate 4, menambah kasus mati paksa pada skenario 11 TASK-057. Codex menguji skenario itu dalam TASK-057.
+- Berkas berubah: CR-016, CR-017, OS-ARC-001, ADR-011, bahan Gate 4, TASK-057, OS-OQ-001, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: OQ-127 diputuskan. OQ-137 dijawab PO dan diterapkan lewat CR-017, sedangkan catatannya di register diperbarui dari cabang Phase 10.
+- Berikutnya: hasil TASK-057.
 
 ### 2026-12-31 17:14 — Claude — Phase 5: rilis pertama tanpa Redis dan BullMQ
 - Instruksi PO: (17:12) "Baiklah, Redis bisa kita tambahkan nanti jika bot sudah mulai mengalami lag".

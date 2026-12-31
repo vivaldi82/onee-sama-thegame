@@ -33,11 +33,12 @@ Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31
 - [CR-015](../15-change-requests/CR-015-tanpa-bullmq-dan-redis.md): rilis pertama tanpa BullMQ dan Redis. PO sudah memilihnya (17:12), sehingga Gate 4 hanya mengesahkannya.
 - [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md): batas memori, ukuran halaman dan waktu buka halaman 2,5 detik menjadi kebutuhan resmi. Angkanya diuji pada irisan pertama.
 - [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md): fungsi Owner pindah ke aplikasi Windows. PO sudah menyetujui arahnya. Yang masih perlu disahkan:
-  - panel staf di situs tidak dibuat pada rilis pertama, karena belum ada staf;
+  - panel staf di situs menyusul setelah rilis pertama. PO sudah sepakat (19:58);
   - Tauri dipakai sebagai pembungkus dan dibangun di GitHub Actions ([ADR-016](../14-adr/ADR-016-aplikasi-owner.md)). Cadangannya jendela aplikasi Edge;
   - masuk memakai login Discord dan PIN. PIN juga menjadi konfirmasi kedua untuk koreksi uang atau barang dan blokir permanen. Angkanya dikunci di Phase 9;
   - ukuran `.exe` dan pemasangnya masing-masing di bawah 10 MB;
   - target memori bertambah 100 MB.
+- [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md): waktu permainan berhenti saat layanan terputus lebih dari 60 detik. Keluhan dan banding diterima saat maintenance dan diputuskan sesudahnya. PO sudah menyetujui isinya (19:58).
 - Pool 10 koneksi untuk bot, 10 untuk situs dan 3 untuk layanan admin, tanpa PgBouncer (OS-ARC-001 §13).
 - Selama di laptop tidak ada janji persentase waktu tersedia (OS-ARC-001 §10).
 - Penilaian RSK-023 sampai RSK-026.
@@ -47,7 +48,6 @@ Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31
 | Hal | Tenggat |
 |---|---|
 | OQ-022, dasar ukuran kriteria 10% | Sebelum Gate 5 |
-| OQ-127, waktu permainan saat laptop mati | Sebelum Gate 6 |
 | OQ-012, bonus server PO | Rancangan memuat kedua pilihan |
 | OQ-128, salinan cadangan | Sebelum uji dengan pemain |
 | Login Discord dari aplikasi Owner ke `127.0.0.1` | Dicoba di Phase 9 |

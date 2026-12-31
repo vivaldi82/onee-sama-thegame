@@ -181,6 +181,16 @@ Rancangan waktu ada di [ADR-011](../14-adr/ADR-011-waktu-basis-data.md) dan peng
 
 Pekerja berada di proses bot pada rilis pertama, dengan berkas masuk sendiri. Kunci advisory memastikan satu instans bot dan pekerja saja yang aktif per basis data.
 
+### Layanan terputus dan maintenance
+
+PO menyetujui aturan berikut pada 2026-12-31 19:58. Pengesahannya lewat [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md).
+
+- Selama tersambung ke Discord, bot menyimpan satu sinyal waktu di PostgreSQL setiap 10 detik.
+- Bila sinyal terakhir lebih tua dari 60 detik, waktu permainan dianggap berhenti sejak sinyal itu. Fungsi tenggat di bot dan situs memakai aturan yang sama. Pasar di situs tetap dapat dipakai bila hanya bot yang mati.
+- Saat layanan pulih, bot menyimpan rentang penghentian sebelum menerima aksi dan sebelum pekerja menyelesaikan tenggat. Ini juga berlaku setelah laptop bangun dari tidur.
+- Pekerja melewati tenggat selama sinyal sudah basi. Hal yang sudah diselesaikan sebelum gangguan diketahui tidak dibuka lagi.
+- Gerbang maintenance menolak aksi pemain kecuali pengiriman keluhan dan banding. Keduanya hanya menyimpan kasus dan tidak mengubah nilai atau sanksi. Keputusannya menunggu maintenance berakhir.
+
 ## 10. Berjalan di laptop dan pindah ke AWS
 
 Pada uji dengan pemain, Compose menjalankan `postgres`, `bot`, `web` dan `admin`. Migrasi dijalankan sebelum ketiga aplikasi. Hanya situs yang dibuka ke internet ([ADR-014](../14-adr/ADR-014-operasi-di-laptop.md)). Layanan admin hanya menerima koneksi dari laptop. Setelah pindah ke AWS, aplikasi Owner mencapainya lewat jaringan pribadi Tailscale ([ADR-016](../14-adr/ADR-016-aplikasi-owner.md)).
@@ -189,7 +199,7 @@ Setelah mati mendadak:
 
 1. PostgreSQL memulihkan transaksi yang sudah tuntas dari WAL. `fsync`, `full_page_writes` dan `synchronous_commit` harus menyala.
 2. Bot, situs dan layanan admin menunggu PostgreSQL sehat.
-3. Pekerja membaca outbox dan tenggat yang tertinggal.
+3. Bot mencatat rentang penghentian menurut §9, lalu pekerja membaca outbox dan tenggat yang tertinggal.
 4. Pemeriksaan saldo dan barang dijalankan sekali sebelum aksi pemain dibuka.
 
 Pengaturan PostgreSQL melindungi dari proses atau laptop yang mati. Cakram yang rusak hanya dapat dipulihkan dari cadangan. Karena itu cadangan disimpan di cakram lain dan satu salinan di luar laptop (OQ-128). Jadwal dan uji pemulihannya ditulis di Phase 16.
@@ -334,7 +344,7 @@ Hal yang sudah disiapkan: tidak ada keadaan permainan di memori, waktu berasal d
 | CR-016, aplikasi Owner terpisah | Rancangan ini sudah memakainya karena PO menyetujui arahnya. Bila tidak disahkan, layanan admin kembali menjadi bagian situs, sedangkan aksi Owner tetap |
 | CR-015, menambahkan Redis nanti | Antrian dan batas permintaan hanya berada di `platform`, sehingga dapat dipindahkan ke Redis tanpa mengubah `game-core` |
 | OQ-126, daftar tombol fitur | Tiap aksi membawa kelompok fitur. Daftar kelompok ditetapkan sebelum Gate 7 |
-| OQ-127, laptop mati tanpa maintenance | Daftar rentang penghentian dapat menampung rentang dari sinyal terakhir sampai layanan pulih |
+| CR-017, waktu saat layanan terputus | Rancangan §9 sudah memakainya karena PO menyetujui isinya. Bila tidak disahkan, pencatatan rentang gangguan dihapus dan tenggat berjalan terus |
 | OQ-128, salinan cadangan | Tujuan salinan hanya nilai konfigurasi |
 | OQ-011, akses audit yang lebih luas | Pembacaan log memakai izin sendiri |
 

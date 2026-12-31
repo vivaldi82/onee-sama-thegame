@@ -32,7 +32,7 @@
 | Peran staf dan riwayat tindakan | Riwayat di aplikasi Owner | Peran diatur Owner di aplikasi |
 | Panel staf di situs | Tidak dibuat | Dibuat lewat pekerjaan tersendiri |
 
-PO belum menyinggung secara khusus bahwa panel staf menyusul. Alasannya, rilis pertama hanya memiliki peran Owner (CR-012), sehingga panel staf belum memiliki pemakai.
+PO sepakat bahwa panel staf menyusul (2026-12-31 19:58). Rilis pertama hanya memiliki peran Owner (CR-012), sehingga panel staf belum memiliki pemakai.
 
 ## Teks usulan
 

@@ -6,7 +6,7 @@
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
 | Approved By | menunggu PO di Gate 4 |
-| Related | FR-020, FR-059, FR-060, FR-078, FR-150, FR-153, OQ-111, OQ-125, OQ-127, RULEBOOK §5.3, ADR-010 |
+| Related | FR-020, FR-059, FR-060, FR-078, FR-150, FR-153, OQ-111, OQ-125, OQ-127, CR-017, RULEBOOK §5.3, ADR-010 |
 
 # ADR-011: Waktu berasal dari basis data dan tenggat dapat berhenti
 
@@ -22,7 +22,7 @@ Jeda, tenggat dan pergantian hari harus sama di bot dan situs. Sebagian tenggat 
 
 ## Decision
 
-Waktu penerimaan aksi adalah waktu PostgreSQL pada awal transaksi pertama. Tenggat yang dapat berhenti menyimpan waktu mulai, lama berlaku dan kelompok fiturnya. Sistem mencatat rentang penghentian, menggabungkan yang tumpang tindih, lalu menambahkannya saat menghitung tenggat. Tenggat yang tetap berjalan disimpan sebagai waktu biasa. Hak dinilai dari waktu tersebut, bukan dari saat pekerja memproses barisnya.
+Waktu penerimaan aksi adalah waktu PostgreSQL pada awal transaksi pertama. Tenggat yang dapat berhenti menyimpan waktu mulai, lama berlaku dan kelompok fiturnya. Sistem mencatat rentang penghentian, menggabungkan yang tumpang tindih, lalu menambahkannya saat menghitung tenggat. Tenggat yang tetap berjalan disimpan sebagai waktu biasa. Layanan yang terputus lebih dari 60 detik dicatat sebagai rentang penghentian sejak sinyal terakhir (OQ-127, CR-017). Hak dinilai dari waktu tersebut, bukan dari saat pekerja memproses barisnya.
 
 ## Reasoning
 
@@ -36,7 +36,7 @@ Negatif: setiap pembaca tenggat harus memakai fungsi yang sama. Indeks waktu saj
 
 ## Risks
 
-Jam laptop dapat salah. Bandingkan waktu PostgreSQL dengan waktu interaksi Discord dan beri peringatan bila berbeda. Batas selisih ditetapkan di Phase 17. Laptop yang mati mendadak belum dianggap maintenance. Pilihan itu menunggu OQ-127, dan rentang penghentian dapat menampung kedua jawabannya.
+Jam laptop dapat salah. Bandingkan waktu PostgreSQL dengan waktu interaksi Discord dan beri peringatan bila berbeda. Batas selisih ditetapkan di Phase 17. Tenggat yang jatuh dalam 60 detik pertama gangguan dapat dinilai lewat lebih dahulu, lalu berlaku lagi setelah gangguan diketahui. Pekerja tidak menyelesaikan tenggat saat sinyal basi, dan hal yang sudah selesai tidak dibuka lagi.
 
 ## Revisit condition
 
