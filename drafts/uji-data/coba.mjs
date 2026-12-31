@@ -27,6 +27,7 @@ await done('tombol konfirmasi dua kali')
 {
   await a.craft(pool, 1, null, 1); const o = (await a.sell(pool, 1, 1, 3, 40, 0.3)).offer
   assert.equal((await a.close(pool, o, 3)).code, 16); await new Promise(r => setTimeout(r, 350))
+  assert.equal((await a.close(pool, o, 3)).code, 16); assert.ok(await a.beat(pool)) // belum ada sinyal sesudah tenggat
   const r = await all([a.close(pool, o, 3), a.close(pool, o, 3)]); assert.equal(ok(r), 1)
 }
 await done('pekerja terlalu cepat')
@@ -36,6 +37,7 @@ for (let i = 0; i < 90; i++) await all([a.work(pool, 2), a.work(pool, 3)])
 for (let i = 0; i < 100; i++) {
   await a.craft(pool, 1, null, 1); const o = (await a.sell(pool, 1, 1, 3, 40, i % 2 ? 0.03 : 3600)).offer
   if (i % 2) await new Promise(r => setTimeout(r, Math.random() * 30))
+  if (i % 2) await a.beat(pool)
   const late = f => new Promise(r => setTimeout(r, Math.random() * 12)).then(f)
   const r = await all([a.buy(pool, 2, o), a.buy(pool, 3, o), late(() => a.close(pool, o, 2)), ...(i % 2 ? [late(() => a.close(pool, o, 3))] : [])])
   if (!ok(r)) await a.close(pool, o, 2)
@@ -90,6 +92,34 @@ await done('asal dan penyerahan pertama')
   assert.deepEqual([await due(69), await due(70)], [false, true]); await q('delete from pause')
 }
 await done('jeda')
+// 9b. layanan mati: tenggat yang lewat selama bot diam tidak ditutup, lalu mundur sepanjang jeda. Batas 60 detik diperkecil menjadi 1 detik.
+{
+  const wait = ms => new Promise(r => setTimeout(r, ms)), o = []; await a.beat(pool)
+  for (let i = 0; i < 5; i++) { await a.craft(pool, 21, null, 1); o.push((await a.sell(pool, 21, 1, 3, 40, 0.6)).offer) }
+  await wait(1300); for (const x of o) assert.equal((await a.close(pool, x, 3)).code, 16)
+  assert.ok(await a.beat(pool, { limit: 1 })); assert.equal((await q('select * from pause where cause=3')).length, 1)
+  for (const x of o) assert.equal((await a.close(pool, x, 3)).code, 16)
+  await wait(700); await a.beat(pool, { limit: 1 }); for (const x of o) assert.ok((await a.close(pool, x, 3)).ok); await q('delete from pause')
+}
+await done('layanan mati')
+// 9c. kunci sinyal selalu dipegang tiga transaksi panjang yang saling bersambung: tanpa batas tunggu yang kembali 2 detik, sinyal tidak pernah tersimpan
+for (const old of [2, 1e9]) {
+  await q('update heartbeat set seen_at=clock_timestamp()'); let stop = false, maks = 0, gagal = 0
+  const hold = all([0, 1, 2].map(async i => { await new Promise(r => setTimeout(r, i * 450)); while (!stop) await q('select pg_advisory_xact_lock_shared(2),pg_sleep(1.35)') }))
+  await new Promise(r => setTimeout(r, 1000)); const t0 = Date.now()
+  while (Date.now() - t0 < 9000) { if (!await a.beat(pool, { old })) gagal++; await new Promise(r => setTimeout(r, 1000)); maks = Math.max(maks, Number((await q('select extract(epoch from clock_timestamp()-seen_at) a from heartbeat'))[0].a)) }
+  stop = true; await hold; console.log('sinyal, batas tua', old, 'umur maksimum', maks.toFixed(1), 'gagal', gagal); if (old === 2) assert.ok(maks < 7)
+}
+await q('delete from pause')
+await done('sinyal di bawah transaksi panjang')
+// 9d. jenis uang baru: sumber dan pengeluaran cukup didaftarkan, tanpa mengubah tabel
+{
+  await q("insert into ledger_kind values(24,'uji_sumber',2),(35,'uji_biaya',3)")
+  assert.ok((await a.act(pool, { player: 22, command: 90 }, async x => { await x.lock(22); x.pay(22, 24, 500) })).ok)
+  assert.ok((await a.act(pool, { player: 22, command: 91 }, async x => { await x.lock(22); x.pay(22, 35, -200) })).ok)
+  assert.deepEqual((await q("select flow,sum(coins_delta) s from ledger join ledger_kind k on k.id=kind where kind in (24,35) group by 1 order by 1")).map(r => [r.flow, Number(r.s)]), [[2, 500], [3, -200]])
+}
+await done('jenis uang baru')
 // 10. beban campuran 20 serentak, saldo dicatat pada waktu acak untuk diuji balik
 {
   const snaps = [], t0 = Date.now(), lat = [], err = {}; let n = 0, stop = false

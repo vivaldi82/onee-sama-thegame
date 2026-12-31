@@ -636,7 +636,7 @@ create function paused(f smallint, a timestamptz, b timestamptz) returns interva
   select coalesce(sum(upper(r) - lower(r)), interval '0')
   from (select range_agg(tstzrange(from_at, coalesce(until_at, 'infinity'))) as m
         from pause where feature in (0, f) and from_at < b and coalesce(until_at, 'infinity') > a) x,
-       unnest(x.m * tstzmultirange(tstzrange(a, b))) r $$;
+       unnest(x.m * tstzmultirange(tstzrange(a, greatest(a, b)))) r $$;
 create function is_due(f smallint, opened timestamptz, due timestamptz, t timestamptz) returns boolean stable language sql as $$
   select t - opened - paused(f, opened, t) >= due - opened $$;
 create function balance_at(p integer, t timestamptz) returns table (coins bigint, held bigint) stable language sql as $$

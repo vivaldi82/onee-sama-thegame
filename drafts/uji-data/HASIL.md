@@ -1,6 +1,6 @@
 # Uji rancangan data Phase 6
 
-Dijalankan Claude pada 2026-12-31, PostgreSQL 16.16 di mesin cloud. Semua harga, resep dan sebaran aksi adalah data uji. Kecepatannya bukan ukuran laptop PO.
+Dijalankan Claude pada 2026-12-31 dan diulang 2027-01-01 setelah TASK-065, PostgreSQL 16.16 di mesin cloud. Semua harga, resep dan sebaran aksi adalah data uji. Kecepatannya bukan ukuran laptop PO.
 
 ## Isi folder
 
@@ -31,14 +31,19 @@ Dua belas pencocokan OS-DB-002 §7 diperiksa setelah setiap kelompok, dan semuan
 | Urutan cerita, 40 putaran untuk lima dan dua cerita | Setiap putaran lengkap dan tidak ada cerita berurutan yang sama |
 | Stok lama dan baru dijual, lalu dijual lagi | 6 dari 12 unit baru dihitung laku, sekali saja |
 | Jeda yang saling tumpang tindih | Dihitung sekali |
-| 20 aksi serentak selama 10 detik | 13.637 percobaan, 1.273 per detik, p95 26,7 ms, tanpa galat |
-| Saldo pada waktu lampau | 1.500 dari 1.500 sama dengan salinan saat itu |
+| Lima penawaran jatuh tempo selama bot mati | Tidak ditutup, tenggat mundur sepanjang jeda, lalu semuanya ditutup |
+| Tiga transaksi panjang terus memegang kunci sinyal selama 9 detik | Umur sinyal paling lama 2,5 detik dengan batas yang kembali 2 detik. Dengan 500 ms tetap, sinyal tidak pernah tersimpan |
+| Satu sumber dan satu pengeluaran baru | Cukup didaftarkan di `ledger_kind` |
+| 20 aksi serentak selama 10 detik | 10.106 percobaan, 1.003 per detik, p95 36,2 ms, tanpa galat |
+| Saldo pada waktu lampau | 1.400 dari 1.400 sama dengan salinan saat itu |
 | Peran basis data dan CHECK | Semua perintah terlarang ditolak |
 
-Dua kesalahan rancangan ditemukan dan diperbaiki:
+Empat kesalahan ditemukan dan diperbaiki:
 
 - Pekerjaan yang ditolak menyimpan kuncinya, sehingga penawaran tidak pernah dapat kedaluwarsa. Kunci pekerjaan yang ditolak sekarang dilepas.
 - Tombol konfirmasi yang ditekan dua kali punya dua ID interaksi. Pengajuan sekarang menyimpan aksi yang memakainya.
+- Purwarupa menutup penawaran berdasarkan jam saat itu, bukan sinyal bot. Codex menemukannya di TASK-065.
+- Fungsi `paused` gagal bila sinyal terakhir lebih tua dari pembukaan penawaran. Kasus itu muncul setelah perbaikan di atas.
 
 ## Ukuran dan kecepatan baca
 
@@ -50,7 +55,6 @@ Data: 100 akun, 200 percobaan sehari, 42 hari. Rinciannya ada di OS-DB-001 §3 d
 
 ## Belum diuji
 
-- Pembukaan pekan dan kunci sinyal di bawah beban (TASK-065).
 - Praktik, permintaan Onee-sama, ujian, bengkel dan blokir permanen.
 - Pencocokan malam yang memakai riwayat padat, dan ukuran pada pola main yang sebenarnya.
-- Laptop PO.
+- Batas tunggu sinyal yang kembali 2 detik di laptop PO. Pembukaan pekan dan kunci sinyal sudah diuji di sana lewat TASK-065.

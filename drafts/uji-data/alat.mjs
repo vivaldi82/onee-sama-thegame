@@ -161,7 +161,8 @@ export const sell = (pool, p, kind, qty, price, ttl = 3600, key) => act(pool, { 
   return { offer: o }
 })
 const offerRow = async (x, o) => {
-  const r = (await x.q('select *,is_due(1::smallint,opened_at,due_at,clock_timestamp()) late from offer where id=$1 for update', [o])).rows[0]
+  // late: tampak lewat, cukup untuk menolak pembeli. done: ada sinyal bot sesudah tenggat, syarat penyelesaian permanen (ADR-011).
+  const r = (await x.q('select *,is_due(1::smallint,opened_at,due_at,clock_timestamp()) late,is_due(1::smallint,opened_at,due_at,(select seen_at from heartbeat)) done from offer where id=$1 for update', [o])).rows[0]
   if (r.state) throw new Reject(13)
   return r
 }
@@ -189,10 +190,24 @@ export async function close(pool, o, state, key) {
   return act(pool, { player: state === 2 ? seller : null, command: state === 2 ? 6 : 101, signal: true, ref: o, key: state === 3 ? 'j:offer:' + o : key }, async x => {
     await x.lock(seller)
     const r = await offerRow(x, o)
-    if (state === 3 && !r.late) throw new Reject(16)
+    if (state === 3 && !r.done) throw new Reject(16)
     for (const s of (await x.q('delete from stack where offer_id=$1 returning *', [o])).rows) await x.addStack(seller, s.lot_id, s.kind_id, s.qty, s.sold)
     await x.q('update offer set state=$3,closed_action_id=$2 where id=$1', [o, x.id, state])
   })
+}
+// Sinyal bot. Batas tunggunya pendek supaya pemain tidak ikut tertahan, dan kembali 2 detik bila sinyal sudah tua.
+export async function beat(pool, { limit = 60, old = 30, short = 500 } = {}) {
+  const c = await pool.connect()
+  try {
+    await c.query('begin')
+    const age = Number((await c.query('select extract(epoch from clock_timestamp()-seen_at) a from heartbeat')).rows[0].a)
+    await c.query(`set local lock_timeout=${age < old ? short : 2000}`)
+    await c.query('select pg_advisory_xact_lock($1)', [SIGNAL])
+    await c.query(`with t as materialized (select clock_timestamp() n), h as (select seen_at p,n from heartbeat,t),
+      g as (insert into pause(from_at,until_at,feature,cause) select p,n,0,3 from h where n-p>$1*interval '1 second')
+      update heartbeat set seen_at=n from h`, [limit])
+    await c.query('commit'); return true
+  } catch (e) { await c.query('rollback'); if (e.code === '55P03') return false; throw e } finally { c.release() }
 }
 export const ask = (pool, p, kind, qty, pay, key) => act(pool, { player: p, command: 7, key }, async x => {
   await x.lock(p); x.pay(p, 1, -pay, pay)
@@ -203,7 +218,7 @@ export async function supply(pool, p, req, key) {
   return act(pool, { player: p, command: 8, signal: true, ref: req, key }, async x => {
     if (owner === p) throw new Reject(14)
     await x.lock(p, owner)
-    const r = (await x.q('select * from buy_request where id=$1 for update', [req])).rows[0]; if (r.state) throw new Reject(13)
+    const r = (await x.q('select *,is_due(1::smallint,opened_at,due_at,clock_timestamp()) late from buy_request where id=$1 for update', [req])).rows[0]; if (r.state) throw new Reject(13); if (r.late) throw new Reject(15)
     x.pay(owner, 12, 0, -(r.pay - FEE)); x.pay(owner, 31, 0, -FEE); x.pay(p, 13, r.pay - FEE)
     for (const s of await x.take(p, r.kind_id, r.qty)) {
       await x.addStack(owner, s.lot_id, s.kind_id, s.qty, true)

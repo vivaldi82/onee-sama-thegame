@@ -2,11 +2,11 @@
 |---|---|
 | Document ID | OS-DB-002 |
 | Title | Concurrency & Transaction Design |
-| Version | 0.9 |
+| Version | 0.9.1 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
+| Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016 |
 | Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018 |
@@ -55,6 +55,7 @@ Hak sekali seumur akun dijaga kunci utama `player_right`. Hak harian dijaga `dai
 | `BATAS_SINYAL` | 60 detik | Nilai CR-017, enam kali jarak sinyal. TASK-064 menguji tepat di batasnya |
 | Jarak sinyal | 10 detik | ADR-011 |
 | `lock_timeout` | 2 detik | ADR-010 |
+| `lock_timeout` khusus sinyal bot | 500 ms. Menjadi 2 detik bila sinyal terakhir sudah 30 detik | Selama bot mengantre, pemain di belakangnya ikut menunggu. Batas pendek menurunkan tunggu terlama dari sekitar 2,1 detik menjadi 0,62 detik (TASK-065). Bila transaksi panjang terus bersambung, batas pendek saja membuat sinyal tidak pernah tersimpan, sehingga batasnya kembali 2 detik |
 | Pengulangan deadlock (`40P01`) | Paling banyak 3 kali, kunci dan waktu penerimaan tetap | Deadlock berarti urutan kunci dilanggar, jadi kejadiannya juga dicatat sebagai galat |
 | Pengulangan `55P03` | Aksi pemain 1 kali, sinyal bot terus dicoba setiap detik | Pemain tidak menunggu lebih dari sekitar 4 detik. Sinyal yang berhenti akan terbaca sebagai layanan mati |
 | Masa pengajuan | 15 menit | Sama dengan masa token interaksi Discord. Pengajuan yang lewat dijawab "sudah kedaluwarsa" |
@@ -87,7 +88,7 @@ Penguncian optimistik hanya dipakai untuk pesan keluar, lewat `lease_token`. Dat
 
 ## 3. Aksi bernilai
 
-Semua aksi memakai §1. Kolom Kunci hanya menyebut tambahan setelah langkah 3. P berarti `player`.
+Semua aksi memakai §1. Kolom Kunci hanya menyebut yang ditambahkan aksi itu. P berarti `player`. "Sinyal" berarti langkah 2 berlaku, dan kunci itu selalu diambil sebelum `receipt`. Urutan terbalik dapat membuat dua kiriman dari aksi yang sama saling menunggu di belakang bot.
 
 | Aksi | Kunci, berurutan | Perubahan dalam satu transaksi | Pengaman kedua |
 |---|---|---|---|
@@ -120,6 +121,7 @@ Semua aksi memakai §1. Kolom Kunci hanya menyebut tambahan setelah langkah 3. P
 
 Penjelasan tambahan:
 
+- **Kemajuan permintaan Onee-sama** ditulis produksi tanpa mengunci `onee_quest` dan tanpa menilai tenggat. Bila permintaan ditutup pada saat yang sama, kemajuan dapat tertulis sesudahnya, tetapi tidak memberi apa pun. Hadiah hanya terbit lewat aksi "Penuhi permintaan Onee-sama", yang mengunci permintaan lalu memeriksa status, tenggat dan kuota. Mengunci permintaan pada setiap produksi akan membuat semua pembuat barang saling menunggu.
 - **Stok praktik.** Dua praktik atas dua unit berbeda dapat sama-sama membaca stok sebelum yang lain selesai. Karena itu praktik mengambil kunci advisory `(3, jenis × 4 + tingkat)` di urutan 8, setelah menutup penawarannya, lalu menghitung stok pada pernyataan berikutnya. Unitnya sendiri ditambahkan kembali ke hitungan. Penjual yang menarik barang tidak perlu kunci ini. Penarikannya terjadi sebelum atau sesudah hitungan itu.
 - **Produksi massal** memakai satu transaksi. Hitungan bengkel berjalan berurutan di memori, lalu ditulis sekali.
 - **Undian** dilakukan setelah semua kunci didapat. Hasilnya disimpan di `activity.detail`, sehingga pengulangan tidak mengundi lagi.
@@ -152,7 +154,10 @@ Penjelasan tambahan:
 
 **Sinyal bot** mengambil advisory 2 secara eksklusif, lalu membaca waktu. Bila sinyal terakhir berumur lebih dari 60 detik, baris `pause` dengan sebab 3 disimpan dalam transaksi yang sama.
 
-**Tenggat** disimpan sebagai `opened_at` dan `due_at` tanpa jeda. `is_due` menjumlahkan gabungan selang `pause` untuk fitur itu dan untuk seluruh permainan. `due_at` hanya batas awal bagi pekerja, karena jeda selalu memundurkan tenggat. Penyelesaian permanen memerlukan sinyal pada atau setelah tenggat (ADR-011).
+**Tenggat** disimpan sebagai `opened_at` dan `due_at` tanpa jeda. `is_due` menjumlahkan gabungan selang `pause` untuk fitur itu dan untuk seluruh permainan. `due_at` hanya batas awal bagi pekerja, karena jeda selalu memundurkan tenggat. Dua pemeriksaan memakai waktu yang berbeda (ADR-011):
+
+- Pembeli atau pemasok ditolak bila `is_due` benar pada waktu PostgreSQL saat itu. Penawarannya tidak berubah.
+- Penyelesaian permanen, seperti kedaluwarsa, memerlukan `is_due` benar pada `heartbeat.seen_at`. Memakai waktu saat itu adalah kesalahan: TASK-065 menemukan 250 penawaran yang ditutup selama bot mati, padahal tenggatnya kemudian mundur. Pencocokan §7 tidak menangkapnya, sehingga pengujian produk harus memuat kasus ini.
 
 Tenggat pasar, permintaan, cerita dan permintaan Onee-sama ikut berhenti. Jeda kerja, `JEDA_PINDAH`, sanksi, hari dan pekan tetap berjalan.
 
@@ -189,8 +194,15 @@ Setelah pemadatan, butir 1 dan 2 tetap dapat diperiksa dari baris yang tersisa. 
 
 [Uji rancangan](../../drafts/uji-data/HASIL.md) menjalankan §1 sampai §4 pada skema lengkap untuk `work`, produksi, penawaran, pembelian, penarikan, kedaluwarsa, permintaan pemain, koreksi, seri dan urutan cerita. Kedua belas pencocokan lulus setelah setiap uji.
 
+[TASK-065](../ai/tasks/TASK-065-uji-beban-pekan-dan-sinyal.md#hasil-diisi-pelaksana) menjalankan pembukaan pekan dan kunci sinyal di bawah beban pada laptop PO, dengan 100 akun dan 20 aksi serentak:
+
+- Sepuluh pergantian pekan memberi satu baris `week` dengan saldo yang tepat, tanpa aksi hilang.
+- Sinyal bot tersimpan 90 dari 90 kali saat pembelian terus berjalan, dan tidak pernah ada jeda palsu.
+- Satu transaksi yang macet 3 detik saat pekan dibuka membuat pemain lain menunggu sampai 3,1 detik. Dua dari 300 aksi perlu dicoba ulang, dan keduanya berhasil.
+
+Setelah tinjauan, Claude mengulang uji layanan mati dan sinyal di bawah transaksi panjang dengan aturan §5 dan batas waktu §1. Keduanya lulus di mesin cloud. Batas yang kembali 2 detik belum dijalankan di laptop.
+
 Belum terbukti pada skema ini:
 
-- pembukaan pekan dan kunci sinyal di bawah beban, yang menjadi syarat Gate 5 dan dikerjakan Codex pada [TASK-065](../ai/tasks/TASK-065-uji-beban-pekan-dan-sinyal.md);
 - praktik, blokir permanen, permintaan Onee-sama, ujian dan bengkel. Rancangannya memakai kunci yang sama, tetapi ujinya baru ada bersama kode di Phase 13 sampai 15;
 - pesan bagi pemain saat `55P03`, yang ditulis di Phase 10.

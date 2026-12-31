@@ -2,11 +2,11 @@
 |---|---|
 | Document ID | OS-DB-001 |
 | Title | Database Specification |
-| Version | 0.9 |
+| Version | 0.9.1 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
+| Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016 |
 | Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018 |
@@ -102,6 +102,22 @@ Golongan 1 menjadi pembilang ukuran 10% antarpemain (OQ-022). Golongan 1, 2 dan 
 | 34 | Pindah profesi | 3 | Turun |
 
 Harga p dan potongan f juga tersimpan di `trade`. Pembeli membayar p dalam dua baris, sehingga potongan terpisah dari uang yang sampai ke penjual. Layar tetap menampilkan p sebagai harga dan f sebagai potongan penjual.
+
+### 4.2 Menambah sumber atau pengeluaran
+
+Phase 7 belum selesai dan dapat menambah jenis uang. Jenis baru didaftarkan sebagai satu baris `ledger_kind` lewat migrasi, tanpa mengubah tabel `ledger`. Laporan dan pencocokan membaca golongannya, sehingga jenis itu langsung ikut terhitung. [Uji rancangan](../../drafts/uji-data/HASIL.md) menambahkan satu sumber dan satu pengeluaran dengan cara ini.
+
+| Bentuk pengeluaran | Yang ditambahkan |
+|---|---|
+| Biaya pada aksi, misalnya perawatan atau kerja | Satu jenis golongan 3 |
+| Potongan berupa persen atau bertingkat | Tidak ada. `trade.fee` menyimpan hasilnya. Bila satu jual beli punya beberapa potongan, `trade.fee` memuat jumlahnya |
+| Biaya berkala untuk semua akun | Satu jenis golongan 3 dan pekerjaan dengan kunci per akun dan periode |
+| Batas pendapatan per hari atau pekan | Kolom hitungan pada `player`, seperti `shop_used` |
+| Barang atau hak baru yang dijual sistem | Baris `item_kind`, atau kode baru pada `player_right` |
+
+Dua bentuk terakhir dan biaya berkala tetap memerlukan rancangan dan CR sendiri.
+
+### 4.3 Pemeriksaan
 
 Untuk setiap transaksi, jumlah baris golongan 1 harus nol. Pemeriksaan malam memakai aturan ini bersama pencocokan pada OS-DB-002 §7.
 
