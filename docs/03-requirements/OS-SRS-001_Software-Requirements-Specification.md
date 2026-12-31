@@ -2,12 +2,12 @@
 |---|---|
 | Document ID | OS-SRS-001 |
 | Title | Software Requirements Specification |
-| Version | 1.2 |
+| Version | 1.3 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-012 |
+| Approved By | Vivaldi (Product Owner), CR-013 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
 | Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013 |
@@ -30,7 +30,7 @@ Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan enam belas fungsi w
 
 SRS mengikuti GDD 1.8 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
 
-Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Untuk rilis pertama, blok yang berlaku mengikuti [OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) §2 dan [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) (OQ-021, OQ-034, OQ-051, OQ-054). FR-036 pada rilis pertama menguji alat yang keluar permanen saat daya tahannya habis, tanpa jatah perbaikan. OQ-022 jatuh tempo sebelum G5. PO menetapkan `UNTUNG_MINIMAL` sebesar 5% untuk jual beli langsung (OQ-100). Pengujian parameter ekonomi tetap di Phase 7.
+Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Baris Rilis pada tiap kebutuhan adalah penanda dari Gate 3. Untuk rilis pertama, blok yang berlaku mengikuti [OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) §2 dan [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) (OQ-021, OQ-034, OQ-051, OQ-054). FR-036 pada rilis pertama menguji alat yang keluar permanen saat daya tahannya habis, tanpa jatah perbaikan. OQ-022 jatuh tempo sebelum G5. PO menetapkan `UNTUNG_MINIMAL` sebesar 5% untuk jual beli langsung (OQ-100). Pengujian parameter ekonomi tetap di Phase 7.
 
 ## 3. Definisi
 
@@ -69,6 +69,7 @@ Sistem harus menampilkan data akun yang sama di setiap server tempat akun Discor
 
 - Sumber: GAME-002
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN dua akun X dan Y dengan profil, progres, saldo dan persediaan berbeda bermain di server A dan B WHEN masing-masing membuka data sendiri di kedua server THEN keempat kelompok data di A dan B cocok dengan keadaan awal akun masing-masing.
 - GIVEN keadaan tersebut tanpa aksi lain WHEN X menyelesaikan aksi sah di A yang mengubah datanya lalu membaca data di B THEN profil, progres, saldo dan persediaan X di kedua server sama dengan hasil yang diharapkan setelah aksi, termasuk bagian yang tidak berubah. Data Y tetap semula. Ulangi dari B ke A dan pilih aksi yang bersama-sama menguji perubahan pada keempat kelompok. Tukar peran X dan Y dan ulangi kedua arah. Gunakan aksi yang tidak melibatkan akun pembanding dan periksa bahwa keempat kelompok datanya tetap sama di kedua server.
 
@@ -78,6 +79,7 @@ Sistem harus menambah satu hitungan per `work` yang berhasil dan mengurangi sisa
 
 - Sumber: GAME-051, GAME-064, GAME-240, GAME-372, GAME-469, GAME-471, GAME-849
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN saldo hitungan n WHEN satu `work` berhasil dan permintaan yang sama dikirim ulang THEN saldo menjadi n + 1 dan tetap n + 1 setelah pengulangan.
 - GIVEN saldo n WHEN `work` ditolak atau praktik gagal (uji terpisah) THEN saldo tetap n.
 - GIVEN saldo n tanpa pekerjaan atau praktik baru WHEN pemain berganti profesi, melewati awal pekan atau berpindah server (uji terpisah) THEN saldo tetap n setelah setiap perpindahan.
@@ -91,6 +93,7 @@ Sistem harus membatalkan praktik bila harga, unit atau biaya hitungan saat penye
 
 - Sumber: GAME-063, GAME-064, GAME-469, GAME-471, GAME-524, GAME-529
 - Prioritas usulan: Must
+- Rilis: MVP
 
 Pada konfirmasi dan tepat sebelum pembelian, hitung stok global penawaran satuan yang sah untuk jenis, cabang, tahap dan tingkat yang sama. Sertakan unit terpilih. Abaikan penawaran sendiri, kedaluwarsa dan unit yang tidak memenuhi syarat asal. “Tanpa efek” pada FR-002–004 berarti praktik tidak mengubah saldo, potongan, kepemilikan, stok, ikatan, hitungan, energi, jeda atau EXP. Perubahan independen dari aksi lain tetap berlaku.
 
@@ -107,6 +110,7 @@ Sistem harus menerapkan seluruh efek praktik bersama dan hanya sekali untuk unit
 
 - Sumber: GAME-063, GAME-064, GAME-096, GAME-240, GAME-379, GAME-469, GAME-470, GAME-471, GAME-523, GAME-524, GAME-528, GAME-534, GAME-807, GAME-849
 - Prioritas usulan: Must
+- Rilis: MVP
 
 Gunakan permintaan Discord yang masing-masing sah bila dijalankan sendiri. Pemain belum mencapai level maksimum. Catat keadaan awal kedua pihak. Gunakan harga p, potongan pekan penyelesaian f, biaya hitungan k dan biaya energi praktik e. Jaga biaya hitungan tetap sama saat menguji persaingan.
 
@@ -132,6 +136,7 @@ Web admin harus menyediakan riwayat ledger per pemain dalam mode hanya baca.
 
 - Sumber: GAME-802, GAME-811, GAME-816, GAME-817, OQ-005/OQ-007
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - GIVEN staf berwenang dan dua pemain dengan beberapa entri berbeda yang diketahui WHEN staf meninjau seluruh riwayat masing-masing secara bergantian THEN hasil setiap pemain sama persis dengan kumpulan entri pemain itu, tanpa entri hilang, ganda atau milik pemain lain.
 - GIVEN staf memiliki hak baca WHEN staf mencoba mengubah atau menghapus entri melalui setiap jalur layanan riwayat yang tersedia, termasuk tanpa menggunakan tombol antarmuka (uji terpisah) THEN layanan tidak menerima perubahan atau penghapusan dan seluruh entri kedua pemain tetap identik setelah dibaca ulang. Bila tidak ada operasi tulis pada layanan, verifikasi ketiadaannya di sisi layanan. Tampilan saja tidak cukup sebagai bukti.
 - GIVEN staf telah membuka riwayat dan pemilik kemudian mencabut kewenangan bacanya WHEN staf meminta ulang riwayat dalam sesi yang sama THEN layanan menolak permintaan baru tanpa mengirim entri. Verifikasi bersama SEC-003.
@@ -144,6 +149,7 @@ Web admin harus mensyaratkan alasan dan konfirmasi dua langkah untuk setiap aksi
 
 - Sumber: GAME-802, GAME-803, GAME-809, GAME-810, GAME-811, GAME-813, GAME-816, GAME-818, OQ-005/OQ-007
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 
 Jalankan kasus berikut untuk perubahan nilai dan perubahan hak akses secara terpisah. Gunakan aksi dengan hasil yang diketahui. Untuk koreksi saldo atau persediaan, penuhi pula syarat persetujuan pemilik bot kecuali pada uji penolakannya.
 
@@ -164,6 +170,7 @@ Sistem hanya boleh memberi bahan terikat jika pilihan berisiko pada cerita `work
 
 - Sumber: GAME-086, GAME-155, GAME-158, GAME-223, GAME-224, GAME-232, GAME-233, GAME-234, GAME-235, GAME-236, GAME-237, GAME-238, GAME-240, GAME-380, GAME-402, GAME-806, GAME-807, GAME-849
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 
 Uji tabel pada akun tanpa pembatasan dengan satu cerita `work` yang belum dijawab. Kasus tenggat saat akun dibatasi mengikuti GAME-235 setelah [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md). Ukur perubahan sejak sesaat sebelum jawaban atau tenggat. Gunakan waktu acuan sistem dan kendalikan hasil undian untuk menguji setiap cabang. Semua bonus EXP pada tabel masuk ke jalur pemain. Pertahankan upah dan EXP asal, satu hitungan kerja sesuai FR-002, sisa energi dan waktu berakhir jeda kerja. Pisahkan biaya pindah profesi dari akibat jawaban.
 
@@ -198,6 +205,7 @@ Sistem harus menyelesaikan produksi tambahan Builder tanpa memberi EXP, termasuk
 
 - Sumber: GAME-149, GAME-153, GAME-157, GAME-163, GAME-232, GAME-288, GAME-344, GAME-372, GAME-379, GAME-402, GAME-405, GAME-416, GAME-443, GAME-450
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 
 Uji setiap resep secara terpisah untuk kit kerja, peningkatan bengkel pribadi, paket perawatan dan perabot. Silangkan kondisi barang event terpasang atau dilepas dengan spesialti Jewelcraft aktif atau tidak. Gunakan barang dengan daya tahan positif dan tanpa efek lain. Untuk pengujian bonus gunakan nilai positif yang dapat dibedakan dari nol. Bandingkan tiap hasil dengan keadaan awal yang sama.
 
@@ -216,6 +224,7 @@ Sistem harus menerima tindakan yang diizinkan di kedua kanal meski mitra sedang 
 
 - Sumber: GAME-001, GAME-471, GAME-532, GAME-705
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-471
 - GIVEN penawaran atau permintaan barang sah dan pemasangnya sudah keluar dari sesi WHEN mitra membeli atau memenuhi permintaan melalui kanal lain THEN transaksi selesai sekali sesuai syarat semula. Tukar kanal, lalu uji pembelian dengan saldo kurang di masing-masing kanal. Keduanya harus menolak tanpa perpindahan uang atau barang.
 - GIVEN akun yang sama di kedua kanal WHEN pemain memecah stok, mengubah pilihan bahasa atau memasang lalu menarik permintaan jasa (uji terpisah) THEN hasil setiap tindakan terbaca di kanal lain. Membuka halaman saja tidak mengubah nilai.
@@ -229,6 +238,7 @@ Sistem harus membatasi tampilan ruang belajar kepada pemilik dan memakai pilihan
 
 - Sumber: GAME-003, GAME-004, GAME-010, GAME-380
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-003, GAME-380
 - GIVEN dua akun baru WHEN keduanya membuka profil lalu salah satu memilih bahasa Inggris THEN keduanya mula-mula membaca dalam bahasa Indonesia. Hanya pemilih yang selanjutnya membaca dalam bahasa Inggris.
 - GIVEN profil dengan galeri, poin koleksi, perabot dan alat praktik yang dapat dibedakan WHEN pemilik dan pemain lain melihat profil itu di setiap kanal THEN keduanya melihat galeri, poin dan perabot yang sama. Hanya pemilik menerima isi ruang belajar, termasuk saat pihak lain meminta rinciannya secara langsung.
@@ -240,6 +250,7 @@ Sistem harus mengaitkan satu profil dan paling banyak satu hak bonus awal dengan
 
 - Sumber: GAME-005, GAME-006, GAME-008, GAME-012, GAME-013, GAME-201, GAME-205, GAME-217, GAME-223, GAME-226, GAME-229, GAME-230
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN akun Discord baru WHEN dua permintaan mulai tiba serentak lalu dikirim ulang THEN hanya satu profil terbentuk dengan hak yang sama seperti satu pendaftaran tunggal.
 - GIVEN akun belum memilih profesi WHEN pemain meninjau pilihan THEN kelima profesi beserta konsumen kedua cabang dasar masing-masing sesuai GAME-322–331 terlihat sebelum pilihan tercatat.
 - GIVEN tanpa profesi aktif tetapi energi cukup WHEN pemain meminta `work` atau pekerjaan dasar THEN sistem menolak tanpa perubahan stok, energi, jeda, uang, EXP atau hitungan kerja.
@@ -253,6 +264,7 @@ Sistem harus membatasi pemakaian progres pada profesi aktif sambil menyimpan pro
 
 - Sumber: GAME-009, GAME-016, GAME-203, GAME-209, GAME-441, GAME-443, GAME-444, GAME-451, GAME-721
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-443, GAME-444, GAME-451, GAME-721
 - GIVEN EXP pemain dan tiap profesi berbeda WHEN pemain menyelesaikan pekerjaan dasar tanpa bonus, cerita atau penyelesaian quest THEN hanya EXP profesi aktif bertambah.
 - GIVEN profesi aktif dan pemain di bawah level maksimum WHEN pemain menerima hadiah achievement yang belum pernah diperoleh THEN hanya EXP pemain bertambah sebesar `EXP_SUMBER`. Pengiriman ulang tidak menambah EXP.
@@ -265,6 +277,7 @@ Sistem harus mempertahankan progres, kewajiban pasar dan riwayat klaim setelah p
 
 - Sumber: GAME-014, GAME-019, GAME-218, GAME-456, GAME-695, GAME-704
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-704
 - GIVEN langkah pemula, hadiah hari pertama dan hadiah periode berjalan sudah cair WHEN pemain masuk kembali, berganti server atau berpindah ke profesi sepi lalu mengulang klaim pada periode yang sama THEN tidak ada uang, barang, alat sederhana, EXP atau hak bonus awal baru. Uji pilihan awal dengan dan tanpa bonus.
 - GIVEN progres diketahui serta penawaran dan permintaan aktif WHEN pemain keluar dari server terakhir kemudian kembali sebelum kedaluwarsa tanpa transaksi lain THEN progres, syarat, waktu akhir serta barang dan uang yang disisihkan tetap sama.
@@ -276,6 +289,7 @@ Sistem harus melindungi pemain baru dan nonpeserta tanpa menutup kemajuan profes
 
 - Sumber: GAME-007, GAME-011, GAME-447, GAME-454, GAME-455, GAME-643
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-447, GAME-643
 - GIVEN pemain baru dengan pencurian awalnya nonaktif WHEN pemain menyelesaikan quest pemula tetapi belum berhasil berproduksi lintas profesi THEN ia tetap tidak dapat menjadi sasaran pencurian meski bersedia ikut. Tidak ada kerugian atau pemakaian jatah serangan.
 - GIVEN dua pemain yang memenuhi syarat lain dan memilih ikut WHEN calon sasaran berhasil pertama kali berproduksi lintas profesi lalu menghadapi percobaan pencurian THEN perlindungan awal tidak lagi menghalangi percobaan. Jika salah satu tidak ikut, percobaan ditolak tanpa transfer.
@@ -288,6 +302,7 @@ Sistem harus menerima tanggal dan bulan secara sukarela tanpa tahun lahir. Kebij
 
 - Sumber: GAME-017, GAME-018, GAME-381, GAME-576
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-017, GAME-018
 - GIVEN akun tanpa tanggal ulang tahun WHEN pemain mulai bermain lalu mencoba menerima barang gratis THEN pemain dapat bermain, tetapi hadiah ulang tahun ditolak tanpa perpindahan barang.
 - GIVEN tanggal dan bulan tercatat tanpa tahun WHEN pemberi menyerahkan satu barang yang sah pada ulang tahun penerima setelah `MASA_TUNGGU_ULTAH` terlewati THEN penerima memperoleh unit sekali meski persetujuan dikirim ulang.
@@ -305,6 +320,7 @@ Sistem harus mencairkan hadiah pemula otomatis per langkah dan membatasi setiap 
 
 - Sumber: GAME-054, GAME-055, GAME-058, GAME-681, GAME-682, GAME-683, GAME-692, GAME-695, GAME-700, GAME-701
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-058, GAME-682, GAME-683, GAME-692, GAME-701
 - GIVEN pemain baru tanpa transaksi lain WHEN profil terbentuk THEN saldo belum bertambah dan `work` belum tersedia.
 - GIVEN pemain memilih profesi pertama menurut FR-011 WHEN pilihan berhasil THEN penerimaan pertama tepat `BAGIAN_LANGKAH` untuk langkah itu dari `HADIAH_QUEST`, sebelum `work` dapat dijalankan. Tidak ada pembayaran langkah kedua.
@@ -318,6 +334,7 @@ Sistem harus menghitung upah `work` dari energi aktual dan tingkat profesi aktif
 
 - Sumber: GAME-056, GAME-057, GAME-062, GAME-223, GAME-224, GAME-239, GAME-368, GAME-377, GAME-448
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-056, GAME-224, GAME-239, GAME-448
 - GIVEN tanpa hadiah lain WHEN `work` memakai e energi dan permintaan yang sama tiba dua kali THEN saldo pelaksana dan uang sedunia naik sekali sebesar e × `UPAH_PER_ENERGI`. Pada hari kerja, pengurangan e pada dua jatah tetap menghasilkan satu upah.
 - GIVEN tingkat keahlian dan biaya energi sama tanpa cerita WHEN tiap profesi menjalankan `work` THEN upah sama untuk kelima profesi. Menyertakan latihan sah sebelum Legendary tidak mengubah upah.
@@ -331,6 +348,7 @@ Sistem harus menyelesaikan pembayaran bersama seluruh penyerahan. FR-020 menentu
 
 - Sumber: GAME-041, GAME-042, GAME-043, GAME-044, GAME-045, GAME-047, GAME-048, GAME-049, GAME-051, GAME-523, GAME-524, GAME-530, GAME-533, GAME-563, GAME-565, GAME-568, GAME-571, GAME-580
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-524
 
 Gunakan satuan terkecil. Pada FR-018–022, penolakan tanpa efek berarti saldo, biaya, barang dan hak kedua pihak tetap seperti sesaat sebelum percobaan, di luar perubahan sah yang terpisah.
@@ -349,6 +367,7 @@ Sistem harus membatasi pengeluaran pada dana bebas dan mencegah penciptaan nilai
 
 - Sumber: GAME-046, GAME-052, GAME-053, GAME-572, GAME-844
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-844
 - GIVEN dua pembelian berbeda yang masing-masing terjangkau tetapi totalnya melebihi saldo bebas WHEN keduanya diproses serentak THEN tepat satu lunas menurut FR-018. Yang lain gagal tanpa efek. Uji dua pembelian pasar, lalu pasar melawan jual beli langsung, dalam kedua urutan.
 - GIVEN saldo bebas tepat cukup untuk keduanya WHEN dua pembelian pasar atas paket berbeda berjalan serentak THEN keduanya lunas sekali dan sisa bebas nol.
@@ -362,6 +381,7 @@ Sistem harus menetapkan tarif dari jumlah uang pembuka dan menerapkannya pada pe
 
 - Sumber: GAME-059, GAME-063, GAME-064, GAME-381, GAME-522, GAME-524, GAME-543, GAME-549, GAME-550
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-059, GAME-063, GAME-064, GAME-522, GAME-524, GAME-543, GAME-549, GAME-550
 
 Tetapkan M sebagai jumlah saldo pemain dan A sebagai `ACUAN_UANG` positif yang tetap selama versi ekonomi. Bandingkan 100 × M dengan `AMBANG_BIAYA` × A tanpa pembulatan.
@@ -381,6 +401,7 @@ Sistem harus memisahkan pembayaran kepada pemain dari uang yang keluar. Bandingk
 
 - Sumber: GAME-050, GAME-059, GAME-060, GAME-178, GAME-226, GAME-537, GAME-545, GAME-555, GAME-580, GAME-642
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-059, GAME-178, GAME-545, GAME-642
 - GIVEN pembeli mampu membayar WHEN ia membeli kosmetik profil atau barang umum di Toko lalu mengirim ulang THEN pembeli menerima pembelian sekali dan total uang turun tepat sebesar `HARGA_KOSMETIK` atau `HARGA_SISTEM`. Ulangi dengan saldo kurang untuk memastikan penolakan tanpa efek.
 - GIVEN lelang dengan pemenang WHEN lelang selesai THEN pemenang membayar harga akhir dan penjual menerima sisanya setelah potongan. Total uang turun tepat sebesar potongan itu. Bandingkan pekan bebas dan berbayar dengan syarat identik.
@@ -396,6 +417,7 @@ Sistem harus membatasi manfaat kosmetik, poin koleksi, pajangan dan perabot pada
 
 - Sumber: GAME-060, GAME-061
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-061
 - GIVEN kosmetik yang dibeli di Toko WHEN pemilik menghias profil THEN kosmetik tampak pada profil tanpa pembayaran pembelian kedua.
 - GIVEN dua keadaan setara yang hanya berbeda pada satu unsur tampilan atau poin koleksi WHEN pemain menyelesaikan pekerjaan yang sama dengan hasil undian sama THEN barang hasil, EXP, energi dan jeda sama. Uji tiap unsur terpisah.
@@ -407,6 +429,7 @@ Sistem harus membatasi pemakaian dan penyerahan pada jumlah yang masih tersedia 
 
 - Sumber: GAME-081, GAME-088, GAME-091, GAME-093, GAME-134, GAME-523, GAME-558
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-558
 - GIVEN stok bebas n unit dan stok lain disisihkan WHEN pemilik meminta nol, jumlah negatif, pecahan atau n + 1 unit THEN tiap permintaan gagal tanpa perubahan stok, pembayaran atau hasil. Penyerahan tepat n unit sah bila syarat lain terpenuhi.
 - GIVEN barang milik pemain lain atau milik sendiri yang sudah disisihkan untuk penawaran atau terkunci dalam permintaan perbaikan WHEN pemain mencoba memakai atau menyerahkannya lagi THEN tidak ada konsumsi, pemindahan atau pembayaran. Uji tiap status.
@@ -419,6 +442,7 @@ Sistem harus menjaga jumlah, atribut dan riwayat klaim saat stok berubah bentuk.
 
 - Sumber: GAME-082, GAME-083, GAME-084, GAME-092, GAME-094, GAME-095, GAME-097, GAME-128, GAME-131, GAME-136, GAME-155, GAME-291
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-097, GAME-155, GAME-291
 - GIVEN tumpukan bahan atau barang habis pakai berisi n unit WHEN pemain memisahkan k unit dengan 0 < k < n lewat klik ganda lalu mengulang THEN hanya dua bagian berjumlah k dan n − k terbentuk. Masing-masing mempertahankan semua atribut asal. Pilih n yang cukup untuk dua pemisahan.
 - GIVEN kedua bagian yang cocok WHEN pemilik menyatukannya kembali dan mengirim ulang THEN satu tumpukan berjumlah n dengan pembuat yang sama tetap ada tanpa unit baru atau perubahan mutu.
@@ -435,6 +459,7 @@ Sistem harus mengizinkan pekerjaan dasar dengan stok kosong. OQ-041 memulai perm
 
 - Sumber: GAME-085, GAME-086, GAME-087, GAME-089, GAME-206, GAME-241, GAME-248, GAME-281, GAME-349, GAME-530, GAME-568
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-248, GAME-349
 - GIVEN persediaan kosong dan energi cukup WHEN tiap profesi menjalankan pekerjaan dasar pada tiap cabang THEN hasil masuk tanpa masukan barang, termasuk Miner tanpa struktur dan profesi pengguna perlengkapan tanpa alat.
 - GIVEN kedua batas tidak berlaku WHEN pemasok baru menyerahkan barang dengan pembuat berbeda atau menambah tumpukan yang cocok THEN jumlah tempat atau isi tumpukan sebelumnya tidak menghalangi penerimaan.
@@ -450,6 +475,7 @@ Sistem harus meminta persetujuan sebelum mengikat unit utuh. FR-003–004 menguj
 
 - Sumber: GAME-096, GAME-097, GAME-468, GAME-470, GAME-473, GAME-474, GAME-849
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-096, GAME-097, GAME-468, GAME-470, GAME-473, GAME-474, GAME-849
 - GIVEN tempat galeri kosong dan hasil graf profesi lain buatan mitra WHEN pemilik memilih unit tanpa menyetujui akibat permanen THEN unit masih tersedia, tempat tetap kosong dan poin tidak berubah. Uji juga persetujuan oleh akun lain.
 - GIVEN tempat galeri kosong dan unit sah dari pembelian biasa WHEN pemilik mengonfirmasi barang dan ikatan THEN unit itu mengisi satu tempat dan menambah `POIN_ILUSTRASI` sesuai tahap sekali. Stok tersedia turun satu tanpa konsumsi unit. Uji bahan serta alat.
@@ -467,6 +493,7 @@ Sistem harus memeriksa setiap unit wajib meski persediaan juga memuat pasokan sa
 
 - Sumber: GAME-090, GAME-127, GAME-135, GAME-208, GAME-211, GAME-221, GAME-290, GAME-342
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-127, GAME-290
 - GIVEN pasokan dari beberapa pembuat termasuk pelaksana WHEN pemain memilih hanya unit mitra yang sesuai untuk pekerjaan lanjutan THEN pekerjaan berhasil. Keberadaan unit sendiri yang tidak dipilih tidak menggagalkan pekerjaan.
 - GIVEN pilihan yang sama WHEN pemain mengganti satu unit dengan buatan sendiri atau unit tanpa bukti pembuat atau tahap THEN seluruh pekerjaan gagal tanpa konsumsi, keausan, energi, jeda, hasil atau EXP. Uji setiap posisi dalam pilihan.
@@ -479,6 +506,7 @@ Sistem harus membedakan pelaksana dari pemasok serta memeriksa cabang, tahap, ti
 
 - Sumber: GAME-121, GAME-122, GAME-123, GAME-124, GAME-126, GAME-127, GAME-129, GAME-139, GAME-208, GAME-228, GAME-288, GAME-332, GAME-340, GAME-461, GAME-531
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-127, GAME-288
 - GIVEN masukan buatan mitra WHEN pemain menuntaskan tiap cabang graf lalu menjual dan menjual kembali hasilnya THEN setiap hasil menyimpan pelaksana sebagai pembuat, kategori, sub-profesi asal, tahap pekerjaan dan tingkat 1–3 bila lanjutan. Pergantian pemilik mempertahankan semuanya.
 - GIVEN masukan dasar atau lanjutan yang cocok WHEN pemain membuat hasil lintas profesi THEN hasil tetap bertahap lintas profesi. Uji kedua asal dan pastikan pembuat masukan tidak menjadi pembuat hasil.
@@ -493,6 +521,7 @@ Sistem harus mengizinkan semua profesi membeli dan memakai setiap spesialti tanp
 
 - Sumber: GAME-125, GAME-132, GAME-133, GAME-137, GAME-140, GAME-155, GAME-334, GAME-401, GAME-402, GAME-403, GAME-404, GAME-405, GAME-406, GAME-407, GAME-408, GAME-409, GAME-414
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-155, GAME-334, GAME-401, GAME-402, GAME-403, GAME-404, GAME-405, GAME-407, GAME-408, GAME-414
 - GIVEN tiap profesi dengan kedua jalur pemasok pada resep lintas profesinya WHEN pemain membuat spesialti THEN hanya spesialti profesi itu yang dihasilkan. Hilangkan satu jalur bergantian dan pastikan tidak ada hasil atau konsumsi.
 - GIVEN satu spesialti belum dipakai dari masing-masing profesi WHEN pemain dari tiap profesi membelinya dan mengaktifkannya secara terpisah THEN tiap pasangan pembuat dan pemakai sah. Satu unit habis dan satu efek berlaku selama `DURASI_EFEK` sejak aktivasi.
@@ -516,6 +545,7 @@ Sistem harus membedakan mutu dari hak atas seri. Kendalikan undian menurut sumbe
 
 - Sumber: GAME-141, GAME-142, GAME-143, GAME-144, GAME-283, GAME-284, GAME-293, GAME-296, GAME-554, GAME-693, GAME-762, GAME-931, GAME-971
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-554, GAME-693
 - GIVEN pembuatan baru di luar penggabungan WHEN pemain menghasilkan perlengkapan, struktur atau Mahakarya THEN setiap unit mendapat satu mutu menurut `PELUANG_MUTU` dan seri berikut dalam jenisnya. Bahan mentah, olahan dan barang habis pakai tidak mendapat mutu atau seri.
 - GIVEN dua jenis belum pernah dibuat WHEN pemain membuat beberapa unit bergantian THEN seri masing-masing jenis mulai dari 1 dan naik menurut urutan pembuatan tanpa saling mengambil nomor.
@@ -530,6 +560,7 @@ Sistem harus menaikkan mutu sekali tanpa menghapus asal atau memulihkan kondisi.
 
 - Sumber: GAME-142, GAME-146, GAME-156, GAME-285, GAME-286, GAME-289, GAME-290, GAME-294, GAME-295, GAME-975
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-146, GAME-286, GAME-290, GAME-295, GAME-975
 - GIVEN `JUMLAH_GABUNG` alat sejenis, sejalur dan semutu di bawah mutu tertinggi, seluruhnya buatan pemain WHEN penggabungan berhasil THEN semua masukan keluar dan tepat satu unit bermutu satu tingkat lebih tinggi terbit tanpa undian. Penggabung menjadi pembuat dengan seri baru dan seluruh asal tetap tercatat.
 - GIVEN alat dengan kondisi, sisa jatah dan tahap berbeda yang sah digabung WHEN pemain menggabungkannya THEN hasil mewarisi nilai terendah masing-masing untuk daya tahan, kedua jatah dan tahap. Jika semua lanjutan, tingkat terendah berlaku.
@@ -544,6 +575,7 @@ Sistem harus memeriksa asal dan ikatan sebelum mengizinkan perpindahan. Lingkup 
 
 - Sumber: GAME-130, GAME-138, GAME-145, GAME-147, GAME-150, GAME-151, GAME-152, GAME-155, GAME-541, GAME-569, GAME-575, GAME-578, GAME-698, GAME-703, GAME-773, GAME-774, GAME-944
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-145, GAME-147, GAME-152, GAME-155, GAME-578, GAME-698, GAME-703, GAME-773, GAME-774, GAME-944
 - GIVEN hasil graf tersedia dan layak pakai, barang tambahan Builder belum aktif atau hadiah sistem bebas yang boleh dijual biasa WHEN pemilik menjual melalui pasar atau langsung THEN pembeli menerima unit dan penjual kehilangan ketersediaannya. Uji setiap kelompok dan jalur secara terpisah.
 - GIVEN barang habis pakai telah dikonsumsi WHEN pemilik mencoba memakai atau menjual unit itu THEN tidak ada perubahan stok, hasil atau saldo. FR-036 menguji kerusakan total.
@@ -558,6 +590,7 @@ Sistem harus membatasi manfaat pada satu barang terpasang yang masih layak. FR-0
 
 - Sumber: GAME-147, GAME-148, GAME-149, GAME-153, GAME-154, GAME-467, GAME-849, GAME-934, GAME-970
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-147, GAME-148, GAME-149, GAME-153, GAME-467, GAME-849, GAME-934, GAME-970
 - GIVEN dua barang langka berefek tersedia WHEN pemain mencoba memasang keduanya termasuk serentak THEN paling banyak satu terpasang dan hanya efeknya yang berlaku. Alat graf biasa tanpa barang langka tidak memberi efek khas itu.
 - GIVEN barang langka terpasang tetapi alat graf wajib tidak ada WHEN pemain meminta produksi yang memerlukan alat itu THEN produksi gagal tanpa hasil, energi, jeda atau keausan.
@@ -574,6 +607,7 @@ Sistem harus menghabiskan satu unit per manfaat yang sah. FR-007 menguji kit cer
 
 - Sumber: GAME-127, GAME-133, GAME-155, GAME-157, GAME-158, GAME-345, GAME-347, GAME-659
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-127, GAME-155, GAME-157, GAME-158, GAME-345, GAME-347, GAME-659
 - GIVEN kit, peningkatan bengkel, paket perawatan atau perabot WHEN pemain memilihnya sebagai masukan graf, struktur, alat, spesialti, bahan langka atau bukti ujian THEN setiap substitusi gagal tanpa pemakaian atau kemajuan, termasuk kit untuk menggantikan Tempa atau barang habis pakai Alchemy.
 - GIVEN pemain dari tiap profesi di bawah `BATAS_BENGKEL` WHEN ia memasang satu peningkatan tanpa syarat rumah THEN tingkat bengkel pribadi naik satu. Pada batas, pemasangan lain gagal tanpa konsumsi.
@@ -587,6 +621,7 @@ Sistem harus memeriksa jalur alat pada produksi yang memerlukannya. FR-025 mengu
 
 - Sumber: GAME-161, GAME-162, GAME-171, GAME-183, GAME-243, GAME-245, GAME-247, GAME-282, GAME-345, GAME-652
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-345
 
 Uji kedua cabang tiap profesi pada tahap lintas profesi dan lanjutan dengan bahan yang sesuai. Gunakan penyangga Konstruksi tambang untuk Miner, tungku Konstruksi bengkel untuk Blacksmith, Tempa presisi untuk Jewelcraft dan Tempa industri untuk Alchemy.
@@ -602,6 +637,7 @@ Sistem harus membedakan daya tahan habis yang masih dapat dipulihkan dari kerusa
 
 - Sumber: GAME-130, GAME-163, GAME-166, GAME-168, GAME-169, GAME-170, GAME-171, GAME-173, GAME-181, GAME-182, GAME-246, GAME-465
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-182, GAME-465
 - GIVEN alat baru dari pekerjaan biasa WHEN pemilik menyimpannya tanpa pemakaian THEN daya tahan tetap `DAYA_TAHAN_MAKSIMUM` dan jatah perbaikan tetap utuh.
 - GIVEN alat sejenis dengan daya tahan cukup WHEN pekerjaan yang sama memakai tiap mutu secara terpisah THEN daya tahan berkurang sebesar `AUS_PER_PAKAI` mutu itu. Setiap kenaikan mutu menurunkan keausan. Uji pula alat hasil dasar dalam produksi lintas profesi.
@@ -617,6 +653,7 @@ Sistem harus membatasi perbaikan mandiri per barang dan siklus. FR-021 menguji u
 
 - Sumber: GAME-172, GAME-177, GAME-178, GAME-180, GAME-337, GAME-380
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-178, GAME-337, GAME-380
 - GIVEN alat berdaya tahan nol dengan sisa jatah mandiri dan saldo cukup WHEN pemilik dari tiap profesi aktif memperbaikinya sendiri THEN daya tahan positif kembali, satu jatah mandiri terpakai dan saldo turun sebesar biaya berlaku. Bahan resep profesi, jatah profesi, energi dan akhir jeda kerja tetap.
 - GIVEN dua alat setara berdaya tahan nol WHEN satu diperbaiki mandiri dan satu oleh profesi THEN daya tahan hasil mandiri positif dan kurang dari `DAYA_TAHAN_MAKSIMUM`. Hanya hasil perbaikan profesi FR-038 yang penuh (OQ-080).
@@ -629,6 +666,7 @@ Sistem harus memeriksa profesi aktif, bahan dan jatah alat. Periksa identitas pe
 
 - Sumber: GAME-123, GAME-149, GAME-164, GAME-165, GAME-167, GAME-172, GAME-174, GAME-175, GAME-176, GAME-179, GAME-292, GAME-335, GAME-379, GAME-548, GAME-558
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-149, GAME-179, GAME-292, GAME-335, GAME-379, GAME-548, GAME-558
 
 Gunakan alat berdaya tahan nol dengan kesempatan profesi tersisa. Uji juga barang langka berefek sesuai kategorinya. Untuk jasa gunakan bayaran dan potongan menurut FR-020.
@@ -648,6 +686,7 @@ Sistem harus menilai alat berdasarkan profesi aktif saat pemakaian disahkan. Keg
 
 - Sumber: GAME-096, GAME-163, GAME-181, GAME-184, GAME-185, GAME-239, GAME-450, GAME-474, GAME-776, GAME-849
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-096, GAME-184, GAME-185, GAME-239, GAME-474, GAME-776, GAME-849
 
 Gunakan satu alat graf lanjutan tingkat 3 buatan mitra yang masih dapat dipakai. Ikuti pasangan FR-035 untuk empat profesi pertama. Builder dapat memilih Tempa presisi atau industri. Uji kedua kegiatan untuk tiap pilihan.
@@ -666,6 +705,7 @@ Sistem harus memeriksa jeda sejak pengaktifan terakhir dan saldo sebelum menggan
 
 - Sumber: GAME-204, GAME-212, GAME-219, GAME-220, GAME-226, GAME-227
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-227
 - GIVEN saldo cukup sejak pemilihan pertama atau perpindahan terakhir WHEN pemain meminta pindah sesaat sebelum `JEDA_PINDAH` berakhir THEN profesi, saldo dan akhir jeda tetap.
 - GIVEN saldo tepat `BIAYA_PINDAH` WHEN pemain pindah tepat pada batas waktu THEN profesi tujuan aktif, saldo nol dan jeda berikutnya dihitung dari pengaktifan itu.
@@ -680,6 +720,7 @@ Sistem harus menilai populasi sebelum pilihan pertama. FR-011 menguji persaingan
 
 - Sumber: GAME-205, GAME-218, GAME-222, GAME-229, GAME-230, GAME-842
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-842
 - GIVEN pemain aktif berbeda yang bekerja dalam profesi pilihan selama jendela berjumlah satu di bawah ambang WHEN satu di antaranya bekerja berulang kali di dua server lalu pemain baru memilih profesi itu THEN pemain baru mendapat hak. Pekerja yang sudah pindah, hanya bekerja di luar jendela atau hanya bekerja dalam profesi lain tidak menambah jumlah.
 - GIVEN populasi yang sama WHEN satu pemain berbeda yang masih aktif bekerja di profesi itu di server lain sebelum pilihan THEN jumlah tepat di ambang menggugurkan hak.
@@ -693,6 +734,7 @@ Sistem harus mempertahankan akses ke kedua cabang profesi aktif meski salah satu
 
 - Sumber: GAME-202, GAME-206, GAME-207, GAME-210, GAME-213, GAME-338
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN satu jalur kosong dan jalur lain berlebih WHEN pemain meminta produksi lintas profesi di tiap cabang THEN tidak ada pemakaian bahan, keausan, energi, jeda, hasil atau EXP. Hilangkan tiap jalur bergantian.
 - GIVEN pasokan masih terputus WHEN pemain melakukan pekerjaan dasar di satu cabang lalu di cabang lain tepat saat jeda kerja usai THEN kedua hasil sesuai cabang masing-masing tanpa biaya atau jeda pindah profesi. Uji kedua urutan.
 - GIVEN kedua jalur kembali tersedia hanya dari hasil dasar WHEN pemain mengulangi produksi lintas profesi dengan permintaan baru THEN kedua jalur dipakai sesuai resep dan produksi berhasil.
@@ -703,6 +745,7 @@ Sistem harus mengakui pekerjaan pelaksana saat selesai. Uji dengan profesi di ba
 
 - Sumber: GAME-214, GAME-215, GAME-216, GAME-225, GAME-443, GAME-452, GAME-457
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-443
 - GIVEN hasil belum dibeli atau digunakan siapa pun WHEN pemain menyelesaikan pekerjaan lanjutan lalu mengirim ulang THEN hanya profesi aktif pelaksana menerima EXP pekerjaan itu sekali. Penjualan berikutnya tidak menambah EXP pekerjaan.
 - GIVEN EXP telah mencapai gerbang dari pekerjaan dasar, hadiah atau `work` WHEN pemain meminta akses tingkat berikutnya tanpa pekerjaan ujian THEN tingkat lama tetap berlaku meski EXP melampaui ambang. Uji tiap sumber secara terpisah. Untuk hadiah gunakan EXP profesi quest harian atau mingguan.
@@ -714,6 +757,7 @@ Peninjau parameter Phase 7 harus membandingkan pendapatan per energi kelima prof
 
 - Sumber: GAME-231
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-231
 - GIVEN data uji kelima profesi dengan biaya energi terukur WHEN peninjau menyusun perbandingan THEN perhitungan memuat bayaran perbaikan Blacksmith serta seluruh produk tambahan Builder. Nilai per unit dan kebutuhan bahan struktur Builder terlihat terpisah dari produk tambahannya. Untuk menilai ciri tiap profesi, pisahkan waktu sampai laku dan harga unit Miner, harga dan pembelian ulang Blacksmith, laba per barang dan jeda Jewelcraft, serta frekuensi pembelian dan laba per barang Alchemy.
 - GIVEN ukuran selisih telah disepakati dan kelima pendapatan tersedia WHEN peninjau menguji batas kesetaraan THEN selisih tepat `TOLERANSI_PENDAPATAN` memenuhi batas dan nilai di atasnya gagal.
@@ -724,6 +768,7 @@ Sistem harus membedakan kesempatan cerita dari manfaat latihan. FR-007 menguji h
 
 - Sumber: GAME-232, GAME-239, GAME-240, GAME-614
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-232, GAME-239, GAME-240, GAME-614
 - GIVEN pekerjaan graf biasa atau `work` WHEN aksi berhasil dengan hasil undian `PELUANG_KEJADIAN` yang memicu cerita lalu dikirim ulang THEN satu cerita terbuka. Hasil undian di luar peluang atau aksi yang ditolak tidak membuka cerita.
 - GIVEN ujian, boss, Mahakarya, resep tambahan Builder, praktik, sketsa atau pameran WHEN masing-masing selesai THEN tidak ada undian cerita untuk kegiatan itu sendiri.
@@ -736,6 +781,7 @@ Sistem harus memisahkan bonus graf dari hasil pekerjaan. Uji tanpa batas kapasit
 
 - Sumber: GAME-233, GAME-234, GAME-235
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-233, GAME-234, GAME-235
 - GIVEN pekerjaan graf memicu cerita WHEN pemain melihat kedua pilihan dan petunjuk peluang THEN hasil dan EXP sudah diterima penuh. Menjawab tidak mengurangi keduanya atau memakai energi, kit maupun uang.
 - GIVEN cerita terbuka WHEN pelaksana memilih aman sebelum tenggat THEN ia menerima `BONUS_AMAN` berupa bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar tanpa pembuat pemain. Tidak ada uang atau EXP cerita.
@@ -752,6 +798,7 @@ Sistem harus membedakan hasil tambang dari imbalan `work` Miner. Pisahkan quest,
 
 - Sumber: GAME-242, GAME-249, GAME-250, GAME-251
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-250, GAME-251
 - GIVEN Miner aktif tanpa pembeli WHEN ia menambang pada tiap tahap yang terbuka tanpa bonus atau efek lain THEN ia langsung menerima `JUMLAH_HASIL` bahan mentah menurut cabang dan tahap serta EXP profesi, tanpa upah.
 - GIVEN hasil kedua tambang tersedia WHEN Blacksmith memilih bahan untuk Tempa atau Jewelcraft untuk pengolahan THEN hanya logam diterima untuk Blacksmith dan hanya kristal untuk Jewelcraft. Penolakan tidak memakai bahan.
@@ -764,6 +811,7 @@ Sistem harus memeriksa kedua jalur pasokan pada kedua tambang. Gunakan struktur 
 
 - Sumber: GAME-243, GAME-244, GAME-247, GAME-252, GAME-253, GAME-254
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - GIVEN ekstraktan dan penyangga hasil dasar WHEN Miner meminta penambangan lintas profesi THEN ekstraktan habis sesuai resep dan penyangga aus sekali. Ganti hanya ekstraktan dengan pengikat dan periksa penolakan tanpa biaya atau keausan.
 - GIVEN masukan untuk penambangan lanjutan tingkat 1 memenuhi FR-027–028 WHEN Miner mengganti satu ekstraktan atau penyangga dengan hasil dasar, buatan sendiri atau cabang yang salah THEN seluruh penambangan lanjutan gagal tanpa pemakaian, hasil atau EXP. Uji pula pengikat dan struktur bengkel buatan mitra.
 - GIVEN penyangga buatan Miner saat masih Builder telah diperbaiki mitra WHEN Miner memakainya bersama ekstraktan sah untuk penambangan lanjutan THEN pekerjaan tetap ditolak tanpa konsumsi atau keausan.
@@ -776,6 +824,7 @@ Sistem harus menyelesaikan setiap resep sah tanpa peluang gagal produksi. FR-030
 
 - Sumber: GAME-282, GAME-287, GAME-288, GAME-293
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-288
 - GIVEN resep graf sah Blacksmith atau Builder WHEN undian memberi mutu terendah THEN seluruh hasil tetap terbit dengan seri masing-masing. Bahan, keausan alat wajib bila ada, energi, jeda dan EXP sama dengan produksi bermutu lebih tinggi dari resep yang sama.
 - GIVEN resep sah Jewelcraft atau Alchemy WHEN pemain menyelesaikan tiap cabang lintas profesi dan lanjutan THEN seluruh hasil diterima tanpa undian kegagalan. Bahan sesuai jumlah resep habis dan alat wajib aus satu pemakaian.
@@ -788,6 +837,7 @@ Sistem harus mempertahankan asal sampai penggabungan berikutnya. FR-031 menguji 
 
 - Sumber: GAME-290, GAME-291, GAME-341, GAME-975, GAME-979
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-290, GAME-291, GAME-341, GAME-975, GAME-979
 - GIVEN alat gabungan beberapa generasi dengan tahap dan mutu memadai WHEN pemain memakainya untuk pekerjaan lanjutan THEN satu asal buatan pelaksana pada generasi terdahulu menggagalkan pekerjaan tanpa efek. Jika semua pembuat termasuk penggabung adalah mitra dan semua asal sah, pekerjaan berhasil.
 - GIVEN peserta memiliki bahan yang cukup untuk penggabungan WHEN ia menggabungkan barang hingga mencapai mutu yang dibutuhkan ujian THEN hasil dapat dinilai sebagai masukan sesuai FR-027–028, tetapi penggabungan tidak menyelesaikan pekerjaan ujian.
@@ -800,6 +850,7 @@ Sistem harus menghasilkan kategori yang sesuai dengan konsumen tiap cabang. Uji 
 
 - Sumber: GAME-321, GAME-322, GAME-323, GAME-324, GAME-325, GAME-326, GAME-327, GAME-328, GAME-329, GAME-330, GAME-331, GAME-332, GAME-333
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-321, GAME-322, GAME-323, GAME-324, GAME-325, GAME-326, GAME-327, GAME-333
 
 | Resep | Jalur pertama | Jalur kedua | Hasil untuk konsumen |
@@ -825,6 +876,7 @@ Sistem harus memeriksa level profesi dan akses tahap secara terpisah sebelum mem
 
 - Sumber: GAME-336, GAME-338, GAME-339, GAME-343, GAME-446, GAME-685
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-336, GAME-339, GAME-446, GAME-685
 - GIVEN profesi baru terpilih WHEN pemain meminta resep dasar kedua cabang secara terpisah THEN keduanya tersedia sejak awal.
 - GIVEN tahap terbuka dan resep biasa bersyarat level WHEN pemain mencoba satu level di bawah `LEVEL_RESEP` lalu tepat pada syarat THEN percobaan pertama gagal tanpa efek dan percobaan kedua berhasil. Kenaikan level pemain saja tidak membuka resep.
@@ -839,6 +891,7 @@ Sistem harus memisahkan keluaran dan bukti pekerjaan menurut jenis resep. FR-008
 
 - Sumber: GAME-321, GAME-341, GAME-344
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-321, GAME-341, GAME-344
 - GIVEN ujian terbuka WHEN pemain membuat spesialti menurut FR-029 atau memperbaiki alat menurut FR-037–038 THEN jumlah pekerjaan ujian yang masih diperlukan tetap. Uji perbaikan Blacksmith, Builder dan jalur mandiri. Pemulihan mandiri mengikuti FR-037.
 - GIVEN Builder belum membuka produksi lintas profesi WHEN ia meminta satu jenis barang tambahan dengan kedua bahan lengkap THEN setiap jenis ditolak tanpa perubahan stok, energi atau jeda.
@@ -851,6 +904,7 @@ Sistem harus memisahkan hitungan menurut jenis, cabang, tahap dan tingkat lanjut
 
 - Sumber: GAME-345, GAME-346, GAME-348, GAME-849
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-345, GAME-346, GAME-348, GAME-849
 - GIVEN pekerjaan sebelum pemasangan WHEN pemain memasang peningkatan pertama THEN pekerjaan terdahulu tidak menyumbang hitungan.
 - GIVEN bengkel terpasang WHEN resep graf biasa selesai THEN jumlah tambahan sama dengan hasil bagi bulat (r + q × b) dibagi I dan sisa baru sama dengan sisa pembagiannya. Uji tepat di bawah, tepat pada dan di atas kelipatan, termasuk beberapa kelipatan dalam satu resep.
@@ -866,6 +920,7 @@ Sistem harus menyimpan kesiapan sampai resep kelompok itu tidak memberi tambahan
 
 - Sumber: GAME-347, GAME-849
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-347, GAME-849
 - GIVEN bengkel belum maksimal WHEN pemilik mencoba mengaktifkan paket THEN paket tetap tersedia tanpa kesiapan.
 - GIVEN bengkel maksimal WHEN produksi biasa memberi q unit ditambah bonus THEN hitungan perawatan kelompok bertambah q tanpa pengali atau unit bonus selama belum ada pemakaian perawatan.
@@ -880,6 +935,7 @@ Sistem harus memperlakukan tambahan bengkel dan perawatan sebagai unit dari prod
 
 - Sumber: GAME-141, GAME-142, GAME-296, GAME-333, GAME-348
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-333, GAME-348
 - GIVEN resep graf dengan tambahan dari salah satu sumber WHEN produksi selesai THEN setiap unit tambahan memiliki jenis, cabang, tahap, tingkat bila ada dan pembuat yang sama dengan hasil biasa.
 - GIVEN tambahan berupa alat WHEN sistem menentukan mutu dan seri THEN tiap unit mendapat undian mutu sendiri dalam batas FR-030 dan seri berikutnya dari jenis yang sama. Uji juga saat bonus mutu aktif.
@@ -891,6 +947,7 @@ Sistem harus menyelesaikan seluruh urutan resep atau mempertahankan keadaan awal
 
 - Sumber: GAME-346, GAME-347, GAME-349, GAME-465, GAME-467
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-346, GAME-347, GAME-349, GAME-465, GAME-467
 - GIVEN produksi massal sah dengan perawatan siap WHEN tambahan biasa muncul sebelum resep tanpa tambahan biasa THEN urutan jumlah bonus, pemakaian perawatan dan kedua hitungan akhir sama dengan resep tunggal berurutan. Uji juga urutan sebaliknya dan rangkaian yang seluruhnya memberi tambahan biasa.
 - GIVEN resep awal akan memakai perawatan atau melintasi interval WHEN bahan, energi atau daya tahan wajib kurang untuk resep terakhir THEN seluruh aksi gagal. Kedua hitungan, kesiapan, stok, daya tahan, energi, jeda, EXP dan seri berikutnya tetap. Uji setiap kekurangan terpisah.
@@ -902,6 +959,7 @@ Sistem harus membebankan biaya e = `ENERGI_AKSI` dari jatah pelaksana yang berla
 
 - Sumber: GAME-362, GAME-363, GAME-364, GAME-365, GAME-368, GAME-369, GAME-377, GAME-378, GAME-379, GAME-381
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-378, GAME-379
 - GIVEN Senin sampai Jumat WIB dengan sisa harian h dan mingguan m masing-masing sedikitnya e WHEN aksi berhasil THEN sisa menjadi h − e dan m − e. Uji h = e, m = e dan keduanya sama dengan e.
 - GIVEN hari kerja dengan hanya satu sisa di bawah e WHEN pemain meminta aksi THEN tidak ada hasil, pemakaian, biaya atau perubahan jeda. Uji kekurangan masing-masing jatah, termasuk mingguan nol saat harian penuh.
@@ -914,6 +972,7 @@ Sistem harus mengganti jatah sekali pada batas periode WIB. Uji dengan sisa lama
 
 - Sumber: GAME-366, GAME-367, GAME-370, GAME-375, GAME-381
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - GIVEN dua hari kerja berturut-turut dalam pekan yang sama WHEN waktu mencapai pukul 00.00 WIB THEN sisa harian menjadi `JATAH_HARIAN` dan mingguan tetap. Periksa melalui dua server.
 - GIVEN jeda kerja dari Jumat masih aktif WHEN Sabtu dimulai THEN sisa mingguan tetap dan aksi dalam jeda ditolak sampai akhir jeda semula. Pergantian ke Minggu juga tidak mengisi jatah mingguan.
 - GIVEN akhir Minggu dengan jeda pindah masih aktif WHEN Senin dimulai THEN kedua sisa menjadi `JATAH_HARIAN` dan `JATAH_MINGGUAN` tanpa akumulasi. Akhir jeda pindah tetap.
@@ -926,6 +985,7 @@ Sistem harus memakai satu jeda kerja untuk seluruh pasangan aksi FR-058, termasu
 
 - Sumber: GAME-361, GAME-368, GAME-374, GAME-379, GAME-694, GAME-934, GAME-940
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-379, GAME-694, GAME-934, GAME-940
 - GIVEN aksi pertama selesai dan energi cukup WHEN pemain meminta aksi berikutnya sesaat sebelum `JEDA_AKSI` tercapai THEN aksi kedua gagal tanpa biaya, hasil atau perpanjangan. Uji pasangan sejenis dan berbeda.
 - GIVEN keadaan yang sama WHEN permintaan baru diterima tepat pada akhir jeda atau sesudahnya THEN aksi yang sah berhasil dengan biaya sendiri dan memulai jeda baru.
@@ -939,6 +999,7 @@ Sistem harus membedakan biaya kegiatan dari biaya pembelian dan tetap menerima a
 
 - Sumber: GAME-371, GAME-380
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-380
 - GIVEN energi habis dan jeda kerja masih aktif WHEN pemain membuka profil, memilih profesi yang diizinkan, memasang penawaran atau permintaan, membeli biasa atau menyelesaikan pertukaran THEN tiap aksi sah tetap berjalan tanpa mengubah jatah energi atau akhir jeda kerja.
 - GIVEN keadaan energi yang sama WHEN pemain menggabungkan barang, mengklaim hadiah, memasang peningkatan bengkel atau perabot, mengaktifkan perawatan atau mengisi galeri THEN tiap aksi sah tetap berjalan tanpa mengubah energi atau jeda kerja.
@@ -952,6 +1013,7 @@ Sistem harus membebankan energi sekali per aksi kepada setiap pelaksana. Hubunga
 
 - Sumber: GAME-372, GAME-373, GAME-376
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN dua aksi berbeda masing-masing sah dengan energi hanya cukup untuk satu WHEN keduanya datang serentak dari server berbeda THEN satu berhasil. Hasil, jatah dan jeda sama dengan satu pelaksanaan pemenang. Uji kekurangan harian dan mingguan terpisah dengan jeda uji nol seperti FR-036.
 - GIVEN energi cukup untuk dua aksi WHEN satu permintaan dikirim ganda lalu diulang setelah periode berganti THEN hanya ada satu hasil dan satu pembebanan pada periode penerimaan asal. Tidak ada pemakaian jatah baru atau jeda baru.
 - GIVEN pembuat dan penerima memiliki sisa energi berbeda WHEN keduanya menyelesaikan penyerahan barang yang sah THEN sisa masing-masing tetap, termasuk saat penerima tidak memiliki energi.
@@ -962,6 +1024,7 @@ Sistem harus mempertahankan akhir durasi sejak aktivasi. FR-029 menguji konsumsi
 
 - Sumber: GAME-401, GAME-407, GAME-410, GAME-414
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-401, GAME-407, GAME-410, GAME-414
 - GIVEN spesialti aktif dengan akhir durasi diketahui WHEN pemilik berpindah server atau profesi THEN manfaat tetap tersedia untuk aksi yang memenuhi syarat hanya sampai akhir durasi semula.
 - GIVEN energi atau masukan kurang saat efek aktif WHEN pemain meminta pekerjaan THEN tidak ada manfaat, hasil atau biaya kerja. Waktu yang berlalu tetap mengurangi sisa durasi.
@@ -973,6 +1036,7 @@ Sistem harus memeriksa pasangan pekerjaan dan kesinambungan efek Miner. Gunakan 
 
 - Sumber: GAME-403, GAME-407, GAME-408, GAME-411, GAME-940
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-403, GAME-407, GAME-408, GAME-411, GAME-940
 - GIVEN efek Miner yang sama aktif sejak produksi pertama hingga permintaan produksi berikutnya WHEN permintaan baru tiba sesaat sebelum jeda pendek berakhir THEN tolak tanpa biaya atau perubahan waktu. Tepat di batas pendek, produksi sah diterima.
 - GIVEN jeda pendek sudah tercapai tetapi jeda penuh belum selesai WHEN efek baru diaktifkan setelah pemicu, habis tepat saat permintaan atau diganti aktivasi Miner baru setelah habis THEN tiap percobaan ditolak sampai jeda penuh dari pemicu semula berakhir.
@@ -985,6 +1049,7 @@ Sistem harus membedakan tambahan hasil dari pengembalian masukan yang benar-bena
 
 - Sumber: GAME-402, GAME-415, GAME-696
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-402, GAME-415, GAME-696
 - GIVEN spesialti Alchemy aktif tanpa tambahan bengkel WHEN Miner, Jewelcraft atau Alchemy menyelesaikan satu resep graf biasa THEN `BONUS_HASIL` unit tambahan mewarisi cabang, tahap, tingkat bila ada dan pembuat hasil biasa. Setiap target quest yang sesuai bertambah satu pekerjaan saja.
 - GIVEN Tempa atau Konstruksi dengan bahan dari beberapa pemasok WHEN resep biasa selesai THEN kembalikan paling banyak `BONUS_HASIL` unit, terbatas pada jumlah yang benar-benar habis. Tidak ada alat atau seri tambahan. Uji jumlah terpakai di bawah, tepat pada dan di atas bonus.
@@ -998,6 +1063,7 @@ Sistem harus membatasi tiap manfaat pada besaran yang dituju. FR-008 menguji dua
 
 - Sumber: GAME-404, GAME-405, GAME-406, GAME-413, GAME-416, GAME-915
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-404, GAME-405, GAME-413, GAME-416, GAME-915
 - GIVEN spesialti Blacksmith aktif WHEN alat wajib dipakai berulang selama efek THEN setiap pemakaian mengurangi daya tahan dengan keausan positif menurut FR-029 sampai nol. Uji tiap mutu, termasuk yang paling awet.
 - GIVEN pemilik dari tiap profesi memakai spesialti Builder WHEN ia memperbaiki sendiri dengan saldo tepat sebesar biaya setelah potongan THEN biaya positif itu habis sekali. Saldo kurang dari biaya akhir menggagalkan perbaikan tanpa perubahan jatah. Uji ulang permintaan berhasil sesuai FR-037.
@@ -1012,6 +1078,7 @@ Sistem harus mendahulukan debuff pada atribut yang sama jika sumber debuff kelak
 
 - Sumber: GAME-412
 - Prioritas usulan: Must
+- Rilis: Future
 - Memuat USULAN: GAME-412
 - GIVEN bonus dan debuff memengaruhi satu atribut WHEN durasinya bertumpang tindih THEN hasil untuk atribut itu sama dengan debuff saja, dalam kedua urutan aktivasi.
 - GIVEN debuff berakhir lebih dahulu WHEN aksi berikutnya berlangsung sebelum bonus berakhir THEN bonus kembali hanya untuk sisa durasi semula.
@@ -1023,6 +1090,7 @@ Sistem harus mengalokasikan `EXP_SUMBER` per sumber dan jalur. Ukur setiap kompo
 
 - Sumber: GAME-442, GAME-443, GAME-444, GAME-445, GAME-456, GAME-705
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-442, GAME-443, GAME-444, GAME-445
 - GIVEN jalur di bawah batas tanpa bonus WHEN pekerjaan graf lintas profesi selesai THEN hanya profesi aktif menerima `EXP_SUMBER` pekerjaan itu. Untuk `work` cocokkan besaran masing-masing jalur dengan sumbernya dan pisahkan tambahan latihan FR-039.
 - GIVEN quest pemula selesai dengan pekerjaan dasar pertama WHEN hadiah otomatis cair THEN hanya EXP pemain bertambah dari hadiah quest. EXP profesi berasal dari pekerjaan itu sendiri.
@@ -1037,6 +1105,7 @@ Sistem harus menghitung level per jalur dan membedakan level akun dari akses pro
 
 - Sumber: GAME-445, GAME-446, GAME-447, GAME-644
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-445, GAME-446, GAME-447
 - GIVEN jalur pemain atau profesi di luar gerbang WHEN EXP kumulatif masih di bawah lalu tepat mencapai `AMBANG_EXP` berikutnya THEN level baru berlaku tepat pada ambang.
 - GIVEN ambang kumulatif tiap jalur WHEN peninjau membandingkan dua kenaikan berurutan sampai tingkat maksimum THEN kenaikan kedua memerlukan tambahan EXP lebih besar daripada yang pertama.
@@ -1052,6 +1121,7 @@ Sistem harus menilai ujian Onee-sama pada profesi aktif. Gunakan seluruh jalur F
 
 - Sumber: GAME-448, GAME-449, GAME-451, GAME-452, GAME-457, GAME-459, GAME-460, GAME-461, GAME-685, GAME-686, GAME-687, GAME-690, GAME-953, GAME-967
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-448, GAME-451, GAME-460, GAME-685, GAME-687, GAME-690
 
 | Gerbang | Sebelum lulus | Pekerjaan yang harus dibuktikan | Setelah lulus | Akses baru |
@@ -1078,6 +1148,7 @@ Sistem harus menghentikan kenaikan level di gerbang yang belum lulus tanpa mengh
 
 - Sumber: GAME-448, GAME-450, GAME-451, GAME-453, GAME-456, GAME-458, GAME-696
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-448, GAME-451, GAME-453, GAME-696
 - GIVEN EXP profesi mencapai ambang gerbang dengan kelebihan WHEN profesi belum lulus dan menerima EXP berikutnya THEN level tetap di gerbang dan EXP tertahan bertambah sebesar kelebihan serta seluruh tambahan berikutnya. Uji juga gerbang 100 sebelum kelulusan.
 - GIVEN gerbang 25, 50 atau 75 dengan EXP tertahan WHEN peserta lulus THEN saat itu juga level mengikuti total EXP yang diperoleh sampai batas gerbang berikutnya. Jika total di bawah batas berikutnya, tidak ada sisa tertahan. Uji pula tepat di batas.
@@ -1092,6 +1163,7 @@ Peninjau parameter Phase 7 harus menguji waktu kumulatif dengan ritme bermain bi
 
 - Sumber: GAME-462, GAME-463
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-463
 - GIVEN waktu awal dan ritme uji disepakati WHEN peninjau membandingkan waktu mencapai level 25, 50, 75 dan 100 THEN sasaran kumulatif berturut-turut adalah 1, 4, 9 dan 16 kali `WAKTU_GERBANG`. Ukur sejak awal yang sama, terpisah dari waktu kelulusan tiap ujian. Untuk level antara gerbang, bandingkan waktu kumulatif sasaran pada level L dengan `WAKTU_GERBANG` × (L / 25)².
 - GIVEN pekerjaan sebanding pada cabang yang sama tanpa bonus WHEN peninjau membagi EXP profesi pekerjaan dengan energi yang dipakai THEN rasio pada tingkat lebih tinggi harus lebih besar tanpa menambah jatah energi harian.
@@ -1102,6 +1174,7 @@ Sistem harus menghitung banyaknya pelaksanaan resep secara terpisah dari jumlah 
 
 - Sumber: GAME-464, GAME-465
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-464, GAME-465
 - GIVEN tahap terbuka dan level resep cukup WHEN pemain meminta satu pelaksanaan pada tingkat keahliannya atau di bawahnya THEN produksi biasa tersedia pada tiap tingkat yang memenuhi syarat.
 - GIVEN resep graf di bawah tingkat keahlian WHEN pemain meminta tepat `JUMLAH_MASSAL` pelaksanaan sesuai selisih tingkat THEN seluruh pelaksanaan berhasil dan hasil yang sah dapat ditawarkan di pasar. Uji dasar dan lintas profesi sebagai akses Beginner serta tiap tingkat lanjutan yang lebih rendah.
@@ -1115,6 +1188,7 @@ Sistem harus membedakan manfaat per pelaksanaan dari kemajuan per aksi. FR-033 m
 
 - Sumber: GAME-466, GAME-467, GAME-553, GAME-684, GAME-697, GAME-763, GAME-775, GAME-841
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-466, GAME-467, GAME-553, GAME-684, GAME-697, GAME-763, GAME-775, GAME-841
 - GIVEN efek tetap aktif selama produksi WHEN pemain menyelesaikan n pelaksanaan THEN tambahan atau pengembalian Alchemy, tambahan EXP Jewelcraft dan EXP barang event masing-masing sama dengan n resep tunggal. Uji terpisah dan uji kedua bonus EXP bersama menurut FR-008.
 - GIVEN barang quest terpasang dengan daya tahan cukup WHEN hasil `PELUANG_HEMAT` bergantian berhasil dan gagal THEN konsumsi bahan mengikuti satu undian per pelaksanaan dan barang aus per pelaksanaan, termasuk saat bahan dihemat.
@@ -1129,6 +1203,7 @@ Sistem harus menilai satu unit penawaran sesuai tahap dan asalnya. Gunakan Disco
 
 - Sumber: GAME-445, GAME-468, GAME-469, GAME-470, GAME-471, GAME-474
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-445, GAME-468, GAME-469, GAME-470, GAME-471, GAME-474
 - GIVEN hasil graf profesi lain buatan mitra WHEN pembeli di bawah maksimum menyelesaikan praktik untuk tiap tahap THEN `EXP_SUMBER` pemain meningkat berurutan dari dasar, lintas profesi, lanjutan 1, 2 hingga 3. Tidak ada kemajuan resep, ujian, EXP profesi atau target graf.
 - GIVEN pemain di level maksimum WHEN praktik sah selesai THEN biaya dan nasib unit mengikuti FR-004 tanpa level tambahan, uang atau hadiah pengganti EXP.
@@ -1143,6 +1218,7 @@ Sistem harus membuka satu tempat per sketsa dan membatasi poin pada koleksi pemi
 
 - Sumber: GAME-442, GAME-472, GAME-473, GAME-474, GAME-776, GAME-777, GAME-849
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-442, GAME-472, GAME-473, GAME-474, GAME-776, GAME-777, GAME-849
 - GIVEN quest pemula selesai dan profesi aktif dengan persediaan kosong WHEN pemain membuat sketsa di Discord tanpa membeli barang THEN `POIN_SKETSA` masuk ke profil dan satu tempat kosong terbuka. Permintaan serentak yang sama dan pengiriman ulang hanya menghasilkan satu tempat dan satu biaya energi.
 - GIVEN quest pemula belum selesai, profesi tidak aktif, energi kurang atau jeda kerja belum berakhir WHEN pemain meminta sketsa THEN tiap kasus gagal tanpa poin, tempat, biaya atau perubahan jeda.
@@ -1158,6 +1234,7 @@ Sistem harus memisahkan pasokan Toko dari paket pemain dan membatasi penawaran a
 
 - Sumber: GAME-521, GAME-522, GAME-523, GAME-525, GAME-526, GAME-532, GAME-537
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-522
 - GIVEN pasar tanpa penawaran WHEN pemain dari dua server melihat pasar THEN daftar penjualan pemain kosong dan tidak ada pendapatan penjual. Barang umum tetap tersedia di Toko saja.
 - GIVEN paket sah dari server lain WHEN pembeli melihat penawaran THEN ia melihat barang, jumlah, asal produksi, satu harga seluruh paket serta tingkat lanjutan dan mutu jika berlaku. Uji setiap tingkat dan barang tanpa kedua atribut.
@@ -1171,6 +1248,7 @@ Sistem harus menyerahkan paket yang disetujui hanya selama penawaran sah. Gunaka
 
 - Sumber: GAME-522, GAME-523, GAME-524, GAME-527, GAME-528, GAME-529, GAME-531, GAME-532, GAME-533, GAME-534, GAME-535, GAME-536, GAME-807
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-522, GAME-524, GAME-807
 - GIVEN pembeli telah menyetujui paket WHEN harga atau barang berubah, jumlah tidak lagi cukup, barang telah terjual atau hilang kelayakan dagangnya THEN penyelesaian lama gagal tanpa efek pada setiap kasus. Uji pula upaya membeli sebagian.
 - GIVEN penawaran aktif dan saldo penjual cukup WHEN penjual mencoba membeli paketnya sendiri, termasuk dari server lain THEN sistem menolak tanpa pembayaran, potongan atau penjualan untuk acuan FR-085. Stok tetap disisihkan dan pemain lain masih dapat membeli paket itu.
@@ -1186,6 +1264,7 @@ Sistem harus membatasi penjualan barang umum dari sistem per pemain per hari. FR
 
 - Sumber: GAME-525, GAME-537, GAME-538, GAME-539, GAME-540, GAME-553
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-538, GAME-539, GAME-540, GAME-553
 - GIVEN stok pemain kosong WHEN pemain membeli bahan mentah, bahan olahan atau barang habis pakai di Toko THEN tiap unit berharga `HARGA_SISTEM`, setara hasil dasar dan tanpa pembuat pemain. Toko tidak menawarkan perlengkapan atau struktur.
 - GIVEN sisa `JATAH_BELI_SISTEM` satu unit WHEN dua pembelian satuan bersaing lintas server THEN hanya satu berhasil dan hanya satu harga keluar dari ekonomi. Pembelian berikutnya gagal tanpa efek sampai hari baru menurut FR-059.
@@ -1199,6 +1278,7 @@ Sistem harus membuka lelang lintas server dan menahan dana penawar tertinggi. FR
 
 - Sumber: GAME-048, GAME-541, GAME-542, GAME-543, GAME-544, GAME-546
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-542, GAME-543, GAME-544, GAME-546
 - GIVEN barang langka berefek bebas ikatan WHEN penjual membuka lelang dengan harga awal pilihannya THEN pemain server lain dapat menawar berdasarkan harga tersebut selama `DURASI_LELANG`. Tanpa perpanjangan, tenggat awal sama dengan waktu pembukaan ditambah durasi itu.
 - GIVEN belum ada penawar WHEN tawaran pertama satu satuan di bawah atau tepat pada harga awal THEN hanya tawaran tepat pada harga awal diterima dan dananya disisihkan. Tawaran pertama di atas harga awal juga diterima.
@@ -1215,6 +1295,7 @@ Sistem harus menyelesaikan lelang menurut penawar tertinggi pada tenggat akhir. 
 
 - Sumber: GAME-542, GAME-543, GAME-545, GAME-546
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-542, GAME-543, GAME-545, GAME-546
 - GIVEN lelang tanpa penawar WHEN waktu berakhir dan penutupan diulang THEN penjual memperoleh kembali barang sekali tanpa penerimaan atau potongan.
 - GIVEN ada satu penawar tertinggi dan kedua pihak bebas dari pembekuan WHEN tenggat akhir tercapai bersamaan dengan pemrosesan ulang penutupan THEN pemenang memperoleh barang sekali dan hanya uang yang disisihkan untuk harga akhir melunasi transaksi menurut FR-021.
@@ -1227,6 +1308,7 @@ Sistem harus menyisihkan bayaran permintaan barang atau jasa hingga pemenuhan at
 
 - Sumber: GAME-547, GAME-548, GAME-549, GAME-550, GAME-556, GAME-558
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-547, GAME-548, GAME-549, GAME-550, GAME-556, GAME-558
 - GIVEN peminta menetapkan jenis, tahap, jumlah dan bayaran WHEN ia memasang permintaan barang THEN pemain semua server melihat syarat yang sama, termasuk tingkat lanjutan dan mutu minimal bila berlaku. Seluruh bayaran keluar dari saldo bebas peminta tanpa pendapatan pemasok.
 - GIVEN dua bayaran sah menurut FR-020 dan saldo bebas hanya cukup untuk salah satunya WHEN peminta memasang kedua permintaan serentak dengan ruang untuk keduanya THEN hanya satu aktif dan hanya bayarannya disisihkan. Uji saldo kurang satu satuan untuk setiap permintaan secara terpisah, tanpa penyisihan.
@@ -1240,6 +1322,7 @@ Sistem harus membayar pemenuh pertama yang menyerahkan seluruh barang atau menye
 
 - Sumber: GAME-547, GAME-548, GAME-549, GAME-550, GAME-556, GAME-559
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-547, GAME-548, GAME-549, GAME-550, GAME-556, GAME-559
 - GIVEN barang sesuai jenis, tahap, jumlah dan tingkat WHEN pemasok menyerahkan seluruhnya tepat pada mutu minimal atau di atasnya THEN peminta menerima barang dan dana tersisih melunasi bayaran bersih sekali. Uji juga barang tanpa mutu.
 - GIVEN permintaan masih aktif WHEN jenis, tahap atau tingkat berbeda, mutu kurang, jumlah hanya sebagian atau peminta sendiri mencoba memenuhi THEN tiap upaya gagal tanpa perubahan persediaan, dana atau permintaan.
@@ -1253,6 +1336,7 @@ Sistem harus mengikuti pilihan pemberitahuan tiap penerima secara terpisah.
 
 - Sumber: GAME-551
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-551
 - GIVEN pemberitahuan aktif WHEN barang laku atau permintaan terpenuhi THEN penjual menerima pemberitahuan penjualan dan peminta menerima pemberitahuan pemenuhan sesuai kejadian.
 - GIVEN salah satu penerima mematikan pemberitahuannya WHEN transaksi sejenis selesai untuknya dan untuk pemain lain yang masih mengaktifkannya THEN hanya pemain lain menerima pemberitahuan. Hasil transaksi keduanya tetap berlaku.
@@ -1263,6 +1347,7 @@ Sistem harus memeriksa hadiah uang per pemenuh pada saat pemasangan. Gunakan pen
 
 - Sumber: GAME-554
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-554
 - GIVEN tersedia sedikitnya `JUMLAH_ACUAN` penjualan sejenis WHEN pemilik memasang permintaan untuk sejumlah unit THEN batasnya sama dengan pembulatan ke atas dari total harga penjualan terakhir sebanyak acuan dikali unit wajib per pemenuh dibagi total unit terjual dalam sampel. Uji pecahan yang memberi hasil berbeda bila harga satuan dibulatkan dahulu.
 - GIVEN pembelian paket biasa dan pembelian untuk praktik dengan harga sebelum dan sesudah potongan berbeda WHEN peninjau menghitung sampel THEN keduanya masuk dengan harga penuh sebelum potongan. Sisipkan pemenuhan permintaan pemain, lelang dan jual beli langsung yang lebih baru. Ketiganya tidak mengganti penjualan dalam sampel atau mengubah batas.
@@ -1277,6 +1362,7 @@ Sistem harus memeriksa kewenangan, seluruh kuota hadiah dan batas pembuat saat p
 
 - Sumber: GAME-552, GAME-554, GAME-555, GAME-557, GAME-560, GAME-803, GAME-820
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-554, GAME-557, GAME-560
 - GIVEN pemilik bot menentukan isi, hadiah, `KUOTA_PEMENUH` dan tenggat WHEN jumlah seluruh hadiah uang tepat menghabiskan sisa `ANGGARAN_ONEE_SAMA` pekan itu THEN permintaan aktif dan seluruh jumlah diperhitungkan sekali sebelum ada pemenuh.
 - GIVEN dua pemasangan pemilik masing-masing muat tetapi bersama melampaui anggaran WHEN keduanya bersaing lalu dikirim ulang THEN hanya satu aktif. Uji pula satu pemasangan melampaui sisa satu satuan, tanpa pemakaian anggaran.
@@ -1294,6 +1380,7 @@ Sistem harus membatasi pemenuhan per pemain dan menghentikannya pada kejadian pe
 
 - Sumber: GAME-553, GAME-554, GAME-555, GAME-557, GAME-559, GAME-560
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-553, GAME-554, GAME-557, GAME-559, GAME-560
 - GIVEN permintaan barang buatan pemain WHEN pemain menyerahkan seluruh barang sah THEN barang itu keluar dari peredaran dan satu hadiah terbit. Pengiriman ulang atau penyerahan baru oleh pemain sama tidak memakai barang atau kuota lagi.
 - GIVEN permintaan sejumlah pekerjaan graf WHEN pemain masih kurang satu pekerjaan lalu menyelesaikan yang terakhir THEN ia baru berhak atas satu hadiah setelah jumlah terpenuhi.
@@ -1312,6 +1399,7 @@ Saat usulan berbayar dibuat, hitung C sebagai jumlah biaya produksi acuan seluru
 
 - Sumber: GAME-290, GAME-554, GAME-561, GAME-562, GAME-563, GAME-564, GAME-565, GAME-567, GAME-568, GAME-569, GAME-571, GAME-576, GAME-580, OQ-100, OQ-113, OQ-118
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-290, GAME-554, GAME-564
 - GIVEN resep menghasilkan beberapa unit WHEN penjual mengajukan sejumlah unit hasilnya THEN hitung setiap bahan yang habis pada tahap terendah yang sah untuk resep. Biaya per unit sama dengan total harga acuan bahan itu dibagi jumlah hasil resep. Uji pecahan yang mengubah batas bila dibulatkan per bahan atau per unit. Harga beli aktual, energi, keausan alat produksi dan mutu hasil tidak mengubah batas.
 - GIVEN perlengkapan atau struktur bekas yang masih layak WHEN sistem menghitung batas THEN biaya per unit sama dengan biaya barang utuh dikali sisa daya tahan dibagi daya tahan penuh. Bandingkan dengan barang utuh dan barang yang tersisa satu pemakaian.
@@ -1335,6 +1423,7 @@ Sistem harus menghitung unit keluar per pengirim per hari tanpa menghapus asal. 
 
 - Sumber: GAME-566, GAME-570, GAME-572, GAME-573, GAME-574
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - GIVEN pengirim sudah menyerahkan sebagian jatah WHEN penjualan langsung tepat menghabiskan sisa `BATAS_TRANSFER` THEN seluruh unit berpindah sekali. Dari keadaan awal yang sama, kelebihan satu unit menggagalkan seluruh penjualan tanpa efek.
 - GIVEN penjualan langsung menyisakan satu unit `BATAS_TRANSFER` dan penerima masih boleh menerima dua unit WHEN pemberi menghadiahkan satu atau dua unit THEN hanya hadiah satu unit berhasil dan menghabiskan jatah pemberi sekali. Uji urutan sebaliknya dengan hadiah lebih dulu, lalu penjualan. Penolakan mempertahankan kedua jatah.
 - GIVEN dua penjualan kepada mitra berbeda memerlukan sisa jatah yang sama WHEN pengirim menyelesaikannya serentak lintas server THEN hanya satu berhasil. Pengulangan tidak memakai jatah lagi dan jatah hari berikutnya mengikuti FR-059.
@@ -1347,6 +1436,7 @@ Sistem harus menghitung hadiah per penerima sepanjang hari ulang tahunnya. Gunak
 
 - Sumber: GAME-566, GAME-576, GAME-577, GAME-578, GAME-579, GAME-580
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-577, GAME-578, GAME-579
 - GIVEN penerima belum mendapat hadiah WHEN pemberi mengirim satu tumpukan berisi dua unit sah THEN kedua unit berpindah tanpa bayaran atau biaya, menghabiskan jatah penerima dan mengurangi `BATAS_TRANSFER` pemberi dua unit. Uji barang berbiaya produksi positif.
 - GIVEN penerima sudah menerima satu unit WHEN dua pemberi lain mengirim masing-masing satu unit sah bersamaan THEN hanya satu unit tambahan berpindah. Hanya pemberi yang berhasil memakai jatah. Kiriman ulang dan pemberian ketiga tidak mengubah stok atau jatah lagi.
@@ -1359,6 +1449,7 @@ Sistem harus membentuk satu hubungan setelah kedua pemain menyetujui pasangan ya
 
 - Sumber: GAME-601, GAME-604, GAME-607, GAME-608, GAME-611, OQ-113
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-601, GAME-604, GAME-607, GAME-608, GAME-611
 - GIVEN dua pemain berbeda belum berpasangan WHEN pengirim mengajukan permintaan dan penerima belum menjawab THEN keduanya tetap dapat bermain tanpa status pasangan. Persetujuan penerima di sesi berikutnya membentuk hubungan yang sama di kedua profil sekali.
 - GIVEN permintaan belum disetujui WHEN penerima menolak atau pengirim menariknya lalu persetujuan lama tiba THEN tidak ada hubungan yang terbentuk.
@@ -1372,6 +1463,7 @@ Sistem harus menampilkan hubungan tanpa memberi hak atas akun pasangan. FR-014 m
 
 - Sumber: GAME-602, GAME-603, GAME-609, GAME-610, GAME-616
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-602, GAME-610, GAME-616
 - GIVEN dua pemain tanpa uang atau barang WHEN keduanya menikah THEN kedua profil menunjukkan tanggal menikah dan tier yang sama tanpa biaya, hadiah uang, energi, diskon atau tambahan EXP pribadi maupun profesi.
 - GIVEN salah satu pasangan berganti profesi WHEN masing-masing membuka profil mitra melalui hubungan di profil sendiri THEN tujuan tautan tetap benar dan profesi yang terlihat sesuai profesi aktif terbaru.
@@ -1384,6 +1476,7 @@ Sistem harus memisahkan kontribusi kedua pasangan dari progres pribadi. FR-045 m
 
 - Sumber: GAME-381, GAME-613, GAME-614, GAME-615, GAME-616
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-614, GAME-615, GAME-616
 - GIVEN kedua pasangan masih memiliki jatah WHEN masing-masing menyelesaikan `work` serentak lalu mengirim ulang THEN EXP pernikahan memuat satu kontribusi per pekerjaan. Upah serta EXP pribadi dan profesi masing-masing sama dengan pekerjaan setara tanpa pasangan.
 - GIVEN salah satu pasangan sudah mencapai `JATAH_EXP_NIKAH` WHEN keduanya bekerja lagi THEN hanya pekerjaan mitra yang masih memiliki jatah menambah EXP pernikahan. Uji kembali pada hari baru, masing-masing dapat berkontribusi lagi.
@@ -1397,6 +1490,7 @@ Sistem harus mengakhiri hanya pernikahan yang dimaksud oleh pemohon.
 
 - Sumber: GAME-605, GAME-606, GAME-612, GAME-617
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-605, GAME-606, GAME-612
 - GIVEN pasangan tidak hadir WHEN salah satu pihak mengakhiri hubungan tanpa persetujuan mitra THEN kedua profil langsung kehilangan hubungan, EXP dan tier pernikahan itu. Uji pula kedua pihak mengakhiri serentak, hanya satu hubungan berakhir.
 - GIVEN kedua pemain memiliki aset dan riwayat pertukaran selesai WHEN mereka bercerai THEN saldo, barang, rumah, progres pribadi dan hasil pertukaran masing-masing tetap tanpa pungutan atau pembagian.
@@ -1408,6 +1502,7 @@ Sistem harus memisahkan fungsi rumah dari produksi. FR-034 menguji batas dan kon
 
 - Sumber: GAME-641, GAME-652, GAME-659
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-641, GAME-659
 - GIVEN rumah dasar dan satu perabot sah WHEN pemilik memakai rumah lalu memasang perabot THEN pajangan terlihat pada profil tanpa biaya peningkatan atau perubahan tingkat rumah.
 - GIVEN pajangan sudah terpasang WHEN pemilik berganti profesi, meningkatkan rumah atau mengalami pencurian THEN tiap kejadian mempertahankan satu pajangan di rumah yang sama tanpa mengembalikan unit dagang.
@@ -1419,6 +1514,7 @@ Sistem harus memeriksa persetujuan pemilik untuk satu tingkat tujuan dan persetu
 
 - Sumber: GAME-642, GAME-650, GAME-653, GAME-657
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-642, GAME-650, GAME-653, GAME-657
 - GIVEN permintaan sah dan kedua pihak setuju WHEN Builder aktif menyelesaikan jasa THEN ia menghabiskan `JUMLAH_MASUKAN` dari masing-masing hasil Pemotongan kristal dan Peracikan pengikat miliknya. Energi dan jeda kerja hanya berlaku bagi Builder menurut FR-058 dan FR-060.
 - GIVEN pemilik belum menyetujui biaya tujuan atau Builder belum menyetujui bahan WHEN pekerjaan diajukan THEN setiap kasus gagal tanpa efek. Uji pula pelaksana dengan profesi aktif lain.
@@ -1432,6 +1528,7 @@ Sistem harus menerapkan tingkat baru hanya pada tampilan dan pemeriksaan rentang
 
 - Sumber: GAME-641, GAME-642, GAME-653
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-641, GAME-642, GAME-653
 - GIVEN rumah masih di bawah maksimum WHEN peningkatan sah selesai THEN tampilan dan tingkat untuk pencocokan mengikuti tingkat tujuan tanpa struktur baru, kelulusan, perabot, peningkatan bengkel pribadi atau aktivasi pencurian.
 - GIVEN dua rumah semula tepat di batas kecocokan WHEN rumah yang lebih tinggi meningkat hingga selisih melewati batas THEN pasangan itu tidak lagi cocok. Pemasangan perabot atau peningkatan bengkel saja dari keadaan awal tidak mengubah kecocokan.
@@ -1442,6 +1539,7 @@ Sistem harus memisahkan cadangan peserta dari saldo yang dapat dibelanjakan. FR-
 
 - Sumber: GAME-645, GAME-649, GAME-656, GAME-843
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-645, GAME-649, GAME-656, GAME-843
 - GIVEN saldo bebas tepat `CADANGAN_RUMAH` WHEN pemain setuju ikut dan mengirim ulang THEN seluruh jumlah disisihkan sekali. Pembelian dengan kewajiban positif gagal tanpa efek. Uji saldo kurang satu satuan sebelum ikut, tanpa keikutsertaan atau penyisihan sebagian.
 - GIVEN peserta keluar secara sukarela WHEN ia mengulang penarikan THEN hanya cadangan miliknya yang masih tersisa menjadi bebas sekali tanpa tambahan uang.
@@ -1454,6 +1552,7 @@ Sistem harus memeriksa kedua pihak sebelum mengundi. FR-014 menguji perlindungan
 
 - Sumber: GAME-643, GAME-644, GAME-647, GAME-651
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-643, GAME-647, GAME-651
 - GIVEN kedua peserta melewati perlindungan awal WHEN selisih mutlak level dan rumah tepat `RENTANG_LEVEL` dan `RENTANG_RUMAH` THEN percobaan sah. Uji kedua arah dan kelebihan satu pada salah satu batas, tanpa undian, transfer atau pemakaian jatah pada kasus berlebih.
 - GIVEN penyerang masih dilindungi sebagai pemain baru, memilih diri sendiri atau salah satu pihak tidak lagi ikut WHEN serangan diajukan THEN tiap kasus ditolak tanpa undian, transfer, jatah terpakai atau jeda baru.
@@ -1465,6 +1564,7 @@ Sistem harus memindahkan hanya selisih `CADANGAN_RUMAH` dan `KOMPENSASI_RUMAH` d
 
 - Sumber: GAME-645, GAME-646, GAME-647, GAME-649, GAME-654, GAME-658
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-645, GAME-646, GAME-647, GAME-649, GAME-654, GAME-658
 - GIVEN percobaan sah berhasil WHEN hasil diterapkan THEN sasaran otomatis keluar dengan kompensasi bebas dan penyerang menerima selisih. Cadangan pemenang, barang kedua pihak dan jumlah uang gabungan tetap.
 - GIVEN percobaan sah gagal menurut undian WHEN hasil diterapkan THEN penyerang otomatis keluar dengan kompensasi bebas dan sasaran menerima selisih. Barang dan saldo di luar pembagian itu tetap.
@@ -1477,6 +1577,7 @@ Sistem harus melindungi sasaran selama `JEDA_KORBAN` setelah setiap percobaan sa
 
 - Sumber: GAME-648, GAME-654, GAME-655, GAME-656
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-648, GAME-654, GAME-655, GAME-656
 - GIVEN dua penyerang menyasar pemain yang sama serentak WHEN permintaan diproses lintas server THEN hanya percobaan sah pertama memakai jatah, membagi cadangan dan memulai satu jeda. Pengulangan tidak memperpanjangnya.
 - GIVEN sasaran menang atau kalah dan telah memenuhi kembali syarat lain WHEN ia mencoba menyerang atau siapa pun menyasarnya sebelum jeda habis THEN setiap serangan gagal tanpa efek, termasuk oleh penyerang semula.
@@ -1490,6 +1591,7 @@ Sistem harus mempertahankan langkah pemula dan kesempatan ujian saat periode ber
 
 - Sumber: GAME-683, GAME-687, GAME-688, GAME-695, GAME-705
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-683, GAME-687
 - GIVEN langkah pertama lunas tanpa pembelian WHEN hari dan minggu berganti sebelum pekerjaan dasar pertama selesai THEN hanya langkah terakhir tersisa. Saat berhasil, akses lintas profesi dan hadiah otomatis FR-016 serta FR-068 berlaku sekali meski penyelesaian diulang.
 - GIVEN ujian terbuka dan percobaan sebelumnya belum memenuhi syarat WHEN peserta kembali setelah beberapa pergantian periode THEN ujian tetap tersedia tanpa hukuman. Bukti lengkap memberi lisensi dan EXP otomatis tanpa klaim terpisah.
@@ -1500,6 +1602,7 @@ Sistem harus memisahkan hitungan harian dan mingguan dari hak yang sudah diperol
 
 - Sumber: GAME-684, GAME-688, GAME-689, GAME-696, GAME-697, GAME-841
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-684, GAME-696, GAME-697, GAME-841
 - GIVEN pasar kosong WHEN pemain hanya menyelesaikan pekerjaan dasar hingga `TARGET_HARIAN` THEN hak harian terbuka sekali tanpa kelulusan atau tambahan hitungan mingguan.
 - GIVEN resep graf belum terbuka atau pekerjaan gagal WHEN pemain mencoba mencapai target terakhir hari itu THEN tidak ada tambahan hitungan atau hak. Uji juga `work` tanpa pekerjaan graf.
@@ -1515,6 +1618,7 @@ Sistem harus membayar tiap hak saat klaim pertama. Gunakan kanal FR-009, penerim
 
 - Sumber: GAME-684, GAME-693, GAME-695, GAME-697, GAME-698, GAME-705
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-684, GAME-693, GAME-697, GAME-698
 - GIVEN target belum tercapai WHEN pemain mengklaim THEN tidak ada EXP, barang atau pemakaian hak. Ketika target tercapai, hadiah tetap belum cair sampai klaim.
 - GIVEN pekerjaan lintas profesi dengan pasokan campuran menurut FR-103 melengkapi target mingguan WHEN pemain mengklaim hak itu THEN ia memperoleh paket mingguan yang sama seperti ketika seluruh pasokan berasal dari mitra. Gunakan hasil undian yang sama.
@@ -1528,6 +1632,7 @@ Sistem harus menolak penyelesaian sebagian ketika hadiah tidak muat. Uji hanya j
 
 - Sumber: GAME-691
 - Prioritas usulan: Must
+- Rilis: Future
 - Memuat USULAN: GAME-691
 - GIVEN pembayaran langkah melampaui batas saldo WHEN pemain menyelesaikan langkah THEN langkah tidak selesai dan tidak ada pembayaran sebagian. Setelah saldo dapat menampung seluruhnya, percobaan ulang yang sah membayar sekali.
 - GIVEN ruang tidak cukup untuk seluruh paket mingguan WHEN pemain mengklaim THEN EXP dan barang tidak cair sebagian. Setelah ruang cukup, klaim serentak memberi satu paket lengkap tanpa menggandakan hak.
@@ -1538,6 +1643,7 @@ Sistem harus membatasi rangkaian tujuh hadiah pada satu kali per akun. FR-016 me
 
 - Sumber: GAME-381, GAME-699, GAME-700, GAME-701, GAME-704
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-701, GAME-704
 - GIVEN pemain belum bekerja hari ini WHEN ia mengklaim sebelum bekerja atau setelah percobaan gagal THEN hadiah tidak cair dan urutan tetap.
 - GIVEN pemain menyelesaikan satu pekerjaan graf hari ini WHEN ia mengklaim serentak lalu menyelesaikan pekerjaan kedua dan mengklaim lagi THEN hanya satu hadiah sesuai urutan `HADIAH_TUJUH_HARI` terbit. Uji juga hari yang hanya berisi `work` berhasil.
@@ -1552,6 +1658,7 @@ Sistem harus menyesuaikan isi hari pertama dengan profesi aktif saat klaim. FR-0
 
 - Sumber: GAME-702, GAME-703, GAME-704
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-703, GAME-704
 - GIVEN Miner, Blacksmith, Jewelcraft atau Alchemy memenuhi syarat hari pertama WHEN klaim berhasil lalu diulang THEN hanya satu alat sederhana terikat bermutu terendah setara hasil dasar terbit, berupa penyangga untuk Miner, tungku untuk Blacksmith dan perlengkapan untuk dua profesi lain.
 - GIVEN Builder memenuhi syarat hari pertama WHEN klaim berhasil dan diulang THEN ia memperoleh bahan satu kali sebagai pengganti alat.
@@ -1564,6 +1671,7 @@ Sistem harus membedakan pencapaian ujian menurut profesi dan tingkat serta penga
 
 - Sumber: GAME-721, GAME-722, GAME-725, GAME-727, GAME-729, GAME-731, GAME-732
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-721, GAME-722, GAME-725, GAME-727, GAME-731, GAME-732
 - GIVEN pemain lulus ujian pertama suatu tingkat WHEN penyelesaian yang sama tiba serentak dari beberapa server THEN koleksi bertambah satu entri dan pemain memperoleh satu `EXP_SUMBER` achievement. Pisahkan imbalan ujian FR-068.
 - GIVEN pemain sudah mendapat pencapaian ujian WHEN ia lulus tingkat berikutnya atau tingkat yang sama untuk profesi lain THEN tiap kelulusan baru memberi entri dan hak EXP tersendiri.
@@ -1577,6 +1685,7 @@ Sistem harus menampilkan gelar pilihan pemilik tanpa mengubah pekerjaan atau men
 
 - Sumber: GAME-723, GAME-724, GAME-726, GAME-728, GAME-730
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-723, GAME-724, GAME-726, GAME-728, GAME-730
 - GIVEN pemain tidak mengikuti kompetisi WHEN ia memenuhi syarat gelar ujian Onee-sama lalu memasangnya THEN profil menampilkan gelar itu. Melepas dan memasangnya kembali mempertahankan pencapaian dan hak gelar.
 - GIVEN profil sudah menampilkan gelar WHEN pemilik memilih gelar yang belum diperoleh THEN gelar sebelumnya tetap tampil dan koleksi tidak berubah.
@@ -1589,6 +1698,7 @@ Sistem harus menghitung pekerjaan menurut waktu penerimaan selama `DURASI_EVENT`
 
 - Sumber: GAME-763, GAME-765, GAME-767, GAME-769, GAME-771, GAME-841
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-763, GAME-765, GAME-767, GAME-769, GAME-771, GAME-841
 - GIVEN pekerjaan graf biasa berhasil WHEN aksi diterima tepat saat pembukaan atau sesaat sebelum penutupan THEN hitungan musim bertambah satu. Uji kedua cabang dasar serta pekerjaan lintas profesi dan lanjutan, termasuk hasil tambahan.
 - GIVEN pekerjaan diterima sebelum pembukaan atau tepat saat penutupan WHEN pekerjaan selesai THEN hitungan musim itu tetap. Uji pula pekerjaan gagal atau dibatalkan selama musim.
@@ -1602,6 +1712,7 @@ Sistem harus memberikan satu paket per pemain per event. Gunakan ikatan FR-032, 
 
 - Sumber: GAME-761, GAME-762, GAME-764, GAME-766, GAME-770, GAME-772, GAME-773, GAME-774
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-764, GAME-766, GAME-770, GAME-772, GAME-773, GAME-774
 - GIVEN sisa satu pekerjaan menuju `TARGET_EVENT` dan ruang cukup WHEN penyelesaian sah tiba serentak lalu diulang THEN hanya satu paket berisi tampilan dan gelar musim itu, `EXP_SUMBER` pemain dan `HASIL_LANGKA` bahan tambahan Mahakarya terbit.
 - GIVEN pemain mencapai target WHEN undian `PELUANG_LANGKA` berhasil THEN paket juga memuat satu barang langka berefek bermutu tinggi khas musim itu yang terikat. Pada hasil gagal, paket dasar tetap utuh tanpa barang tersebut.
@@ -1616,6 +1727,7 @@ Sistem harus mempertahankan hak atas paket utuh selama penyerahan tertunda. Uji 
 
 - Sumber: GAME-766, GAME-768, GAME-772, GAME-845
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-766, GAME-768, GAME-772, GAME-845
 - GIVEN target tercapai tetapi seluruh isi tidak muat WHEN pemain mencoba menerima sebagian atau musim berakhir THEN tidak ada bagian paket yang cair dan hak lengkap tetap menunggu tanpa pekerjaan ulang.
 - GIVEN ruang sudah cukup tetapi akun dibekukan sebelum penyerahan WHEN pemain mencoba menerima paket THEN hak tetap menunggu tanpa barang, koleksi atau EXP.
@@ -1627,6 +1739,7 @@ Sistem harus memisahkan sketsa musim dan permintaan pameran dari hadiah event se
 
 - Sumber: GAME-775, GAME-777, GAME-849
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-775, GAME-777, GAME-849
 - GIVEN musim aktif WHEN satu pekerjaan graf biasa berhasil dan dikirim ulang THEN profil musim memperoleh `POIN_PAMERAN` sekali untuk sketsa dan satu kesempatan opsional dengan satu cabang tetap dari Miner, Jewelcraft atau Alchemy. Uji kedua cabang tiap profesi dengan pilihan terkendali.
 - GIVEN satu kesempatan belum dipakai WHEN pemain menyelesaikan pekerjaan graf biasa berikutnya THEN sketsa dan kesempatan berikutnya bertambah sendiri tanpa mengganti cabang permintaan pertama.
@@ -1639,6 +1752,7 @@ Sistem harus menerima satu kontribusi per kesempatan sebelum penutupan. FR-039 m
 
 - Sumber: GAME-776, GAME-777, GAME-849
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-776, GAME-777, GAME-849
 - GIVEN permintaan masih aktif WHEN pemain menyerahkan satu unit lanjutan tingkat 3 buatan mitra dari cabang yang diminta tanpa alat THEN satu unit habis dan hanya `POIN_BAHAN` bertambah. Uji bahan mentah, olahan dan barang habis pakai sesuai cabang.
 - GIVEN bahan di bawah tingkat 3 atau tidak lagi tersedia WHEN pemain menawarkan bahan bersama alat sah THEN bahan, alat, cabang, kesempatan dan poin tetap. Alat saja tidak memberi poin.
@@ -1652,6 +1766,7 @@ Sistem harus membedakan pembekuan untuk pemeriksaan dari sanksi atas pelanggaran
 
 - Sumber: GAME-543, GAME-801, GAME-804, GAME-806, GAME-807, GAME-814, GAME-815
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-543, GAME-801, GAME-804, GAME-806, GAME-807, GAME-814, GAME-815
 - GIVEN hanya ada perdagangan timbal balik, koneksi voice lama atau klik ganda WHEN staf meninjau kejadian itu THEN kejadian saja tidak memicu sanksi otomatis atau menambah jumlah pelanggaran terbukti.
 - GIVEN staf membuktikan kesengajaan menggandakan hadiah, mengambil hak berulang lewat akun ganda, menghindari batas transfer atau memalsukan keramaian demi temuan WHEN staf menilai tiap kasus sebagai pelanggaran THEN kasus dapat ditindak menurut FR-116. Cocokkan hak dan perolehan dengan catatan tindakan, termasuk upaya yang ditolak.
@@ -1666,6 +1781,7 @@ Sistem harus menerapkan masa penangguhan menurut urutan pelanggaran terbukti. Gu
 
 - Sumber: GAME-802, GAME-805, GAME-806, GAME-815, GAME-819, GAME-824
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-806, GAME-815, GAME-819
 - GIVEN pelanggaran biasa terbukti dengan dampak terukur WHEN staf menjalankan koreksi yang disetujui dan menjatuhkan sanksi pertama, kedua atau ketiga THEN hanya selisih terbukti dikoreksi dan `MASA_SUSPEND` masing-masing satu, tujuh atau tiga puluh hari. Kirim ulang keputusan yang sama tanpa menaikkan urutan atau memperpanjang masa.
 - GIVEN keputusan penangguhan di tengah hari dan pemain berganti server WHEN ia bertransaksi sesaat sebelum lalu tepat pada akhir `MASA_SUSPEND` dengan setiap hari dihitung 24 jam penuh sejak keputusan THEN transaksi pertama ditolak dan transaksi kedua dapat berlangsung bila tidak ada pembatasan lain. Pergantian hari permainan tidak memperpendek sanksi. Pembekuan terpisah tetap berlaku hingga dicabut.
@@ -1680,6 +1796,7 @@ Sistem harus menutup penawaran, permintaan dan lelang milik akun yang diblokir p
 
 - Sumber: GAME-542, GAME-543, GAME-819, GAME-821, OQ-119
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-542, GAME-543, GAME-819, GAME-821
 - GIVEN pemilik bot mengesahkan blokir atas pelanggaran terberat yang terbukti WHEN blokir berlaku THEN akun tetap diblokir setelah masa penangguhan biasa lewat dan penawaran serta permintaan terbukanya tidak dapat dipenuhi lagi.
 - GIVEN lelang akun itu masih terbuka dengan penawar tertinggi WHEN blokir berlaku sebelum penutupan dan keputusan diproses ulang THEN lelang batal dan dana penawar kembali bebas tepat sekali tanpa pembelian atau potongan.
@@ -1694,6 +1811,7 @@ Sistem harus meneruskan keluhan dan banding dari perintah bot kepada peninjau ya
 
 - Sumber: GAME-805, GAME-818, GAME-822
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-822
 - GIVEN pemain menjelaskan kehilangan uang atau barang melalui perintah bot WHEN moderator menilai keluhan layak dan meneruskannya THEN pemilik menerima kasus yang sama untuk diputuskan tanpa penggantian saat pengajuan.
 - GIVEN belum ada moderator WHEN pemain mengajukan keluhan atau pemain yang ditangguhkan mengajukan banding THEN masing-masing langsung sampai kepada pemilik bot tanpa penggantian atau pencabutan sanksi otomatis.
@@ -1708,6 +1826,7 @@ Sistem harus membatasi tindakan setiap peran. Uji tiap peran sendiri dengan peng
 
 - Sumber: GAME-802, GAME-803, GAME-809, GAME-816, GAME-817
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - GIVEN staf berwenang meninjau pemain WHEN ia mencocokkan profil, statistik dan ledger untuk akun yang sama THEN ketiga hasil merujuk akun tersebut. Gunakan FR-005, FR-149 dan FR-151 tanpa memberi semua peran hak baca yang sama.
 - GIVEN pemilik bot telah mengangkat moderator WHEN moderator membaca log pemain lalu membatasi akun sementara THEN kedua tindakan dapat ditelusuri ke moderator dan akun yang benar. Pembuatan permintaan Onee-sama oleh moderator ditolak tanpa efek.
 - GIVEN pengelola event dapat membuat permintaan menurut FR-086 WHEN ia mencoba membaca log pemain atau membatasi akun THEN sistem menolak keduanya tanpa mengungkap log atau mengubah hak.
@@ -1720,6 +1839,7 @@ Sistem harus memulihkan selisih terbukti tanpa mengubah riwayat atau menerbitkan
 
 - Sumber: GAME-808, GAME-810, GAME-811, GAME-812, GAME-813
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-808, GAME-810, GAME-812, GAME-813
 - GIVEN akun dibekukan WHEN pemilik menyetujui koreksi sah dan koreksi selesai THEN nilai pulih sesuai bukti tetapi pemain tetap tidak dapat membelanjakan atau memindahkannya.
 - GIVEN selisih tidak dapat ditarik penuh setelah perpindahan berikutnya WHEN staf menelusuri transaksi lanjutan setelah penolakan FR-006 THEN riwayat memperlihatkan perpindahan semula hingga penerima berikutnya tanpa penarikan sebagian.
@@ -1732,6 +1852,7 @@ Sistem harus membatasi pengecualian perubahan langsung pada `JEDA_EVENT`. FR-086
 
 - Sumber: GAME-803, GAME-820, GAME-823
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-823
 - GIVEN permintaan pengelola sedang aktif WHEN pemilik mengubah jeda dengan pengaman FR-006 tanpa CR THEN permintaan aktif tetap utuh dan riwayat mencatat tindakan pemilik. Uji pemasangan berikutnya menurut FR-086 dengan jeda baru sejak permintaan aktif berakhir.
 - GIVEN jeda bersama sudah berjalan WHEN pemilik memperpendek atau memperpanjang `JEDA_EVENT` THEN semua pengelola tetap menunggu hingga akhir jeda lama. Uji sesaat sebelum dan tepat pada batas lama. Setelah permintaan berikutnya berakhir, hitung jeda bersama dengan nilai baru.
@@ -1744,6 +1865,7 @@ Sistem harus mempertahankan ikatan hadiah meski pemain mencoba memakai perantara
 
 - Sumber: GAME-846
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-846
 - GIVEN hadiah terikat menjadi salah satu masukan WHEN penggabungan akan menghasilkan unit bebas atau mengakui hasil sebagai buatan pemain THEN seluruh masukan tetap utuh tanpa hasil atau seri baru.
 - GIVEN pemilik mencoba menyerahkan hadiah itu untuk digabung oleh perantara WHEN kedua akun meminta penggabungan serentak THEN hadiah tetap pada penerima semula dan kedua akun mempertahankan masukan lainnya.
@@ -1754,6 +1876,7 @@ Sistem harus menghitung selisih bersih tanpa menghidupkan kembali hak asal. Guna
 
 - Sumber: GAME-847, GAME-848
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - Memuat USULAN: GAME-847, GAME-848
 - GIVEN hadiah telah diterima WHEN koreksi menarik uang atau barang lalu pemain mengulang klaim THEN hak tetap terpakai dan jatah tidak pulih. Uji juga jatah pemain dan server untuk temuan.
 - GIVEN ada kekurangan terbukti pada paket yang sudah diterima WHEN dua pemulihan atas kekurangan yang sama bersaing THEN hanya selisih pulih sekali tanpa penerbitan paket atau hak baru.
@@ -1766,6 +1889,7 @@ Sistem harus memeriksa pembekuan bersama hak dan biaya kegiatan. FR-004, FR-026,
 
 - Sumber: GAME-849
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-849
 - GIVEN pemain siap melakukan `work` dengan latihan atau menyerahkan bahan pameran WHEN pembekuan berlaku lebih dahulu dari server lain THEN kegiatan gagal tanpa biaya, keausan, EXP atau poin. Kesempatan pameran tetap utuh. Uji pula sketsa dan pengisian galeri tanpa pembukaan atau pengisian tempat.
 - GIVEN pembekuan sudah dicabut dan kesempatan pameran masih berlaku WHEN pemain menyerahkan bahan lalu mengulang aksi pemicu dari server lain THEN hasil dan biaya tetap sama dengan satu penyerahan tanpa kesempatan pengganti.
@@ -1776,6 +1900,7 @@ Sistem harus mengukur setiap `JENDELA_RAMAI` tanpa membaca isi pesan, mendengark
 
 - Sumber: GAME-902, GAME-904, GAME-905, GAME-916
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-904, GAME-905, GAME-916
 - GIVEN waktu, pengirim dan status kehadiran diketahui WHEN isi pesan dan suara tidak tersedia THEN hitungan tetap dapat ditentukan dari aktivitas dan keikutsertaan saja. Periksa bahwa pengamatan dan log tidak memuat isi obrolan atau suara.
 - GIVEN satu orang mengirim banyak pesan di beberapa kanal bersama bot WHEN satu orang lain mengirim pesan dalam jendela yang sama THEN jumlah pengirim berbeda naik dari satu menjadi dua. Pesan bot dan pengulangan tidak menambahnya.
@@ -1789,6 +1914,7 @@ Sistem harus menilai obrolan dan voice secara terpisah terhadap `RIWAYAT_RAMAI` 
 
 - Sumber: GAME-901, GAME-906, GAME-908, GAME-913, GAME-918
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-906, GAME-908, GAME-913, GAME-918
 - GIVEN server baru dibuat oleh anggota server ramai WHEN jendela sebelumnya belum cukup THEN hitungan tersimpan tanpa kemunculan meski aktivitas positif.
 - GIVEN riwayat lengkap dengan rata-rata positif dan kemunculan diizinkan WHEN rasio aktivitas positif jendela yang baru selesai terhadap rata-rata mencapai atau melampaui `AMBANG_RAMAI` THEN satu temuan muncul. Uji rasio lebih rendah tanpa kemunculan dan ubah riwayat server lain tanpa mengubah hasil.
@@ -1801,6 +1927,7 @@ Sistem harus membebankan kemunculan pada hari dan server asal. Gunakan pergantia
 
 - Sumber: GAME-901, GAME-903, GAME-907, GAME-909, GAME-910, GAME-911
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-903, GAME-907, GAME-909, GAME-910, GAME-911
 - GIVEN sisa jatah server satu dan belum ada temuan terbuka WHEN obrolan dan voice memenuhi syarat bersamaan lalu penilaian diulang THEN hanya satu temuan terbuka bagi anggota server itu dan jatah menjadi nol meski belum ada pengambil.
 - GIVEN kemunculan karena obrolan telah memakai jatah terakhir dan temuan sudah ditutup WHEN voice memenuhi syarat pada hari yang sama THEN tidak ada temuan kedua. Uji juga urutan sebaliknya.
@@ -1814,6 +1941,7 @@ Sistem harus menerima klaim sah pertama melalui slash command dengan `JATAH_TEMU
 
 - Sumber: GAME-903, GAME-907, GAME-911, GAME-912, GAME-917, GAME-918
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-903, GAME-907, GAME-911, GAME-912, GAME-917, GAME-918
 - GIVEN dua anggota memenuhi syarat WHEN mereka berebut satu temuan lalu mengulang klaim THEN hanya pemenang menerima barang dan memakai satu jatah. Uji masing-masing sebagai pengambil sah pertama.
 - GIVEN sisa jatah pemain satu WHEN ia berebut dua temuan di server berbeda THEN hanya klaim sah pertama berhasil dan sisa menjadi nol. Temuan lain tetap tersedia bagi anggota lain.
@@ -1826,6 +1954,7 @@ Sistem harus memisahkan hasil dasar dari undian potret. FR-066 menguji spesialti
 
 - Sumber: GAME-907, GAME-914, GAME-915, GAME-918, GAME-919
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-907, GAME-914, GAME-915, GAME-918, GAME-919
 - GIVEN syarat kemunculan terpenuhi WHEN sistem membuka temuan THEN sistem langsung mengundi jenis barang dan seluruh anggota server itu dapat melihat jenis yang sama sebelum klaim. Pembacaan ulang dan perebutan tidak mengubah jenis. Pemenang menerima jenis yang terlihat, terpisah dari undian potret.
 - GIVEN klaim sah saat jeda kerja masih berjalan WHEN anggota menang THEN ia memperoleh `HASIL_TEMUAN` unit setara hasil dasar tanpa uang, EXP, bukti pemasok atau perubahan energi dan akhir jeda. Uji bahan mentah, olahan dan barang habis pakai.
@@ -1839,6 +1968,7 @@ Sistem harus memeriksa setiap peserta saat pertarungan dimulai melalui slash com
 
 - Sumber: GAME-932, GAME-949, GAME-951, GAME-952, GAME-953, OQ-113
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-932, GAME-949, GAME-951, GAME-952
 - GIVEN pemain memiliki profesi aktif, sedikitnya satu profesi Advance atau lebih tinggi dan pasokan sendiri WHEN ia memulai pertarungan solo tanpa pemasok hadir THEN pertarungan dapat dimulai tanpa anggota lain.
 - GIVEN dua hingga `UKURAN_PARTY` pemain lintas server menyetujui ajakan dan menyiapkan pasokan pada waktu berbeda WHEN pembuat memulai setelah semua siap dan sebelum `MASA_PARTY` berakhir THEN party bertarung bersama. Uji kedua batas jumlah anggota dan permulaan sesaat sebelum tenggat.
@@ -1855,6 +1985,7 @@ Sistem harus memeriksa `JUMLAH_MASUKAN` unit per profesi dari persediaan tiap pe
 
 - Sumber: GAME-932, GAME-933, GAME-938, GAME-943, GAME-952
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-932, GAME-933, GAME-938, GAME-943, GAME-952
 - GIVEN tiap peserta membawa bahan mentah Miner, perlengkapan Blacksmith, bahan olahan Jewelcraft, barang habis pakai Alchemy dan struktur Builder WHEN setiap unit merupakan hasil lintas profesi atau lanjutan mitra THEN pasokan diterima. Uji pilihan kedua cabang setiap profesi secara bergantian.
 - GIVEN satu anggota kekurangan satu unit dari satu kategori WHEN anggota lain memiliki kelebihan kategori itu THEN pertarungan batal tanpa pemakaian siapa pun. Uji setiap kategori, unit yang sudah dijual dan hadiah tanpa tahap.
@@ -1867,6 +1998,7 @@ Sistem harus membebankan biaya kepada setiap peserta yang bertarung. Uji menang 
 
 - Sumber: GAME-934, GAME-936, GAME-937, GAME-939, GAME-940
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-934, GAME-936, GAME-937, GAME-939, GAME-940
 - GIVEN sisa tiap jatah yang berlaku tepat `ENERGI_AKSI` WHEN pertarungan dimulai THEN setiap sisa itu menjadi nol. Uji kedua jatah pada hari kerja dan hanya mingguan pada akhir pekan.
 - GIVEN pasokan tepat cukup WHEN pertarungan selesai THEN tiap peserta kehilangan bahan mentah, bahan olahan dan barang habis pakai yang dipilih. Perlengkapan dan struktur masing-masing mengalami satu pemakaian menurut FR-036.
@@ -1881,6 +2013,7 @@ Sistem harus menentukan satu hasil bersama untuk party dan menghitung tambahan p
 
 - Sumber: GAME-945, GAME-946, GAME-950
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-945, GAME-950
 - GIVEN peluang menang akhir menurut `PELUANG_MENANG_BOSS` dan tambahan yang berlaku WHEN hasil undian berada di sisi menang atau kalah dari batas akhir THEN peserta solo menang atau kalah sesuai undian. Uji juga kedua hasil pada party dengan mutu dan riwayat seragam, seluruh anggota menerima hasil yang sama.
 - GIVEN peserta solo dengan peluang belum mencapai maksimum WHEN hanya mutu perlengkapan atau hanya mutu struktur dinaikkan THEN undian di antara peluang lama dan baru berubah dari kalah menjadi menang.
@@ -1895,6 +2028,7 @@ Sistem harus membedakan bahan kemenangan dari barang berefek. Uji solo dan party
 
 - Sumber: GAME-931, GAME-935, GAME-941, GAME-944, GAME-948, GAME-950
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-935, GAME-941, GAME-944, GAME-948, GAME-950
 - GIVEN peserta menang dan undian `PELUANG_LANGKA` gagal WHEN hasil diberikan THEN hadiah berupa bahan langka menurut `HASIL_LANGKA` dengan bagian sama bagi anggota party.
 - GIVEN undian tambahan berhasil pada kemenangan solo WHEN hadiah diserahkan THEN pemain mendapat satu barang bermutu tinggi berefek khas boss selain seluruh bahan langka.
@@ -1908,6 +2042,7 @@ Sistem harus mencegah pemakaian ganda atas energi dan pasokan pertarungan.
 
 - Sumber: GAME-942
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-942
 - GIVEN sisa energi atau unit terakhir hanya cukup untuk satu aksi WHEN dua pertarungan atau satu pertarungan dan satu pekerjaan bersaing THEN hanya aksi sah pertama memakai sumber daya dan menghasilkan akibatnya. Peserta lain dalam party yang batal tidak menanggung biaya.
 - GIVEN hasil menang atau kalah sudah ditentukan WHEN perintah yang sama dikirim ulang setelah layanan dimulai kembali THEN tidak ada undian kedua, perubahan tambahan peluang kedua, biaya atau hadiah tambahan. Uji pula pengulangan serentak oleh peserta.
@@ -1918,6 +2053,7 @@ Sistem harus menyesuaikan kesulitan dan jumlah hadiah menurut ukuran party. Uji 
 
 - Sumber: GAME-944, GAME-947, GAME-948
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-944, GAME-948
 - GIVEN mutu dan riwayat kekalahan sama WHEN peninjau membandingkan pertarungan solo dan setiap ukuran party yang sah THEN peluang dasar menang dan jumlah hadiah cocok dengan parameter untuk jumlah peserta masing-masing. Satu peluang dan jumlah tetap untuk semua ukuran tidak memenuhi syarat.
 - GIVEN parameter Phase 7 untuk tiap ukuran party WHEN peninjau memeriksa undian tambahan FR-134 THEN `PELUANG_LANGKA` mengikuti jumlah peserta pada satu undian bersama. Periksa hasil untuk setiap ukuran tanpa mengalikan jumlah undian dengan jumlah anggota.
@@ -1929,6 +2065,7 @@ Sistem harus menerima satu jenis Mahakarya per profesi aktif bertingkat Legendar
 
 - Sumber: GAME-967, GAME-968, GAME-969, GAME-976
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-969, GAME-976
 - GIVEN pemain Legendary pada profesi aktif WHEN ia memilih masing-masing cabang secara bergantian dengan pasokan yang sesuai THEN kedua cabang menghasilkan jenis Mahakarya profesi itu. Uji kelima profesi dan tolak jenis profesi lain tanpa efek.
 - GIVEN dua jalur wajib tepat mengikuti resep lanjutan cabang pilihan WHEN tiga profesi lainnya masing-masing memasok hasil salah satu cabang dan semua jalur memenuhi `JUMLAH_MASUKAN` THEN pilihan cabang ketiganya tidak menghalangi pembuatan.
@@ -1940,6 +2077,7 @@ Sistem harus menilai pembuat asli dan tahap tiap unit meski satu mitra memasok b
 
 - Sumber: GAME-968, GAME-973, GAME-976, GAME-980
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-973, GAME-976, GAME-980
 - GIVEN satu mitra menghasilkan pasokan beberapa profesi pada tahap lintas profesi atau lanjutan WHEN pembuat memakai unit itu termasuk dari profesinya sendiri THEN sistem menerima pasokan mitra tanpa menuntut pemasok berbeda per profesi.
 - GIVEN satu unit dibuat sendiri sebelum pindah profesi WHEN unit kembali melalui perantara atau telah diperbaiki mitra THEN pembuatan gagal tanpa pemakaian, seri atau pengakuan.
@@ -1952,6 +2090,7 @@ Sistem harus memungkinkan kemajuan hingga Mahakarya tanpa temuan atau boss. FR-1
 
 - Sumber: GAME-914, GAME-941, GAME-978
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-914, GAME-941, GAME-978
 - GIVEN pemain tidak pernah mengambil temuan atau melawan boss WHEN ia menuntaskan ujian FR-070 dengan pasokan mitra THEN seluruh gerbang hingga Legendary dapat dilalui tanpa syarat kemenangan atau klaim temuan.
 - GIVEN pemain hanya mengumpulkan bahan langka dari quest tanpa event atau kompetisi WHEN ia memenuhi `BAHAN_LANGKA` dan seluruh pasokan profesi THEN ia dapat menyelesaikan karya tanpa sumber tambahan lain.
@@ -1963,6 +2102,7 @@ Sistem harus mengaitkan pengakuan Onee-sama dengan satu karya selesai. Gunakan m
 
 - Sumber: GAME-966, GAME-968, GAME-970, GAME-971, GAME-974, GAME-976, GAME-981
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-970, GAME-974, GAME-976, GAME-981
 - GIVEN seluruh syarat terpenuhi dengan tepat `BAHAN_LANGKA` unit tambahan WHEN pemain menyelesaikan pembuatan THEN bahan langka, mentah, olahan dan barang habis pakai yang diwajibkan habis. Perlengkapan dan struktur aus menurut FR-036. Satu Mahakarya bermutu dengan seri jenisnya menjadi satu-satunya barang hasil dan mendapat pengakuan Onee-sama.
 - GIVEN energi habis dan jeda kerja masih aktif WHEN pemain membuat Mahakarya yang memenuhi syarat THEN pembuatan berhasil tanpa mengubah energi atau akhir jeda. Uji juga saat energi tersedia dan tidak ada jeda, tanpa pengurangan energi atau jeda baru. Terapkan FR-033 untuk tiap asal barang langka terpasang.
@@ -1976,6 +2116,7 @@ Sistem harus mempertahankan identitas karya dan setiap pemasok pada profil pembu
 
 - Sumber: GAME-972, GAME-974, GAME-977
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-972, GAME-974, GAME-977
 - GIVEN satu karya memiliki beberapa pemasok termasuk satu mitra pada lebih dari satu jalur WHEN profil dibuka THEN jenis, mutu, nomor seri, nama pembuat dan nama semua pemasok per jalur cocok dengan pasokan sebenarnya.
 - GIVEN pembuat memiliki karya aktif WHEN ia mencoba memasangnya di pasar, melelang, menjual langsung, menukarkan atau menghadiahkannya THEN kepemilikan dan seri tetap tanpa penawaran, pembayaran atau pemindahan.
@@ -1987,6 +2128,7 @@ Sistem harus mengganti seri masukan dengan satu karya bermutu lebih tinggi. FR-0
 
 - Sumber: GAME-975, GAME-979
 - Prioritas usulan: Must
+- Rilis: Post-MVP
 - Memuat USULAN: GAME-975, GAME-979
 - GIVEN pembuat memiliki tepat `JUMLAH_GABUNG` karya sah di bawah mutu maksimum WHEN ia menggabungkannya THEN satu seri baru milik pembuat itu mengganti seluruh seri masukan dan naik satu tingkat tanpa undian. Uji lagi dengan seri pengganti sebagai masukan bila mutunya masih dapat naik. Seluruh pemasok awal tetap tercatat tanpa EXP achievement kedua.
 - GIVEN dua penggabungan membutuhkan satu seri yang sama WHEN keduanya bersaing THEN hanya satu seri pengganti terbit dan seluruh seri yang tidak dipakai pemenang tetap aktif.
@@ -1997,6 +2139,7 @@ Web admin harus menampilkan indikator ekonomi pada dashboard. Menurut OQ-117, pe
 
 - Sumber: OQ-005/OQ-007, OQ-109, OQ-117, OQ-122 dan OQ-123
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - GIVEN akun berwenang masuk ke situs yang sama dengan pemain (OQ-013) WHEN ia membuka dashboard admin THEN panel kesehatan ekonomi tersedia tanpa mengubah nilai pemain.
 - GIVEN saldo dan arus uang harian diketahui WHEN staf memeriksa panel THEN jumlah uang beredar cocok dengan saldo keseluruhan. Uang masuk dan keluar tampil terpisah untuk tiap hari. Uji dua hari dengan selisih bersih sama tetapi arus berbeda.
 - GIVEN harga pasar pembanding serta beberapa profesi yang masing-masing memiliki pemain aktif, tanpa perpindahan atau penerimaan oleh akun tidak aktif WHEN staf membuka panel THEN harga rata-rata barang sesuai pembanding. Hitung tiap akun aktif sekali meski bekerja di beberapa server. Sertakan pemain aktif tanpa penerimaan dalam pembagi. Cocokkan rata-rata tiap profesi dengan jumlah penerimaan dari kedua sumber dibagi jumlah akun aktifnya, tanpa mengurangi pengeluaran.
@@ -2020,6 +2163,7 @@ Web admin harus menampilkan semua pengaturan kepada pembaca berwenang. Hanya pem
 
 - Sumber: OQ-005/OQ-007, OQ-103, OQ-110
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - GIVEN daftar pengaturan yang telah diputuskan PO WHEN pembaca berwenang membuka konfigurasi THEN semua pengaturan beserta nilai yang berlaku dapat diperiksa tanpa perubahan.
 - GIVEN pemilik memenuhi FR-006 WHEN ia mengubah `JEDA_EVENT` lalu membaca ulang konfigurasi THEN hanya nilai itu berubah sekali. Uji saat permintaan aktif dan saat jeda berjalan menurut FR-121.
 - GIVEN staf memiliki akses baca WHEN ia mencoba mengubah `JEDA_EVENT` THEN nilai tetap. Setelah izin baca dicabut, permintaan berikutnya dalam sesi yang sama tidak mengungkap pengaturan.
@@ -2031,6 +2175,7 @@ Web admin harus menerapkan koreksi uang melalui entri ledger kompensasi. Gunakan
 
 - Sumber: OQ-005/OQ-007
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN dua pemain bersaldo sama dan salah satunya terbukti kekurangan uang sebesar s WHEN koreksi penambahan sah selesai THEN hanya saldo sasaran bertambah s dan selisihnya cocok dengan satu entri kompensasi baru.
 - GIVEN kelebihan terbukti tepat sebesar saldo tersedia WHEN koreksi pengurangan sah selesai THEN saldo tersedia menjadi nol dan entri kompensasi mencatat pengurangan penuh. Uji penolakan kekurangan dana menurut FR-006.
 - GIVEN staf dapat melakukan koreksi WHEN ia mencoba mengganti saldo tanpa entri kompensasi THEN saldo serta riwayat lama tetap.
@@ -2041,6 +2186,7 @@ Web admin harus membatasi penyuntingan persediaan pada unit dan jumlah yang dise
 
 - Sumber: OQ-005/OQ-007
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN dua pemain memiliki barang sejenis WHEN koreksi sah mengganti barang yang hilang atau menarik kelebihan pada satu pemain THEN hanya stok sasaran berubah sebesar selisih yang disetujui dengan satu entri kompensasi. Uji kedua arah dan pengurangan tepat hingga nol.
 - GIVEN persetujuan menyebut unit tertentu WHEN pelaksana mengganti unit dengan unit lain sejenis tanpa persetujuan baru THEN kedua unit dan riwayat kompensasi tetap.
 
@@ -2050,6 +2196,7 @@ Web admin harus memungkinkan pemilik mengelola kewenangan menurut peran. Gunakan
 
 - Sumber: OQ-005/OQ-007
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - GIVEN akun belum memiliki peran staf WHEN pemilik memberikan satu peran lalu mengulang tindakan THEN hanya kewenangan peran tersebut berlaku pada akun tujuan. Uji satu tindakan yang diizinkan dan satu yang dilarang.
 - GIVEN akun sedang menggunakan kewenangan dari satu peran WHEN pemilik mencabut peran itu dan akun meminta tindakan baru dalam sesi yang sama THEN tindakan ditolak tanpa mengubah sasaran. Hak akun lain tetap.
 - GIVEN staf tanpa izin pengelolaan WHEN ia mencoba memberi dirinya atau staf lain kewenangan tambahan THEN kedua himpunan kewenangan tetap.
@@ -2060,6 +2207,7 @@ Web admin harus menampilkan tindakan staf dan pemilik sesuai cakupan §6 dan OQ-
 
 - Sumber: OQ-005/OQ-007
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - GIVEN staf dan pemilik masing-masing melakukan tindakan berhasil dan ditolak sejak login WHEN peninjau berwenang membaca log THEN setiap percobaan dapat dicocokkan dengan pelaku, tindakan dan hasil sebenarnya. Uji pembacaan profil dan perubahan nilai secara terpisah.
 - GIVEN dua pengiriman konfirmasi akhir hanya menghasilkan satu koreksi WHEN peninjau memeriksa aktivitas THEN kedua percobaan dapat ditelusuri tanpa melaporkan dua perubahan nilai. Bandingkan dengan FR-005.
 - GIVEN akses peninjau sudah dicabut WHEN ia meminta ulang log THEN tidak ada entri yang dikirim dan entri lama tetap utuh.
@@ -2070,6 +2218,7 @@ Web admin harus menampilkan jumlah pemakaian tiap perintah sepanjang waktu untuk
 
 - Sumber: OQ-005/OQ-007, OQ-075, OQ-109
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN nilai statistik dua akun berbeda WHEN staf berwenang memeriksa setiap pemain THEN setiap hasil cocok dengan aktivitas pemain itu saja. Cocokkan jumlah per perintah lintas server, termasuk perintah baca seperti `profile` dan pemakaian yang ditolak.
 - GIVEN hari serta minggu berganti WHEN pemain memakai satu perintah lagi THEN jumlah sepanjang waktu untuk perintah itu bertambah satu tanpa mengubah jumlah perintah lain atau milik pemain lain.
 - GIVEN staf tidak memiliki hak statistik WHEN ia meminta statistik seorang pemain THEN tidak ada hasil yang diungkap.
@@ -2080,6 +2229,7 @@ Web admin harus memungkinkan perubahan status maintenance global. Gunakan FR-006
 
 - Sumber: OQ-005/OQ-007, OQ-111, OQ-125
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - GIVEN status maintenance tidak aktif WHEN pelaku berwenang mengaktifkannya lalu membaca kembali status THEN status aktif. Uji arah sebaliknya dari keadaan aktif.
 - GIVEN pelaku tanpa kewenangan WHEN ia mencoba mengaktifkan atau menonaktifkan maintenance THEN status semula tetap dan percobaan tercatat sebagai penolakan.
 - GIVEN perubahan status diajukan WHEN pelaku belum memenuhi FR-006 THEN status dan hak tetap. Uji pengiriman ulang keputusan sah tanpa pembalikan status kedua.
@@ -2094,6 +2244,7 @@ Web admin harus menerima pencarian berdasarkan ID Discord atau nama dan membatas
 
 - Sumber: OQ-005/OQ-007, OQ-112
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN dua pemain bernama sama WHEN staf mencari nama itu THEN keduanya tampil dalam daftar. Saat staf mencari dengan ID Discord, hanya akun yang sesuai ditemukan.
 - GIVEN kedua akun memiliki data berbeda WHEN staf membuka setiap profil bergantian THEN saldo, barang, progres, sanksi dan riwayat cocok dengan akun pilihan. Ulangi dengan kewenangan terbatas dan pastikan data di luar izin tidak dikirim.
 - GIVEN pencarian tidak memiliki kecocokan WHEN staf meminta hasil THEN tidak ada profil yang dikembalikan sebagai kecocokan.
@@ -2105,6 +2256,7 @@ Web admin harus menerapkan pembatasan sementara pada akun yang dipilih. Gunakan 
 
 - Sumber: OQ-005/OQ-007
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN dua akun berbeda tersedia dan hanya satu menjadi sasaran WHEN pelaku berwenang menuntaskan pembekuan atau penangguhan melalui panel THEN hanya akun terpilih mengalami pembatasan yang disetujui. Cocokkan sasaran dan pelaku pada log FR-148.
 - GIVEN akun sedang dibekukan untuk pemeriksaan WHEN pelaku berwenang mencabut pembekuan dari panel THEN pembekuan yang dipilih berakhir tanpa mencabut penangguhan lain yang masih berlaku.
 - GIVEN pembekuan untuk pemeriksaan dan penangguhan sama-sama aktif WHEN penangguhan berakhir lalu staf memeriksa akun lewat panel THEN pembekuan untuk pemeriksaan masih berlaku. Uji juga pengiriman ulang keputusan penangguhan semula tanpa mengaktifkannya kembali.
@@ -2115,6 +2267,7 @@ Web admin harus memungkinkan Owner menghentikan satu fitur tanpa maintenance glo
 
 - Sumber: OQ-005/OQ-007, CR-012
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN dua fitur aktif WHEN Owner mematikan salah satunya sesuai FR-006 THEN aksi baru pada fitur itu ditolak di kedua kanal dengan pemberitahuan, tanpa biaya atau hasil. Fitur lain tetap berjalan. Setelah dinyalakan, aksi yang sah kembali diterima.
 - GIVEN pelaku tanpa kewenangan atau Owner yang belum menuntaskan FR-006 WHEN ia mengajukan perubahan status THEN status semula tetap dan percobaan tercatat. Pengiriman ulang keputusan sah tidak membalikkan status.
 - GIVEN aksi sah pada fitur sedang berjalan WHEN fitur dimatikan THEN aksi itu selesai sekali menurut aturannya. Penonaktifan hanya menolak aksi baru dan tidak menjadi alasan pembatalan. Tidak ada uang atau barang yang hilang atau ganda.
@@ -2128,6 +2281,7 @@ Sistem harus membatasi bot pada server yang disetujui Owner dan diundang oleh pe
 
 - Sumber: OQ-005/OQ-007, CR-012
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN server sudah disetujui WHEN pemilik server itu mengundang bot THEN bot tetap di server dan perintah permainan dapat dipakai.
 - GIVEN salah satu syarat tidak terpenuhi WHEN bot diundang THEN bot memberi pesan alasan bila ada tempat yang dapat ditulisi, lalu keluar. Tidak ada data permainan yang dibuat. Uji terpisah server yang belum disetujui dan pengundang yang bukan pemilik server.
 - GIVEN bot aktif di server yang disetujui WHEN Owner mencabut persetujuan sesuai FR-006 THEN bot memberi pesan bila ada tempat yang dapat ditulisi, lalu keluar. Pesan yang gagal terkirim tidak menahan bot di server. Akun, saldo dan barang pemain tetap utuh dan dapat dipakai dari server lain.
@@ -2139,6 +2293,7 @@ Web admin harus memungkinkan Owner memasang dan membatalkan permintaan Onee-sama
 
 - Sumber: OQ-005/OQ-007, CR-012
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN isi, hadiah dan anggaran sah WHEN Owner menuntaskan pemasangan lewat panel THEN permintaan yang sama tampil sekali di situs dan Discord. Pengiriman ulang tidak menambah permintaan atau pemakaian anggaran.
 - GIVEN permintaan melanggar FR-085–087 WHEN Owner mengajukannya THEN panel menolak dan menyebut syarat yang gagal, tanpa permintaan atau pemakaian anggaran.
 - GIVEN sebagian kuota sudah terpenuhi WHEN Owner membatalkan permintaan THEN pemenuhan baru ditolak, dan hadiah yang sudah diterima tetap.
@@ -2150,6 +2305,7 @@ Sistem harus menyediakan kunci sukarela yang dapat dibuka kembali oleh pemilik. 
 
 - Sumber: OQ-021, CR-012
 - Prioritas usulan: Should
+- Rilis: MVP
 - GIVEN barang bebas milik pemain WHEN ia menguncinya di tas THEN penjualan, penyerahan dan pemakaian barang itu ditolak di kedua kanal tanpa biaya. Unit lain sejenis yang tidak dikunci tetap dapat dipakai.
 - GIVEN barang terkunci WHEN pemilik membuka kuncinya THEN barang kembali dapat dipakai dan diperdagangkan sesuai asal dan ikatannya. Barang terikat tetap terikat.
 - GIVEN barang sedang ditawarkan WHEN pemilik mencoba menguncinya THEN permintaan ditolak dan penawaran tetap. Uji penguncian dan penawaran atas unit yang sama secara serentak. Hanya satu yang berhasil.
@@ -2161,6 +2317,7 @@ Situs harus memungkinkan pemain yang sudah masuk mencari pemain lain dengan nama
 
 - Sumber: OQ-013, OQ-021, CR-012
 - Prioritas usulan: Should
+- Rilis: MVP
 - GIVEN dua pemain bernama sama WHEN pemain lain mencari nama itu THEN keduanya tampil dan masing-masing membuka profil publik yang sesuai.
 - GIVEN pemain menerima daftar hasil atau membuka salah satu profilnya WHEN situs mengirim data THEN hanya isi profil publik yang diterima. Saldo, isi tas, ruang belajar, sanksi dan riwayat tidak dikirim, termasuk pada permintaan langsung.
 - GIVEN tidak ada nama yang cocok atau pengunjung belum masuk WHEN pencarian diminta THEN tidak ada profil yang diungkap.
@@ -2171,6 +2328,7 @@ Web admin harus memungkinkan Owner membaca serta memutus keluhan, pelanggaran da
 
 - Sumber: GAME-802, GAME-805, GAME-818, GAME-819, GAME-822, GAME-824, OQ-005/OQ-007, CR-012, CR-013
 - Prioritas usulan: Must
+- Rilis: MVP
 - Memuat USULAN: GAME-819, GAME-822
 - GIVEN pemain mengirim satu keluhan dan pemain lain satu banding WHEN Owner membuka halaman kasus THEN masing-masing tampil sekali dengan pengirim, waktu, isi cerita dan status yang benar.
 - GIVEN keluhan kehilangan belum diputus WHEN Owner menolaknya THEN status kasus berubah sekali tanpa perubahan saldo atau persediaan. Bila Owner menerimanya, penggantian berjalan lewat koreksi FR-145 atau FR-146 dan catatannya tertaut pada kasus itu.
@@ -2183,16 +2341,16 @@ Web admin harus memungkinkan Owner membaca serta memutus keluhan, pelanggaran da
 
 PO menetapkan ambang NFR-001 sampai NFR-007 melalui OQ-074 dan ambang log melalui OQ-077 pada 2026-12-30. Target untuk beban lebih besar serta batas ukuran bot dan situs belum diputuskan. Ukuran bot dan situs diukur setelah keduanya dibangun.
 
-| ID | Aspek | Kondisi uji | Ambang |
-|---|---|---|---|
-| NFR-001 | Performa, respons awal | 100 pemain aktif, 20 perintah serentak selama 1 jam (OQ-117) | p95 paling lama 1 detik |
-| NFR-002 | Performa, hasil akhir | Beban NFR-001 selama 1 jam (OQ-117) | p95 paling lama 3 detik |
-| NFR-003 | Skalabilitas | Beban NFR-001 selama 1 jam (OQ-117) | NFR-001 dan NFR-002 tetap terpenuhi |
-| NFR-004 | Keandalan | Proses dimatikan mendadak di tengah aksi yang mengubah nilai, lalu permintaan diulang | Nol uang atau barang yang hilang atau ganda |
-| NFR-005 | Observability | Bot atau situs berhenti melayani | Terdeteksi paling lambat 5 menit |
-| NFR-006 | Maintainability | Seluruh FR berprioritas Must | 100% memiliki uji otomatis yang terlacak |
-| NFR-007 | Ketersediaan | Setelah pindah ke AWS, per bulan. Tidak ada target selama lokal | Paling sedikit 99% |
-| NFR-008 | Ukuran dan keutuhan log (OQ-077) | Seluruh aksi asal dan catatan §6.3 setelah kompresi dan pemulihan. | Rata-rata paling banyak 40 byte per aksi dan tidak ada catatan yang hilang |
+| ID | Aspek | Kondisi uji | Ambang | Rilis |
+|---|---|---|---|---|
+| NFR-001 | Performa, respons awal | 100 pemain aktif, 20 perintah serentak selama 1 jam (OQ-117) | p95 paling lama 1 detik | MVP |
+| NFR-002 | Performa, hasil akhir | Beban NFR-001 selama 1 jam (OQ-117) | p95 paling lama 3 detik | MVP |
+| NFR-003 | Skalabilitas | Beban NFR-001 selama 1 jam (OQ-117) | NFR-001 dan NFR-002 tetap terpenuhi | MVP |
+| NFR-004 | Keandalan | Proses dimatikan mendadak di tengah aksi yang mengubah nilai, lalu permintaan diulang | Nol uang atau barang yang hilang atau ganda | MVP |
+| NFR-005 | Observability | Bot atau situs berhenti melayani | Terdeteksi paling lambat 5 menit | MVP |
+| NFR-006 | Maintainability | Seluruh FR berprioritas Must | 100% memiliki uji otomatis yang terlacak | MVP |
+| NFR-007 | Ketersediaan | Setelah pindah ke AWS, per bulan. Tidak ada target selama lokal | Paling sedikit 99% | Future |
+| NFR-008 | Ukuran dan keutuhan log (OQ-077) | Seluruh aksi asal dan catatan §6.3 setelah kompresi dan pemulihan. | Rata-rata paling banyak 40 byte per aksi dan tidak ada catatan yang hilang | MVP |
 
 ### Cara verifikasi
 
@@ -2221,6 +2379,7 @@ Sistem harus mengaitkan tindakan dengan pemilik identitas yang terverifikasi di 
 
 - Sumber: GAME-001, GAME-002, GAME-003, GAME-004, OQ-013, OQ-021
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN pemain A menggunakan situs dan Discord serta sedang melihat profil publik B WHEN A mengubah bahasa pilihannya THEN hanya preferensi A berubah dan audit mengenali A di kedua kanal.
 - GIVEN identitas A terverifikasi WHEN A mengajukan perubahan preferensi sebagai B THEN sistem menolak tindakan atas nama B. Uji juga tanpa identitas terverifikasi. Preferensi kedua akun tetap dan B tidak tercatat sebagai pelaku.
 
@@ -2230,6 +2389,7 @@ Sistem harus mensyaratkan sesi yang masih sah untuk data pribadi pemain dan seti
 
 - Sumber: OQ-005/OQ-007, OQ-013
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN sesi aktif dan izin cukup WHEN pemilik sesi meminta data pribadinya atau staf menjalankan fungsi panel THEN sistem mengaitkan hasil dengan akun yang masuk. Uji seluruh fungsi pada §6.2.
 - GIVEN sesi berakhir setelah pembacaan atau langkah pertama FR-006 WHEN pemohon meminta ulang data atau melanjutkan perubahan THEN sistem tidak mengirim data terlindungi atau menerapkan perubahan. Uji juga sesi yang tidak pernah sah dan sesi yang kedaluwarsa dengan izin akun tetap sama.
 
@@ -2241,6 +2401,7 @@ Sistem harus memeriksa izin untuk tindakan dan sasaran yang diminta pada setiap 
 
 - Sumber: OQ-005/OQ-007
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - GIVEN izin untuk satu fungsi dan sesi sah WHEN staf meminta fungsi tersebut secara langsung THEN hasil dan batas data sama dengan akses melalui panel. Uji setiap fungsi dengan izin yang sesuai.
 - GIVEN sesi yang sama dan izin untuk fungsi pertama saja WHEN staf meminta fungsi kedua yang tidak diizinkan THEN sistem menolak tanpa mengungkap data atau mengubah sasaran. Uji juga setelah pencabutan izin tanpa menutup sesi. Gunakan FR-005, FR-006, FR-144, FR-147 dan FR-148 untuk kasus pencabutan yang sudah dirinci.
 
@@ -2250,6 +2411,7 @@ Sistem harus membatasi konfirmasi FR-006 pada tindakan, pelaksana dan sasaran ya
 
 - Sumber: OQ-005/OQ-007
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - GIVEN dua tindakan berbeda memenuhi syarat dan masing-masing sudah melalui langkah pertama WHEN pelaksana menyelesaikan konfirmasi untuk satu tindakan THEN hanya tindakan itu berlaku. Cocokkan dengan alasan dan pelaku di FR-148.
 - GIVEN satu langkah pertama sah WHEN pelaksana mengganti jenis tindakan, mengganti peran yang hendak diberikan atau memakai langkah pertama milik pelaksana lain THEN sistem menolak penyelesaian meski izin untuk tindakan pengganti cukup. Uji perubahan jumlah, sasaran dan unit koreksi menurut FR-006 dan FR-146.
 
@@ -2261,6 +2423,7 @@ Sistem harus mencatat setiap percobaan pemain, staf dan pemilik di bot serta sel
 
 - Sumber: OQ-075, OQ-109, OQ-113, OQ-005/OQ-007, GAME-902, RULEBOOK §5.10
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - GIVEN jumlah awal diketahui WHEN pemain memakai `profile` di dua server, masuk ke situs dan melihat penawaran THEN tiap tindakan dapat ditelusuri sendiri. Jumlah `profile` naik dua dan hitungan pemain lain tetap. Uji melewati pergantian periode menurut FR-149.
 - GIVEN satu perintah ditolak sistem WHEN peninjau mencocokkan percobaan dengan riwayat THEN pemakaian perintah tetap bertambah satu tanpa catatan keberhasilan.
 - GIVEN jual beli atau ajakan ditolak WHEN peninjau memeriksa alasannya THEN penolakan otomatis memuat alasan sistem dan penolakan oleh pemain memuat pilihan pemain dari daftar pendek. Uji pilihan “tanpa alasan” dan pastikan pemain tidak dapat memasukkan teks bebas.
@@ -2272,6 +2435,7 @@ Sistem harus menyimpan keadaan uang dan persediaan terkini beserta riwayat yang 
 
 - Sumber: OQ-075, OQ-005/OQ-007, GAME-051, GAME-571, GAME-811
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN dua transaksi sah antara pemain yang sama dengan harga dan barang identik WHEN keduanya selesai THEN setiap transaksi memiliki nomor berbeda. Pada tiap nomor, perubahan kedua pihak dan biaya sesuai FR-018. Saldo serta stok awal ditambah seluruh perubahan sama dengan keadaan akhir.
 - GIVEN pengajuan ditolak atau konfirmasi akhir dikirim ulang setelah transaksi selesai WHEN riwayat dibandingkan dengan keadaan terkini THEN masing-masing percobaan terlihat tanpa penyerahan, pelunasan atau nomor transaksi selesai tambahan. Uji koreksi sebagai entri baru menurut FR-005 dan FR-145.
 
@@ -2297,6 +2461,7 @@ Sistem harus menyelesaikan seluruh perubahan nilai, catatan transaksi dan audit 
 
 - Sumber: GAME-048, GAME-051, GAME-471, GAME-571, GAME-849, OQ-005/OQ-007, OQ-075, RULEBOOK §5.5
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN pelunasan berhasil tetapi pemain belum menerima hasil WHEN layanan berhenti lalu permintaan yang sama diulang THEN keadaan akhir, riwayat nilai dan audit perubahan sesuai satu keberhasilan. Uji pembayaran FR-018 dan praktik FR-004 termasuk hak, EXP dan jeda.
 - GIVEN catatan transaksi atau audit perubahan tidak dapat diselesaikan WHEN sistem mencoba menuntaskan aksi THEN tidak ada perubahan sebagian, bukti pelunasan atau hasil sukses. Setelah layanan pulih, cocokkan percobaan dengan SEC-005 dan uji ulang hingga satu penyelesaian sah.
 
@@ -2306,6 +2471,7 @@ Saat menyelesaikan aksi, sistem harus memeriksa ketersediaan dana dan unit serta
 
 - Sumber: GAME-052, GAME-093, GAME-532, GAME-543, GAME-572, GAME-807, GAME-815, GAME-821, GAME-843, GAME-849, OQ-090
 - Prioritas usulan: Must
+- Rilis: MVP sebagian
 - GIVEN dua paket berbeda dan saldo bebas tepat cukup untuk keduanya WHEN pembeli meminta satu paket di situs dan satu di Discord secara serentak THEN kedua kanal menunjukkan saldo bebas akhir yang sama setelah pelunasan FR-019. Periksa nomor transaksi menurut SEC-006.
 - GIVEN saldo hanya cukup untuk satu pembelian WHEN kedua permintaan bersaing dan permintaan yang kalah diulang selama dana tetap kurang THEN kedua kanal menunjukkan hanya satu pembelian dan sisa saldo yang sama. Uji kedua urutan, lalu ulangi dengan pembekuan pembeli dari panel sebelum keduanya selesai. Dalam kasus terakhir tidak ada pelunasan dan pembekuan tetap berlaku.
 - GIVEN penjual atau pemenang dibekukan pada tenggat lelang WHEN penutupan FR-081 diproses ulang selama pembekuan THEN barang dan dana tetap disisihkan di kedua kanal. Setelah seluruh pembekuan berakhir, hanya satu pelunasan boleh terjadi. Bila akun itu justru diblokir permanen, masing-masing pihak memperoleh kembali miliknya sekali tanpa pelunasan (FR-117).
@@ -2320,6 +2486,7 @@ Hanya penolakan karena batas permintaan yang tidak memakai jatah. Sistem menyebu
 
 - Sumber: OQ-116, OQ-121, OQ-075, OQ-109, Playbook Phase 3 §E dan §G. Klik ganda saja tidak membuktikan kesengajaan (GAME-814).
 - Prioritas usulan: Must
+- Rilis: MVP
 - GIVEN jatah akun masih utuh WHEN akun mengirim lima command sah bergantian di dua server pada detik 0, 2, 4, 6 dan 8 THEN kelimanya diterima. Akun lain dengan jatah utuh tetap dapat mengirim command.
 - GIVEN lima command diterima pada detik 0, 2, 4, 6 dan 8 WHEN command keenam tiba pada detik 9 THEN sistem menolak dan menyebut sisa tunggu 1 detik. Tepat pada detik 10, command detik 0 keluar dari hitungan dan satu command sah diterima lagi. Ulangi dari keadaan yang sama dengan percobaan sesaat sebelum detik 10 yang masih harus ditolak. Teks pemberitahuan mengikuti Message Catalogue.
 - GIVEN jatah pemain habis WHEN sistem menolak command karena batas permintaan THEN percobaan masuk audit SEC-005 dan statistik FR-149 tanpa memakai jatah tambahan, energi, uang atau barang. Waktu tunggu dan jeda permainan tidak bertambah.

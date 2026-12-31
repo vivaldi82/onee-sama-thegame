@@ -2,13 +2,13 @@
 |---|---|
 | Document ID | OS-IDEA-001 |
 | Title | Idea Backlog |
-| Version | 0.9 |
-| Status | Review |
+| Version | 1.0 |
+| Status | Approved |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
-| Approved By | |
-| Approval Date | |
+| Approved By | Vivaldi (Product Owner) |
+| Approval Date | 2026-12-31 |
 | Related ADR | Tidak ada |
 | Related CR | CR-005 sampai CR-013 |
 | Supersedes | Tidak ada |

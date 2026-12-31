@@ -16,6 +16,27 @@
 
 Format mengikuti OS-PLAYBOOK-001 v2.3 §12.1. Entri hanya ditambah, terbaru di paling atas.
 
+## G3: penutupan Phase 4
+
+| Field | Nilai |
+|---|---|
+| Gate | G3 |
+| Tanggal | 2026-12-31 |
+| Fase Tercakup | Phase 4 |
+| Status | GO WITH CONDITIONS |
+| Deliverables | OS-MVP-001 1.0 (dibekukan 2026-12-31), OS-MVP-002 1.0, OS-DOD-001 1.0, OS-IDEA-001 1.0 |
+| Conditions | OQ-012 (bonus di server PO, satu fitur kandidat): PO, sebelum Gate 5. OQ-022 (dasar ukuran kriteria 10%): PO, sebelum Gate 5. OQ-003 (tujuan gambling): PO, sebelum desain rinci atau implementasi gambling dimulai |
+| Open Questions | blocking jatuh tempo: 0 / blocking terjadwal: 5 (OQ-003, OQ-009a, OQ-009b, OQ-010, OQ-012) / non-blocking: 15 (OQ-011, OQ-022, OQ-023, OQ-024, OQ-030, OQ-081, OQ-082, OQ-084, OQ-087, OQ-097, OQ-098, OQ-114, OQ-115, OQ-120, OQ-126) |
+| Jeda Tinjau | revisi terakhir dan tinjau 2026-12-31. Jeda satu hari §12.2 tidak dipenuhi, karena PO meminta penilaian pada hari yang sama (15:54) |
+| Approved By | Vivaldi (Product Owner), 2026-12-31 16:16 (UTC+9) |
+
+Catatan:
+- Klasifikasi: skrip mencocokkan 158 FR, 8 NFR dan 9 SEC di OS-MVP-001 §2 dengan SRS. Penanda Rilis ditambahkan ke SRS dan RTM.
+- Ketergantungan: Claude tidak menemukan fitur rilis pertama yang bergantung pada fitur tertunda. Codex meninjau FR-153 sampai FR-157 dan CR-012 (TASK-055), dan temuannya sudah diperbaiki.
+- PO mengesahkan CR-013 dan menegaskan bahwa temuan di chat menyusul setelah rilis pertama.
+- Dampak umur alat tanpa perbaikan pada ekonomi belum disimulasikan. Pengujiannya wajib di Phase 7.
+- Rincian: `docs/01-product/phase4-exit-review.md`. Pemeriksaan AI adalah masukan; keputusan oleh PO.
+
 ## G2: penutupan Phase 3
 
 | Field | Nilai |

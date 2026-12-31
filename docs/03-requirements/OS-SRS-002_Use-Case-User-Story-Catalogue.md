@@ -2,12 +2,12 @@
 |---|---|
 | Document ID | OS-SRS-002 |
 | Title | Use Case & User Story Catalogue |
-| Version | 1.1 |
+| Version | 1.2 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-012 |
+| Approved By | Vivaldi (Product Owner), CR-013 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
 | Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-012, CR-013 |

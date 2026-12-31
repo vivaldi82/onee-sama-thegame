@@ -16,11 +16,11 @@
 | Security Impact | Isi kasus hanya dapat dibaca Owner. Setiap keputusan memerlukan alasan, dua konfirmasi dan catatan audit. |
 | Migration Required | Tidak ada. Belum ada implementasi. |
 | Player Communication | Belum ada rilis. |
-| Decision | Proposed |
-| Decision Date | |
-| Decision Rationale | |
+| Decision | Approved |
+| Decision Date | 2026-12-31 |
+| Decision Rationale | PO memilih "Sahkan, temuan chat menyusul" pada kartu Gate 3, 2026-12-31 16:16 UTC+9. Kartu itu menyebut CR ini dalam daftar yang disahkan. |
 | Related ADR | — |
-| Implemented In | |
+| Implemented In | Dokumen pada 2026-12-31: SRS dan RTM 1.3, OS-SRS-002 1.2 dan OS-MVP-001 1.0. Belum ada implementasi bot. |
 
 Aturan GAME tidak berubah. Urutan sanksi, masa penangguhan, blokir permanen dan banding tetap mengikuti Bab 21.
 

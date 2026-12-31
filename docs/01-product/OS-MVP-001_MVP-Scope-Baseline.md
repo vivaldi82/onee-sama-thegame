@@ -2,17 +2,17 @@
 |---|---|
 | Document ID | OS-MVP-001 |
 | Title | MVP Scope Baseline |
-| Version | 0.9 |
-| Status | Review |
+| Version | 1.0 |
+| Status | Approved |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
-| Approved By | |
-| Approval Date | |
+| Approved By | Vivaldi (Product Owner) |
+| Approval Date | 2026-12-31 |
 | Related ADR | Tidak ada |
 | Related CR | CR-005 sampai CR-013 |
 | Supersedes | Tidak ada |
-| Scope freeze | |
+| Scope freeze | 2026-12-31 |
 
 # Lingkup rilis pertama
 
@@ -24,9 +24,9 @@
 
 **Pelengkap yang disetujui PO (15:50).** Cerita kerja, hadiah tujuh hari, quest harian, pencapaian dan gelar ujian, praktik, produksi massal terbatas, peningkatan bengkel dan perawatan masuk. Temuan beserta potret, galeri, penggabungan mutu, jual beli langsung, hadiah ulang tahun, event, musim, latihan dan pameran menyusul. Temuan disesuaikan nanti menurut reaksi pemain, dan pemain santai yang bermain sendirian tidak boleh merasa tertinggal. Dari 158 FR, rilis pertama memakai 33 secara utuh dan 67 sebagian. Sebanyak 56 menyusul dan 2 menunggu kondisi lain.
 
-**Status pembekuan.** Perubahan aturan yang diperlukan sudah disahkan lewat CR-011 dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). Tidak ada pertanyaan pemblokir Gate 3 yang tersisa. Dampak umur alat tanpa perbaikan pada ekonomi belum disimulasikan dan diuji di Phase 7. Pembekuan menunggu penilaian Gate 3 oleh PO.
+**Status pembekuan.** Perubahan aturan yang diperlukan sudah disahkan lewat CR-011, [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) dan CR-013. Tidak ada pertanyaan pemblokir Gate 3 yang tersisa. Dampak umur alat tanpa perbaikan pada ekonomi belum disimulasikan dan diuji di Phase 7. PO membekukan lingkup pada 2026-12-31 lewat Gate 3 ([Gate Log](../00-project/OS-GATE-001_Gate-Log.md)). Satu fitur masih berstatus kandidat, yaitu bonus di server PO (§6).
 
-**Ukuran keberhasilan saat ini** tetap nol bug terbuka pada akhir uji empat minggu, termasuk salah ketik. Usulan menilai sesudah uji ulang memerlukan perubahan Charter. Dokumen ini belum membekukan lingkup atau menilai Gate 3.
+**Ukuran keberhasilan saat ini** tetap nol bug terbuka pada akhir uji empat minggu, termasuk salah ketik. Usulan menilai sesudah uji ulang memerlukan perubahan Charter.
 
 ## 1. Kriteria seleksi sebelum klasifikasi
 
@@ -37,7 +37,7 @@
 
 ### Acuan dan keputusan
 
-[Charter 1.1](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.8](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.2](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.2](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
+[Charter 1.1](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.8](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.3](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.3](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
 
 | Keputusan | Isi yang masih berlaku |
 |---|---|
@@ -52,7 +52,7 @@ Pengecualian perubahan langsung `JEDA_EVENT` tercantum di GAME-823 dan FR-144. P
 
 ## 2. Klasifikasi rilis
 
-Satu baris memakai judul dan ID SRS. **MVP** memakai seluruh perilaku pada kondisi yang tersedia. **MVP sebagian** memakai bagian yang disebut beserta blok lain yang tidak dikecualikan. **Post-MVP** menunda seluruh blok. **Future** menunggu kondisi yang belum dijadwalkan. B1 berarti butir pertama yang dimulai dengan GIVEN dalam ID itu, sesuai urutan SRS 1.2. B2,4 berarti blok kedua dan keempat. Jika didahului ID lain, nomor blok merujuk ID tersebut. Bila satu blok mencampur beberapa jalur, hanya contoh atau syarat yang dikecualikan yang ditunda. Penggantian perilaku mengikuti [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) di GDD.
+Satu baris memakai judul dan ID SRS. **MVP** memakai seluruh perilaku pada kondisi yang tersedia. **MVP sebagian** memakai bagian yang disebut beserta blok lain yang tidak dikecualikan. **Post-MVP** menunda seluruh blok. **Future** menunggu kondisi yang belum dijadwalkan. B1 berarti butir pertama yang dimulai dengan GIVEN dalam ID itu, sesuai urutan SRS 1.3. B2,4 berarti blok kedua dan keempat. Jika didahului ID lain, nomor blok merujuk ID tersebut. Bila satu blok mencampur beberapa jalur, hanya contoh atau syarat yang dikecualikan yang ditunda. Penggantian perilaku mengikuti [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) di GDD.
 
 Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut hanya mencakup tahap terbuka. Uji bersyarat plafon dan kapasitas menunggu plafon atau kapasitas diberlakukan sesuai OQ-040/041. Rilis pertama memakai Owner sebagai satu-satunya pelaksana berwenang. Tetap uji izin terbatas, hilangnya kewenangan dalam sesi dan penolakan akses langsung. Tidak ada pembebasan pengamanan karena suatu contoh ditunda. Semua kriteria lintas fitur SRS §4, §6–8 tetap berlaku untuk aksi aktif. Label USULAN asal tidak berubah.
 
@@ -386,7 +386,7 @@ PO menyetujui seluruh baris berikut pada 2026-12-31 15:50, kecuali baris Kandida
 | Panel admin pada situs yang sama | Fungsi OQ-007 menurut CR-012, hanya untuk Owner: ringkasan ekonomi, data pemain, log aktivitas, statistik, ledger, pengaturan, maintenance, koreksi uang dan barang, keluhan, sanksi, pembekuan, quest Onee-sama, persetujuan server dan penghentian per fitur. | Halaman peran staf, moderator, pengelola event, status teknis bot dan penanganan permintaan data. |
 | Keamanan bot dan situs | Identitas, sesi, izin per tindakan di server, alasan dan konfirmasi, riwayat yang hanya bertambah, penelusuran transaksi serta batas permintaan mengikuti SEC-001–009. | Rincian kebijakan data menunggu OQ-009a, pembukaan publik menunggu OQ-009b. Penundaan menu permintaan data tidak meniadakan kewajiban data. |
 
-Selama pengujian, persetujuan server tidak memberi akses di luar kelompok penguji. Batas Phase 9, 14–15 dan 16–17 tetap berlaku. Batas komponen ini hanya untuk penilaian lingkup. Phase 5 menunggu G3.
+Selama pengujian, persetujuan server tidak memberi akses di luar kelompok penguji. Batas Phase 9, 14–15 dan 16–17 tetap berlaku. Batas komponen ini hanya untuk penilaian lingkup. Phase 5 merancang arsitektur untuk lingkup ini dan menyediakan ruang untuk kedua kemungkinan bonus server PO.
 
 ## 8. Bukti selama empat minggu
 
@@ -407,15 +407,15 @@ Selama pengujian, persetujuan server tidak memberi akses di luar kelompok penguj
 | Kit lima profesi | Disahkan dan diterapkan lewat [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md). Penggantian pembelian dari pemasok dan pilihan bebas bahan Builder diuji di Phase 7. |
 | Umur alat tanpa perbaikan, satu ujian, tahap barang, tiga barang tambahan Builder, sumber EXP dan peran Owner | Disahkan lewat [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) dan ditulis di [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama). Simulasi umur alat wajib di Phase 7, termasuk pendapatan Blacksmith dan Builder, penjualan bahan perbaikan serta uang yang tidak lagi keluar. |
 | Situs, panel, undangan, kunci barang dan pencarian | Disahkan lewat CR-012. FR-153 sampai FR-157 memuat kriterianya. |
-| Halaman keluhan dan sanksi | Fungsinya disahkan lewat CR-012. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) (menunggu PO) menambahkan kriterianya sebagai FR-158. |
+| Halaman keluhan dan sanksi | Fungsinya disahkan lewat CR-012. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambahkan kriterianya sebagai FR-158. |
 | Hak membaca seluruh log (OQ-011) dan daftar tombol fitur (OQ-126) | Terbuka, jatuh tempo sebelum Gate 7. Keduanya tidak memblokir Gate 3. |
 | Penilaian uji (OQ-023) | Terbuka, jatuh tempo sebelum Test Strategy Phase 15. Bila penilaian resmi dipindah ke akhir uji ulang, Charter §Success Criteria diubah lewat CR. |
 
-Sesudah Gate 3 tambahkan penanda lingkup resmi sesuai Playbook Phase 4 §M. Setelah pembekuan, penambahan fitur MVP memerlukan CR Major dan peninjauan jadwal. Ide baru masuk [Idea Backlog](../00-project/OS-IDEA-001_Idea-Backlog.md).
+Penanda lingkup resmi ada di SRS (baris Rilis) dan RTM (kolom Rilis). Bila berbeda, §2 dokumen ini yang berlaku. Penambahan fitur MVP memerlukan CR Major dan peninjauan jadwal. Ide baru masuk [Idea Backlog](../00-project/OS-IDEA-001_Idea-Backlog.md).
 
 ## 10. Pemeriksaan Playbook Phase 4 §K
 
-| Butir | Hasil draf | Bukti atau kekurangan |
+| Butir | Hasil | Bukti atau kekurangan |
 |---|---|---|
 | Setiap FR memiliki klasifikasi | Terpenuhi | §2 mencakup 158 FR, 8 NFR dan 9 SEC. MVP sebagian merinci bagian aktif dan sisanya. |
 | Tidak ada ketergantungan MVP ke luar MVP | Terpenuhi pada tingkat dokumen | §2–3 memisahkan jalur, dan GDD memuat pengecualian untuk perbaikan, ujian, barang tambahan dan peran staf. Kesetaraan umur alat dibuktikan di Phase 7. |
@@ -424,7 +424,7 @@ Sesudah Gate 3 tambahkan penanda lingkup resmi sesuai Playbook Phase 4 §M. Sete
 | Komponen masuk dan tertunda | Terpenuhi | §7 membedakan komponen, batas fase dan permintaan tanpa FR. |
 | OQ-005/006/007 tercermin apa adanya | Terpenuhi | §1 memuat keputusan yang berlaku beserta perubahan CR-012. |
 | Ukuran MVP dapat diamati | Terpenuhi | §8 memakai Defect Log akhir minggu keempat. OQ-022 menyangkut produk, OQ-023 menyangkut uji ulang. |
-| Definition of Done fitur dan rilis tersedia | Terpenuhi | [OS-DOD-001](OS-DOD-001_Definition-of-Done.md) tersedia untuk tinjauan, belum disetujui. |
-| Tanggal pembekuan tercatat | Belum | Kolom header sengaja kosong sampai PO menilai G3. |
+| Definition of Done fitur dan rilis tersedia | Terpenuhi | [OS-DOD-001](OS-DOD-001_Definition-of-Done.md) disetujui PO pada 2026-12-31. |
+| Tanggal pembekuan tercatat | Terpenuhi | 2026-12-31, di kepala dokumen dan Gate Log. |
 
-PO menilai G3 setelah tinjauan terpisah. Keempat draf masih 0.9. Penilaian di atas tidak mengesahkan dokumen atau membuka Phase 5.
+PO mengesahkan keempat dokumen Phase 4 lewat Gate 3 pada 2026-12-31. Rincian penilaian ada di [tinjauan akhir Phase 4](phase4-exit-review.md).
