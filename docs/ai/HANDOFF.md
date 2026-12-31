@@ -10,7 +10,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 - Terakhir diperbarui: 2026-12-31 oleh Claude
 - **Gate 3: GO WITH CONDITIONS, 2026-12-31 16:16 (PO).** Lingkup rilis pertama dibekukan. OS-MVP-001, OS-MVP-002, OS-DOD-001 dan OS-IDEA-001 Approved 1.0. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) disetujui: FR-158 dan UC-025 baru, SRS dan RTM 1.3 (158 FR), OS-SRS-002 1.2. Kondisi: OQ-012 dan OQ-022 sebelum Gate 5, OQ-003 sebelum gambling dikerjakan. Temuan di chat menyusul setelah rilis pertama. Penambahan fitur rilis pertama perlu CR Major.
-- Sketsa interaktif situs pemain, tahap pertama (Beranda dan pasar), ada di `drafts/situs-pemain/situs-pemain.html` pada cabang `claude/phase10-situs-pemain`. Menunggu penilaian PO sebelum Tas, Toko, Profil dan landing page digambar. Semua angka dan nama barang adalah contoh (OQ-141). [TASK-061](tasks/TASK-061-periksa-sketsa-situs.md) untuk Codex belum dijalankan. OQ-139 dan OQ-140 dipakai cabang lain.
+- Sketsa interaktif situs pemain memuat semua halaman rilis pertama dan ada di `drafts/situs-pemain/situs-pemain.html` pada cabang `claude/phase10-situs-pemain`. PO menyetujui sketsa Beranda dan pasar (21:11) dan ingin UI-nya dipercantik nanti. Halaman sambutan, Tas, Toko, Profil dan Cari pemain belum dinilai PO. Semua angka dan nama adalah contoh (OQ-141). OQ-142 dan OQ-143 terbuka. [TASK-063](tasks/TASK-063-periksa-sketsa-situs.md) untuk Codex belum dijalankan. OQ-139 dan OQ-140 dipakai cabang lain.
 - Draf Phase 10 untuk rilis pertama ada di [`docs/09-ux/`](../09-ux/OS-UX-001_Discord-UX-Specification.md), versi 0.2 berstatus Draft. PO memutuskan OQ-129 sampai OQ-134 (16:35): nama command berbahasa Inggris, uang bernama Rosa Coins, kabar lewat DM, batas nada Onee-sama dan warna situs. Draf ini belum boleh menjadi dasar kode karena masukan Phase 8 dan 9 belum ada. OQ-135 sampai OQ-138 terbuka. [TASK-058](tasks/TASK-058-periksa-draf-ux.md) untuk Codex belum dijalankan. OQ-127 dan OQ-128 dipakai cabang `claude/phase5-arsitektur`.
 - [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) Major disetujui PO pada 2026-12-31 15:50 dan diterapkan Claude. Charter 1.1, GDD 1.8 dengan bagian Pengecualian rilis pertama, inventaris 1.3, SRS dan RTM 1.2 (157 FR, 793 blok), OS-SRS-002 1.1. Rule Index tetap 1.7. Angka versi SRS, RTM dan katalog di baris ini sudah digantikan CR-013.
 - [TASK-056](tasks/TASK-056-kemah-satuan-uang-halus.md#hasil) dan [TASK-054](tasks/TASK-054-kemah-lebih-kokoh.md#hasil) sudah ditinjau dan diterima Claude. [Paket isi 5 kemah](../../drafts/simulasi-ekonomi/kemah-satuan/HASIL.md) lolos 54/54 kombinasi untuk 5 dan 15 laga dengan pembayaran penuh di muka, memakai uang uji yang dikalikan 100. Rancangan ini memerlukan 14 pesanan per pekan, sehingga tidak ada penjualan pada minat 5%. Paket isi 15 dari TASK-054 tidak dipakai. Eksplorasi setelah rilis pertama. Penalaan berhenti sampai Phase 7.
@@ -54,10 +54,17 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
 
+### 2026-12-31 21:35 — Claude — Sketsa seluruh halaman situs pemain
+- Instruksi PO: (21:11) "Saya barusan melihat webnya, ini sudah cukup baik, informasi yang dibutuhkan oleh player sudah ada, UI nya perlu dipercantik lagi nanti, secara sketsa saya setuju, kamu bisa lanjut".
+- Dikerjakan oleh Claude: menambah halaman sambutan, Tas, Toko, Profil dan Cari pemain pada sketsa yang sama. Tombol Keluar dari akun ditambahkan meski belum tertulis di OS-UX-004. Codex belum mengerjakan bagian ini. Nomor TASK-061 diganti TASK-063 karena sudah dipakai di PC.
+- Berkas berubah: `drafts/situs-pemain/situs-pemain.html`, TASK-063, OS-OQ-001, `docs/ai/HANDOFF.md`, di cabang `claude/phase10-situs-pemain`. Draf UX tidak diubah.
+- Keputusan / OQ baru: sketsa Beranda dan pasar disetujui PO. OQ-142 dan OQ-143 dibuka dan tidak memblokir.
+- Berikutnya: Codex mengerjakan TASK-063. PO menilai halaman baru, lalu Claude mempercantik semua halaman sekaligus.
+
 ### 2026-12-31 21:05 — Claude — Sketsa Beranda dan pasar
 - Instruksi PO: (20:56) "ok saya paham, mari kita lanjutkan lagi pekerjaan lainnya".
-- Dikerjakan oleh Claude: membuat sketsa interaktif Beranda dan pasar untuk ponsel dan laptop, termasuk alur beli, serah, jual, minta dan tarik serta keadaan kosong, memuat, gagal dan pasar ditutup. Codex belum mengerjakan bagian ini. Pemeriksaannya ada di TASK-061.
-- Berkas berubah: `drafts/situs-pemain/situs-pemain.html`, TASK-061, OS-OQ-001, `docs/ai/HANDOFF.md`, di cabang `claude/phase10-situs-pemain`. Draf UX tidak diubah.
+- Dikerjakan oleh Claude: membuat sketsa interaktif Beranda dan pasar untuk ponsel dan laptop, termasuk alur beli, serah, jual, minta dan tarik serta keadaan kosong, memuat, gagal dan pasar ditutup. Codex belum mengerjakan bagian ini. Pemeriksaannya ada di TASK-063.
+- Berkas berubah: `drafts/situs-pemain/situs-pemain.html`, TASK-063, OS-OQ-001, `docs/ai/HANDOFF.md`, di cabang `claude/phase10-situs-pemain`. Draf UX tidak diubah.
 - Keputusan / OQ baru: OQ-141 dibuka dan tidak memblokir. Pilihan mengerjakan situs lebih dulu adalah tafsir Claude atas arahan PO.
 - Berikutnya: PO menilai tampilan, lalu Claude menggambar halaman lainnya.
 

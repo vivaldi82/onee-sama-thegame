@@ -160,6 +160,8 @@ Entri dengan kolom Decision terisi sudah ditutup. Pertanyaan baru ditambahkan di
 | OQ-137 | Apakah keluhan dan banding tetap diterima saat maintenance? | FR-118, FR-150. Saran Claude: diterima. Perlu penegasan pada FR-150 lewat CR. | Tidak | PO | Sebelum OS-UX-002 disetujui | — | OS-UX-002, OS-SRS-001 |
 | OQ-138 | Apakah hadiah tujuh hari dapat diambil di situs? | GAME-001, GAME-705, FR-106. Saran Claude: di kedua kanal. Perlu penegasan lewat CR. | Tidak | PO | Sebelum OS-UX-004 disetujui | — | OS-UX-004, OS-SRS-001 |
 | OQ-141 | Apa nama tiap barang dan tingkat mutu yang dibaca pemain? | GDD hanya menyebut jalur produksi, misalnya Pemotongan kristal, dan `TINGKAT_MUTU` tanpa nama. Sketsa situs memakai nama contoh seperti Kristal potong dan Mutu 2. Saran Claude: nama barang pendek per jalur, dengan mutu tetap berupa angka sampai jumlah tingkatnya diputuskan. | Tidak | PO | Sebelum OS-UX-003 disetujui | — | OS-UX-003, OS-UX-004 |
+| OQ-142 | Jenis kosmetik apa saja yang dijual pada rilis pertama? | OS-MVP-001 menyebut sebagian kosmetik. Banner, tema dan edisi musiman ditunda. Sketsa situs hanya memuat bingkai foto profil. Saran Claude: mulai dari bingkai foto saja, karena satu jenis cukup untuk menguji pembelian dan pemasangan. | Tidak | PO | Sebelum OS-UX-004 disetujui | — | OS-UX-004, OS-MVP-001 |
+| OQ-143 | Lewat mana pemilik server meminta persetujuan selama masa uji? | FR-154 mensyaratkan persetujuan Owner, tetapi cara memintanya belum ditulis. Halaman sambutan hanya menyebut syaratnya. Saran Claude: pemilik server menghubungi PO langsung di Discord, tanpa formulir, karena uji hanya melibatkan server teman. | Tidak | PO | Sebelum OS-UX-004 disetujui | — | OS-UX-004, FR-154 |
 
 ## Catatan
 
