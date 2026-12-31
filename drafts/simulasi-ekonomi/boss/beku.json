@@ -1,0 +1,56 @@
+{
+  "id": "B1",
+  "files": {
+    "parameter.json": "ad1c7e5cd061691c90f898d642a7352b958b5a1a2ac80427c8a2ab327993c88f",
+    "peluang.mjs": "e6a35889247001723bd5162daa70ecbc4ce7d78c005f3422f36b3dea8f5dc319",
+    "pasar.mjs": "97f1cbc22be372d49c71dd37533a6564f1ece5d5708737a31b9faa5e1d043ea3",
+    "uji.mjs": "b35b56e4a3f85f34c787c7182ba076bdf121bec3f2f5f9ded70a17f95ffc0e4a"
+  },
+  "step": 5,
+  "n": 20000,
+  "seed": 510123,
+  "checks": 139,
+  "first": [
+    {
+      "key": "0 awal",
+      "observed": 0.39525,
+      "target": 0.4000000000000001,
+      "limit": 0.020834609690826532
+    },
+    {
+      "key": "1 awal",
+      "observed": 0.6983,
+      "target": 0.7000000000000002,
+      "limit": 0.01949222209522358
+    },
+    {
+      "key": "2 awal",
+      "observed": 0.89875,
+      "target": 0.9,
+      "limit": 0.012777922061357855
+    },
+    {
+      "key": "0-bocor awal",
+      "observed": 0.5984,
+      "target": 0.6,
+      "limit": 0.020834609690826532
+    },
+    {
+      "key": "1-bocor awal",
+      "observed": 0.76135,
+      "target": 0.76,
+      "limit": 0.0181696026446498
+    },
+    {
+      "key": "2-bocor awal",
+      "observed": 0.90205,
+      "target": 0.9,
+      "limit": 0.012777922061357855
+    }
+  ],
+  "units": [
+    40,
+    198,
+    384
+  ]
+}

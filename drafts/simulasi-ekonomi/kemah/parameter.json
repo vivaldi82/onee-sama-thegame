@@ -1,0 +1,16 @@
+{
+  "status": "Eksperimen TASK-053 setelah V1. Semua besaran baru berupa asumsi.",
+  "latih": {"benih": 530091, "sampel": 20000},
+  "validasi": {"benih": 9530091, "sampel": 100000},
+  "bocor": [0, 1, 3],
+  "minat": [0.05, 0.2, 0.5],
+  "lagaPerPekan": [1, 1, 1, 1, 1],
+  "nilaiLangka": 60,
+  "nilaiBiasa": 3,
+  "hasilDasar": 1,
+  "potongan": 1,
+  "batas": {"hasil": 0.05, "manfaatBersihPerBiaya": 0.05, "biayaTambahan": 0.15, "susutKotor": 0.03, "susutBersih": 0},
+  "ujiMenang": [0, 0.02, 0.04, 0.05, 0.08],
+  "ujiKalah": [0, 0.1, 0.2, 0.4, 1],
+  "pilih": "Dua profil teratas mau membeli sejak awal saat semua tahu. Laku dan laba total positif pada minat sedang di tiap tingkat bocoran. Lolos batas solo dan party per orang. Dahulukan peluang hadiah terkecil, lalu peluang menyelamatkan bekal terkecil."
+}

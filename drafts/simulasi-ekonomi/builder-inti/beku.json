@@ -1,0 +1,74 @@
+{
+  "id": "P8",
+  "benih": [
+    1500011,
+    1501049,
+    1502077,
+    1503091,
+    1504123,
+    1505153,
+    1506179,
+    1507181,
+    1508219,
+    1509251
+  ],
+  "L": {
+    "free": 8,
+    "plus": 4,
+    "days": 10,
+    "hargaL": 2,
+    "unitL": 12,
+    "loss": 0.3,
+    "mat": 1
+  },
+  "K": {
+    "form": "input",
+    "amount": 2,
+    "hargaK": 2,
+    "unitK": 12,
+    "expWin": 10,
+    "useRate": 0.75
+  },
+  "cases": {
+    "utama": {},
+    "awal": {
+      "scenario": "awal"
+    },
+    "matang": {
+      "scenario": "matang"
+    },
+    "turun": {
+      "scenario": "matang",
+      "expValue": 0.25
+    },
+    "nol": {
+      "scenario": "matang",
+      "expValue": 0
+    },
+    "praktik25": {
+      "mau": 0.25
+    },
+    "praktik50": {
+      "mau": 0.5
+    },
+    "praktik75": {
+      "mau": 0.75
+    },
+    "umur4": {
+      "umur": 4
+    },
+    "tanpaR": {
+      "noR": true
+    },
+    "separuhL": {
+      "adoptL": 0.5
+    },
+    "separuhK": {
+      "adoptK": 0.5
+    },
+    "panjang": {
+      "pekan": 16,
+      "penuh": true
+    }
+  }
+}
