@@ -23,7 +23,7 @@ Pemain harus dapat membuka situs dari ponsel sementara situs berjalan di laptop 
 
 ## Decision
 
-Selama tahap lokal, hanya situs yang dibuka ke internet, melalui Tailscale Funnel. PostgreSQL, Redis dan alamat kesehatan tetap hanya di laptop. Alamat situs disimpan di konfigurasi supaya dapat diganti saat pindah ke AWS. Cadangan basis data disimpan di luar volume Docker, dan satu salinannya di luar laptop.
+Selama tahap lokal, hanya situs yang dibuka ke internet, melalui Tailscale Funnel. PostgreSQL, Redis, layanan admin (ADR-016) dan alamat kesehatan tetap hanya di laptop. Alamat situs disimpan di konfigurasi supaya dapat diganti saat pindah ke AWS. Cadangan basis data disimpan di luar volume Docker, dan satu salinannya di luar laptop.
 
 ## Reasoning
 

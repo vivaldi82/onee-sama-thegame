@@ -24,6 +24,8 @@ Playbook menetapkan basis data bersama untuk membaca, antrian untuk perintah ke 
 
 Bot dan situs adalah proses terpisah. Keduanya mengubah permainan hanya melalui aksi `game-core` di dalam pembungkus transaksi ADR-010. Situs memakai outbox ADR-012 untuk hal yang hanya dapat dilakukan bot, misalnya mengirim pesan dan keluar dari server.
 
+`apps/admin` dari ADR-016 mengikuti aturan yang sama sebagai proses ketiga.
+
 ## Reasoning
 
 Risiko dua penulis berasal dari dua salinan aturan atau dua cara mengunci. Di sini aturan dan urutan kuncinya satu. SEC-008 memang mengharuskan kedua kanal bersaing atas saldo yang sama, dan PostgreSQL menyelesaikan persaingan itu tanpa antrian perantara. Larangan dua penulis dibaca sebagai larangan dua jalur tulis, bukan dua proses.
@@ -40,4 +42,4 @@ Kode situs menulis tabel langsung. Larang impor `packages/db` dari `apps/` lewat
 
 ## Revisit condition
 
-Perintah dari situs ke bot melewati 1 menit pada p95 ketika keduanya sehat, atau ada klien ketiga yang perlu mengubah permainan.
+Perintah dari situs ke bot melewati 1 menit pada p95 ketika keduanya sehat, atau ada klien keempat yang perlu mengubah permainan.

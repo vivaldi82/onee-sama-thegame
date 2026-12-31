@@ -8,8 +8,8 @@
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
 | Approved By | menunggu PO di Gate 4 |
-| Related ADR | ADR-001 sampai ADR-015 |
-| Related CR | CR-014, CR-015 (Proposed) |
+| Related ADR | ADR-001 sampai ADR-016 |
+| Related CR | CR-014, CR-015, CR-016 (Proposed) |
 | Supersedes | — |
 
 # Architecture Document
@@ -18,7 +18,7 @@
 
 ## 1. Ringkasan
 
-Onee-sama terdiri dari satu bot Discord dan satu situs. Keduanya menjalankan aturan yang sama dari `packages/game-core` dan menyimpan nilai di satu PostgreSQL. Redis mengantar pekerjaan dan menghitung batas permintaan. Semua berjalan di laptop PO dengan Docker Compose, lalu dapat dipindahkan ke satu EC2 ARM tanpa mengubah kode.
+Onee-sama terdiri dari satu bot Discord, satu situs pemain dan satu aplikasi Windows untuk Owner. Ketiganya menjalankan aturan yang sama dari `packages/game-core` dan menyimpan nilai di satu PostgreSQL. Redis mengantar pekerjaan dan menghitung batas permintaan. Semua berjalan di laptop PO dengan Docker Compose, lalu dapat dipindahkan ke satu EC2 ARM tanpa mengubah kode.
 
 Dokumen ini menentukan komponen mana yang boleh memanggil komponen lain. Alasan tiap pilihan ada di ADR. Tabel basis data ditulis di Phase 6, angka permainan di Phase 7, kontrak di Phase 8 dan rincian keamanan di Phase 9.
 
@@ -60,7 +60,8 @@ Pilihannya modular monolith ([ADR-013](../14-adr/ADR-013-modular-monolith.md)). 
 | `apps/bot`, adapter Discord | Menerima command dan tombol, menunda respons, menerjemahkan masukan, memanggil aksi, menyusun balasan | `game-core`, `platform`, Discord | Mengakses basis data langsung atau memutuskan aturan permainan | FR-009, FR-154, NFR-001, SEC-001 |
 | `apps/bot`, pekerja | Memproses tenggat, mengantar outbox, menjalankan pemeriksaan malam | `game-core`, `platform`, Discord | Menghitung nilai di luar `game-core` | FR-078, FR-084, FR-087 |
 | `apps/web`, halaman pemain | Login, profil, pasar, papan, quest, persediaan | `game-core`, `platform`, OAuth2 Discord | Mengakses basis data langsung | FR-009, FR-010, SEC-001, SEC-002 |
-| `apps/web`, panel admin | Fungsi staf dan Owner di situs yang sama | `game-core`, `platform` | Mengubah nilai tanpa alasan dan dua konfirmasi | FR-006, FR-143 sampai FR-158, SEC-003, SEC-004 |
+| `apps/admin`, layanan admin | Fungsi Owner dan tampilannya, hanya di `127.0.0.1` atau jaringan pribadi ([ADR-016](../14-adr/ADR-016-aplikasi-owner.md)) | `game-core`, `platform`, OAuth2 Discord | Dibuka ke internet, atau mengubah nilai tanpa alasan dan dua konfirmasi | FR-005, FR-006, FR-143 sampai FR-155, FR-158, SEC-002 sampai SEC-004 |
+| Aplikasi Owner (Tauri) | Jendela Windows yang membuka tampilan `apps/admin` | `apps/admin` | Menyimpan rahasia, memuat aturan atau menghubungi basis data | CR-016 |
 | `packages/game-core` | Semua aturan permainan, aksi, pembacaan dan perhitungan waktu permainan | `db`, `platform` | Mengenal Discord, Next.js, HTTP atau teks untuk pemain | FR pada §6 |
 | `packages/platform` | Pembungkus transaksi, kunci, audit, gerbang, izin, outbox, antrian, konfigurasi dan log | `db`, Redis | Mengenal aturan permainan | SEC-003 sampai SEC-009, NFR-004, NFR-008 |
 | `packages/db` | Skema, migrasi, koneksi dan pembatas integritas | PostgreSQL | Mengimpor paket lain di repo | SEC-006, SEC-007 |
@@ -71,7 +72,7 @@ Pilihannya modular monolith ([ADR-013](../14-adr/ADR-013-modular-monolith.md)). 
 ## 5. Layer Dependency Rules
 
 ```
-apps/bot, apps/web  →  packages/game-core  →  packages/platform  →  packages/db
+apps/bot, apps/web, apps/admin  →  packages/game-core  →  packages/platform  →  packages/db
         └──────────────────────────────────→  packages/platform
 ```
 
@@ -85,7 +86,8 @@ Panah menunjukkan arah impor. `game-core` juga boleh mengimpor `db`. Arah sebali
 | L4 | Hanya `platform` membuka transaksi. Modul lain menerima transaksi dari pembungkus | Koneksi `db` hanya diekspor kepada `platform` dan ESLint menolak `.transaction(` di luar paket itu |
 | L5 | Paket hanya dipakai lewat berkas masuk yang diekspor | Bagian `exports` di `package.json` |
 | L6 | `process.env` hanya dibaca modul konfigurasi | ESLint `no-restricted-properties` |
-| L7 | Komponen situs yang berjalan di peramban tidak mengimpor `game-core` atau `platform` | Penanda `server-only` dan pembangunan Next.js |
+| L7 | Komponen situs dan panel yang berjalan di peramban tidak mengimpor `game-core` atau `platform` | Penanda `server-only`, pembangunan Next.js dan ESLint |
+| L8 | Aksi Owner diekspor lewat berkas masuk tersendiri dan hanya diimpor `apps/admin` | Bagian `exports` dan ESLint |
 
 CI gagal bila satu aturan dilanggar. Uji `game-core` berjalan tanpa `discord.js` terpasang, sehingga kebocoran lapisan juga terlihat dari kegagalan uji.
 
@@ -144,11 +146,11 @@ Bot memeriksa status server saat menerima interaksi. Interaksi dari server yang 
 
 | Data | Satu-satunya jalur tulis | Proses yang boleh menjalankan |
 |---|---|---|
-| Saldo, barang, kemajuan, penawaran, sanksi | Aksi `game-core` dalam pembungkus transaksi | Bot, situs, pekerja |
-| Ledger, audit, catatan aksi, outbox | Pembungkus di `platform`, dalam transaksi aksi | Bot, situs, pekerja |
-| Sesi situs | `platform` | Situs |
+| Saldo, barang, kemajuan, penawaran, sanksi | Aksi `game-core` dalam pembungkus transaksi | Bot, situs, layanan admin, pekerja |
+| Ledger, audit, catatan aksi, outbox | Pembungkus di `platform`, dalam transaksi aksi | Bot, situs, layanan admin, pekerja |
+| Sesi situs dan sesi Owner, terpisah | `platform` | Situs untuk pemain, layanan admin untuk Owner |
 | Status pengiriman outbox | `platform` | Pekerja |
-| Status maintenance, tombol fitur dan server yang disetujui | Aksi operasi | Situs. Bot hanya membaca |
+| Status maintenance, tombol fitur dan server yang disetujui | Aksi operasi | Layanan admin. Bot dan situs hanya membaca |
 | Skema | Migrasi bernomor | Perintah migrasi sebelum aplikasi dinyalakan |
 
 Beberapa proses dapat menjalankan jalur yang sama, tetapi tidak ada data dengan dua jalur tulis. Tafsir larangan dua penulis ini memerlukan keputusan PO ([ADR-005](../14-adr/ADR-005-bot-dan-situs-terpisah.md)).
@@ -182,7 +184,7 @@ Pekerja berada di proses bot pada rilis pertama, dengan berkas masuk sendiri. Ku
 
 ## 10. Berjalan di laptop dan pindah ke AWS
 
-Pada uji dengan pemain, Compose menjalankan `postgres`, `redis`, `bot` dan `web`. Migrasi dijalankan sebelum bot dan situs. Hanya situs yang dibuka ke internet ([ADR-014](../14-adr/ADR-014-operasi-di-laptop.md)).
+Pada uji dengan pemain, Compose menjalankan `postgres`, `redis`, `bot`, `web` dan `admin`. Migrasi dijalankan sebelum ketiga aplikasi. Hanya situs yang dibuka ke internet ([ADR-014](../14-adr/ADR-014-operasi-di-laptop.md)). Layanan admin hanya menerima koneksi dari laptop. Setelah pindah ke AWS, aplikasi Owner mencapainya lewat jaringan pribadi Tailscale ([ADR-016](../14-adr/ADR-016-aplikasi-owner.md)).
 
 Setelah mati mendadak:
 
@@ -203,6 +205,7 @@ Pengaturan PostgreSQL melindungi dari proses atau laptop yang mati. Cakram yang 
 | Laptop mati, tidur atau dimulai ulang oleh Windows | Tidak terlayani sampai PO masuk ke Windows. Pengawas luar memberi kabar | Mesin berjalan terus. Layanan menyala sendiri setelah mesin dimulai ulang |
 | Internet atau listrik rumah putus | Tidak terlayani | Tidak bergantung pada rumah PO |
 | Program lain menghabiskan memori laptop | Dapat melambat atau berhenti | Mesin hanya untuk Onee-sama |
+| Layanan admin berhenti | Permainan tetap berjalan. Owner tidak dapat bertindak sampai Docker menyalakannya lagi | Sama |
 | Cakram rusak | Dipulihkan dari cadangan. Perubahan setelah cadangan terakhir hilang | Sama, dengan salinan cakram terjadwal |
 | Tailscale Funnel terganggu | Situs tidak terbuka, bot tetap berjalan | Funnel tidak dipakai |
 
@@ -212,7 +215,7 @@ Untuk mengurangi gangguan di laptop selama uji dengan pemain: matikan mode tidur
 
 ### Pindah mesin
 
-Untuk pindah: nyalakan maintenance, hentikan bot dan situs, buat cadangan akhir, pulihkan di AWS, cocokkan total uang serta barang, ganti token bot dan alamat OAuth2, lalu nyalakan layanan. Ukuran mesin menunggu hasil uji beban dan OQ-024.
+Untuk pindah: nyalakan maintenance, hentikan bot, situs dan layanan admin, buat cadangan akhir, pulihkan di AWS, cocokkan total uang serta barang, ganti token bot dan alamat OAuth2, lalu nyalakan layanan. Ukuran mesin menunggu hasil uji beban dan OQ-024.
 
 ## 11. Konfigurasi dan rahasia
 
@@ -248,9 +251,10 @@ Angka di bagian ini adalah usulan sampai diukur di laptop dengan aturan permaina
 |---|---:|---:|---:|
 | Bot dan pekerja | 200 MB | 384 MB | Pool 10, ditambah 1 untuk kunci satu instans |
 | Situs | 300 MB | 512 MB | Pool 10 |
+| Layanan admin | 100 MB | 192 MB | Pool 3 |
 | PostgreSQL | 300 MB, termasuk `shared_buffers` 128 MB | 768 MB | `max_connections` 40 |
 | Redis | 32 MB | 96 MB, `maxmemory` 64 MB | — |
-| Jumlah | 832 MB | 1.760 MB | 21 terpakai, 19 cadangan untuk migrasi, cadangan data dan pemeriksaan |
+| Jumlah | 932 MB | 1.952 MB | 24 terpakai, 16 cadangan untuk migrasi, cadangan data dan pemeriksaan |
 
 WSL2 dan Docker Desktop memakai memori tambahan di luar jumlah itu. Laptop memiliki 15,6 GB, tetapi hanya 2,5 GB kosong saat diperiksa pada 2026-12-31, sehingga program lain perlu ditutup saat uji beban.
 
@@ -293,6 +297,7 @@ Hal yang sudah disiapkan: tidak ada keadaan permainan di memori, waktu berasal d
 | Keputusan | Ruang yang disediakan |
 |---|---|
 | OQ-012, bonus di server PO | Setiap aksi dari Discord mencatat ID server. Bonus, bila ada, menjadi langkah terpisah dengan sumber ledger sendiri dan batas menurut RSK-017. Tanpa bonus, langkah itu tidak dibuat. Aksi situs tidak memiliki server |
+| CR-016, aplikasi Owner terpisah | Rancangan ini sudah memakainya karena PO menyetujui arahnya. Bila tidak disahkan, layanan admin kembali menjadi bagian situs, sedangkan aksi Owner tetap |
 | CR-015, rilis pertama tanpa BullMQ dan Redis | Pekerja dan batas permintaan berada di `platform`. Bila disetujui, isi `platform`, §8 dan Compose berubah, sedangkan `game-core` tetap |
 | OQ-126, daftar tombol fitur | Tiap aksi membawa kelompok fitur. Daftar kelompok ditetapkan sebelum Gate 7 |
 | OQ-127, laptop mati tanpa maintenance | Daftar rentang penghentian dapat menampung rentang dari sinyal terakhir sampai layanan pulih |
@@ -311,7 +316,7 @@ Dua bagian perlu dibuktikan sebelum rancangan rincinya selesai:
 | 6, data | §7 sampai §9, ADR-003, ADR-004 dan ADR-010 sampai ADR-012 |
 | 7, ekonomi | §11 dan §15 |
 | 8, kontrak | §4 sampai §8 |
-| 9, keamanan | §8, §10 dan §11, serta ADR-008 dan ADR-014 |
+| 9, keamanan | §8, §10 dan §11, serta ADR-008, ADR-014 dan ADR-016 |
 | 10, tampilan | Kode hasil pada §5, penundaan respons pada §7 dan batas SRS §8 |
 | 11, standar | §5, ADR-002 dan ADR-009 |
 | 16 dan 17, operasi | §10, §12 dan §13, ADR-006, ADR-007, ADR-014 dan ADR-015 |

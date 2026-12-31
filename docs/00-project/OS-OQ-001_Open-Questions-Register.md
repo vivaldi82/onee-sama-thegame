@@ -161,6 +161,7 @@ Entri dengan kolom Decision terisi sudah ditutup. Pertanyaan baru ditambahkan di
 | OQ-136 | Berapa banyak cerita yang diperlukan pada rilis pertama? | OS-UX-003 bagian 5. Pilihan: 25 atau 45 cerita. | Tidak | PO | Sebelum OS-UX-003 disetujui | — | OS-UX-003 |
 | OQ-137 | Apakah keluhan dan banding tetap diterima saat maintenance? | FR-118, FR-150. Saran Claude: diterima. Perlu penegasan pada FR-150 lewat CR. | Tidak | PO | Sebelum OS-UX-002 disetujui | — | OS-UX-002, OS-SRS-001 |
 | OQ-138 | Apakah hadiah tujuh hari dapat diambil di situs? | GAME-001, GAME-705, FR-106. Saran Claude: di kedua kanal. Perlu penegasan lewat CR. | Tidak | PO | Sebelum OS-UX-004 disetujui | — | OS-UX-004, OS-SRS-001 |
+| OQ-139 | Apakah menu aplikasi Owner berada di kiri seperti video contoh, atau di atas seperti pilihan PO 2026-12-24? | CR-016. Saran Claude: di kiri, karena jendela aplikasi di laptop lebar dan sembilan butir menu tidak muat di atas. | Tidak | PO | Sebelum OS-UX-004 disetujui | — |
 
 ## Catatan
 

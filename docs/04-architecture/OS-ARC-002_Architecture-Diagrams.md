@@ -8,8 +8,8 @@
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
 | Approved By | menunggu PO di Gate 4 |
-| Related ADR | ADR-003, ADR-005, ADR-010, ADR-012, ADR-013, ADR-014, ADR-015 |
-| Related CR | — |
+| Related ADR | ADR-003, ADR-005, ADR-010, ADR-012, ADR-013, ADR-014, ADR-015, ADR-016 |
+| Related CR | CR-016 (Proposed) |
 | Supersedes | — |
 
 # Architecture Diagrams
@@ -21,8 +21,8 @@ Tanggung jawab setiap kotak ada di [OS-ARC-001 §4](OS-ARC-001_Architecture-Docu
 ```mermaid
 flowchart LR
   pemain[Pemain]
-  staf[Owner dan staf]
-  onee[Onee-sama: bot dan situs]
+  staf[Owner]
+  onee[Onee-sama: bot, situs dan layanan admin]
   discord[Discord: Gateway, API, OAuth2]
   tunnel[Tailscale Funnel, selama lokal]
   awas[Pengawas luar]
@@ -32,7 +32,7 @@ flowchart LR
   pemain -->|command dan tombol| discord
   discord <-->|interaksi, balasan, login| onee
   pemain -->|membuka situs| tunnel
-  staf -->|membuka panel| tunnel
+  staf -->|aplikasi Windows, tanpa internet publik| onee
   tunnel --> onee
   onee -->|sinyal sehat| awas
   awas -->|kabar gangguan| staf
@@ -48,7 +48,8 @@ flowchart TB
     bot[apps/bot: adapter Discord]
     kerja[apps/bot: pekerja]
     web[apps/web: halaman pemain]
-    panel[apps/web: panel admin]
+    panel[apps/admin: layanan admin]
+    exe[Aplikasi Owner, Tauri]
   end
   core[packages/game-core]
   plat[packages/platform]
@@ -59,6 +60,7 @@ flowchart TB
   bot --> core
   kerja --> core
   web --> core
+  exe --> panel
   panel --> core
   bot --> plat
   kerja --> plat
@@ -115,8 +117,10 @@ flowchart TB
   net[Internet]
   subgraph laptop[Laptop PO, Windows]
     fun[Tailscale Funnel]
+    exe[Aplikasi Owner]
     subgraph compose[WSL2, Docker Compose]
       web[web]
+      adm[admin, hanya 127.0.0.1]
       bot[bot dan pekerja]
       pg[(postgres, volume Docker)]
       redis[(redis, volume Docker)]
@@ -128,14 +132,17 @@ flowchart TB
   luar[Salinan di luar laptop]
 
   net --> fun --> web
+  exe --> adm
   bot -->|koneksi keluar| discord
   web --> pg
+  adm --> pg
   bot --> pg
   web --> redis
+  adm --> redis
   bot --> redis
   bot --> awas
   web --> awas
   pg --> cad --> luar
 ```
 
-Di AWS, EC2 ARM menggantikan laptop. Isi kotak Compose tetap sama. HTTPS untuk situs dipilih di Phase 16.
+Di AWS, EC2 ARM menggantikan laptop. Isi kotak Compose tetap sama. Aplikasi Owner tetap di laptop dan mencapai `admin` lewat jaringan pribadi Tailscale. HTTPS untuk situs dipilih di Phase 16.
