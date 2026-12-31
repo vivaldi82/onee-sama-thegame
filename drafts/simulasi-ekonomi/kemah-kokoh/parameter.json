@@ -1,0 +1,18 @@
+{
+  "status": "Eksperimen TASK-054 sesudah rilis pertama. Semua nilai, lama bermain dan minat adalah asumsi.",
+  "latih": 540091,
+  "validasi": 9540091,
+  "pekan": 15,
+  "pendek": 5,
+  "paket": 15,
+  "hasilResep": 75,
+  "nilaiCap": 6,
+  "peluangSelamat": 0.04,
+  "harga": [2,3,4,5,6,7],
+  "bonusPersen": [8,8.5,9,9.5,10,10.5,11,11.5,12],
+  "nilaiRelatif": [0.75,1,1.25],
+  "sebaran": [0,0.1],
+  "kriteria": "Pakai semua batas parameter TASK-053. Hitung manfaat per pemakaian dan biaya tambahan termasuk sisa. Kedua profil atas harus bersedia sejak awal saat semua tahu, termasuk ujung selera terendah. Laba total positif dan ada penjualan di setiap tingkat bocoran pada minat sedang. Tiap pasar tidak merugi pada minat rendah. Tidak ada pengurangan bersih unit pemasok di setiap pasar pada semua minat.",
+  "pilih": "Maksimalkan banyaknya kelulusan dalam blok 3 harga berurutan x 3 peluang berurutan x 3 nilai x 2 sebaran. Dahulukan bonus tengah terendah, lalu harga tengah terendah. Uji seluruh kisi sebagai batas luar. Bekukan satu rancangan saja.",
+  "pembanding": "Mulai pada 4% bahan langka, 20% penyelamatan dan harga satuan 2. Uji perubahan terpisah dengan nilai harapan menang tetap (40% cap), harga per pemakaian tetap. Uji juga menghapus masing-masing perubahan dari gabungan. Harga satuan terendah sah 2. Uji pemakaian singkat dengan dan tanpa antisipasi berhenti."
+}
