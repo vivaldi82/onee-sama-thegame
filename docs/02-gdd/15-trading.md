@@ -36,6 +36,7 @@ Biaya produksi acuan pada GAME-580 dihitung per unit:
 |---|---|
 | Barang dengan resep | Jumlah harga acuan bahan yang habis dalam satu resep, dibagi jumlah hasil resep itu. Bahan dihitung pada tahap terendah yang sah untuk resep tersebut. |
 | Perlengkapan dan struktur bekas | Biaya barang utuh dikali sisa daya tahan, dibagi daya tahan penuh |
+| Perlengkapan dan struktur hasil penggabungan | Biaya resep satu barang pada tahap dan tingkat yang diwariskan menurut GAME-290. Jumlah barang yang digabung dan mutunya tidak dihitung. Hasil tanpa tahap dihitung nol. Bila sudah aus, biayanya dikali sisa daya tahan seperti baris di atas (PO 2026-12-31, OQ-118, CR-010) |
 | Hasil pekerjaan dasar, temuan dan barang lain tanpa bahan | Nol |
 
 Harga acuan bahan memakai cara GAME-554. Harga yang benar-benar dibayar pembuat, energi, keausan alat dan mutu hasil tidak dihitung.

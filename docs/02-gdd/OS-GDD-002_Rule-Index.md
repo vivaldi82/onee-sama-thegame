@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-GDD-002 |
 | Title | Onee-sama Rule Index |
-| Version | 1.5 |
+| Version | 1.6 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2026-12-30 |
-| Approved By | Vivaldi (Product Owner), CR-009 |
-| Approval Date | 2026-12-30 |
+| Last Updated | 2026-12-31 |
+| Approved By | Vivaldi (Product Owner), CR-010 |
+| Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009 |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009, CR-010 |
 | Supersedes | OS-GDD-002 1.1 |
 
 # Rule Index
@@ -21,7 +21,7 @@ Status "USULAN" berarti seluruh atau sebagian aturan itu adalah rincian susunan 
 
 Jumlah: 544 aturan, 283 di antaranya memuat usulan.
 
-[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) mengubah kalimat setelah ringkasan. Lihat [GAME-153](04-item.md) untuk pengecualian EXP resep tambahan Builder dan [GAME-236](06-job.md) untuk syarat konsumsi kit. [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menambah penahanan bonus pada [GAME-235](06-job.md). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menambah kalimat setelah ringkasan pada GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menambah GAME-580 dan kalimat setelah ringkasan pada 26 aturan yang mencantumkannya sebagai rujukan.
+[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) mengubah kalimat setelah ringkasan. Lihat [GAME-153](04-item.md) untuk pengecualian EXP resep tambahan Builder dan [GAME-236](06-job.md) untuk syarat konsumsi kit. [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menambah penahanan bonus pada [GAME-235](06-job.md). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menambah kalimat setelah ringkasan pada GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menambah GAME-580 dan kalimat setelah ringkasan pada 26 aturan yang mencantumkannya sebagai rujukan. [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) menambah satu baris pada tabel biaya GAME-580 dan kalimat setelah ringkasan pada GAME-821.
 
 ## Bab 01 · Player
 
@@ -459,7 +459,7 @@ Jumlah: 544 aturan, 283 di antaranya memuat usulan.
 | GAME-577 | Pemain yang berulang tahun menerima paling banyak dua barang hadiah pada hari itu, dihitung dari semua pemberi. | USULAN | CR-009, OQ-049, OQ-093 |
 | GAME-578 | Barang soulbound tidak dapat dihadiahkan. | USULAN | — |
 | GAME-579 | Barang hadiah mempertahankan pembuat asli dan tetap mengikuti syarat pasokan OQ-029. | USULAN | OQ-029 |
-| GAME-580 | Harga jual beli langsung setelah dikurangi `BIAYA_TRANSFER` harus lebih dari nol dan paling sedikit sebesar biaya produksi acuan ditambah `UNTUNG_MINIMAL`. | Tanpa label | CR-009, OQ-100 |
+| GAME-580 | Harga jual beli langsung setelah dikurangi `BIAYA_TRANSFER` harus lebih dari nol dan paling sedikit sebesar biaya produksi acuan ditambah `UNTUNG_MINIMAL`. | Tanpa label | CR-009, CR-010, OQ-100, OQ-118 |
 
 ## Bab 16 · Marriage
 
@@ -600,7 +600,7 @@ Jumlah: 544 aturan, 283 di antaranya memuat usulan.
 | GAME-818 | Pemain menyampaikan keluhan dengan menceritakannya lewat perintah bot. | Tanpa label | CR-009, OQ-101 |
 | GAME-819 | Hanya pemilik bot yang dapat memblokir akun secara permanen, sebagai hukuman terberat untuk pelanggaran paling parah. | USULAN | — |
 | GAME-820 | Hadiah permintaan Onee-sama yang dibuat pengelola event memakai jatah tersendiri, terpisah dari `ANGGARAN_ONEE_SAMA`. | Tanpa label | CR-009, OQ-070, OQ-103 |
-| GAME-821 | Saat akun diblokir permanen, penawaran dan permintaannya yang masih terbuka ditarik dari pasar. | USULAN | — |
+| GAME-821 | Saat akun diblokir permanen, penawaran dan permintaannya yang masih terbuka ditarik dari pasar. | USULAN | CR-010, OQ-119 |
 | GAME-822 | Pemain yang ditangguhkan dapat mengajukan banding lewat perintah bot, yang tetap dapat dipakai selama akunnya dibekukan. | USULAN | CR-009, OQ-101 |
 | GAME-823 | `JEDA_EVENT` dapat diubah langsung oleh pemilik bot tanpa CR, sebagai pengecualian dari batasan angka ekonomi OQ-007. | USULAN | OQ-007 |
 | GAME-824 | Pelanggaran keempat dan seterusnya naik ke pemilik bot untuk dipertimbangkan pemblokiran permanen. | Tanpa label | CR-009, OQ-102 |

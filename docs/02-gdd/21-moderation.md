@@ -40,7 +40,7 @@ GAME-807 Jika transaksi selesai sebelum pembekuan, staf menilai hasil akhirnya. 
 
 GAME-808 Koreksi yang disetujui pemilik bot tetap dapat memulihkan nilai selama pembekuan tanpa memberi pemain hak bertransaksi (USULAN).
 
-GAME-821 Saat akun diblokir permanen, penawaran dan permintaannya yang masih terbuka ditarik dari pasar. Lelangnya dibatalkan dan uang penawar tertinggi dibebaskan (PO 2026-12-24). Transaksi yang sudah selesai tetap berlaku (USULAN).
+GAME-821 Saat akun diblokir permanen, penawaran dan permintaannya yang masih terbuka ditarik dari pasar. Lelangnya dibatalkan dan uang penawar tertinggi dibebaskan (PO 2026-12-24). Transaksi yang sudah selesai tetap berlaku (USULAN). Bila penawar tertinggi pada lelang pemain lain diblokir permanen sebelum tenggat, tawarannya gugur dan uangnya dibebaskan. Lelang berjalan lagi dari harga awal sampai tenggat yang sama, dan tawaran berikutnya diperlakukan sebagai tawaran pertama menurut GAME-542 (PO 2026-12-31, OQ-119, CR-010).
 
 GAME-822 Pemain yang ditangguhkan dapat mengajukan banding lewat perintah bot, yang tetap dapat dipakai selama akunnya dibekukan. Banding tidak ditinjau oleh moderator yang membekukan akun itu, dan langsung menuju pemilik bot selama hanya ada satu moderator (PO 2026-12-24). Masa sanksi tetap berjalan selama banding ditinjau (USULAN). Selama belum ada moderator, banding juga langsung menuju pemilik bot. Banding yang dikabulkan mengakhiri sanksi dan mengeluarkan pelanggaran itu dari hitungan GAME-805. Catatannya tetap ada (PO 2026-12-30, OQ-101, CR-009).
 
