@@ -2,26 +2,26 @@
 |---|---|
 | Document ID | OS-RTM-001 |
 | Title | Requirement Traceability Matrix |
-| Version | 0.9 |
+| Version | 0.9.2 |
 | Status | Review |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
-| Last Updated | 2026-12-30 |
+| Last Updated | 2026-12-31 |
 | Approved By | — |
 | Approval Date | — |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009 |
 | Supersedes | — |
 
 # Requirement Traceability Matrix
 
-[SRS 0.9](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.4](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan web admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
+[SRS 0.9.2](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.5](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan web admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
 
 ## Cakupan awal
 
-Seluruh 532 ID yang dapat ditelaah sudah memiliki tautan awal. Dari 543 ID unik, GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lainnya di Bab 13 menunggu OQ-003 dan CR. Hitungan ini tidak menentukan lingkup MVP.
+Dari 544 ID Rule Index 1.5, sebanyak 533 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Hitungan ini tidak menentukan lingkup MVP.
 
-Seluruh 122 aturan aktif Bab 01–05, 170 aturan aktif Bab 06–12 serta 149 aturan aktif Bab 14–20 tertaut. Bab 21–25 menambah 91 aturan aktif dengan tautan, termasuk 29 yang sudah tertaut pada versi 0.8. Matriks memuat 852 pasangan GAME dan FR di seluruh bab. [Hasil TASK-040](../ai/tasks/TASK-040-fr-bab-01-05.md#hasil), [Hasil TASK-041](../ai/tasks/TASK-041-fr-bab-06-12.md#hasil), [Hasil TASK-042](../ai/tasks/TASK-042-fr-bab-14-20.md#hasil) dan [Hasil TASK-044](../ai/tasks/TASK-044-fr-bab-21-25-admin.md#hasil) merinci cakupan dan pertanyaan terbuka.
+Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memuat 150 termasuk GAME-580, dan Bab 21–25 memuat 91. Matriks memuat 867 pasangan GAME dan FR. [Hasil TASK-040](../ai/tasks/TASK-040-fr-bab-01-05.md#hasil), [Hasil TASK-041](../ai/tasks/TASK-041-fr-bab-06-12.md#hasil), [Hasil TASK-042](../ai/tasks/TASK-042-fr-bab-14-20.md#hasil), [Hasil TASK-044](../ai/tasks/TASK-044-fr-bab-21-25-admin.md#hasil) dan [Hasil TASK-046](../ai/tasks/TASK-046-selaraskan-srs-cr-009.md#hasil) merinci cakupan dan pertanyaan terbuka.
 
 “Awal” berarti sedikitnya satu aspek sudah memiliki FR draf. Periksa seluruh teks aturan sebelum menyatakan cakupan lengkap. “Belum” berarti belum ada FR. Tanda — pada kolom lanjutan berarti belum dipetakan. Isi nama literal entitas dan operasi saat tersedia sesuai Playbook §5. Tambahkan baris bila relasi memerlukan bukti berbeda.
 
@@ -316,7 +316,7 @@ Seluruh 122 aturan aktif Bab 01–05, 170 aturan aktif Bab 06–12 serta 149 atu
 | GAME-378 | FR-058 | Awal | — | — | — | — |
 | GAME-379 | FR-004, FR-008, FR-038, FR-058, FR-060 | Awal | — | — | — | — |
 | GAME-380 | FR-007, FR-010, FR-037, FR-061 | Awal | — | — | — | — |
-| GAME-381 | FR-020, FR-058, FR-059 | Awal | — | — | — | — |
+| GAME-381 | FR-015, FR-020, FR-058, FR-059, FR-093, FR-106 | Awal | — | — | — | — |
 
 ## [Bab 11 · Buff/Debuff](../02-gdd/11-buff-debuff.md)
 
@@ -419,7 +419,7 @@ Seluruh 122 aturan aktif Bab 01–05, 170 aturan aktif Bab 06–12 serta 149 atu
 | GAME-540 | FR-079 | Awal | — | — | — | — |
 | GAME-541 | FR-032, FR-080 | Awal | — | — | — | — |
 | GAME-542 | FR-080, FR-081 | Awal | — | — | — | — |
-| GAME-543 | FR-020, FR-080, FR-081 | Awal | — | — | — | — |
+| GAME-543 | FR-020, FR-080, FR-081, FR-115, FR-117 | Awal | — | — | — | — |
 | GAME-544 | FR-080 | Awal | — | — | — | — |
 | GAME-545 | FR-021, FR-081 | Awal | — | — | — | — |
 | GAME-546 | FR-080, FR-081 | Awal | — | — | — | — |
@@ -430,7 +430,7 @@ Seluruh 122 aturan aktif Bab 01–05, 170 aturan aktif Bab 06–12 serta 149 atu
 | GAME-551 | FR-084 | Awal | — | — | — | — |
 | GAME-552 | FR-086 | Awal | — | — | — | — |
 | GAME-553 | FR-074, FR-079, FR-087 | Awal | — | — | — | — |
-| GAME-554 | FR-030, FR-085, FR-087 | Awal | — | — | — | — |
+| GAME-554 | FR-030, FR-085, FR-086, FR-087, FR-088 | Awal | — | — | — | — |
 | GAME-555 | FR-021, FR-086, FR-087 | Awal | — | — | — | — |
 | GAME-556 | FR-082, FR-083 | Awal | — | — | — | — |
 | GAME-557 | FR-086, FR-087 | Awal | — | — | — | — |
@@ -447,7 +447,7 @@ Seluruh 122 aturan aktif Bab 01–05, 170 aturan aktif Bab 06–12 serta 149 atu
 | GAME-563 | FR-018, FR-088 | Awal | — | — | — | — |
 | GAME-564 | FR-088 | Awal | — | — | — | — |
 | GAME-565 | FR-018, FR-088 | Awal | — | — | — | — |
-| GAME-566 | FR-089 | Awal | — | — | — | — |
+| GAME-566 | FR-089, FR-090 | Awal | — | — | — | — |
 | GAME-567 | FR-088 | Awal | — | — | — | — |
 | GAME-568 | FR-018, FR-025, FR-088 | Awal | — | — | — | — |
 | GAME-569 | FR-032, FR-088 | Awal | — | — | — | — |
@@ -457,10 +457,11 @@ Seluruh 122 aturan aktif Bab 01–05, 170 aturan aktif Bab 06–12 serta 149 atu
 | GAME-573 | FR-089 | Awal | — | — | — | — |
 | GAME-574 | FR-089 | Awal | — | — | — | — |
 | GAME-575 | FR-032 | Awal | — | — | — | — |
-| GAME-576 | FR-015, FR-090 | Awal | — | — | — | — |
+| GAME-576 | FR-015, FR-088, FR-090 | Awal | — | — | — | — |
 | GAME-577 | FR-090 | Awal | — | — | — | — |
 | GAME-578 | FR-032, FR-090 | Awal | — | — | — | — |
 | GAME-579 | FR-090 | Awal | — | — | — | — |
+| GAME-580 | FR-018, FR-021, FR-088, FR-090 | Awal | — | — | — | — |
 
 ## [Bab 16 · Marriage](../02-gdd/16-marriage.md)
 
@@ -585,7 +586,7 @@ Seluruh 122 aturan aktif Bab 01–05, 170 aturan aktif Bab 06–12 serta 149 atu
 | GAME-802 | FR-005, FR-006, FR-116, FR-119 | Awal | — | — | — | — |
 | GAME-803 | FR-006, FR-086, FR-119, FR-121 | Awal | — | — | — | — |
 | GAME-804 | FR-115 | Awal | — | — | — | — |
-| GAME-805 | FR-116 | Awal | — | — | — | — |
+| GAME-805 | FR-116, FR-118 | Awal | — | — | — | — |
 | GAME-806 | FR-007, FR-115, FR-116 | Awal | — | — | — | — |
 | GAME-807 | FR-004, FR-007, FR-078, FR-115 | Awal | — | — | — | — |
 | GAME-808 | FR-120 | Awal | — | — | — | — |
@@ -661,7 +662,7 @@ Seluruh 122 aturan aktif Bab 01–05, 170 aturan aktif Bab 06–12 serta 149 atu
 | GAME-941 | FR-134, FR-139 | Awal | — | — | — | — |
 | GAME-942 | FR-135 | Awal | — | — | — | — |
 | GAME-943 | FR-131 | Awal | — | — | — | — |
-| GAME-944 | FR-032, FR-134 | Awal | — | — | — | — |
+| GAME-944 | FR-032, FR-134, FR-136 | Awal | — | — | — | — |
 | GAME-945 | FR-133 | Awal | — | — | — | — |
 | GAME-946 | FR-133 | Awal | — | — | — | — |
 | GAME-947 | FR-136 | Awal | — | — | — | — |
@@ -695,19 +696,77 @@ Seluruh 122 aturan aktif Bab 01–05, 170 aturan aktif Bab 06–12 serta 149 atu
 
 ## Web admin
 
-OQ-005 dan OQ-007 menjadi sumber dua belas fungsi web admin. Seluruh baris memiliki tautan awal. FR-006 juga berlaku pada setiap perubahan nilai atau hak akses. FR-115–121 menguji aturan moderasi terkait di GDD secara terpisah. Cakupan log mengikuti OQ-075. OQ-013 dan OQ-021 membahas situs pemain. Rincian fungsi yang belum diputuskan tercatat di [Hasil TASK-044](../ai/tasks/TASK-044-fr-bab-21-25-admin.md#hasil). Semua baris masih memerlukan SEC dan use case.
+OQ-005 dan OQ-007 menjadi sumber dua belas fungsi web admin. Seluruh baris memiliki tautan awal. FR-006 juga berlaku pada setiap perubahan nilai atau hak akses. FR-115–121 menguji aturan moderasi terkait di GDD secara terpisah. Cakupan log mengikuti OQ-075. OQ-013 dan OQ-021 membahas situs pemain. OQ-109 sampai OQ-112 memperinci indikator, konfigurasi, maintenance dan pencarian. Definisi dan periode panel menunggu OQ-117. Lihat [pemetaan panel](#alur-panel) untuk SEC dan use case tiap fungsi.
 
 | Sumber dan fungsi | Requirement | Status | Komponen | Entitas DB | Endpoint / Command | Test Case |
 |---|---|---|---|---|---|---|
-| OQ-005/OQ-007 · Dashboard dan panel kesehatan ekonomi | FR-143 | Awal | — | — | — | — |
-| OQ-005/OQ-007 · Konfigurasi | FR-144 | Awal | — | — | — | — |
+| OQ-005/OQ-007, OQ-109, OQ-117 · Dashboard dan panel kesehatan ekonomi | FR-143 | Awal | — | — | — | — |
+| OQ-005/OQ-007, OQ-103, OQ-110 · Konfigurasi | FR-144 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Koreksi saldo melalui entri ledger kompensasi | FR-145 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Edit inventory pemain | FR-146 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Role dan kewenangan staf | FR-147 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Log aktivitas staf dan pemilik | FR-148 | Awal | — | — | — | — |
-| OQ-005/OQ-007 · Statistik pemain | FR-149 | Awal | — | — | — | — |
-| OQ-005/OQ-007 · Switch maintenance | FR-150 | Awal | — | — | — | — |
-| OQ-005/OQ-007 · Pencarian dan profil pemain | FR-151 | Awal | — | — | — | — |
+| OQ-005/OQ-007, OQ-075, OQ-109 · Statistik pemain | FR-149 | Awal | — | — | — | — |
+| OQ-005/OQ-007, OQ-111 · Switch maintenance | FR-150 | Awal | — | — | — | — |
+| OQ-005/OQ-007, OQ-112 · Pencarian dan profil pemain | FR-151 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Riwayat ledger per pemain (hanya baca) | FR-005 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Freeze/suspend pemain | FR-152 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Konfirmasi dua langkah dan alasan wajib untuk perubahan nilai atau hak akses | FR-006 | Awal | — | — | — | — |
+
+## Kriteria mutu terkait keputusan PO
+
+| Sumber | Requirement | Pemeriksaan |
+|---|---|---|
+| OQ-074, OQ-117 | NFR-001, NFR-002, NFR-003 | Beban dan ambang menurut OQ-074. Jendela ukur menunggu OQ-117. |
+| OQ-077 | NFR-008 | Ukuran log setelah kompresi dan keutuhan catatan menurut [SRS §5](OS-SRS-001_Software-Requirements-Specification.md#5-non-functional-requirements) dan SEC-005. |
+
+## Kontrol keamanan
+
+[OS-SRS-001 §6](OS-SRS-001_Software-Requirements-Specification.md#6-security-requirements-dan-audit) memuat sumber dan kriteria setiap kontrol. Tautan di bawah menunjukkan tempat menguji kontrol bersama FR. Sumber fungsi panel tetap OQ-005/OQ-007.
+
+| Kontrol | Penerapan | FR terkait |
+|---|---|---|
+| [SEC-001](OS-SRS-001_Software-Requirements-Specification.md#sec-001--identitas-pemain) | Identitas pemain di kedua kanal | FR-001, FR-009, FR-010 |
+| [SEC-002](OS-SRS-001_Software-Requirements-Specification.md#sec-002--sesi-situs-dan-panel) | Sesi situs dan seluruh panel | FR-009, FR-010, seluruh alur panel |
+| [SEC-003](OS-SRS-001_Software-Requirements-Specification.md#sec-003--izin-per-tindakan) | Izin per fungsi dan sasaran | Seluruh alur panel |
+| [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi) | Konfirmasi terikat pelaku dan tindakan | FR-006 dan perubahan pada alur panel |
+| [SEC-005](OS-SRS-001_Software-Requirements-Specification.md#sec-005--riwayat-aktivitas) | Aktivitas sejak login, perintah dan penolakan (OQ-075, OQ-109, OQ-113) | Semua FR, termasuk FR-088, FR-091, FR-125, FR-130, FR-148, FR-149 |
+| [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai) | Keadaan dan riwayat nilai | FR-005, FR-018, FR-081, FR-088, FR-145, FR-146 |
+| [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti) | Perubahan dan bukti tidak terpisah | Setiap mutasi nilai, termasuk FR-004, FR-018, FR-120 |
+| [SEC-008](OS-SRS-001_Software-Requirements-Specification.md#sec-008--persaingan-lintas-kanal) | Persaingan dan pembekuan | FR-004, FR-019, FR-078, FR-081, FR-115, FR-117, FR-124 |
+| [SEC-009](OS-SRS-001_Software-Requirements-Specification.md#sec-009--batas-permintaan) | Laju permintaan, menunggu OQ-116 | Lintas alur. Bedakan dari FR-060, FR-082 dan FR-125 |
+
+## Alur pemain
+
+[OS-SRS-002](OS-SRS-002_Use-Case-User-Story-Catalogue.md) merinci tiap alur. SEC-001 dan SEC-005 berlaku di semua baris, SEC-002 untuk akses pribadi di situs. Terapkan SEC-009 sesuai kelompok yang kelak ditetapkan.
+
+| Use case | Alur | FR terkait | Kontrol tambahan |
+|---|---|---|---|
+| [UC-001](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-001--menempa-perlengkapan-lanjutan) | Menempa perlengkapan lanjutan | FR-027, FR-028, FR-030, FR-036, FR-043, FR-049, FR-051, FR-052, FR-060 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti) |
+| [UC-002](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-002--membeli-paket-di-pasar) | Membeli paket di pasar | FR-009, FR-018, FR-019, FR-020, FR-077, FR-078, FR-084 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti), [SEC-008](OS-SRS-001_Software-Requirements-Specification.md#sec-008--persaingan-lintas-kanal) |
+| [UC-003](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-003--menawar-barang-langka) | Menawar barang langka | FR-019, FR-021, FR-032, FR-080, FR-081, FR-117 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti), [SEC-008](OS-SRS-001_Software-Requirements-Specification.md#sec-008--persaingan-lintas-kanal) |
+| [UC-004](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-004--menyepakati-jual-beli-langsung) | Menyepakati jual beli langsung | FR-018, FR-019, FR-021, FR-088, FR-089 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti), [SEC-008](OS-SRS-001_Software-Requirements-Specification.md#sec-008--persaingan-lintas-kanal) |
+| [UC-005](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-005--menerima-lamaran-pada-sesi-berikutnya) | Menerima lamaran pada sesi berikutnya | FR-009, FR-091, FR-092 | Tidak ada |
+| [UC-006](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-006--menuntaskan-ujian-dua-cabang) | Menuntaskan ujian dua cabang | FR-027, FR-050, FR-052, FR-070, FR-071, FR-102 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti) |
+| [UC-007](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-007--menghadapi-boss-bersama) | Menghadapi boss bersama | FR-070, FR-130, FR-131, FR-132, FR-133, FR-134, FR-135, FR-136 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti) |
+| [UC-008](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-008--membuat-mahakarya) | Membuat Mahakarya | FR-070, FR-137, FR-138, FR-139, FR-140, FR-141 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti) |
+| [UC-009](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-009--membeli-alat-untuk-praktik) | Membeli alat untuk praktik | FR-003, FR-004, FR-026, FR-075 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti), [SEC-008](OS-SRS-001_Software-Requirements-Specification.md#sec-008--persaingan-lintas-kanal) |
+
+## Alur panel
+
+Setiap fungsi OQ-005/OQ-007 memakai SEC-002, SEC-003 dan SEC-005. SEC-009 masih menunggu OQ-116. Kolom terakhir menambahkan kontrol khusus. FR utama mengikuti urutan tabel [Web admin](#web-admin). FR pendukung tercantum pada tiap use case.
+
+| Use case | Fungsi | FR utama | Kontrol tambahan |
+|---|---|---|---|
+| [UC-010](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-010--memeriksa-kesehatan-ekonomi) | Memeriksa kesehatan ekonomi | FR-143 | Tidak ada |
+| [UC-011](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-011--mengubah-jeda-event) | Mengubah jeda event | FR-144 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi) |
+| [UC-012](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-012--mengoreksi-saldo) | Mengoreksi saldo | FR-145 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi), [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti) |
+| [UC-013](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-013--memulihkan-persediaan) | Memulihkan persediaan | FR-146 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi), [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti) |
+| [UC-014](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-014--mengelola-peran-staf) | Mengelola peran staf | FR-147 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi) |
+| [UC-015](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-015--menelusuri-tindakan-staf-dan-pemilik) | Menelusuri tindakan staf dan pemilik | FR-148 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai) |
+| [UC-016](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-016--memeriksa-statistik-pemain) | Memeriksa statistik pemain | FR-149 | Tidak ada |
+| [UC-017](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-017--mengaktifkan-dan-mengakhiri-maintenance) | Mengaktifkan dan mengakhiri maintenance | FR-150 | Tidak ada |
+| [UC-018](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-018--mencari-dan-memeriksa-profil) | Mencari dan memeriksa profil | FR-151 | Tidak ada |
+| [UC-019](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-019--membaca-ledger-pemain) | Membaca ledger pemain | FR-005 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai) |
+| [UC-020](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-020--membatasi-akun-sementara) | Membatasi akun sementara | FR-152 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi), [SEC-008](OS-SRS-001_Software-Requirements-Specification.md#sec-008--persaingan-lintas-kanal) |
+| [UC-021](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-021--mengesahkan-perubahan-nilai-atau-hak-akses) | Mengesahkan perubahan nilai atau hak akses | FR-006 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi), [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti) (SEC-006 dan SEC-007 untuk mutasi nilai) |
