@@ -165,12 +165,12 @@ Bila Redis ditambahkan nanti, Redis tidak boleh menentukan saldo, kepemilikan, h
 
 ### Urutan cerita per pemain
 
-PO meminta peluang cerita 10% dan urutan acak yang tersimpan untuk setiap pemain (2026-12-31 20:51). Aturan permainannya ditulis lewat CR dari pekerjaan Phase 10. Rancangan datanya:
+PO meminta peluang cerita 10% dan urutan acak yang tersimpan untuk setiap pemain (2026-12-31 20:51). Aturan permainannya ditulis di CR-018 pada cabang `claude/phase10-cerita` dan menunggu pengesahan PO. Rancangan datanya:
 
 - Satu baris untuk tiap akun, profesi dan kelompok cerita (`work` atau cabang). Isinya nomor cerita yang tersisa dalam urutan acak dan nomor cerita terakhir. Baris baru dibuat saat cerita pertama muncul.
 - Saat cerita muncul, aksi mengambil nomor terdepan dalam transaksi yang sama. Kiriman ulang tidak memajukan urutan. Bila transaksi batal, urutannya tetap.
 - Setelah nomor habis, daftar diacak lagi. Bila ada lebih dari satu cerita, nomor pertamanya tidak boleh sama dengan nomor terakhir. Pada kelompok berisi dua cerita, aturan ini membuat keduanya selalu bergantian.
-- Cerita yang ditarik dilewati. Cerita baru ikut pada pengacakan berikutnya.
+- Cerita yang ditarik dilewati. Bila semua cerita dalam satu kelompok ditarik, aksi selesai tanpa cerita. Cerita baru ikut pada pengacakan berikutnya.
 
 Pada uji kosong PostgreSQL 16, pemain yang sudah membuka seluruh 15 kelompok memakai sekitar 1,6 KB termasuk indeks. Untuk 500 pemain jumlahnya sekitar 0,8 MB. Bentuk tabelnya ditetapkan di Phase 6.
 
