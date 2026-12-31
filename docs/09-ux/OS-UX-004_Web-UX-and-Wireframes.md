@@ -2,11 +2,11 @@
 |---|---|
 | Document ID | OS-UX-004 |
 | Title | Web Admin UX Specification & Wireframes |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
+| Last Updated | 2027-01-01 |
 | Approved By | Belum ada |
 | Related ADR | ADR-016 |
 | Related CR | CR-012, CR-013, CR-016 dan CR-017. CR-019 belum ditulis |
@@ -75,6 +75,8 @@ Batas yang dipakai adalah 4,5:1 untuk teks biasa dan 3:1 untuk garis penanda. Sa
 
 ## 4. Halaman pemain
 
+[Sketsa interaktif](../../drafts/situs-pemain/situs-pemain.html) memperlihatkan halaman di bagian ini beserta keadaan khususnya: akhir pekan, pekan tanpa potongan, aksi ditolak, pasar atau papan ditutup, perawatan dan akun dibatasi. Angka dan nama di dalamnya hanya contoh. Bila sketsa berbeda dari dokumen ini, dokumen ini yang diikuti.
+
 ### 4.1 Landing page
 
 ```
@@ -133,7 +135,7 @@ Langkah yang hanya berjalan di Discord menyebut command yang harus dipakai.
 - Hadiah tujuh hari menyebut batas pengambilannya, yaitu pergantian hari WIB. Tanggal, urutan dan profesi diperiksa lagi saat tombol ditekan. Setelah hadiah ketujuh, baris ini hilang.
 - Baru selesai memuat barang laku dan permintaan yang terpenuhi. Isinya tetap ada walaupun kabar DM dimatikan, dan membukanya tidak mengirim DM lagi.
 
-Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (OQ-138). FR-106 belum menyebut kanalnya, sehingga penegasannya disiapkan lewat CR-019. Sebelum CR itu disahkan, baris ini hanya mengarahkan ke `/quest`.
+Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (OQ-138). FR-106 belum menyebut kanalnya, sehingga penegasannya disiapkan lewat CR-019. Sebelum CR itu disahkan, baris ini hanya mengarahkan ke `/quest`. Sketsa menggambarkan keadaan setelah CR-019, yaitu dengan tombol Ambil di situs.
 
 ### 4.3 Pasar dan papan permintaan
 
@@ -149,6 +151,10 @@ Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (O
 ```
 
 - Lihat paket membuka cabang, tahap, asal, potongan yang ditanggung penjual dan tombol Beli paket ini. Hasil lanjutan menyebut tingkatnya. Mutu hanya tampil pada alat dan struktur.
+- Potongan pekan ini, penanggungnya dan aturan bahwa pekan penyelesaian yang menentukan tampil sebelum pemain membeli, menjual, meminta atau menyerahkan. Batas harga terendah tetap memakai biaya pasar penuh pada pekan tanpa potongan (FR-020).
+- Alat dan struktur dibedakan lewat nomor seri, sisa pemakaian dan pembuat pada daftar, pilihan, konfirmasi dan Milikku. Barang yang bukan buatan pemain menyebut asalnya di tempat yang sama.
+- Harga, jumlah dan bayaran hanya menerima angka bulat. Titik diterima sebagai pemisah ribuan yang letaknya benar, sehingga `1.500` sah dan `1.5` ditolak tanpa mengubah stok atau saldo.
+- Penolakan setelah persetujuan menyebut sebab, akibat pada barang dan uang, serta langkah berikutnya. Isian formulir tetap ada bila penolakannya berupa batas permintaan (SEC-009).
 - Papan permintaan menempatkan permintaan Onee-sama paling atas dengan hadiah, sisa kuota dan tenggat.
 - Penuhi permintaan membuka tiga langkah: periksa syarat, pilih unit yang cocok sampai jumlahnya lengkap, lalu setujui penyerahan. Permintaan tetap dapat dipenuhi walaupun pemintanya sudah keluar dari server.
 - Permintaan pekerjaan dari Onee-sama menampilkan hitungan, tanpa tombol Serahkan.
@@ -173,7 +179,7 @@ Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (O
 +--------------------------------------+
 ```
 
-Satukan hanya tampil bila ada tumpukan dengan jenis, cabang, tahap, tingkat, pembuat, asal, kegunaan dan ikatan yang sama. Alat dan struktur tetap satu per satu. Buka kunci melepas kunci yang dipasang pemain, sedangkan ikatan permanen tetap ada.
+Satukan hanya tampil bila ada tumpukan dengan jenis, cabang, tahap, tingkat, pembuat, asal, kegunaan dan ikatan yang sama. Alat, struktur dan barang tambahan Builder tetap satu per satu (GAME-155), sehingga tidak memiliki tombol Pecah atau Satukan. Barang yang terkunci sekaligus terikat menampilkan kedua status. Buka kunci melepas kunci yang dipasang pemain, sedangkan ikatan permanen tetap ada.
 
 Tombol yang tidak tersedia digantikan keterangan sebabnya. Barang terikat tidak memiliki tombol Jual. Barang yang sedang ditawarkan mengarah ke Milikku. Memakai barang untuk pekerjaan, bengkel atau praktik tetap dilakukan di Discord.
 

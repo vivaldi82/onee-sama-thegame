@@ -173,6 +173,7 @@ Entri dengan kolom Decision terisi sudah ditutup. Pertanyaan baru ditambahkan di
 | OQ-148 | Apakah pemain melihat jumlah bonus cerita sebelum memilih? | FR-007, FR-046, temuan TASK-060. Saran Claude: jenisnya terlihat, jumlahnya baru tampil setelah hasil keluar. PO sudah diberi tahu dan belum mengoreksinya. | Tidak | PO | Sebelum OS-UX-006 disetujui | — | OS-UX-003, OS-UX-006 |
 | OQ-149 | Bagaimana nasib cerita yang sedang terbuka bila ceritanya ditarik dari katalog? | FR-045, GAME-235, CR-018, temuan TASK-060. Saran Claude: naskah dan bonusnya tetap berlaku sampai selesai, dan penarikan hanya mencegah kemunculan baru. | Tidak | PO | Sebelum Gate 7 | — | OS-UX-006, OS-SRS-001 |
 | OQ-150 | Apa akibatnya bila cerita dimatikan terpisah dari pekerjaannya? | FR-153, OQ-126, temuan TASK-060. Saran Claude: pekerjaan tetap dibayar tanpa undian cerita, urutan tidak maju, dan cerita yang terbuka berhenti waktunya sampai fitur menyala. | Tidak | PO | Sebelum Gate 7 | — | OS-UX-006, OS-SRS-001 |
+| OQ-151 | Bolehkah pemain menjual kembali barang umum yang dibeli dari Toko di pasar pemain? | GAME-155, GAME-522, GAME-541, FR-077, FR-079, temuan TASK-063. Tidak ada aturan yang menyebutnya langsung. Saran Claude: boleh, dengan asal Toko selalu terlihat dan semua batas pemakaian barang Toko tetap berlaku. Akibatnya, jatah harian Toko dapat dilampaui lewat pembelian dari pemain lain, dan penjualannya ikut terhitung sebagai uang antarpemain pada ukuran 10% (OQ-022). | Tidak | PO | Sebelum Gate 7 | — | OS-UX-004, OS-GDD-001 |
 
 ## Catatan
 

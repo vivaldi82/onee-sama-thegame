@@ -8,12 +8,12 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Keadaan saat ini
 
-- Terakhir diperbarui: 2026-12-31 oleh Claude
+- Terakhir diperbarui: 2027-01-01 oleh Claude
 - Draf 45 cerita rilis pertama ada di [OS-UX-006](../09-ux/OS-UX-006_Story-Catalogue.md) 0.5. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) disetujui PO dan diterapkan: GDD 1.9, Rule Index 1.8, SRS dan RTM 1.5 (158 FR, 852 blok kriteria termasuk NFR dan SEC). Belum ada di `main`. [TASK-060](tasks/TASK-060-periksa-cerita.md#hasil-diisi-pelaksana) sudah dikerjakan Codex dan temuannya diterapkan Claude.
 - **Gate 4: GO WITH CONDITIONS, 2026-12-31 23:28 (PO).** Phase 5 selesai dan sudah di `main`. OS-ARC-001 dan OS-ARC-002 Approved 1.0, ADR-001 sampai ADR-016 Accepted, CR-014 sampai CR-017 disetujui. Akibatnya SRS dan RTM 1.4 (158 FR, 12 NFR, 11 SEC), OS-SRS-002 1.3, OS-MVP-001 dan OS-MVP-002 1.1, Charter 1.2, RULEBOOK §1 dan §5. Kondisi beserta pemiliknya ada di [Gate Log](../00-project/OS-GATE-001_Gate-Log.md). [Laporan tinjauan](../04-architecture/phase5-exit-review.md). CR-016 dan CR-017 sudah diterapkan pada `docs/09-ux/` di cabang Phase 10.
 - **Gate 3: GO WITH CONDITIONS, 2026-12-31 16:16 (PO).** Lingkup rilis pertama dibekukan. OS-MVP-001, OS-MVP-002, OS-DOD-001 dan OS-IDEA-001 Approved 1.0. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) disetujui: FR-158 dan UC-025 baru, SRS dan RTM 1.3 (158 FR), OS-SRS-002 1.2. Kondisi yang tersisa: OQ-003 sebelum gambling dikerjakan. OQ-012 dan OQ-022 sudah dijawab PO. Temuan di chat menyusul setelah rilis pertama. Penambahan fitur rilis pertama perlu CR Major.
 - Draf Phase 10 untuk rilis pertama ada di [`docs/09-ux/`](../09-ux/OS-UX-001_Discord-UX-Specification.md), OS-UX-001 sampai OS-UX-006, berstatus Draft atau Working Draft. Halaman Owner berada di aplikasi Owner (CR-016). [CR-020](../15-change-requests/CR-020-dashboard-dan-ukuran-ekonomi.md) untuk angka dashboard, OQ-012 dan OQ-022 menunggu keputusan PO. PO memutuskan OQ-129 sampai OQ-134 (16:35): nama command berbahasa Inggris, uang bernama Rosa Coins, kabar lewat DM, batas nada Onee-sama dan warna situs. Draf ini belum boleh menjadi dasar kode karena masukan Phase 8 dan 9 belum ada. OQ-135 sampai OQ-138 juga sudah diputuskan. OQ-144 sampai OQ-150 terbuka dan tidak memblokir. [TASK-058](tasks/TASK-058-periksa-draf-ux.md#hasil-diisi-pelaksana) sudah dikerjakan Codex dan temuannya diterapkan Claude.
-- Sketsa interaktif situs pemain memuat semua halaman rilis pertama dan ada di `drafts/situs-pemain/situs-pemain.html` pada cabang `claude/phase10-situs-pemain`. PO menyetujui sketsa Beranda dan pasar (21:11) dan ingin UI-nya dipercantik nanti. Halaman sambutan, Tas, Toko, Profil dan Cari pemain belum dinilai PO. Semua angka dan nama adalah contoh (OQ-141). OQ-142 dan OQ-143 terbuka. [TASK-063](tasks/TASK-063-periksa-sketsa-situs.md) untuk Codex belum dijalankan. OQ-139 dan OQ-140 dipakai cabang lain.
+- Sketsa interaktif situs pemain memuat semua halaman rilis pertama dan ada di `drafts/situs-pemain/situs-pemain.html` pada cabang `claude/phase10-situs-pemain`. PO menyetujui sketsa Beranda dan pasar (21:11) dan ingin UI-nya dipercantik nanti. Halaman sambutan, Tas, Toko, Profil dan Cari pemain belum dinilai PO. Semua angka dan nama adalah contoh (OQ-141). OQ-142 dan OQ-143 terbuka. [TASK-063](tasks/TASK-063-periksa-sketsa-situs.md#hasil-diisi-pelaksana) sudah dikerjakan Codex dan ke-19 temuannya diterapkan Claude pada sketsa dan OS-UX-004 0.5. OQ-151 (jual kembali barang Toko) terbuka dan tidak memblokir. OQ-139 dan OQ-140 dipakai cabang lain.
 - [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) Major disetujui PO pada 2026-12-31 15:50 dan diterapkan Claude. Charter 1.1, GDD 1.8 dengan bagian Pengecualian rilis pertama, inventaris 1.3, SRS dan RTM 1.2 (157 FR, 793 blok), OS-SRS-002 1.1. Rule Index tetap 1.7. Angka versi SRS, RTM dan katalog di baris ini sudah digantikan CR-013.
 - [TASK-056](tasks/TASK-056-kemah-satuan-uang-halus.md#hasil) dan [TASK-054](tasks/TASK-054-kemah-lebih-kokoh.md#hasil) sudah ditinjau dan diterima Claude. [Paket isi 5 kemah](../../drafts/simulasi-ekonomi/kemah-satuan/HASIL.md) lolos 54/54 kombinasi untuk 5 dan 15 laga dengan pembayaran penuh di muka, memakai uang uji yang dikalikan 100. Rancangan ini memerlukan 14 pesanan per pekan, sehingga tidak ada penjualan pada minat 5%. Paket isi 15 dari TASK-054 tidak dipakai. Eksplorasi setelah rilis pertama. Penalaan berhenti sampai Phase 7.
 - [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) Major disetujui PO pada 2026-12-31 15:33 dan diterapkan Claude. GDD dan Rule Index 1.7, inventaris 1.2, kedua Loop 1.5, SRS dan RTM 1.1.
@@ -49,7 +49,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Langkah berikutnya yang disarankan:
   1. Mulai Phase 6 (basis data dan transaksi) dan Phase 7 (ekonomi). Bahan Phase 6 mencakup saldo per akun pada jam pembanding dan asal unit setelah tumpukan dipecah atau digabung, dari TASK-059 di cabang `claude/task-059-periksa-dashboard`. Kedua hal itu masuk OS-ARC-001 §12 lewat CR-020.
   2. PO memutuskan CR-020 dan penggabungan cabang Phase 10 ke `main`. CR-019 (hadiah tujuh hari di situs, OQ-138) belum ditulis.
-  3. Sketsa situs pemain menunggu TASK-063 (Codex) sebelum masuk `main`.
+  3. PO menilai halaman situs yang belum dinilai dan OQ-151, lalu Claude mempercantik semua halaman sekaligus. CR-019 perlu ditulis sebelum tombol hadiah tujuh hari di situs berlaku.
   4. OQ-011 dan OQ-126 jatuh tempo sebelum Gate 7. OQ-120, umur alat dan angka ekonomi menunggu Phase 7. Minat praktik perlu diuji dengan pemain.
   5. T3–T6 dari [TASK-034](tasks/TASK-034-review-cr-005.md#hasil) masih terbuka.
 
@@ -58,6 +58,20 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2027-01-01 01:33 — Claude — Sketsa situs diperbaiki dari temuan TASK-063
+- Instruksi PO: tidak ada yang baru. Koordinator meminta temuan TASK-063 diterapkan.
+- Dikerjakan oleh Claude: memperbaiki ke-19 temuan pada sketsa, termasuk harga pecahan, kit per unit, pemilihan unit saat menyerahkan, keterangan potongan dan status ganda, lalu menguji semua keadaan pada lebar 1440 dan 390 piksel di Chromium. Codex menemukan masalahnya lewat TASK-063 dan tidak mengerjakan perbaikan.
+- Berkas berubah: `drafts/situs-pemain/situs-pemain.html`, OS-UX-004 0.5, OS-OQ-001, `docs/ai/HANDOFF.md`, di cabang `claude/phase10-situs-pemain`.
+- Keputusan / OQ baru: OQ-151 dibuka dengan saran Claude. Tidak memblokir.
+- Berikutnya: PO menilai halaman situs. Perbaikan ini belum ditinjau di sesi terpisah.
+
+### 2027-01-01 01:21 — Codex — Pemeriksaan sketsa situs pemain
+- Instruksi: brief TASK-063 dari Claude
+- Dikerjakan oleh Codex: menguji 12 alur dengan papan ketik dan enam keadaan pada ukuran Laptop serta Ponsel di Chrome lokal, memeriksa 28 FR dan hubungan kelima profesi. Semua alur dapat dijalankan. Ada 19 temuan. Claude membuat sketsa dan brief.
+- Berkas berubah: [Hasil TASK-063](tasks/TASK-063-periksa-sketsa-situs.md#hasil-diisi-pelaksana). Sketsa dan draf UX tetap.
+- Keputusan / OQ baru: tanpa keputusan. Satu pertanyaan tentang penjualan kembali barang Toko.
+- Berikutnya: Claude menerapkan temuan.
 
 ### 2026-12-31 23:40 — Claude — Draf UX mengikuti Gate 4 dan CR-020
 - Instruksi PO: tidak ada yang baru. Koordinator meminta penyesuaian setelah Gate 4.
