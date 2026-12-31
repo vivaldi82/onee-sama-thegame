@@ -2,19 +2,19 @@
 |---|---|
 | Document ID | OS-UX-005 |
 | Title | Onee-sama Owner Dashboard |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | Working Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
 | Approved By | — |
-| Related ADR | ADR-016 (usulan) |
-| Related CR | CR-016 (usulan) |
+| Related ADR | ADR-016 |
+| Related CR | CR-016. CR-020 menunggu PO |
 | Supersedes | — |
 
 # Dashboard Owner
 
-Rancangan layar Ringkasan pada aplikasi Owner. Dokumen ini eksplorasi Phase 10 dan belum boleh menjadi dasar kode. Batas angka menunggu Phase 7, sumber data menunggu Phase 6 dan hak akses menunggu Phase 9. CR-016 dan rancangan data ada di cabang `claude/phase5-arsitektur`.
+Rancangan layar Ringkasan pada aplikasi Owner. Dokumen ini eksplorasi Phase 10 dan belum boleh menjadi dasar kode. Batas angka menunggu Phase 7, sumber data menunggu Phase 6 dan hak akses menunggu Phase 9. Aplikasinya disahkan lewat CR-016, dan rancangan datanya ada di OS-ARC-001 §12.
 
 Arahan PO (17:34): "Ok saya setuju menu di kiri, saya mau dashboard ini modern dan data driven sehingga saya tau signifikansi setiap angka dan impactnya terhadap ekonomi atau hal hal yang ada di game,".
 
@@ -73,7 +73,7 @@ FR-149 menghitung pemakaian perintah untuk setiap pemain. Angka itu tetap di hal
 
 ## 3. Tambahan yang memerlukan CR
 
-FR-143 menampilkan nilai, tetapi tidak meminta perubahan, batas, arti atau tambahan di bawah. OS-SRS-001 sudah Approved, sehingga seluruh bagian ini memerlukan satu CR Major setelah CR-016.
+FR-143 menampilkan nilai, tetapi tidak meminta perubahan, batas, arti atau tambahan di bawah. OS-SRS-001 sudah Approved, sehingga seluruh bagian ini diajukan dalam [CR-020](../15-change-requests/CR-020-dashboard-dan-ukuran-ekonomi.md). Rumus dan tulisannya baru berlaku setelah CR itu disetujui.
 
 ### Turunan dari data yang sama
 
@@ -90,7 +90,7 @@ Periode sebelumnya digeser tepat 7 hari dan berhenti pada jam yang sama. Pada pu
 
 ### Angka baru
 
-PO memilih "Tambahkan keduanya" pada 2026-12-31 17:59 untuk barang buatan yang laku dan uang di 10% pemain teratas. Keduanya masuk CR Major di atas dan baru berlaku setelah CR itu disetujui. Perputaran antarpemain menyusul setelah PO memutuskan OQ-022 pada 20:57. FR-143 belum memintanya, sehingga angka ini ikut CR Major yang sama.
+PO memilih "Tambahkan keduanya" pada 2026-12-31 17:59 untuk barang buatan yang laku dan uang di 10% pemain teratas. Keduanya masuk CR-020. Perputaran antarpemain menyusul setelah PO memutuskan OQ-022 pada 20:57. FR-143 belum memintanya, sehingga angka ini ikut CR-020.
 
 | Angka | Rumus usulan | Mengapa berguna | Yang belum pasti |
 |---|---|---|---|
@@ -131,7 +131,7 @@ Profesi tanpa pemain aktif menampilkan "belum ada data", sedangkan pemain aktif 
 - Grafik kecil menempel di dasar kartu. Grafik utama memakai garis halus dan menampilkan angka hari itu saat ditunjuk.
 - Gerakan mengikuti §5.1.
 - Keadaan memakai label gelap dengan tanda dan kata: hijau untuk Dalam batas, kuning untuk Perlu diperiksa.
-- Huruf memakai Segoe UI, Sitka dan Georgia yang sudah ada di Windows, sehingga tidak menambah ukuran aplikasi (NFR-012 usulan).
+- Huruf memakai Segoe UI, Sitka dan Georgia yang sudah ada di Windows, sehingga tidak menambah ukuran aplikasi (NFR-012).
 - Tidak ada animasi pembuka seperti pada video contoh. Dari video itu diambil menu kiri, kartu berwarna, ikon dan grafik di layar pertama. Claude hanya melihat gambar diamnya.
 
 ### 5.1 Gerakan

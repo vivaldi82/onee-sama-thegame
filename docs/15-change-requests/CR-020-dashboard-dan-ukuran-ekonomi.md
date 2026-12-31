@@ -83,10 +83,11 @@ Baris Sumber ditambah OQ-022, OQ-040 dan CR-020. Blok yang sudah ada tidak berub
 | Tempat | Perubahan |
 |---|---|
 | OS-SRS-001 §2 | "OQ-022 jatuh tempo sebelum G5" menjadi "OQ-022 diukur di FR-143" |
-| OS-SRS-001, FR-019, FR-064 dan kriteria bonus awal | Keterangan "menunggu OQ-012" menjadi "ditunda setelah rilis pertama (OQ-012)" |
+| OS-SRS-001, FR-017 dan FR-066 | Keterangan "menunggu OQ-012" menjadi "ditunda setelah rilis pertama (OQ-012)" |
 | OS-RTM-001, baris dashboard | Sumber ditambah OQ-022, OQ-040 dan CR-020 |
 | OS-SRS-002, UC-010 | Alternatif ditambah pembacaan ketiga angka baru |
 | OS-ARC-001 §12 | Kedua angka tidak lagi berstatus usulan. Rumus barang laku memakai unit yang dibuat pada periode yang sama. Data yang diperlukan ditambah: saldo akun aktif pada jam pembanding, asal unit setelah tumpukan dipecah atau digabung, dan satu waktu hitung untuk semua sumber |
+| OS-ARC-001 §8 | Rujukan ke CR-018 diperbarui dari "menunggu pengesahan" menjadi disetujui (Minor) |
 | OS-UX-005 §3 | Tambahan dinyatakan disetujui |
 
 ## Batas
