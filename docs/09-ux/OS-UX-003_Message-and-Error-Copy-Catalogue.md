@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-003 |
 | Title | Message & Error Copy Catalogue |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -97,25 +97,28 @@ Tombol Ambil hadiah hari pertama hanya tampil bila haknya masih ada. Tambahan EX
 | `work.berhasil` | Kerja selesai. Kamu menerima {uang}, {exp_pemain} EXP pemain dan {exp_profesi} EXP {profesi}. | Kerja lagi | FR-017 |
 | `cerita.pembuka_work` | {isi_cerita} Upahmu sudah diterima, jadi pilihlah dengan tenang. | Jawab cerita | FR-007 |
 | `cerita.pembuka_graf` | {isi_cerita} Barangmu sudah masuk tas, jadi pilihlah dengan tenang. | Jawab cerita | FR-046 |
-| `cerita.pilihan` | {pilihan_aman}: bonus kecil yang pasti kamu dapat. {pilihan_berisiko}: bonusnya lebih besar, tetapi pilihan ini {peluang}. Kalau gagal, tidak ada bonus. | {pilihan_aman} / {pilihan_berisiko} | FR-007, FR-046 |
-| `cerita.kit` | {kalimat_kit} Kalau berhasil, kamu juga mendapat {bahan} yang terikat padamu dan tidak bisa dijual. Satu kit habis, berhasil atau tidak. | Pakai kit | FR-007 |
-| `cerita.kit_builder` | Pilih bahan yang kamu inginkan kalau berhasil. Bahan ini terikat padamu. | Pemotongan kristal / Peracikan pengikat | FR-007 |
-| `cerita.kit_belum_pilih` | Pilih bahannya dahulu. Kitmu belum terpakai. | Pemotongan kristal / Peracikan pengikat | FR-007 |
+| `cerita.pilihan` | {pilihan_aman}: kamu pasti mendapat sedikit {jenis_bonus}. {pilihan_berisiko}: kamu bisa mendapat lebih banyak {jenis_bonus}, tetapi pilihan ini {peluang}. Kalau gagal, tidak ada bonus. | {pilihan_aman} / {pilihan_berisiko} | FR-007, FR-046 |
+| `cerita.kit` | {kalimat_kit} Kalau berhasil, kamu juga mendapat {bahan} yang terikat padamu dan tidak bisa dijual. Satu kit habis, berhasil atau tidak. | {pilihan_berisiko}, pakai kit | FR-007 |
+| `cerita.kit_builder` | Pilih bahan yang kamu terima kalau berhasil. Bahan itu terikat padamu dan tidak bisa dijual. Kitmu baru terpakai setelah kamu memilih. | Kristal potong / Pengikat | FR-007 |
+| `cerita.kit_belum_pilih` | Pilih bahannya dahulu. Kitmu belum terpakai. | Kristal potong / Pengikat | FR-007 |
 | `cerita.kit_habis` | Kitmu sudah tidak ada. Pilihan yang lain masih berlaku. | {pilihan_aman} / {pilihan_berisiko} | FR-007 |
 | `cerita.kit_tidak_berlaku` | Kit hanya berlaku untuk cerita dari /work. Kitmu tidak terpakai. | {pilihan_aman} / {pilihan_berisiko} | FR-046 |
 | `cerita.aman` | {hasil_aman} Kamu menerima {bonus}. | | FR-007, FR-046 |
 | `cerita.sukses` | {hasil_berhasil} Kamu menerima {bonus}. | | FR-007, FR-046 |
-| `cerita.sukses_kit` | Kitmu berguna: {bahan} masuk ke tasmu dan terikat padamu. Kitnya sudah habis. | | FR-007 |
+| `cerita.sukses_kit` | Kitmu berguna: {bahan} masuk ke tasmu dan terikat padamu. Satu kit terpakai. | | FR-007 |
 | `cerita.gagal` | {hasil_gagal} Tidak ada bonus kali ini. Hasil kerjamu tetap utuh. | | FR-007, FR-046 |
-| `cerita.gagal_kit` | Kitmu habis dalam percobaan ini. | | FR-007 |
+| `cerita.gagal_kit` | Satu kit terpakai dalam percobaan ini. | | FR-007 |
 | `cerita.habis_waktu` | Waktu memilih sudah habis, jadi kamu mengambil jalan aman. {hasil_aman} Kamu menerima {bonus}. | | GAME-235 |
-| `cerita.ditahan` | Waktu memilih sudah habis. Bonus amanmu disimpan sampai pembatasan akun berakhir. | | FR-007 |
+| `cerita.ditahan` | Waktu memilih sudah habis, jadi jalan aman yang berlaku. Bonusmu, {bonus}, masih ditahan. Kamu menerimanya setelah semua pembatasan akunmu berakhir. | | FR-007 |
+| `cerita.ditahan_cair` | Pembatasan akunmu sudah berakhir. {hasil_aman} Kamu menerima {bonus}. | | FR-007 |
 
 Tempat tampilnya:
 
 | Terlihat semua orang | Hanya terlihat pemain |
 |---|---|
-| Kedua pembuka, `cerita.aman`, `cerita.sukses`, `cerita.gagal` | `cerita.pilihan`, `cerita.habis_waktu`, `cerita.ditahan` dan semua kunci yang menyebut kit |
+| Kedua pembuka, `cerita.aman`, `cerita.sukses`, `cerita.gagal` | `cerita.pilihan`, `cerita.habis_waktu`, `cerita.ditahan`, `cerita.ditahan_cair` dan semua kunci yang menyebut kit |
+
+`{jenis_bonus}`, `{bahan}` dan `{kalimat_kit}` diisi menurut OS-UX-006 bagian 2 dan 3. Jumlah bonus baru tampil setelah hasil keluar (OQ-148). Bonus yang masih ditahan tidak pernah ditulis sebagai sudah diterima.
 
 Pesan umum tidak berubah menurut kepemilikan atau pemakaian kit. Isi cerita, kalimat peluang dan aturan penulisannya ada di OS-UX-006 pada cabang `claude/phase10-cerita`. OQ-135 dan OQ-136 sudah diputuskan: petunjuk memakai kalimat tanpa angka, dan rilis pertama memakai 45 cerita.
 

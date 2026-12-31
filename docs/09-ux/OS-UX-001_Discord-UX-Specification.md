@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-001 |
 | Title | Discord UX Specification |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -162,14 +162,14 @@ Bila pemain berhenti di tengah, `/start` melanjutkan dari langkah terakhir. Prof
 1. Bot memeriksa profesi, energi dan jeda, lalu memberi uang, EXP pemain, EXP profesi dan satu hitungan kerja.
 2. Bila cerita muncul, pesan hasil di channel menyatakan bahwa upah sudah diterima, lalu memuat isi cerita dan satu tombol, Jawab cerita. Tombol ini sama bagi pemain yang memiliki kit maupun tidak.
 3. Jawab cerita membuka pilihan pribadi: Aman, Berisiko dan petunjuk peluang dalam kalimat tanpa angka (OQ-135). Bila pemain memiliki kit dan ceritanya dari `/work`, pilihan dengan kit ikut tampil di sini.
-4. Pilihan dengan kit menyebut dua hal sebelum undian: kit habis juga saat gagal, dan bahan yang didapat terikat pada pemain. Ini berlaku bagi kelima profesi. Builder juga memilih Pemotongan kristal atau Peracikan pengikat.
+4. Pilihan dengan kit menyebut dua hal sebelum undian: kit habis juga saat gagal, dan bahan yang didapat terikat pada pemain. Ini berlaku bagi kelima profesi. Builder juga memilih kristal potong atau pengikat setelah menekan tombol kit. Kit baru terpakai setelah pilihan itu.
 5. Bila kit terakhir terpakai di tempat lain, pilihan lain tetap dapat dipakai. Bot meminta pemain memilih lagi dan belum menjalankan undian.
 6. Akhir cerita tampil di channel tanpa menyebut kit. Rincian kit dan bahan terikat hanya ada di jawaban pribadi.
-7. Tanpa jawaban sampai batas waktu, cerita berakhir aman tanpa kit. Selama akun dibatasi, bonusnya ditahan (FR-007).
+7. Tanpa jawaban sampai batas waktu, cerita berakhir aman tanpa kit. Selama akun dibatasi, bonusnya ditahan (FR-007). Pemberitahuannya pribadi, dan akhir ceritanya baru tampil bersama bonusnya.
 
 Cerita tetap mengikuti profesi saat pekerjaan dilakukan, walaupun pemain sudah berpindah. Setiap cerita dijawab sendiri. Cerita pekerjaan graf memakai susunan yang sama tanpa pilihan kit.
 
-`/profile` memuat semua cerita yang masih berlaku, sehingga pesan yang tertimbun, bot yang dimulai ulang dan maintenance tidak menghilangkan hak menjawab. Bila haknya sudah selesai, tombol lama menampilkan hasil amannya atau bonus yang ditahan.
+`/profile` memuat semua cerita yang masih berlaku, sehingga pesan yang tertimbun, bot yang dimulai ulang dan maintenance tidak menghilangkan hak menjawab. Bila haknya sudah selesai, tombol lama menampilkan hasil amannya, atau keterangan bahwa bonusnya masih ditahan.
 
 ### 8.2 `/craft`
 

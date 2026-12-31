@@ -163,6 +163,9 @@ Entri dengan kolom Decision terisi sudah ditutup. Pertanyaan baru ditambahkan di
 | OQ-145 | Apa yang terjadi bila pemain membeli kosmetik yang sudah dimiliki? | FR-021, FR-022, temuan TASK-058. Saran Claude: ditolak tanpa biaya. | Tidak | PO | Sebelum OS-UX-003 disetujui | — | OS-UX-002, OS-UX-003, OS-UX-004 |
 | OQ-146 | Apa jawaban bot bila pemain memilih profesi yang sudah aktif? | FR-040, temuan TASK-058. Saran Claude: memberi tahu bahwa profesi itu sudah aktif, tanpa biaya atau jeda. | Tidak | PO | Sebelum OS-UX-003 disetujui | — | OS-UX-002, OS-UX-003 |
 | OQ-147 | Bagaimana masalah ekonomi dihitung dan diurutkan di Ringkasan aplikasi Owner? | OS-UX-005 bagian 1, temuan TASK-059. Saran Claude: uang masuk, uang keluar dan perbandingannya dihitung satu masalah, dan batas satu sisi memakai nilai batas itu sebagai pembagi. | Tidak | PO | Sebelum OS-UX-005 disetujui | — | OS-UX-005 |
+| OQ-148 | Apakah pemain melihat jumlah bonus cerita sebelum memilih? | FR-007, FR-046, temuan TASK-060. Saran Claude: jenisnya terlihat, jumlahnya baru tampil setelah hasil keluar. PO sudah diberi tahu dan belum mengoreksinya. | Tidak | PO | Sebelum OS-UX-006 disetujui | — | OS-UX-003, OS-UX-006 |
+| OQ-149 | Bagaimana nasib cerita yang sedang terbuka bila ceritanya ditarik dari katalog? | FR-045, GAME-235, CR-018, temuan TASK-060. Saran Claude: naskah dan bonusnya tetap berlaku sampai selesai, dan penarikan hanya mencegah kemunculan baru. | Tidak | PO | Sebelum Gate 7 | — | OS-UX-006, OS-SRS-001 |
+| OQ-150 | Apa akibatnya bila cerita dimatikan terpisah dari pekerjaannya? | FR-153, OQ-126, temuan TASK-060. Saran Claude: pekerjaan tetap dibayar tanpa undian cerita, urutan tidak maju, dan cerita yang terbuka berhenti waktunya sampai fitur menyala. | Tidak | PO | Sebelum Gate 7 | — | OS-UX-006, OS-SRS-001 |
 
 ## Catatan
 
