@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-005 |
 | Title | Onee-sama Owner Dashboard |
-| Version | 0.1 |
+| Version | 0.2 |
 | Status | Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
@@ -78,6 +78,8 @@ Periode sebelumnya digeser tepat 7 hari dan berhenti pada jam yang sama. Pada pu
 
 ### Angka baru
 
+PO memilih "Tambahkan keduanya" pada 2026-12-31 17:59 untuk barang buatan yang laku dan uang di 10% pemain teratas. Keduanya masuk CR Major di atas dan baru berlaku setelah CR itu disetujui. Perputaran antarpemain tidak termasuk.
+
 | Angka | Rumus usulan | Mengapa berguna | Yang belum pasti |
 |---|---|---|---|
 | Barang buatan yang laku, per profesi | Unit buatan periode ini yang sudah dibeli atau diserahkan untuk permintaan ÷ unit yang dibuat periode ini | Memperlihatkan profesi yang hasilnya menumpuk (RSK-019). Uang dan jumlah pemain tidak menunjukkannya | Tumpukan perlu diketahui waktu pembuatannya. Pilihan lain: unit terjual ÷ unit dibuat pada periode sama, yang dapat melebihi 100% |
@@ -108,14 +110,6 @@ Profesi tanpa pemain aktif menampilkan "belum ada data", sedangkan pemain aktif 
 ## 6. Open Questions
 
 Belum diberi ID agar tidak bertabrakan dengan register di cabang lain.
-
-```
-OPEN QUESTION: Angka baru mana pada §3 yang masuk rilis pertama?
-Context : FR-143 dan lingkup Gate 3 tidak memuatnya.
-Blocking: Tidak
-Options : Barang laku dan konsentrasi uang; salah satu; tidak keduanya
-Impact  : Tanpa keduanya, barang menumpuk dan uang yang terkumpul pada sedikit pemain tidak terlihat.
-```
 
 ```
 OPEN QUESTION: Apakah upah `work` termasuk pendapatan rata-rata profesi?
