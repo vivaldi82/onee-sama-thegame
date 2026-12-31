@@ -120,7 +120,7 @@ Tempat tampilnya:
 
 `{jenis_bonus}`, `{bahan}` dan `{kalimat_kit}` diisi menurut OS-UX-006 bagian 2 dan 3. Jumlah bonus baru tampil setelah hasil keluar (OQ-148). Bonus yang masih ditahan tidak pernah ditulis sebagai sudah diterima.
 
-Pesan umum tidak berubah menurut kepemilikan atau pemakaian kit. Isi cerita, kalimat peluang dan aturan penulisannya ada di OS-UX-006 pada cabang `claude/phase10-cerita`. OQ-135 dan OQ-136 sudah diputuskan: petunjuk memakai kalimat tanpa angka, dan rilis pertama memakai 45 cerita.
+Pesan umum tidak berubah menurut kepemilikan atau pemakaian kit. Isi cerita, kalimat peluang dan aturan penulisannya ada di OS-UX-006. OQ-135 dan OQ-136 sudah diputuskan: petunjuk memakai kalimat tanpa angka, dan rilis pertama memakai 45 cerita.
 
 ## 6. Produksi dan ujian
 
