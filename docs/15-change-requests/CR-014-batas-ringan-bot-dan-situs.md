@@ -38,6 +38,8 @@ Ambang ini mengikuti batas "baik" untuk [LCP](https://web.dev/articles/lcp) dan 
 2. **Selama uji empat minggu.** Peramban mengirim kedua ukuran tanpa identitas pemain. Nilai pada 75% kunjungan dihitung per halaman setiap minggu.
 3. Bila gagal, bandingkan dengan pembukaan langsung di jaringan rumah. Perbedaan itu menunjukkan apakah penyebabnya jalur internet atau program.
 
+PO menyepakati 2,5 detik sebagai batas lulus pada 2026-12-31 16:58 dan berharap hasilnya lebih cepat. Sasaran yang dikejar ialah 1,5 detik. Hasil di antara keduanya tetap lulus dan dicatat sebagai bahan perbaikan.
+
 Target belum pernah diukur. Funnel memiliki batas bandwidth yang tidak dapat diatur, sehingga NFR-011 dapat gagal karena jalur itu meskipun programnya cepat. Hasil seperti itu dibawa ke PO bersama pilihan jalur lain di ADR-014.
 
 Angka ini usulan. Dasarnya [pengukuran awal](../../drafts/uji-ringan/HASIL.md) pada contoh kosong. Uji ulang dilakukan saat irisan pertama bot dan situs selesai, sebelum fitur berikutnya dibuat. Bila aturan permainan membuat batas tidak tercapai, hasilnya dibawa ke PO.

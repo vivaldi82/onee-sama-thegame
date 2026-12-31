@@ -261,7 +261,7 @@ Aturan supaya program tetap ringan:
 - Halaman situs dibuat di server. Komponen yang berjalan di peramban hanya dipakai untuk bagian yang memang berinteraksi.
 - Daftar panjang dibaca per halaman, tidak dimuat seluruhnya ke memori.
 
-Target buka halaman situs, diusulkan sebagai NFR-011 dalam CR-014: isi utama terlihat dalam 2,5 detik dan halaman menanggapi sentuhan dalam 200 milidetik, pada 75% kunjungan ponsel. Cara mencapainya:
+Target buka halaman situs, diusulkan sebagai NFR-011 dalam CR-014: isi utama terlihat dalam 2,5 detik dan halaman menanggapi sentuhan dalam 200 milidetik, pada 75% kunjungan ponsel. Sasaran yang dikejar ialah 1,5 detik, tanpa menggagalkan uji bila belum tercapai. Cara mencapainya:
 
 - HTML pertama sudah memuat isi utama. Bagian lambat, seperti riwayat, menyusul tanpa menahan isi itu.
 - Satu halaman paling banyak menjalankan 5 kueri utama. Kueri dalam satu halaman yang tidak saling bergantung digabung, supaya tidak memakai banyak koneksi.
