@@ -159,6 +159,7 @@ Entri dengan kolom Decision terisi sudah ditutup. Pertanyaan baru ditambahkan di
 | OQ-136 | Berapa banyak cerita yang diperlukan pada rilis pertama? | OS-UX-003 bagian 5. Pilihan: 25 atau 45 cerita. | Tidak | PO | Sebelum OS-UX-003 disetujui | — | OS-UX-003 |
 | OQ-137 | Apakah keluhan dan banding tetap diterima saat maintenance? | FR-118, FR-150. Saran Claude: diterima. Perlu penegasan pada FR-150 lewat CR. | Tidak | PO | Sebelum OS-UX-002 disetujui | — | OS-UX-002, OS-SRS-001 |
 | OQ-138 | Apakah hadiah tujuh hari dapat diambil di situs? | GAME-001, GAME-705, FR-106. Saran Claude: di kedua kanal. Perlu penegasan lewat CR. | Tidak | PO | Sebelum OS-UX-004 disetujui | — | OS-UX-004, OS-SRS-001 |
+| OQ-141 | Apa nama tiap barang dan tingkat mutu yang dibaca pemain? | GDD hanya menyebut jalur produksi, misalnya Pemotongan kristal, dan `TINGKAT_MUTU` tanpa nama. Sketsa situs memakai nama contoh seperti Kristal potong dan Mutu 2. Saran Claude: nama barang pendek per jalur, dengan mutu tetap berupa angka sampai jumlah tingkatnya diputuskan. | Tidak | PO | Sebelum OS-UX-003 disetujui | — | OS-UX-003, OS-UX-004 |
 
 ## Catatan
 
