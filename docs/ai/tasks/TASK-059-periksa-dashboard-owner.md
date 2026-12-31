@@ -16,7 +16,7 @@ Pastikan setiap angka pada dashboard Owner dapat dihitung dari data yang direnca
 ## Dokumen input (baca, jangan diringkas ulang)
 Jalankan setelah TASK-057 dan TASK-058. Bekerja dari cabang `claude/phase10-dashboard-owner`, lalu kirim hasil ke cabang `claude/task-059-periksa-dashboard`.
 - `docs/09-ux/OS-UX-005_Owner-Dashboard.md`, seluruhnya
-- `drafts/dashboard-owner/ringkasan.dc.html`: angka contoh dan kalimatnya. Berkas ini bukan kode produk
+- `drafts/dashboard-owner/ringkasan.dc.html`: angka contoh dan kalimatnya. Klik kartu, tombol Lihat dan tab Ekonomi untuk melihat semua kalimat, karena penjelasannya tertutup sampai diklik. Berkas ini bukan kode produk
 - `docs/03-requirements/OS-SRS-001_Software-Requirements-Specification.md`: FR-020, FR-021, FR-059, FR-085, FR-143, FR-149 dan SEC-005
 - `docs/02-gdd/OS-GDD-003_Source-Sink-Inventory.md`, Bab 02 dan aturan yang dirujuk
 - `docs/00-project/OS-OQ-001_Open-Questions-Register.md`: OQ-019, OQ-022, OQ-040, OQ-082, OQ-109, OQ-117, OQ-122 dan OQ-123

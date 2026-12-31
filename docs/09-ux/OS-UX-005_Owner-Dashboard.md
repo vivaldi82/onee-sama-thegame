@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-005 |
 | Title | Onee-sama Owner Dashboard |
-| Version | 0.2 |
+| Version | 0.3 |
 | Status | Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
@@ -18,22 +18,28 @@ Rancangan layar Ringkasan pada aplikasi Owner. Dokumen ini eksplorasi Phase 10 d
 
 Arahan PO (17:34): "Ok saya setuju menu di kiri, saya mau dashboard ini modern dan data driven sehingga saya tau signifikansi setiap angka dan impactnya terhadap ekonomi atau hal hal yang ada di game,".
 
+Tanggapan PO atas sketsa pertama (17:59): "Terkait sketsa dashboard, banyak informasi, tapi malah jadi pusing". Versi 0.3 memindahkan penjelasan ke panel yang terbuka saat diklik dan tabel ke halaman Ekonomi.
+
 Sketsa interaktif: [Sketsa dashboard Owner](https://claude.ai/artifact/SncLAKVSLmVb6cxRMfBoxa). Sumbernya ada di [`drafts/dashboard-owner/`](../../drafts/dashboard-owner/ringkasan.dc.html). Semua angka dan batas pada sketsa adalah contoh.
 
 ## 1. Aturan layar
 
-1. Setiap angka utama memuat nilai, perubahan, batas sehat, arti, dampak, hal yang bisa diperiksa dan cara menghitungnya. Pada tabel, arti ditulis sekali di atas tabel.
-2. Urutan layar: masalah terbesar, masalah lain dan kasus yang menunggu, empat angka utama, rincian angka yang dipilih, profesi, harga pasar.
-3. Kalimat dampak memakai "dapat". Hal yang berubah bersamaan diberi judul "Berubah pada waktu yang sama, belum tentu penyebabnya". Kata "karena" tidak dipakai untuk menjelaskan perubahan angka.
-4. Keadaan ditulis dengan kata: Perlu diperiksa, Dalam batas, Batas belum ada, atau Belum cukup data.
+1. Layar Ringkasan muat tanpa menggulir pada jendela aplikasi 1360 × 700 piksel. Layar ini hanya memuat empat bagian, dari atas ke bawah:
+   - satu kalimat keadaan ekonomi beserta waktu perhitungan;
+   - paling banyak tiga hal yang perlu diperiksa, masing-masing satu kalimat dan tombol Lihat;
+   - empat kartu: uang beredar, uang masuk, uang keluar dan pemain aktif. Isinya angka, perubahan, gambar data kecil dan keadaan;
+   - satu grafik uang masuk dan keluar per hari penuh.
+2. Kartu atau tombol Lihat membuka panel di kanan. Panel memuat batas sehat, arti, dampak, hal yang bisa diperiksa, rincian dan cara menghitung. Rumus tetap tertutup sampai dibuka. Rincian selanjutnya ada di halaman Ekonomi, dengan tab Uang, Profesi, Harga pasar dan Barang laku. Uang di 10% pemain teratas dan perbandingan uang keluar dengan uang masuk ada di tab Uang.
+3. Kalimat dampak memakai "dapat". Hal yang berubah bersamaan ditulis "pada waktu yang sama", tanpa menyebutnya sebagai penyebab. Kata "karena" tidak dipakai untuk menjelaskan perubahan angka.
+4. Keadaan ditulis dengan kata: Perlu diperiksa, Dalam batas, Batas belum ada, atau Belum cukup data. Warna keadaan selalu disertai kata.
 5. Semua kalimat berasal dari Message Catalogue dan dipilih menurut aturan tetap. Layar tidak mengarang penjelasan baru.
 6. Dashboard hanya membaca. Tidak ada tombol yang mengubah ekonomi.
 
 | Keadaan | Yang tampil |
 |---|---|
-| Batas sudah ada | Garis batas sehat. Masalah diurutkan menurut jarak dari batas dibagi lebar batas |
+| Batas sudah ada | Garis batas sehat di panel. Jumlah masalah pada kalimat teratas hanya menghitung angka ekonomi di luar batas, sedangkan kasus pemain tidak dihitung. Masalah diurutkan menurut jarak dari batas dibagi lebar batas |
 | Batas belum ada | Naik atau turun tanpa penilaian. Perubahan diurutkan menurut persentase terbesar |
-| Data masih sedikit | Nilai dan tulisan Belum cukup data, tanpa perubahan dan tanpa peringatan |
+| Data masih sedikit | Nilai dan tulisan Belum cukup data, tanpa perubahan dan tanpa peringatan ekonomi. Kasus pemain tetap tampil bila ada. Grafik muncul setelah satu pekan penuh |
 | Gagal memuat | Angka terakhir beserta waktunya |
 
 Rancangan data menghitung ulang angka hari ini paling cepat setiap 60 detik (OS-ARC-001 §12). Waktu perhitungan selalu tampil.
@@ -101,11 +107,12 @@ Profesi tanpa pemain aktif menampilkan "belum ada data", sedangkan pemain aktif 
 
 ## 5. Tampilan
 
-- Menu berada di kiri dengan sembilan halaman OS-UX-004, dikelompokkan menurut pekerjaan.
-- Warna mengikuti OQ-134. Merah anggur untuk menu terpilih dan uang masuk, abu hangat untuk uang keluar, kuning untuk hal yang perlu diperiksa dan hijau untuk rentang sehat.
-- `#C4566A` untuk grafik dan `#9A8F86` untuk uang keluar adalah usulan tambahan di luar palet yang disetujui.
+- Menu berada di kiri dengan sembilan halaman OS-UX-004, masing-masing dengan ikon.
+- Warna dasar mengikuti OQ-134. Setiap kartu punya warna tetap: merah anggur `#722F37` untuk uang beredar, merah muda `#E08E9A` untuk uang masuk, cokelat pasir `#C2A88E` untuk uang keluar dan krem `#F2E8DC` untuk pemain aktif. Grafik memakai warna yang sama untuk uang masuk dan keluar.
+- `#E08E9A` dan `#C2A88E` adalah usulan di luar tiga warna yang disetujui PO. Warna kartu tidak menunjukkan baik atau buruk.
+- Keadaan memakai label gelap dengan tanda dan kata: hijau untuk Dalam batas, kuning untuk Perlu diperiksa.
 - Huruf memakai Segoe UI dan Georgia yang sudah ada di Windows, sehingga tidak menambah ukuran aplikasi (NFR-012 usulan).
-- Tidak ada animasi pembuka seperti pada video contoh. Dari video itu diambil menu kiri, kartu angka dan grafik di layar pertama. Claude hanya melihat gambar diamnya.
+- Tidak ada animasi pembuka seperti pada video contoh. Dari video itu diambil menu kiri, kartu berwarna, ikon dan grafik di layar pertama. Claude hanya melihat gambar diamnya.
 
 ## 6. Open Questions
 
