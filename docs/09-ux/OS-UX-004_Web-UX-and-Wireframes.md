@@ -1,0 +1,351 @@
+| Field | Nilai |
+|---|---|
+| Document ID | OS-UX-004 |
+| Title | Web Admin UX Specification & Wireframes |
+| Version | 0.1 |
+| Status | Draft |
+| Owner | Vivaldi (Product Owner) |
+| Created | 2026-12-31 |
+| Last Updated | 2026-12-31 |
+| Approved By | Belum ada |
+| Related ADR | Belum ada |
+| Related CR | CR-012, CR-013 |
+| Supersedes | Tidak ada |
+
+# Rancangan situs dan panel admin
+
+## 1. Kedudukan dan cakupan
+
+Dokumen ini memuat halaman pemain dan panel Owner karena keduanya berada di situs yang sama (OQ-013). Kedudukan draf mengikuti [OS-UX-001 bagian 1](OS-UX-001_Discord-UX-Specification.md#1-kedudukan-draf). Arah layout berasal dari [catatan situs](../01-product/website-layout-notes.md) dan lingkup rilis dari OS-MVP-001.
+
+Gambar kotak di bawah menunjukkan isi dan urutan, bukan ukuran atau gaya akhir. Contoh memakai `...` untuk data supaya tidak dibaca sebagai angka permainan.
+
+## 2. Peta halaman
+
+| Wilayah | Halaman | Akses |
+|---|---|---|
+| Publik | Landing page | Semua orang |
+| Pemain | Beranda, Pasar, Tas, Toko, Profil, Cari pemain | Pemain yang masuk dengan Discord |
+| Admin | Ringkasan, Ekonomi, Pemain, Kasus, Quest Onee-sama, Server, Fitur, Pengaturan, Log | Owner |
+
+Menu admin disusun menurut pekerjaan:
+
+1. Melihat keadaan: Ringkasan, Ekonomi.
+2. Mengurus orang: Pemain, Kasus.
+3. Menjalankan permainan: Quest Onee-sama, Server, Fitur, Pengaturan.
+4. Memeriksa jejak: Log.
+
+Menu berada di atas. Butir yang tidak muat masuk ke tombol titik tiga dengan nama Menu lainnya. Hak akses staf tidak muncul pada rilis pertama karena hanya ada Owner.
+
+## 3. Aturan bersama
+
+| Hal | Aturan |
+|---|---|
+| Ponsel | Halaman pemain dirancang mulai lebar 360 px. Navigasi utama berada di bawah: Beranda, Pasar, Tas, Toko dan Profil |
+| Komputer | Navigasi pemain berada di atas. Panel admin mengutamakan laptop, tetapi tetap tidak melebar keluar layar |
+| Ukuran sentuh | Tombol sedikitnya 44 px |
+| Memuat | Kerangka bagian tetap tampil dengan tulisan Memuat |
+| Kosong | Menyebut keadaan dan satu langkah berikutnya |
+| Gagal | Menyebut data belum dimuat dan menyediakan Muat ulang. Data lama diberi waktu pembaruan |
+| Transaksi | Tombol terkunci setelah ditekan. Hasil ditampilkan setelah server menjawab |
+| Papan ketik | Semua kontrol dapat dicapai dengan Tab, dengan garis fokus yang jelas |
+| Status | Selalu ditulis dengan kata, tidak hanya warna |
+
+### Arah warna
+
+Product Owner sudah memilih dasar gelap polos dengan merah anggur dan aksen burgundi. Nilai berikut adalah USULAN yang memenuhi kontras.
+
+| Peran | Warna | Pasangan dan kontras terhitung |
+|---|---|---|
+| Latar | `#161616` | |
+| Permukaan kotak | `#202020` | |
+| Teks utama | `#F2E8DC` | 14,95:1 di latar, 13,46:1 di kotak |
+| Teks kedua | `#B8ADA3` | 8,22:1 di latar, 7,41:1 di kotak |
+| Tombol utama | `#722F37` dengan teks utama | 7,97:1 |
+| Garis penanda dan fokus | `#B4485A` | 3,46:1 di latar, 3,12:1 di kotak. Tidak dipakai untuk teks biasa |
+| Peringatan | `#E0A94A` | 8,57:1 di latar, 7,71:1 di kotak |
+| Berhasil | `#7FB58A` | 6,89:1 di kotak |
+
+Batas yang dipakai adalah 4,5:1 untuk teks biasa dan 3:1 untuk garis penanda. Satu tombol merah saja tampil sebagai tindakan utama di setiap bagian. Tema terang, banner dan tema halaman tidak termasuk rilis pertama. Jenis huruf dipilih bersama contoh visual setelah arah ini disetujui.
+
+## 4. Halaman pemain
+
+### 4.1 Landing page
+
+```
++--------------------------------------------------+
+| [NAMA PERMAINAN]              Masuk dengan Discord|
+| Sambutan singkat                                 |
+| Lima profesi yang saling membutuhkan             |
+| [Undang ke server]  [Lihat cara bermain]         |
++--------------------------------------------------+
+| Cara bermain: pilih, buat, jual, beli            |
++--------------------------------------------------+
+| Lima profesi, masing-masing dengan pembelinya    |
++--------------------------------------------------+
+| Undangan masa uji: siapa yang boleh mengundang   |
++--------------------------------------------------+
+```
+
+- Undang ke server menjelaskan dua syarat FR-154 sebelum membuka Discord.
+- Pengunjung yang belum memiliki profil diarahkan ke `/mulai`, karena pilihan profesi berjalan di Discord.
+- Halaman tidak menampilkan jumlah pemain, testimoni atau klaim lain yang belum terbukti.
+
+### 4.2 Beranda
+
+```
++--------------------------------------+
+| Sapaan Onee-sama                     |
+| Langkah berikutnya: ...              |
+| [Tombol langkah itu]                 |
++--------------------------------------+
+| Energi hari ini ...  Minggu ini ...  |
+| Kerja berikutnya: ...                |
++--------------------------------------+
+| Hadiah siap diambil                  |
+| Quest harian ...       [Ambil]       |
++--------------------------------------+
+| Baru laku                            |
+| Barang ... uang bersih ... waktu ... |
++--------------------------------------+
+```
+
+Satu langkah berikutnya dipilih menurut urutan berikut. Urutan ini USULAN.
+
+1. Quest pemula belum selesai.
+2. Hadiah siap diambil.
+3. Cerita belum dijawab.
+4. Ujian tersedia.
+5. Energi dan jeda memungkinkan bekerja.
+6. Lihat pasar.
+
+Langkah yang hanya berjalan di Discord menyebut command yang harus dipakai. Hadiah tujuh hari ikut tampil. GAME-705 memastikan klaim quest harian di kedua kanal, sedangkan tempat klaim tujuh hari perlu ditegaskan.
+
+```
+OPEN QUESTION: Apakah hadiah tujuh hari dapat diambil di situs?
+Context : GAME-705 menyebut quest harian dan mingguan. GAME-001 menyebut hadiah quest. FR-106 tidak menyebut kanal.
+Blocking: Tidak
+Options : (a) di kedua kanal; (b) hanya di Discord
+Impact  : Perbedaan tempat klaim membuat Beranda membingungkan. Usulan Claude adalah (a).
+```
+
+### 4.3 Pasar dan papan permintaan
+
+```
++------------------------------------------+
+| [Barang dijual] [Papan permintaan] [Milikku] |
+| Cari barang ...   Tahap ...   Mutu ...   |
++------------------------------------------+
+| Nama barang x jumlah                     |
+| Buatan ... | tahap ... | mutu ...        |
+| Harga paket ...          [Lihat paket]   |
++------------------------------------------+
+```
+
+- Lihat paket membuka rincian, potongan yang ditanggung penjual dan tombol Beli paket ini.
+- Papan permintaan menempatkan permintaan Onee-sama paling atas dengan hadiah, sisa kuota dan tenggat.
+- Milikku memuat penawaran dan permintaan aktif, masa tersisa serta tombol Tarik.
+- Jual barang dimulai dari Tas atau Milikku. Pasang permintaan dimulai dari papan permintaan.
+- Bila fitur dimatikan, daftar tetap dapat dibaca. Tombol transaksi hilang, sedangkan Tarik tetap tersedia menurut FR-153.
+
+### 4.4 Tas
+
+```
++--------------------------------------+
+| [Bahan] [Alat] [Kosmetik] [Ruang belajar] |
+| Cari ...                             |
++--------------------------------------+
+| Nama x jumlah       Terkunci/Terikat |
+| Tahap ... mutu ... pemakaian ...     |
++--------------------------------------+
+| Rincian: pembuat, seri, asal         |
+| [Jual] [Kunci] [Pecah tumpukan]      |
++--------------------------------------+
+```
+
+Tombol yang tidak tersedia digantikan keterangan sebabnya. Barang terikat tidak memiliki tombol Jual. Barang yang sedang ditawarkan mengarah ke Milikku. Memakai barang untuk pekerjaan, bengkel atau praktik tetap dilakukan di Discord.
+
+Menghancurkan barang, saringan profesi pada pencarian pemain dan peringatan khusus alat hampir habis masih berada di Idea Backlog. Ketiganya tidak digambar.
+
+### 4.5 Toko
+
+Dua bagian tampil terpisah: Barang umum dan Kosmetik. Barang umum menampilkan harga satuan, sisa jatah hari ini dan batas penggunaannya. Kosmetik menampilkan harga dan status sudah dimiliki. Pratinjau pada profil sendiri membantu pemain sebelum membeli, tetapi masih USULAN dari catatan situs. Tidak ada edisi musiman.
+
+### 4.6 Profil dan pencarian
+
+```
++--------------------------------------+
+| (Foto profil Discord)                |
+| Nama | gelar                         |
+| Level pemain | profesi aktif | tingkat|
+| Level tiap profesi                   |
+| [Atur profil]  hanya milik sendiri   |
++--------------------------------------+
+```
+
+- Profil sendiri menambahkan pilihan gelar, kosmetik, bahasa dan pemberitahuan. Saldo tampil di Beranda dan kepala halaman, tidak pada profil publik.
+- Pencarian memuat satu kolom nama. Hasil memuat nama, foto dan profesi aktif supaya dua nama yang sama dapat dibedakan.
+- Pemain yang tidak ditemukan dan pengunjung yang belum masuk mendapat pesan sesuai OS-UX-003.
+- Penggunaan foto profil Discord **menunggu** daftar data pribadi Phase 9.
+
+## 5. Panel admin
+
+Nama permission di seluruh bagian ini **menunggu Phase 9**. Tabel hanya menyebut wewenang yang dibutuhkan, dan server tetap wajib memeriksanya.
+
+### 5.1 Ringkasan
+
+```
++------------------------------------------------------------+
+| Ringkasan Ekonomi Pemain Kasus Quest Server Fitur  [...]    |
++------------------------------------------------------------+
+| Perlu keputusan                                            |
+| Kasus menunggu ...  [Buka kasus]                           |
++------------------------------------------------------------+
+| Uang beredar ... | Masuk hari ini ... | Keluar hari ini ... |
++------------------------------------------------------------+
+| Uang masuk dan keluar per hari                             |
+| (grafik dengan tabel data)                                 |
++------------------------------------------------------------+
+```
+
+| Hal | Isi |
+|---|---|
+| Data | Kasus menunggu, maintenance atau fitur mati, uang beredar serta uang masuk dan keluar per hari |
+| Tindakan | Membuka halaman terkait |
+| Wewenang | Baca ringkasan ekonomi dan kasus |
+| Sumber | FR-143, FR-158, UC-010 |
+
+Peringatan lonjakan uang dan transaksi mencurigakan menunggu ambang Telemetry Phase 7. Jumlah pemain online dan inflasi pada sketsa Desember belum punya definisi di SRS, sehingga belum ditampilkan. FR-143 sudah mendefinisikan pemain aktif tujuh hari per profesi.
+
+### 5.2 Ekonomi
+
+| Hal | Isi |
+|---|---|
+| Data | Pemain aktif dan pendapatan rata-rata tujuh hari untuk tiap profesi. Harga rata-rata menurut jenis, tahap, tingkat dan mutu |
+| Kosong | belum ada data, dibedakan dari nol |
+| Tindakan | Mengurutkan dan membaca keterangan cara hitung |
+| Wewenang | Baca ekonomi |
+| Sumber | FR-143, UC-010 |
+
+### 5.3 Pemain
+
+```
++------------------------------------------------------------+
+| Cari nama atau ID Discord ...                              |
++------------------------------------------------------------+
+| Nama | ID | status | profesi | saldo                       |
+| [Ringkasan] [Barang] [Riwayat uang] [Statistik] [Sanksi]   |
+|                                                            |
+| [Koreksi saldo] [Koreksi barang] [Batasi akun]             |
++------------------------------------------------------------+
+```
+
+| Bagian | Data | Tindakan | Wewenang | Sumber |
+|---|---|---|---|---|
+| Ringkasan | Progres, saldo, pembatasan aktif | Tidak ada | Baca profil pemain | FR-151, UC-018 |
+| Barang | Unit, asal, ikatan, penawaran | Koreksi barang | Baca dan koreksi persediaan | FR-146, UC-013 |
+| Riwayat uang | Entri ledger dengan saringan waktu dan jenis | Hanya baca | Baca ledger | FR-005, UC-019 |
+| Statistik | Jumlah pemakaian tiap command sepanjang waktu | Hanya baca | Baca statistik | FR-149, UC-016 |
+| Sanksi | Urutan pelanggaran, masa dan kasus terkait | Bekukan untuk pemeriksaan, cabut pembekuan | Batasi akun | FR-115, FR-152, UC-020 |
+| Koreksi saldo | Selisih terbukti, saldo sebelum dan sesudah, kasus | Tambah atau kurangi | Koreksi saldo | FR-145, UC-012 |
+
+### 5.4 Kasus
+
+```
++------------------------------------------------------------+
+| [Keluhan] [Banding] [Pelanggaran]   status: menunggu       |
++-----------------------------+------------------------------+
+| Daftar kasus                | Cerita pemain                |
+| pengirim, waktu, status     | Bukti dan riwayat terkait    |
+|                             | [Terima] [Tolak]             |
++-----------------------------+------------------------------+
+```
+
+| Jenis | Tindakan | Yang tampil sebelum konfirmasi |
+|---|---|---|
+| Keluhan | Tolak, atau lanjut ke koreksi yang tertaut | Selisih terbukti dan akibatnya |
+| Banding | Kabulkan atau tolak | Sanksi, sisa masa dan urutan setelah putusan |
+| Pelanggaran | Nyatakan tidak terbukti, tangguhkan, atau blokir permanen bila memenuhi syarat | Urutan pelanggaran, masa 1, 7 atau 30 hari, serta akibat pada pasar |
+
+Tombol blokir permanen tidak tersedia pada dugaan yang belum terbukti. Wewenang: baca dan putuskan kasus. Sumber: FR-116 sampai FR-118, FR-120, FR-123, FR-158 dan UC-025.
+
+### 5.5 Quest Onee-sama
+
+| Hal | Isi |
+|---|---|
+| Data | Sisa anggaran minggu ini, permintaan aktif, pemenuhan, kuota dan tenggat |
+| Formulir | Barang atau jumlah pekerjaan, syarat, hadiah, kuota dan tenggat |
+| Tindakan | Pasang atau batalkan. Permintaan yang sudah terpasang tidak dapat disunting |
+| Konfirmasi | Hadiah maksimum bila kuota penuh dan sisa anggaran setelahnya |
+| Wewenang | Kelola quest Onee-sama |
+| Sumber | FR-085 sampai FR-087, FR-155, UC-024 |
+
+### 5.6 Server
+
+| Hal | Isi |
+|---|---|
+| Data | Nama, ID, pemilik, status persetujuan dan keberadaan bot |
+| Tindakan | Setujui lewat ID server atau cabut persetujuan |
+| Konfirmasi | Pencabutan menyebut bot akan keluar dan data pemain tetap ada |
+| Wewenang | Kelola persetujuan server |
+| Sumber | FR-154, UC-023 |
+
+### 5.7 Fitur
+
+```
++------------------------------------------------------------+
+| Maintenance seluruh permainan: Tidak aktif   [Aktifkan]    |
++------------------------------------------------------------+
+| Fitur               Status       Terdampak                 |
+| ...                 Aktif        ...          [Matikan]    |
++------------------------------------------------------------+
+```
+
+| Hal | Isi |
+|---|---|
+| Data | Status, waktu perubahan terakhir dan fitur yang bergantung |
+| Tindakan | Aktifkan atau akhiri maintenance. Matikan atau nyalakan satu fitur |
+| Konfirmasi | Akibat pada aksi baru, tenggat, penarikan dan fitur lain |
+| Wewenang | Kelola maintenance dan kelola fitur, sebagai dua hak terpisah |
+| Sumber | FR-150, FR-153, UC-017, UC-022 |
+
+Daftar fitur menunggu OQ-126. Maintenance dipisahkan secara visual supaya tidak tertekan saat Owner ingin mematikan satu fitur.
+
+### 5.8 Pengaturan
+
+Owner melihat nama, nilai berlaku dan CR asal setiap pengaturan. Semuanya hanya baca pada rilis pertama. `JEDA_EVENT` belum tampil karena event ditunda. Angka ekonomi tetap berubah lewat CR. Wewenang: baca pengaturan. Sumber: FR-144.
+
+### 5.9 Log
+
+Log menampilkan waktu, pelaku, tindakan, sasaran, hasil dan alasan. Saringan mencakup rentang waktu, pelaku, tindakan dan hasil. Tidak ada tombol ubah atau hapus. Wewenang: baca log admin. Sumber: FR-148 dan UC-015. Akses ke jejak yang lebih luas menunggu OQ-011.
+
+## 6. Pengaman perubahan
+
+Setiap perubahan nilai atau hak memakai urutan yang sama (FR-006, UC-021):
+
+1. Owner mengisi perubahan dan alasan.
+2. Halaman menunjukkan sasaran, keadaan sebelum dan sesudah, serta akibatnya. Belum ada yang berlaku.
+3. Owner menekan tombol akhir yang menyebut tindakannya, misalnya Kurangi saldo sekarang.
+4. Server memeriksa ulang izin, sesi dan data. Bila ada yang berubah, tindakan batal.
+5. Halaman menampilkan hasil dan tautan ke log.
+
+Fokus awal tidak ditempatkan pada tombol akhir. Menekan Enter pada formulir tidak boleh melewati langkah kedua.
+
+## 7. Menunggu fase lain
+
+| Hal | Menunggu |
+|---|---|
+| Alamat endpoint, pagination dan pembaruan data | Phase 8 |
+| Nama permission, masa sesi, login ulang untuk tindakan berisiko dan data pribadi | Phase 9 |
+| Ambang peringatan ekonomi | Phase 7 |
+| Daftar fitur dengan tombol mati | OQ-126 |
+| Jejak audit yang lebih luas | OQ-011 |
+| Bonus server Product Owner | OQ-012. Belum ada tempatnya dalam rancangan ini |
+
+```
+OPEN QUESTION: Apakah warna pada bagian 3 disetujui sebagai titik awal contoh visual?
+Context : PO memilih gelap polos, merah anggur dan burgundi. Kode warnanya masih usulan.
+Blocking: Ya, sebelum contoh visual dibuat
+Options : (a) disetujui; (b) Product Owner mengubah arah
+Impact  : Perubahan setelah semua halaman dirancang menambah pekerjaan ulang.
+```
