@@ -114,7 +114,7 @@ Caranya: undian yang sama dibaca sebagai ketahanan boss.
 
 > Boss masih berdiri, tetapi hampir tumbang.
 >
-> `█████████░` Terbaikmu melawan boss ini: `████████░░`
+> `█████████░` Terbaikmu sebelumnya melawan boss ini: `████████░░`
 >
 > Satu jawaban tepat lagi sudah cukup untuk menang kali ini. Petunjuk babak kedua belum kamu pakai.
 >
