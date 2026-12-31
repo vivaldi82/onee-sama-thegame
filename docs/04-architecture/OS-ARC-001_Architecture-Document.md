@@ -1,0 +1,241 @@
+| Field | Nilai |
+|---|---|
+| Document ID | OS-ARC-001 |
+| Title | Architecture Document |
+| Version | 0.9 |
+| Status | Review |
+| Owner | Vivaldi (Architect) |
+| Created | 2026-12-31 |
+| Last Updated | 2026-12-31 |
+| Approved By | menunggu PO di Gate 4 |
+| Related ADR | ADR-001 sampai ADR-015 |
+| Related CR | — |
+| Supersedes | — |
+
+# Architecture Document
+
+[Diagram](OS-ARC-002_Architecture-Diagrams.md) · [SRS 1.3](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md) · [Lingkup rilis pertama](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) · [ADR](../14-adr/)
+
+## 1. Ringkasan
+
+Onee-sama terdiri dari satu bot Discord dan satu situs. Keduanya menjalankan aturan yang sama dari `packages/game-core` dan menyimpan nilai di satu PostgreSQL. Redis mengantar pekerjaan dan menghitung batas permintaan. Semua berjalan di laptop PO dengan Docker Compose, lalu dapat dipindahkan ke satu EC2 ARM tanpa mengubah kode.
+
+Dokumen ini menentukan komponen mana yang boleh memanggil komponen lain. Alasan tiap pilihan ada di ADR. Tabel basis data ditulis di Phase 6, angka permainan di Phase 7, kontrak di Phase 8 dan rincian keamanan di Phase 9.
+
+## 2. Hal yang membentuk rancangan
+
+| Hal | Acuan | Akibat pada rancangan |
+|---|---|---|
+| Aksi yang terputus tidak boleh menghilangkan atau menggandakan uang dan barang | NFR-004, SEC-007 | Satu aksi adalah satu transaksi PostgreSQL |
+| Situs dan Discord dapat memakai saldo yang sama bersamaan | SEC-008 | Kedua kanal memakai aksi dan kunci yang sama |
+| 20 command serentak, respons awal p95 1 detik dan hasil p95 3 detik | NFR-001 sampai NFR-003 | Bot menunda respons lebih dahulu. Tidak ada panggilan ke Discord di dalam transaksi |
+| Laptop dapat mati mendadak dan biayanya Rp0 | RSK-016, OQ-017 | Tidak ada nilai yang hanya hidup di memori atau Redis. Pengawas berada di luar laptop |
+| Pindah ke satu EC2 ARM | Charter, SRS §8 | Citra dan konfigurasi yang sama di kedua tempat |
+| Satu pengembang dibantu AI | SRS §8 | Proses sesedikit mungkin dan batas lapisan diperiksa otomatis |
+
+## 3. Pilihan gaya arsitektur
+
+| Pertimbangan | Modular monolith | Microservices | Hybrid (pasar terpisah) |
+|---|---|---|---|
+| Satu pembelian mengubah uang, barang, quest dan audit | Satu transaksi | Transaksi dibagi antarlayanan dan dipulihkan dengan langkah pembatalan | Tetap terbagi di pasar |
+| Dijalankan di laptop | Bot, situs, PostgreSQL dan Redis | Proses tambahan untuk tiap layanan | Sedikitnya satu proses tambahan |
+| Dirawat satu orang | Satu rilis | Versi antarlayanan harus dicocokkan | Dua jalur rilis |
+| Memperbesar satu bagian saja | Tidak bisa | Bisa | Bisa untuk pasar |
+
+Pilihannya modular monolith ([ADR-013](../14-adr/ADR-013-modular-monolith.md)). Memperbesar satu bagian belum diperlukan untuk sekitar lima server, sedangkan transaksi bersama diperlukan sejak pembelian pertama.
+
+## 4. Komponen
+
+| Komponen | Tanggung jawab | Boleh memanggil | Tidak boleh | Acuan |
+|---|---|---|---|---|
+| `apps/bot`, adapter Discord | Menerima command dan tombol, menunda respons, menerjemahkan masukan, memanggil aksi, menyusun balasan | `game-core`, `platform`, Discord | Mengakses basis data langsung atau memutuskan aturan permainan | FR-009, FR-154, NFR-001, SEC-001 |
+| `apps/bot`, pekerja | Memproses tenggat, mengantar outbox, menjalankan pemeriksaan malam | `game-core`, `platform`, Discord | Menghitung nilai di luar `game-core` | FR-078, FR-084, FR-087 |
+| `apps/web`, halaman pemain | Login, profil, pasar, papan, quest, persediaan | `game-core`, `platform`, OAuth2 Discord | Mengakses basis data langsung | FR-009, FR-010, SEC-001, SEC-002 |
+| `apps/web`, panel admin | Fungsi staf dan Owner di situs yang sama | `game-core`, `platform` | Mengubah nilai tanpa alasan dan dua konfirmasi | FR-006, FR-143 sampai FR-158, SEC-003, SEC-004 |
+| `packages/game-core` | Semua aturan permainan, aksi, pembacaan dan perhitungan waktu permainan | `db`, `platform` | Mengenal Discord, Next.js, HTTP atau teks untuk pemain | FR pada §6 |
+| `packages/platform` | Pembungkus transaksi, kunci, audit, gerbang, izin, outbox, antrian, konfigurasi dan log | `db`, Redis | Mengenal aturan permainan | SEC-003 sampai SEC-009, NFR-004, NFR-008 |
+| `packages/db` | Skema, migrasi, koneksi dan pembatas integritas | PostgreSQL | Mengimpor paket lain di repo | SEC-006, SEC-007 |
+| PostgreSQL 16 | Menyimpan semua nilai, hak, riwayat, sesi dan pekerjaan yang belum selesai | — | — | NFR-004, SEC-006 |
+| Redis 7 | Antrian, batas permintaan, cache baca | — | Menyimpan satu-satunya salinan hak pemain | SEC-009, FR-084 |
+| Pengawas luar | Memberi kabar bila sinyal bot atau situs berhenti | — | Menerima data pemain | NFR-005 |
+
+## 5. Layer Dependency Rules
+
+```
+apps/bot, apps/web  →  packages/game-core  →  packages/platform  →  packages/db
+        └──────────────────────────────────→  packages/platform
+```
+
+Panah menunjukkan arah impor. `game-core` juga boleh mengimpor `db`. Arah sebaliknya dilarang.
+
+| ID | Aturan | Pemeriksaan otomatis di Phase 11 |
+|---|---|---|
+| L1 | `game-core`, `platform` dan `db` tidak mengimpor `discord.js`, `next` atau `react`, termasuk tipe dalam JSDoc | ESLint `no-restricted-imports`, daftar dependensi tiap paket dan pencarian `import(` di komentar |
+| L2 | `apps/*` tidak mengimpor `packages/db`, `drizzle-orm` atau `pg` | ESLint dan daftar dependensi |
+| L3 | `platform` tidak mengimpor `game-core`, dan `db` tidak mengimpor keduanya | ESLint |
+| L4 | Hanya `platform` membuka transaksi. Modul lain menerima transaksi dari pembungkus | Koneksi `db` hanya diekspor kepada `platform` dan ESLint menolak `.transaction(` di luar paket itu |
+| L5 | Paket hanya dipakai lewat berkas masuk yang diekspor | Bagian `exports` di `package.json` |
+| L6 | `process.env` hanya dibaca modul konfigurasi | ESLint `no-restricted-properties` |
+| L7 | Komponen situs yang berjalan di peramban tidak mengimpor `game-core` atau `platform` | Penanda `server-only` dan pembangunan Next.js |
+
+CI gagal bila satu aturan dilanggar. Uji `game-core` berjalan tanpa `discord.js` terpasang, sehingga kebocoran lapisan juga terlihat dari kegagalan uji.
+
+ID server, saluran dan pengguna masuk ke `game-core` sebagai teks biasa. `game-core` mengembalikan kode hasil dan data. Aplikasi mengubahnya menjadi teks dari Message Catalogue.
+
+## 6. Isi game-core
+
+`game-core` memiliki tiga lapisan. **Aksi** mewakili satu keputusan pemain, staf atau tenggat, misalnya membeli paket. Aksi menyusun langkah dari beberapa **modul**. Semua modul memakai **dasar**. Modul tidak memanggil modul lain di lapisannya, sehingga pembelian yang juga memajukan quest disusun oleh aksi.
+
+| Bagian | Lapisan | Isi | FR rilis pertama |
+|---|---|---|---|
+| akun | Dasar | Pendaftaran, status, pembekuan, profil | FR-001, FR-010, FR-011, FR-013, FR-022, FR-151, FR-152, FR-157 |
+| ekonomi | Dasar | Saldo, sisihan, ledger, tarif pekan | FR-005, FR-016, FR-019, FR-020, FR-021, FR-145 |
+| persediaan | Dasar | Unit, tumpukan, asal, ikatan, keausan, kunci barang | FR-023, FR-024, FR-025, FR-026, FR-027, FR-028, FR-030, FR-032, FR-034, FR-035, FR-036, FR-146, FR-156 |
+| waktu | Dasar | Hari, pekan, jeda dan tenggat yang dapat berhenti | FR-059, FR-060 |
+| profesi | Modul | Profesi aktif, cabang, penyeimbang profesi sepi | FR-012, FR-040, FR-041, FR-042 |
+| kemajuan | Modul | EXP, level, ujian, pencapaian dan gelar | FR-043, FR-068, FR-069, FR-070, FR-071, FR-072, FR-108, FR-109 |
+| kegiatan | Modul | Energi, `work`, cerita dan pengambilan bahan | FR-002, FR-007, FR-017, FR-045, FR-046, FR-047, FR-048, FR-058, FR-061, FR-062 |
+| produksi | Modul | Resep, bengkel, perawatan dan produksi massal | FR-008, FR-049, FR-051, FR-052, FR-053, FR-054, FR-055, FR-056, FR-057, FR-073, FR-074 |
+| praktik | Modul | Permintaan dan imbalan praktik | FR-003, FR-004, FR-075 |
+| pasar | Modul | Penawaran, pengajuan beli dan Toko | FR-018, FR-077, FR-078, FR-079 |
+| permintaan | Modul | Papan permintaan pemain dan Onee-sama | FR-082, FR-083, FR-085, FR-086, FR-087, FR-155 |
+| quest | Modul | Langkah, target berkala, hadiah tujuh hari | FR-102, FR-103, FR-104, FR-106, FR-107 |
+| moderasi | Modul | Dugaan, sanksi, keluhan, banding dan koreksi | FR-115, FR-116, FR-117, FR-118, FR-119, FR-120, FR-123, FR-158 |
+| operasi | Modul | Maintenance, tombol fitur, server yang disetujui, konfigurasi yang diizinkan | FR-144, FR-150, FR-153, FR-154 |
+| statistik | Modul, hanya membaca | Angka panel ekonomi dan statistik pemain | FR-044, FR-143, FR-149 |
+
+FR-009 dipenuhi oleh kedua aplikasi. FR-006, FR-084, FR-147 dan FR-148 berada di `platform` dan dipakai panel. Bagian untuk fitur Post-MVP tidak dibuat sekarang.
+
+Angka acak dibuat di server oleh fungsi yang diberikan kepada aksi, dan hasilnya disimpan bersama catatan aksi. Pengulangan membaca hasil itu tanpa mengundi lagi.
+
+## 7. Alur satu aksi
+
+1. Aplikasi menerima interaksi. Bot langsung menunda respons Discord.
+2. Aplikasi memeriksa identitas. `platform` memeriksa batas permintaan di Redis. Percobaan yang ditolak karena batas ini tetap masuk audit.
+3. Aplikasi memanggil aksi dengan masukan, pelaku, ID percobaan dan ID server bila ada.
+4. Pembungkus membuka transaksi, mengambil gerbang, menyimpan ID percobaan, lalu memeriksa izin.
+5. Aksi mengunci baris menurut urutan [ADR-010](../14-adr/ADR-010-transaksi-dan-kunci.md), memeriksa aturan dan menulis perubahan.
+6. Pembungkus menulis ledger, audit dan pesan keluar, lalu menuntaskan transaksi.
+7. Aplikasi menampilkan hasil. Pekerja mengirim pesan kepada pemain lain.
+
+Bila laptop mati sebelum langkah 6 selesai, aksi dianggap tidak terjadi. Bila mati sesudahnya, hasil sudah tersimpan dan pengulangan menampilkannya. Tombol konfirmasi membawa ID pengajuan. Pemain yang menekannya lagi setelah layanan pulih mendapat hasil pembelian pertama.
+
+Bot memeriksa status server saat menerima interaksi. Interaksi dari server yang belum disetujui ditolak sebelum aksi permainan dipanggil.
+
+## 8. Pemilik tulisan dan peran Redis
+
+| Data | Satu-satunya jalur tulis | Proses yang boleh menjalankan |
+|---|---|---|
+| Saldo, barang, kemajuan, penawaran, sanksi | Aksi `game-core` dalam pembungkus transaksi | Bot, situs, pekerja |
+| Ledger, audit, catatan aksi, outbox | Pembungkus di `platform`, dalam transaksi aksi | Bot, situs, pekerja |
+| Sesi situs | `platform` | Situs |
+| Status pengiriman outbox | `platform` | Pekerja |
+| Status maintenance, tombol fitur dan server yang disetujui | Aksi operasi | Situs. Bot hanya membaca |
+| Skema | Migrasi bernomor | Perintah migrasi sebelum aplikasi dinyalakan |
+
+Beberapa proses dapat menjalankan jalur yang sama, tetapi tidak ada data dengan dua jalur tulis. Tafsir larangan dua penulis ini memerlukan keputusan PO ([ADR-005](../14-adr/ADR-005-bot-dan-situs-terpisah.md)).
+
+Redis boleh memuat:
+
+- antrian BullMQ yang salinan pekerjaannya ada di PostgreSQL;
+- hitungan batas permintaan SEC-009 selama jendela 10 detik;
+- cache baca yang boleh dibuang, hanya setelah pengukuran menunjukkan perlu.
+
+Redis tidak boleh menentukan saldo, kepemilikan, hak klaim, sisa energi, jeda, sanksi, sesi atau izin. Tidak ada kunci ekonomi di Redis. Redis disetel `noeviction` supaya tugas BullMQ tidak terbuang, dan AOF dinyalakan. Mengosongkan Redis saat sistem berhenti tidak boleh mengubah hasil permainan.
+
+Bila Redis mati, command dan aksi pengubah data ditolak dengan pemberitahuan karena SEC-009 tidak dapat ditegakkan. Halaman baca tetap terbuka.
+
+## 9. Waktu, tenggat dan pekerja
+
+Rancangan waktu ada di [ADR-011](../14-adr/ADR-011-waktu-basis-data.md) dan pengantaran di [ADR-012](../14-adr/ADR-012-outbox-dan-pekerja.md).
+
+| Pekerjaan | Pemicu | Bila proses mati di tengah |
+|---|---|---|
+| Mengembalikan paket atau bayaran yang habis masa | Pekerja membaca PostgreSQL setiap beberapa detik | Transaksi batal, lalu barisnya ditemukan lagi. Pembelian setelah tenggat tetap ditolak |
+| Mengakhiri cerita yang tidak dijawab | Sama, atau saat pemain beraksi lagi | Cerita diselesaikan sekali dengan kunci hak yang sama |
+| Hari dan energi baru | Dihitung dari waktu aksi | Tidak ada tugas tengah malam yang dapat terlewat |
+| Tarif pekan | Aksi pertama pekan baru atau pekerja, mana yang lebih dahulu | Kunci unik per pekan. Tarif selesai ditetapkan sebelum aksi pertama berlaku |
+| Akhir pembekuan dan bonus tertahan | Status dibaca dari waktu. Pekerja memberi bonus yang sah | Kunci hak bonus mencegah pemberian kedua |
+| Mengirim pemberitahuan | Outbox | Dikirim ulang. Pesan ganda mungkin terjadi |
+| Memadatkan log lama | Pekerja, satu kelompok per transaksi | Log asli tetap ada sampai salinan padat tersimpan |
+| Mencocokkan saldo dengan ledger dan barang dengan riwayat | Setiap malam | Dijalankan ulang. Selisih memberi kabar kepada PO, tanpa koreksi otomatis |
+
+Pekerja berada di proses bot pada rilis pertama, dengan berkas masuk sendiri. Kunci advisory memastikan satu instans bot dan pekerja saja yang aktif per basis data.
+
+## 10. Berjalan di laptop dan pindah ke AWS
+
+Pada uji dengan pemain, Compose menjalankan `postgres`, `redis`, `bot` dan `web`. Migrasi dijalankan sebelum bot dan situs. Hanya situs yang dibuka ke internet ([ADR-014](../14-adr/ADR-014-operasi-di-laptop.md)).
+
+Setelah mati mendadak:
+
+1. PostgreSQL memulihkan transaksi yang sudah tuntas dari WAL. `fsync`, `full_page_writes` dan `synchronous_commit` harus menyala.
+2. Bot dan situs menunggu PostgreSQL serta Redis sehat.
+3. Pekerja membaca outbox dan tenggat yang tertinggal.
+4. Pemeriksaan saldo dan barang dijalankan sekali sebelum aksi pemain dibuka.
+
+Pengaturan PostgreSQL melindungi dari proses atau laptop yang mati. Cakram yang rusak hanya dapat dipulihkan dari cadangan. Karena itu cadangan disimpan di cakram lain dan satu salinan di luar laptop (OQ-128). Jadwal dan uji pemulihannya ditulis di Phase 16.
+
+Untuk pindah: nyalakan maintenance, hentikan bot dan situs, buat cadangan akhir, pulihkan di AWS, cocokkan total uang serta barang, ganti token bot dan alamat OAuth2, lalu nyalakan layanan. Ukuran mesin menunggu hasil uji beban dan OQ-024.
+
+## 11. Konfigurasi dan rahasia
+
+| Jenis | Tempat | Cara berubah |
+|---|---|---|
+| Token, sandi dan alamat layanan | `.env` di akar repo pada laptop, tidak masuk Git | PO mengganti nilainya dan memulai ulang layanan |
+| Angka ekonomi | Berkas berversi di repo | CR, simulasi bila perlu, lalu rilis |
+| Maintenance, tombol fitur, server yang disetujui | PostgreSQL | Panel, dengan alasan dan dua konfirmasi |
+
+Di AWS, layanan membaca rahasia yang sama dari tempat yang dipilih di Phase 16. Modul konfigurasi tidak berubah. Setiap catatan aksi menyimpan versi angka ekonomi.
+
+## 12. Pengamatan
+
+Setiap percobaan mendapat satu ID aksi yang muncul di log proses, audit, ledger dan outbox. Log proses memakai JSON dan tidak memuat token, cookie, isi pesan atau catatan bebas pemain. Audit permainan disimpan di PostgreSQL dan berbeda dari log proses.
+
+Pemeriksaan sehat bot mencakup koneksi Discord, PostgreSQL, Redis dan umur putaran pekerja terakhir. Situs memeriksa PostgreSQL dan Redis. Ukuran yang dicatat sejak uji pertama:
+
+- waktu respons awal dan hasil akhir, dipisah menurut command;
+- lama menunggu kunci dan jumlah transaksi yang diulang;
+- umur pesan outbox tertua dan tenggat tertua yang belum diproses;
+- jumlah penolakan batas permintaan dan galat;
+- ukuran log per aksi dan sisa ruang cakram;
+- selisih waktu PostgreSQL dengan waktu interaksi Discord.
+
+Deteksi laptop mati dijelaskan di [ADR-015](../14-adr/ADR-015-deteksi-gangguan.md).
+
+## 13. Jalur saat pemain bertambah
+
+| Tahap | Tanda | Perubahan |
+|---|---|---|
+| 1. Satu bot dan satu situs | Rilis pertama | Rancangan dokumen ini |
+| 2. Pekerja terpisah | Pekerja mengganggu NFR-001, atau antrian tertinggal lebih dari 5 menit | Jalankan berkas pekerja sebagai kontainer sendiri |
+| 3. Beberapa shard | Discord mewajibkannya, atau satu koneksi tidak lagi memenuhi NFR-001 | Pakai ShardingManager. Kunci instans dipindahkan dari bot ke tiap shard |
+| 4. Beberapa mesin | Mesin terbesar sesuai anggaran tidak cukup | ADR baru dan perubahan constraint satu mesin |
+
+Hal yang sudah disiapkan: tidak ada keadaan permainan di memori, waktu berasal dari PostgreSQL, batas permintaan dihitung bersama di Redis, dan pesan keluar membawa server tujuan. Hal yang akan menyulitkan: menyimpan cerita di memori, memakai cache anggota Discord untuk keputusan, dan menganggap pekerja selalu satu proses dengan bot. Ketiganya dilarang.
+
+## 14. Keputusan yang belum ada
+
+| Keputusan | Ruang yang disediakan |
+|---|---|
+| OQ-012, bonus di server PO | Setiap aksi dari Discord mencatat ID server. Bonus, bila ada, menjadi langkah terpisah dengan sumber ledger sendiri dan batas menurut RSK-017. Tanpa bonus, langkah itu tidak dibuat. Aksi situs tidak memiliki server |
+| OQ-126, daftar tombol fitur | Tiap aksi membawa kelompok fitur. Daftar kelompok ditetapkan sebelum Gate 7 |
+| OQ-127, laptop mati tanpa maintenance | Daftar rentang penghentian dapat menampung rentang dari sinyal terakhir sampai layanan pulih |
+| OQ-128, salinan cadangan | Tujuan salinan hanya nilai konfigurasi |
+| OQ-011, akses audit yang lebih luas | Pembacaan log memakai izin sendiri |
+
+Dua bagian perlu dibuktikan sebelum rancangan rincinya selesai:
+
+- FR-154 mensyaratkan pengundang adalah pemilik server. Peristiwa bot masuk server tidak menyebut pengundangnya. Phase 8 dan 9 perlu menguji pemasangan lewat OAuth2 situs, yang memberi identitas pengundang dan server, atau pembacaan audit log Discord, yang memerlukan izin tambahan.
+- Pola transaksi dan pemulihan menunggu [TASK-057](../ai/tasks/TASK-057-uji-transaksi-dan-pemulihan.md).
+
+## 15. Penerusan
+
+| Fase | Yang dipakai dari dokumen ini |
+|---|---|
+| 6, data | §7 sampai §9, ADR-003, ADR-004 dan ADR-010 sampai ADR-012 |
+| 7, ekonomi | §11 dan §14 |
+| 8, kontrak | §4 sampai §8 |
+| 9, keamanan | §8, §10 dan §11, serta ADR-008 dan ADR-014 |
+| 10, tampilan | Kode hasil pada §5, penundaan respons pada §7 dan batas SRS §8 |
+| 11, standar | §5, ADR-002 dan ADR-009 |
+| 16 dan 17, operasi | §10 dan §12, ADR-006, ADR-007, ADR-014 dan ADR-015 |

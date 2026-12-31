@@ -22,7 +22,7 @@ Buktikan atau bantah bahwa pola transaksi di bawah tidak menggandakan atau mengh
 1. PostgreSQL 16, `READ COMMITTED`, `fsync`, `full_page_writes` dan `synchronous_commit` menyala.
 2. Satu aksi = satu transaksi berisi catatan aksi, perubahan saldo atau barang, ledger, audit dan pesan keluar (outbox).
 3. Dua kunci unik. **Kunci percobaan** mengenali kiriman yang sama (ID interaksi Discord atau ID permintaan situs). **Kunci hak** mengenali hak yang hanya boleh terpakai sekali, misalnya ID pengajuan beli pada tombol konfirmasi. Dua klik tombol membawa dua ID interaksi tetapi satu ID pengajuan. Pemanggil kedua membaca hasil yang tersimpan.
-4. Urutan kunci: baris status maintenance dan fitur (`FOR SHARE`), kunci percobaan, baris pemain menurut ID naik (`FOR UPDATE`), penawaran atau pengajuan, unit barang menurut ID naik, lalu penghitung global. Baca penawaran tanpa kunci untuk mengetahui penjual, kunci pemain, lalu kunci dan periksa ulang penawaran.
+4. Urutan kunci: gerbang maintenance dan fitur (`pg_advisory_xact_lock_shared` untuk aksi, `pg_advisory_xact_lock` untuk tombol, lalu baca statusnya), kunci percobaan, baris pemain menurut ID naik (`FOR UPDATE`), penawaran atau pengajuan, unit barang menurut ID naik, lalu penghitung global. Baca penawaran tanpa kunci untuk mengetahui penjual, kunci pemain, lalu kunci dan periksa ulang penawaran.
 5. Penolakan aturan permainan membatalkan perubahan nilai lewat `SAVEPOINT`, tetapi catatan aksi yang ditolak tetap di-commit. Gangguan teknis membatalkan semuanya.
 6. Galat `40P01` dan `40001` diulang dengan kunci dan waktu penerimaan yang sama.
 7. Waktu penerimaan memakai `now()` basis data pada awal transaksi pertama.
@@ -42,9 +42,9 @@ Jalankan bot, situs dan pekerja tiruan sebagai proses Node terpisah. Untuk tiap 
 | 7 | Proses Node dimatikan paksa sebelum commit, lalu setelah commit sebelum jawaban. Permintaan diulang, sekali dengan ID percobaan sama dan sekali dengan ID percobaan baru tetapi pengajuan sama | Sama dengan satu keberhasilan normal |
 | 8 | PostgreSQL dimatikan paksa saat beban berjalan, 20 kali, lalu dipulihkan | Semua commit yang sudah diakui klien masih ada. Tidak ada perubahan sebagian |
 | 9 | Redis dimatikan dan isinya dikosongkan di antara commit dan pengiriman. Tugas yang sama dijalankan dua kali | Pesan akhirnya terkirim, nilai berubah sekali. Laporkan kemungkinan pesan ganda |
-| 10 | Maintenance atau tombol fitur dinyalakan saat aksi berjalan | Aksi berjalan selesai sekali, aksi baru ditolak. Ukur lama tunggu tombol |
+| 10 | Maintenance atau tombol fitur dinyalakan saat aksi berjalan | Aksi berjalan selesai sekali, aksi baru ditolak. Ukur lama tunggu tombol dan bandingkan dengan gerbang `FOR SHARE`. Uji singkat Claude dengan 20 koneksi dan transaksi 50 ms: 64 ms dengan kunci advisory, 3.759 ms dengan `FOR SHARE` |
 | 11 | Tenggat terlewati saat maintenance dan mati fitur yang tumpang tindih | Sisa waktu sama dengan saat berhenti, tumpang tindih dihitung sekali |
-| 12 | Dua pekerja menutup pekan yang sama | Satu acuan tarif untuk pekan itu |
+| 12 | Dua pekerja membuka pekan yang sama saat aksi pertama pekan itu masuk (FR-020). Pembuka memakai gerbang eksklusif | Satu acuan tarif, dihitung dari saldo sebelum aksi pertama pekan baru |
 | 13 | Penulisan ledger atau audit sengaja digagalkan | Tidak ada perubahan nilai dan tidak ada jawaban sukses |
 
 Setelah setiap skenario, periksa: saldo awal ditambah semua ledger sama dengan saldo akhir per pemain; jumlah uang seluruh pemain dan uang yang keluar tetap seimbang; tiap unit punya tepat satu pemilik atau satu sisihan; tiap kunci hak paling banyak satu keberhasilan; tiap transaksi punya satu nomor bersama di kedua pihak.

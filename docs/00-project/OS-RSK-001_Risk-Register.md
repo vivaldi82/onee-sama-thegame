@@ -2,13 +2,13 @@
 |---|---|
 | Document ID | OS-RSK-001 |
 | Title | Onee-sama Risk Register |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Working Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-20 |
-| Last Updated | 2026-12-29 |
+| Last Updated | 2026-12-31 |
 | Approved By | — (ditinjau PO 2026-12-20) |
-| Related ADR | — |
+| Related ADR | ADR-007, ADR-010, ADR-014 |
 | Related CR | CR-005 |
 | Supersedes | Isi awal OS-PLAYBOOK-001 v2.3 §13 |
 
@@ -43,6 +43,10 @@ Owner: PO = Product Owner, GD = Game Designer, ARC = Architect, ENG = Engineer, 
 | RSK-020 | Game design | Pemain menimbun hasil sebelum pindah profesi lalu memproduksi bertahap untuk dirinya sendiri, sehingga kerja sama tidak dibutuhkan. | S | S | Syarat kontribusi lintas pemain (OQ-029); uji pindah profesi dengan stok lama. | Batasi pemakaian hasil sendiri lewat CR Major. | GD | Open |
 | RSK-021 | Game design | Syarat memakai bahan buatan pemain lain untuk naik tahap (OQ-029) membuat progres macet saat pemasok sepi. | R | S | Pasar global lintas server (OQ-001); simulasi progres pada sasaran 2 pemain per profesi (OQ-019) di Phase 7; penyeimbang profesi sepi (OQ-016). | Longgarkan syarat lewat CR Major. | GD | Open |
 | RSK-022 | Economy | Efek bonus produk spesialti menumpuk menjadi faucet tersembunyi, atau satu spesialti menjadi wajib sehingga profesinya lebih penting dari yang lain. | S | T | Nilai spesialti setara antarprofesi (OQ-036); aturan penumpukan dan durasi efek disimulasikan di Phase 7. | Batasi atau nonaktifkan efek lewat konfigurasi dan CR Major. | GD | Open |
+| RSK-023 | Architecture | Aksi baru mengunci baris dengan urutan berbeda atau melewati pembungkus, sehingga aksi saling menunggu atau nilai berubah tanpa ledger. | S | T | Satu pembungkus transaksi, aturan L2 dan L4 OS-ARC-001, uji persaingan untuk setiap aksi nilai. | Matikan fitur terkait, koreksi berdasarkan ledger. | ARC | Open |
+| RSK-024 | Infrastructure | Cakram laptop rusak dan cadangan tersimpan di cakram yang sama. | R | T | Salinan di cakram lain dan di luar laptop (OQ-128), uji pemulihan sebelum pemain masuk. | Pulihkan cadangan terakhir dan umumkan waktu kehilangan. | OPS | Open |
+| RSK-025 | Architecture | Bot dan situs memakai versi aturan atau skema yang berbeda setelah rilis. | S | S | Rilis keduanya bersama, periksa versi skema saat mulai dan catat versi pada tiap aksi. | Nyalakan maintenance dan kembalikan keduanya ke versi yang sama. | ARC | Open |
+| RSK-026 | Infrastructure | Tailscale Funnel yang masih beta berubah atau tidak tersedia, sehingga situs tidak dapat dibuka dari luar. | S | S | Alamat situs menjadi konfigurasi, bot tetap berjalan tanpa situs. | Pindah ke Cloudflare Tunnel dengan domain. | OPS | Open |
 
 ## Tindak lanjut CR-005 (2026-12-29)
 
@@ -56,5 +60,5 @@ Owner: PO = Product Owner, GD = Game Designer, ARC = Architect, ENG = Engineer, 
 ## Catatan peninjauan
 
 - RSK-014 berasal dari lingkungan lama yang diabaikan (keputusan start fresh 2026-12-20). Risikonya tetap mungkin muncul di lingkungan baru; P perlu dinilai ulang saat Phase 12.
-- Cakupan kategori saat ini: Scope, Economy, Database, Security, Game design, Architecture, AI-generated code, Infrastructure, Operational, Product (10 kategori, 22 entri; RSK-022 dari keputusan produk spesialti; RSK-021 dari keputusan OQ-029; RSK-018 s.d. RSK-020 ditambahkan 2026-12-21 dari TASK-002, Phase 1). Syarat Phase 0 (≥10 entri, ≥5 kategori) terpenuhi; penilaian P/I disetujui PO 2026-12-20.
+- Cakupan kategori saat ini: Scope, Economy, Database, Security, Game design, Architecture, AI-generated code, Infrastructure, Operational, Product (10 kategori, 26 entri; RSK-023 s.d. RSK-026 dari Phase 5, penilaiannya menunggu PO; RSK-022 dari keputusan produk spesialti; RSK-021 dari keputusan OQ-029; RSK-018 s.d. RSK-020 ditambahkan 2026-12-21 dari TASK-002, Phase 1). Syarat Phase 0 (≥10 entri, ≥5 kategori) terpenuhi; penilaian P/I disetujui PO 2026-12-20.
 - RSK-010, RSK-011, RSK-012 (AWS) belum aktif selama operasi lokal; ditinjau ulang sebelum perpindahan ke AWS.

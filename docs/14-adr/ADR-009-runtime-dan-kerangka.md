@@ -1,0 +1,43 @@
+| Field | Nilai |
+|---|---|
+| Document ID | OS-ADR-009 |
+| Title | Node.js, JavaScript, discord.js, BullMQ dan Next.js |
+| Status | Retroactive, menunggu tinjauan PO |
+| Date | 2026-12-31 |
+| Owner | Vivaldi (Architect) |
+| Approved By | menunggu PO di Gate 4 |
+| Related | RULEBOOK §1, NFR-006, ADR-001, ADR-004 |
+
+# ADR-009: Node.js, JavaScript, discord.js, BullMQ dan Next.js
+
+## Context
+
+Stack sudah dikunci sebelum Phase 0 dan belum pernah dicatat alasannya. PO tidak menargetkan belajar bahasa pemrograman (OQ-018), dan AI menulis seluruh kode.
+
+## Options considered
+
+1. JavaScript dengan tipe di JSDoc. Kode berjalan tanpa tahap kompilasi dan tetap dapat diperiksa `tsc`.
+2. TypeScript. Pemeriksaan tipe lebih ringkas ditulis, dengan tahap kompilasi. Mengganti ke sini memerlukan CR.
+3. Bahasa lain untuk bot. Aturan permainan tidak dapat dipakai langsung oleh situs Next.js.
+
+## Decision
+
+Bot memakai Node.js dan discord.js v14, situs memakai Next.js, antrian memakai BullMQ. Seluruh kode berupa JavaScript dengan JSDoc yang diperiksa `tsc` di CI. Phase 11 mengunci versi tepatnya.
+
+## Reasoning
+
+Satu bahasa memungkinkan bot dan situs memakai `game-core` yang sama.
+
+## Consequences
+
+Positif: satu bahasa dan satu cara menguji untuk seluruh proyek.
+
+Negatif: tipe di JSDoc lebih panjang ditulis dan mudah terlewat, sehingga pemeriksaan harus wajib di CI. Next.js membawa lebih banyak dependensi daripada situs statis dan sering merilis perubahan besar.
+
+## Risks
+
+Pada 2026-12-31 npm mencatat discord.js 14.29.0 sebagai versi terbaru dan versi 15 masih pengembangan. BullMQ sudah 6.9.11 dan Next.js 16.5.3. Periksa ulang dukungan Node.js LTS sebelum mengunci versi.
+
+## Revisit condition
+
+discord.js v14 berhenti menerima perbaikan keamanan, atau jalur kenaikan ke v15 stabil.
