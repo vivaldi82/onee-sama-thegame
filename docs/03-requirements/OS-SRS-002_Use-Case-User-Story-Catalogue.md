@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-SRS-002 |
 | Title | Use Case & User Story Catalogue |
-| Version | 0.9.1 |
+| Version | 0.9.4 |
 | Status | Review |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
@@ -10,16 +10,22 @@
 | Approved By | — |
 | Approval Date | — |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010 |
 | Supersedes | — |
 
 # Katalog use case dan user story
 
 [OS-SRS-001](OS-SRS-001_Software-Requirements-Specification.md) memuat kriteria uji. [OS-RTM-001](OS-RTM-001_Requirement-Traceability-Matrix.md) menghubungkan alur dengan sumber dan kontrol. Setiap percobaan mengikuti audit §6, termasuk pembacaan, penolakan dan pengulangan.
 
+Menurut SEC-009 (OQ-116 dan OQ-121), setiap akun memiliki 5 kesempatan dalam 10 detik bergulir untuk command Discord lintas server dan aksi pemain yang mengubah data di situs. Membuka halaman, memilih jawaban cerita dan menekan tombol lanjutan command seperti konfirmasi beli tidak memakai jatah. Jika pemain mengeklik dua kali tombol yang sama, sistem memproses pilihannya sekali.
+
+Setiap penolakan command masuk audit dan statistik FR-149. Command yang ditolak karena aturan permainan tetap memakai satu kesempatan. Hanya penolakan karena batas permintaan yang tidak memakai kesempatan. Sistem menyebut sisa waktu tunggu tanpa mengurangi energi, uang atau barang.
+
+Panel admin memiliki jatah sendiri untuk 5 aksi yang mengubah data per akun dalam 10 detik bergulir. Staf tetap dapat bermain saat jatah panel habis dan tetap dapat bertindak di panel saat jatah pemain habis, selama jatah untuk tindakan tersebut tersedia. Membaca halaman panel tidak memakai jatah.
+
 ## Alur pemain
 
-Acuan alur pemain adalah [GDD 1.5](../02-gdd/OS-GDD-001_Game-Design-Document.md). Status USULAN tetap mengikuti aturan asal. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) berlaku pada alur terkait. Pembagian rilis situs, cabang dan boss menunggu OQ-021, OQ-034 dan OQ-051. Pemeriksaan pembuat memakai asal tercatat tanpa menyimpulkan independensi akun (OQ-030).
+Acuan alur pemain adalah [GDD 1.6](../02-gdd/OS-GDD-001_Game-Design-Document.md). Status USULAN tetap mengikuti aturan asal. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) dan [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) berlaku pada alur terkait. Pembagian rilis situs, cabang dan boss menunggu OQ-021, OQ-034 dan OQ-051. Pemeriksaan pembuat memakai asal tercatat tanpa menyimpulkan independensi akun (OQ-030).
 
 ### UC-001 · Menempa perlengkapan lanjutan
 
@@ -58,7 +64,8 @@ Sebagai penawar, saya ingin mengetahui kapan dana saya kembali tersedia bila pem
 | Aktor | Penjual dan penawar lintas server. |
 | Prasyarat | Barang langka berefek bebas ikatan. Penawar memiliki dana bebas yang cukup. |
 | Alur utama | Penjual menetapkan harga awal. Tawaran pertama boleh menyamainya. Tawaran lebih tinggi membebaskan dana sebelumnya dan menyisihkan dana baru. Pada tenggat akhir, penawar tertinggi menang. |
-| Alternatif | Tawaran sah sejak awal jendela akhir memperpanjang tenggat dari batas lama (OQ-089). Tanpa tawaran, barang kembali. Saat salah satu pihak dibekukan, barang dan dana menunggu penyelesaian sesuai SEC-008 (OQ-090). |
+| Alternatif | Tawaran sah sejak awal jendela akhir memperpanjang tenggat dari batas lama (OQ-089). Tanpa tawaran, barang kembali. Saat penjual atau pemenang dibekukan pada tenggat, barang dan dana menunggu penyelesaian sesuai SEC-008 (OQ-090). |
+| Blokir penawar | Bila penawar tertinggi diblokir permanen sebelum tenggat dan penjual tetap aktif, tawaran gugur dan dana bebas. Lelang berlanjut dari harga awal dengan tenggat yang sama. Tawaran berikutnya mengikuti syarat tawaran pertama (FR-117, OQ-119). |
 | Kegagalan | Penjual tidak boleh menawar sendiri. Untuk nilai sama, tawaran yang diterima kemudian tidak mengganti pemenang atau menahan dana kedua. |
 | Hasil | Pemenang menerima barang sekali. Penjual menerima harga akhir setelah potongan lelang. Blokir permanen pada kasus tertunda mengembalikan barang dan dana kepada pemilik masing-masing. |
 | FR terkait | FR-019, FR-021, FR-032, FR-080, FR-081, FR-117 |
@@ -73,6 +80,7 @@ Sebagai penjual, saya ingin menyepakati barang dan bayaran dengan pembeli terten
 | Prasyarat | Barang boleh diperdagangkan dan jatah transfer penjual cukup. |
 | Alur utama | Penjual mengajukan barang dan harga. Saat usulan dibuat, sistem memeriksa agar hasil bersih penjual positif dan menutup biaya produksi acuan ditambah 5% dari biaya itu (FR-088, OQ-100). Kedua pihak memeriksa mitra, jenis, kondisi, jumlah dan bayaran lalu menyetujui isi yang sama. |
 | Alternatif | Perubahan harga acuan tidak memicu pemeriksaan ulang. Bila isi usulan berubah, persetujuan lama gugur. Kedua pihak dapat menyetujui usulan baru. |
+| Barang gabungan | Untuk perlengkapan atau struktur gabungan, gunakan biaya resep satu barang pada tahap dan tingkat warisan, tanpa memperhitungkan jumlah masukan atau mutu. Kalikan biaya dengan proporsi daya tahan yang tersisa. Tanpa tahap, biaya acuannya nol dan harga tetap harus melebihi biaya transfer (FR-088, OQ-118). |
 | Kegagalan | Harga di bawah batas ditolak dengan keterangan harga minimum. Mitra yang menolak memilih dari daftar pendek, termasuk “tanpa alasan”, tanpa isian bebas (OQ-113). Penolakan atau kekurangan stok saat penyelesaian tidak memindahkan nilai. |
 | Hasil | Barang berpindah dengan asal semula. Pembeli membayar harga penuh, penjual menanggung biaya transfer dan jatah keluar berkurang sekali. |
 | FR terkait | FR-018, FR-019, FR-021, FR-088, FR-089 |
@@ -160,7 +168,7 @@ Sebagai peninjau ekonomi, saya ingin membandingkan peredaran uang dengan kegiata
 | Aktor | Staf berwenang. |
 | Prasyarat | Peninjau sudah masuk ke situs dengan izin dashboard. |
 | Alur utama | Staf membuka dashboard, membaca jumlah uang beredar, lalu membandingkan uang masuk dan keluar per hari dengan harga rata-rata barang di pasar. |
-| Alternatif | Untuk menilai tiap profesi, staf melihat jumlah pemain aktif dan pendapatan rata-rata per profesi (OQ-109). Definisi dan periode pengukuran menunggu OQ-117. |
+| Alternatif | Staf memeriksa tiap profesi selama 7 hari permainan terakhir. Akun aktif menjalankan sedikitnya satu pekerjaan. Pendapatan rata-rata ialah jumlah uang yang diterima dari pemain lain dan Onee-sama selama periode itu dibagi jumlah pemain aktif di profesi yang sama (OQ-109, OQ-117). Pekerjaan dan uang masuk ke profesi yang aktif saat kejadian, dan profesi tanpa pemain aktif menampilkan “belum ada data” (OQ-122). Harga rata-rata barang dihitung dari pembelian penawaran pasar dalam periode yang sama (OQ-123, FR-143). |
 | Kegagalan | Jika izin dicabut, permintaan berikutnya tidak mengungkap data panel. |
 | Hasil | Staf memperoleh indikator tanpa perubahan saldo atau stok pemain. |
 | FR terkait | FR-143 |
@@ -200,9 +208,9 @@ Sebagai pelaksana koreksi, saya ingin mengembalikan barang hilang dengan identit
 | Unsur | Rincian |
 |---|---|
 | Aktor | Pemilik bot dan pelaksana berwenang. |
-| Prasyarat | Bukti kehilangan memuat unit dan jumlah yang dapat dipulihkan. |
-| Alur utama | Pemilik menyetujui penggantian. Pelaksana mencocokkan unit, menyelesaikan UC-021 dan memeriksa stok serta entri kompensasi. |
-| Alternatif | Jika ada kelebihan, pelaksana menarik unit yang disetujui selama stok mencukupi. |
+| Prasyarat | Bukti menunjukkan unit dan jumlah yang hilang atau berlebih pada akun sasaran. |
+| Alur utama | Pemilik menyetujui koreksi atas kehilangan. Pelaksana mencocokkan unit, menyelesaikan UC-021 dan memeriksa stok serta entri kompensasi. |
+| Alternatif | Untuk kelebihan terbukti, pelaksana mengikuti persetujuan pemilik dan UC-021 yang sama sebelum menarik unit. Jika stok kurang, tidak ada penarikan sebagian (FR-006). |
 | Kegagalan | Penggantian sasaran atau unit tanpa persetujuan baru gagal walaupun barang sejenis. |
 | Hasil | Asal, tahap, seri bila ada dan kondisi dipertahankan. Pemulihan tidak memberi bukti kerja atau hak klaim baru. |
 | FR terkait | FR-146, FR-006, FR-120, FR-123 |
@@ -256,7 +264,7 @@ Sebagai pengelola layanan, saya ingin menghentikan aksi baru sementara pekerjaan
 | Unsur | Rincian |
 |---|---|
 | Aktor | Staf berwenang dan pemain yang terdampak. |
-| Prasyarat | Maintenance belum aktif. |
+| Prasyarat | Staf telah memeriksa status awal. Untuk mengaktifkan maintenance, status harus nonaktif. Untuk mengakhirinya, status harus aktif. |
 | Alur utama | Staf mengaktifkan maintenance melalui UC-021 dan memeriksa status. Aksi berjalan selesai, pemain mendapat pemberitahuan saat aksi baru ditolak dan staf tetap dapat memakai panel. |
 | Alternatif | Dari keadaan aktif, staf menonaktifkan maintenance dengan pengaman yang sama dan memeriksa status kembali. |
 | Kegagalan | Tanpa kewenangan atau konfirmasi lengkap, status tidak berubah. |

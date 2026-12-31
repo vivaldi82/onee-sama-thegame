@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-SRS-001 |
 | Title | Software Requirements Specification |
-| Version | 0.9.2 |
+| Version | 0.9.5 |
 | Status | Review |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
@@ -10,7 +10,7 @@
 | Approved By | — |
 | Approval Date | — |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010 |
 | Supersedes | — |
 
 # Software Requirements Specification
@@ -22,13 +22,13 @@ Versi tinjauan ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan dua belas 
 | Phase 3 §C | Hasil 29 Desember 2026 | Bukti lokal |
 |---|---|---|
 | G1 dan baseline | Terpenuhi bersyarat | [Gate Log](../00-project/OS-GATE-001_Gate-Log.md) mencatat GO WITH CONDITIONS pada 28 Desember untuk GDD 1.0. [Playbook](../00-project/OS-PLAYBOOK-001_v2.3.md) §12 mengizinkan pekerjaan independen. OQ-003 milik PO belum jatuh tempo karena desain rinci dan implementasi gambling belum dimulai. |
-| Indeks lengkap | Terpenuhi | [Rule Index](../02-gdd/OS-GDD-002_Rule-Index.md) dan 25 bab [GDD](../02-gdd/OS-GDD-001_Game-Design-Document.md) saat itu memuat 543 ID unik yang sama. Pada versi 1.5 keduanya memuat 544 ID, termasuk GAME-580. |
+| Indeks lengkap | Terpenuhi | [Rule Index](../02-gdd/OS-GDD-002_Rule-Index.md) dan 25 bab [GDD](../02-gdd/OS-GDD-001_Game-Design-Document.md) saat itu memuat 543 ID unik yang sama. Pada versi 1.6 keduanya memuat 544 ID, termasuk GAME-580. |
 | Source & Sink Inventory | Terpenuhi | [OS-GDD-003](../02-gdd/OS-GDD-003_Source-Sink-Inventory.md) 1.1 mencakup uang, barang dan nilai lain termasuk hitungan kerja. |
 | Constraint teknis | Terpenuhi | [Charter](../00-project/OS-CHT-001_Project-Charter.md), Initial Constraints, dirangkum di §8. |
 
 ## 2. Ruang lingkup dan acuan
 
-SRS mengikuti GDD 1.5 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) dan [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md). [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.4 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
+SRS mengikuti GDD 1.6 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) dan [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md). [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.4 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
 
 Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Pembagian rilis situs dan lingkup boss menunggu OQ-021 dan OQ-051 sebelum G3. OQ-022 jatuh tempo sebelum G5. PO menetapkan `UNTUNG_MINIMAL` sebesar 5% untuk jual beli langsung (OQ-100). Pengujian parameter ekonomi tetap di Phase 7.
 
@@ -40,25 +40,27 @@ Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelu
 
 ## 4. Functional requirements per modul
 
-Tabel ini mengelompokkan FR menurut bab pada baris Sumber. Satu FR dapat menguji sebagian aturan dari beberapa bab. Pada FR-009–142, tanda USULAN mengikuti label GDD, termasuk bila hanya sebagian aturan yang berupa usulan. Prioritas tidak menetapkan rilis. Uji setiap variasi dari keadaan awal yang sama dengan syarat lain terpenuhi. Saat menguji pengulangan, bandingkan dengan keadaan setelah penyelesaian pertama dan pisahkan perubahan dari aksi lain.
+Tabel ini mengelompokkan FR menurut bab pada baris Sumber. Satu FR dapat menguji sebagian aturan dari beberapa bab. Pada FR-009–142, tanda USULAN mengikuti label GDD, termasuk bila hanya sebagian aturan yang berupa usulan. Prioritas tidak menetapkan rilis. Uji setiap variasi dari keadaan awal yang sama dengan syarat lain terpenuhi. Saat menguji pengulangan, bandingkan dengan keadaan setelah penyelesaian pertama dan pisahkan perubahan dari aksi lain. Untuk FR-005 dan FR-006, OQ-005/OQ-007 menetapkan fungsi panel. Rujukan GAME pada kedua FR itu menautkan aturan moderasi yang juga diuji.
 
-Untuk FR-040–076, penolakan tanpa efek mempertahankan nilai, hak, progres, persediaan, keausan, penghitung dan tenggat yang ada. Waktu tetap berjalan dan §6 tetap berlaku. Gunakan hasil undian terkendali untuk membandingkan kasus. Uji semua cabang tanpa menetapkan rilis (OQ-034). Periksa pembuat tercatat tanpa menyimpulkan independensi akun (OQ-030). FR-044 dan FR-072 memuat kriteria validasi parameter Phase 7, seperti butir terakhir FR-017. [Hasil TASK-041](../ai/tasks/TASK-041-fr-bab-06-12.md#hasil) mencatat bagian yang menunggu keputusan.
+Untuk FR-040–076, penolakan tanpa efek mempertahankan nilai, hak, progres, persediaan, keausan, penghitung permainan dan tenggat yang ada. Waktu tetap berjalan dan §6 tetap berlaku. Gunakan hasil undian terkendali untuk membandingkan kasus. Uji semua cabang tanpa menetapkan rilis (OQ-034). Periksa pembuat tercatat tanpa menyimpulkan independensi akun (OQ-030). FR-044 dan FR-072 memuat kriteria validasi parameter Phase 7, seperti butir terakhir FR-017. OQ-082 membahas ukuran pendapatan per energi di Phase 7.
 
-Untuk FR-077–114, gunakan arti penolakan tanpa efek dan kendali undian di atas. Periksa sisa dana yang disisihkan, status persetujuan dan kuota setelah tiap percobaan. Uji persaingan dalam setiap urutan yang mungkin dan pengiriman ulang sesudah layanan dimulai kembali menurut NFR-004. Gunakan batas waktu §8 dan periode FR-059. Uji transaksi Bab 14 di kedua kanal dengan syarat dan hasil yang sama, kecuali pelaksanaan jasa di Discord (FR-009). Pembagian rilis situs, cabang dan boss mengikuti OQ-021, OQ-034 dan OQ-051. Gunakan asal tercatat untuk pemeriksaan pembuat (OQ-030). [Hasil TASK-042](../ai/tasks/TASK-042-fr-bab-14-20.md#hasil) memisahkan keputusan sebelum G2 dari parameter Phase 7.
+Untuk FR-077–114, gunakan arti penolakan tanpa efek dan kendali undian di atas. Periksa sisa dana yang disisihkan, status persetujuan dan kuota setelah tiap percobaan. Uji persaingan dalam setiap urutan yang mungkin dan pengiriman ulang sesudah layanan dimulai kembali menurut NFR-004. Gunakan batas waktu §8 dan periode FR-059. Uji transaksi Bab 14 di kedua kanal dengan syarat dan hasil yang sama, kecuali pelaksanaan jasa dan praktik yang hanya tersedia di Discord (FR-009, FR-075). Pembagian rilis situs, cabang dan boss mengikuti OQ-021, OQ-034 dan OQ-051. Gunakan asal tercatat untuk pemeriksaan pembuat (OQ-030).
 
-Untuk FR-115–152, uji tiap penolakan tanpa efek dan setiap persaingan menurut ketentuan di atas. Gunakan pengaman FR-006 untuk seluruh tindakan staf yang mengubah nilai atau hak akses, termasuk tindakan pemilik. Keputusan staf dalam skenario uji menjadi kondisi masukan. Sistem tidak menyimpulkan kesengajaan dari pola aktivitas saja (OQ-030). Lingkup rilis temuan dan boss mengikuti OQ-054 dan OQ-051. Uji boss solo dan party. FR-136 membandingkan parameter Phase 7. [Hasil TASK-044](../ai/tasks/TASK-044-fr-bab-21-25-admin.md#hasil) mencatat bagian yang masih memerlukan keputusan PO.
+Untuk FR-115–152, uji tiap penolakan tanpa efek dan setiap persaingan menurut ketentuan di atas. Gunakan pengaman FR-006 untuk seluruh tindakan staf yang mengubah nilai atau hak akses, termasuk tindakan pemilik. Keputusan staf dalam skenario uji menjadi kondisi masukan. Sistem tidak menyimpulkan kesengajaan dari pola aktivitas saja (OQ-030). Lingkup rilis temuan dan boss mengikuti OQ-054 dan OQ-051. Uji boss solo dan party. FR-136 membandingkan parameter Phase 7.
 
-Untuk seluruh FR, cocokkan catatan dengan §6 dan OQ-075, termasuk aktivitas situs sejak login. Uji pengajuan dan penyelesaian perdagangan sebagai kegiatan terpisah dengan satu nomor transaksi antarpemain. Untuk jual beli dan ajakan, catat alasan sistem bila sistem menolak. Pemain yang menolak memilih dari daftar pendek yang memuat “tanpa alasan”, tanpa isian bebas (OQ-113, SEC-005). Cocokkan saldo dan persediaan terkini dengan riwayat yang hanya bertambah. Periksa juga aksi baca dan penolakan. Uji ukuran log menurut NFR-008.
+Untuk seluruh FR, cocokkan catatan dengan §6 dan OQ-075, termasuk aktivitas situs sejak login. Uji pengajuan dan penyelesaian perdagangan sebagai kegiatan terpisah dengan satu nomor transaksi antarpemain. Untuk jual beli dan ajakan, catat alasan sistem bila sistem menolak. Pemain yang menolak memilih dari daftar pendek yang memuat “tanpa alasan”, tanpa isian bebas (OQ-113, SEC-005). Cocokkan saldo dan persediaan terkini dengan riwayat yang hanya bertambah.
+
+Bedakan jatah permainan dari batas permintaan SEC-009. Command yang ditolak karena aturan permainan tetap memakai satu kesempatan meski tidak mengubah keadaan permainan. Hanya penolakan karena batas permintaan yang tidak memakai kesempatan. Kedua penolakan tetap masuk audit SEC-005 dan statistik command FR-149. Uji ukuran log menurut NFR-008.
 
 | Kelompok kerja | Bab atau keputusan | FR dalam draf |
 |---|---|---|
 | Akun, saldo, inventory, item dan alat | 01–05 | FR-001–004, FR-007–039, FR-056, FR-080 |
-| Profesi, pengumpulan, produksi, resep, energi, efek dan progres | 06–12 | FR-002–004, FR-007–015, FR-017, FR-020–021, FR-024–031, FR-033–076, FR-093, FR-106 |
+| Profesi, pengumpulan, produksi, resep, energi, efek dan progres | 06–12 | FR-002–004, FR-007–015, FR-017, FR-020–021, FR-024–031, FR-033–076, FR-088, FR-093, FR-106 |
 | Pasar, perdagangan, pernikahan dan rumah | 14–17 | FR-003–004, FR-009, FR-014–015, FR-018–021, FR-023, FR-025, FR-028, FR-030, FR-032, FR-034–035, FR-038, FR-045, FR-069, FR-074, FR-077–101, FR-115, FR-117 |
 | Quest, achievement dan event | 18–20 | FR-009, FR-012–013, FR-016, FR-030, FR-032, FR-039, FR-052, FR-060, FR-065, FR-068, FR-070–071, FR-074, FR-076, FR-102–114 |
 | Moderasi dan anti-exploit | 21–22 | FR-002, FR-004–007, FR-019, FR-026, FR-033, FR-039, FR-041, FR-054–055, FR-074, FR-076, FR-078, FR-086, FR-098, FR-103, FR-110, FR-112–124 |
 | Temuan, boss dan Mahakarya | 23–25 | FR-030–033, FR-050, FR-060, FR-064, FR-066, FR-070, FR-125–142 |
-| Web admin | OQ-005/007, OQ-075, OQ-103, OQ-109–112, OQ-117 | FR-005–006, FR-143–152 |
+| Web admin | OQ-005/007, OQ-075, OQ-103, OQ-109–112, OQ-117, OQ-122 dan OQ-123 | FR-005–006, FR-143–152 |
 
 ### FR-001 · Profil lintas server
 
@@ -131,9 +133,9 @@ Web admin harus menyediakan riwayat ledger per pemain dalam mode hanya baca.
 - Prioritas usulan: Must
 - GIVEN staf berwenang dan dua pemain dengan beberapa entri berbeda yang diketahui WHEN staf meninjau seluruh riwayat masing-masing secara bergantian THEN hasil setiap pemain sama persis dengan kumpulan entri pemain itu, tanpa entri hilang, ganda atau milik pemain lain.
 - GIVEN staf memiliki hak baca WHEN staf mencoba mengubah atau menghapus entri melalui setiap jalur layanan riwayat yang tersedia, termasuk tanpa menggunakan tombol antarmuka (uji terpisah) THEN layanan tidak menerima perubahan atau penghapusan dan seluruh entri kedua pemain tetap identik setelah dibaca ulang. Bila tidak ada operasi tulis pada layanan, verifikasi ketiadaannya di sisi layanan. Tampilan saja tidak cukup sebagai bukti.
-- GIVEN staf telah membuka riwayat dan pemilik kemudian mencabut kewenangan bacanya WHEN staf meminta ulang riwayat dalam sesi yang sama THEN layanan menolak permintaan baru tanpa mengirim entri. Verifikasi bersama SEC otorisasi.
+- GIVEN staf telah membuka riwayat dan pemilik kemudian mencabut kewenangan bacanya WHEN staf meminta ulang riwayat dalam sesi yang sama THEN layanan menolak permintaan baru tanpa mengirim entri. Verifikasi bersama SEC-003.
 - GIVEN riwayat awal tersimpan WHEN satu koreksi saldo sah diselesaikan melalui fungsi koreksi dan staf memuat ulang riwayat THEN muncul satu entri kompensasi bagi pemain terkait, semua entri lama tetap utuh dan riwayat pemain lain tidak berubah.
-- GIVEN pengelola event tanpa peran lain atau pemain biasa (uji terpisah) WHEN akun meminta riwayat pemain THEN sistem menolak akses tanpa mengungkap entri. Tautkan kasus ini ke SEC otorisasi saat tersedia.
+- GIVEN pengelola event tanpa peran lain atau pemain biasa (uji terpisah) WHEN akun meminta riwayat pemain THEN sistem menolak akses tanpa mengungkap entri. Uji bersama SEC-003.
 
 ### FR-006 · Pengaman perubahan administratif
 
@@ -741,7 +743,7 @@ Sistem harus memisahkan bonus graf dari hasil pekerjaan. Uji tanpa batas kapasit
 - GIVEN bonus aman atau berisiko diperoleh dari hasil graf selain alat WHEN bonus diterima THEN jenis dan cabangnya sama dengan hasil asal pada tingkat dasar. Uji kedua cabang Miner, Jewelcraft dan Alchemy.
 - GIVEN hasil asal berupa perlengkapan atau struktur WHEN bonus diterima THEN bahan dasar mengikuti jalur pertama FR-051, yaitu Tambang logam untuk kedua resep Blacksmith dan Pemotongan kristal untuk kedua resep Builder. Uji juga bonus aman yang ditahan menurut FR-007.
 - GIVEN cerita masih terbuka WHEN akun lain menjawab THEN tidak ada undian atau bonus dan hak pelaksana tetap utuh.
-- GIVEN dua jawaban pelaksana bersaing dengan akhir `MASA_KEJADIAN` WHEN sistem menyelesaikan cerita THEN hanya jawaban sah pertama sebelum batas berlaku, dengan paling banyak satu undian risiko. Tanpa jawaban sah sebelum batas, berikan bonus aman tepat pada batas. Pengulangan tidak menambah hasil.
+- GIVEN dua jawaban pelaksana bersaing dengan akhir `MASA_KEJADIAN` WHEN sistem menyelesaikan cerita THEN hanya jawaban sah pertama sebelum batas berlaku, dengan paling banyak satu undian risiko. Tanpa jawaban sah, selesaikan cerita dengan pilihan aman tepat pada batas. Berikan bonus saat itu bila akun bebas dari pembatasan. Selama pembekuan atau penangguhan, tahan bonus sesuai FR-007. Pengulangan tidak menambah hasil.
 
 ### FR-047 · Hasil tambang dan pemakaian oleh konsumen
 
@@ -937,11 +939,11 @@ Sistem harus membedakan biaya kegiatan dari biaya pembelian dan tetap menerima a
 - Sumber: GAME-371, GAME-380
 - Prioritas usulan: Must
 - Memuat USULAN: GAME-380
-- GIVEN energi habis dan jeda kerja masih aktif WHEN pemain membuka profil, memilih profesi yang diizinkan, memasang penawaran atau permintaan, membeli biasa atau menyelesaikan pertukaran THEN tiap aksi sah tetap berjalan tanpa mengubah jatah atau akhir jeda.
+- GIVEN energi habis dan jeda kerja masih aktif WHEN pemain membuka profil, memilih profesi yang diizinkan, memasang penawaran atau permintaan, membeli biasa atau menyelesaikan pertukaran THEN tiap aksi sah tetap berjalan tanpa mengubah jatah energi atau akhir jeda kerja.
 - GIVEN keadaan energi yang sama WHEN pemain menggabungkan barang, mengklaim hadiah, memasang peningkatan bengkel atau perabot, mengaktifkan perawatan atau mengisi galeri THEN tiap aksi sah tetap berjalan tanpa mengubah energi atau jeda kerja.
 - GIVEN latihan menyertai `work` atau pemain memakai kesempatan pameran WHEN kegiatan selesai THEN hanya `work` asal yang membebankan biaya dan jedanya untuk latihan. Penyerahan pameran tidak membebankan keduanya.
 - GIVEN pembelian untuk praktik WHEN praktik selesai menurut FR-004 THEN hanya biaya energi dan jeda praktik berlaku. Pembelian biasa atas unit setara tidak memicu keduanya.
-- GIVEN jumlah sesi atau aksi melebihi pola Session Model WHEN pemain mengajukan pekerjaan, transaksi pasar atau jual beli langsung yang memenuhi syarat masing-masing THEN tiap aksi berhasil tanpa penolakan karena jumlah sesi atau aksi.
+- GIVEN jumlah sesi atau aksi melebihi pola Session Model dan jatah SEC-009 masih tersedia WHEN pemain mengajukan pekerjaan, transaksi pasar atau jual beli langsung yang memenuhi syarat masing-masing THEN tiap aksi berhasil tanpa penolakan karena pola sesi. Uji pula saat pola sesi belum terlampaui. Command yang gagal karena syarat permainan tetap memakai satu kesempatan SEC-009. Saat jatah itu habis, sistem menolak command sah tanpa memakai kesempatan tambahan.
 
 ### FR-062 · Persaingan atas sisa energi
 
@@ -1307,13 +1309,13 @@ Sistem harus membatasi persetujuan pada pertukaran yang diperiksa masing-masing 
 
 Saat usulan berbayar dibuat, hitung C sebagai jumlah biaya produksi acuan seluruh unit. Harga terendah adalah bilangan bulat terkecil yang setelah dikurangi `BIAYA_TRANSFER` per pertukaran masih positif dan sekurang-kurangnya C × (1 + `UNTUNG_MINIMAL`). `UNTUNG_MINIMAL` bernilai 5%. Bulatkan harga terendah ke atas satu kali. Gunakan sampel FR-085 tanpa pembulatan antara.
 
-- Sumber: GAME-554, GAME-561, GAME-562, GAME-563, GAME-564, GAME-565, GAME-567, GAME-568, GAME-569, GAME-571, GAME-576, GAME-580, OQ-100, OQ-113
+- Sumber: GAME-290, GAME-554, GAME-561, GAME-562, GAME-563, GAME-564, GAME-565, GAME-567, GAME-568, GAME-569, GAME-571, GAME-576, GAME-580, OQ-100, OQ-113, OQ-118
 - Prioritas usulan: Must
-- Memuat USULAN: GAME-554, GAME-564
+- Memuat USULAN: GAME-290, GAME-554, GAME-564
 - GIVEN resep menghasilkan beberapa unit WHEN penjual mengajukan sejumlah unit hasilnya THEN hitung setiap bahan yang habis pada tahap terendah yang sah untuk resep. Biaya per unit sama dengan total harga acuan bahan itu dibagi jumlah hasil resep. Uji pecahan yang mengubah batas bila dibulatkan per bahan atau per unit. Harga beli aktual, energi, keausan alat produksi dan mutu hasil tidak mengubah batas.
 - GIVEN perlengkapan atau struktur bekas yang masih layak WHEN sistem menghitung batas THEN biaya per unit sama dengan biaya barang utuh dikali sisa daya tahan dibagi daya tahan penuh. Bandingkan dengan barang utuh dan barang yang tersisa satu pemakaian.
 - GIVEN penjualan bahan yang cocok kurang satu dari `JUMLAH_ACUAN` WHEN usulan dibuat THEN sistem memakai `HARGA_SISTEM` untuk bahan Toko atau `HARGA_ACUAN` untuk bahan lainnya. Uji juga tanpa penjualan. Tepat saat sampel cukup, gunakan total harga sebelum potongan dibagi total unit menurut FR-085.
-- GIVEN biaya acuan positif WHEN penjual mengajukan harga tepat pada batas atau satu satuan di bawahnya THEN hanya harga pada batas lolos. Sistem menyebut harga terendah saat menolak, tanpa penyerahan, biaya atau pemakaian jatah. Harga yang hanya menutup biaya produksi dan transfer juga ditolak. Gunakan contoh CR-009 sebagai data uji, dengan biaya acuan 100 dan biaya transfer 5. Harga 110 lolos, sedangkan 109 dan 105 ditolak.
+- GIVEN biaya acuan positif WHEN penjual mengajukan harga tepat pada batas atau satu satuan di bawahnya THEN hanya harga pada batas lolos. Sistem menyebut harga terendah saat menolak, tanpa penyerahan, biaya atau pemakaian jatah transfer. Harga yang hanya menutup biaya produksi dan transfer juga ditolak. Gunakan contoh CR-009 sebagai data uji, dengan biaya acuan 100 dan biaya transfer 5. Harga 110 lolos, sedangkan 109 dan 105 ditolak.
 - GIVEN hasil pekerjaan dasar, temuan atau barang lain tanpa bahan WHEN harga sama dengan `BIAYA_TRANSFER` atau lebih tinggi satu satuan THEN biaya produksi acuan nol dan hanya harga kedua lolos. Pada penolakan, sistem menyebut batas sebesar biaya transfer ditambah satu satuan.
 - GIVEN harga tepat pada batas saat usulan dibuat WHEN harga acuan naik sebelum persetujuan atau sesudahnya sebelum pelunasan THEN usulan yang sama tetap dapat diselesaikan dengan harga semula tanpa pemeriksaan harga ulang. Usulan baru dengan harga itu ditolak bila di bawah batas baru.
 - GIVEN harga sah menurut aturan pasar atau lelang meski di bawah batas jual beli langsung untuk barang berbiaya acuan setara WHEN pemain memakai jalur tersebut THEN sistem tidak menerapkan batas jual beli langsung. Uji pula hadiah ulang tahun yang sah menurut FR-090 tanpa bayaran atau biaya transfer.
@@ -1323,6 +1325,8 @@ Saat usulan berbayar dibuat, hitung C sebagai jumlah biaya produksi acuan seluru
 - GIVEN persetujuan sudah ada WHEN salah satu pihak menolak atau mitra, jenis, kondisi, jumlah atau pembayaran berubah THEN persetujuan lama tidak dapat menyelesaikan pertukaran meski dikirim ulang. Uji tiap perubahan sendiri.
 - GIVEN usulan tanpa barang, tanpa bayaran di luar hadiah ulang tahun atau berupa barter WHEN kedua pihak ingin bertukar THEN setiap usulan ditolak tanpa efek.
 - GIVEN kesepakatan masih berlaku WHEN stok berkurang satu unit atau alat rusak total sebelum penyelesaian THEN tidak ada penyerahan sebagian, pembayaran atau pemakaian batas.
+- GIVEN perlengkapan atau struktur gabungan bertahap yang boleh dijual WHEN penjual mengajukan harga THEN gunakan biaya resep satu barang pada tahap dan tingkat warisan GAME-290. Bandingkan dengan barang tunggal pada tahap dan tingkat itu. Jumlah masukan dan mutu hasil tidak mengubah biaya. Untuk barang bekas, kalikan biaya itu dengan proporsi daya tahan tersisa sebelum menghitung batas. Harga tepat pada batas lolos dan satu satuan di bawahnya ditolak.
+- GIVEN hasil gabungan yang boleh dijual tidak mewarisi tahap WHEN penjual mengajukan barang itu saja THEN biaya produksi acuannya nol. Sistem menolak harga sebesar `BIAYA_TRANSFER` dan menerima harga satu satuan di atasnya.
 
 ### FR-089 · Batas harian dan asal barang
 
@@ -1513,7 +1517,7 @@ Sistem harus membayar tiap hak saat klaim pertama. Gunakan kanal FR-009, penerim
 - Memuat USULAN: GAME-684, GAME-693, GAME-697, GAME-698
 - GIVEN target belum tercapai WHEN pemain mengklaim THEN tidak ada EXP, barang atau pemakaian hak. Ketika target tercapai, hadiah tetap belum cair sampai klaim.
 - GIVEN pekerjaan lintas profesi dengan pasokan campuran menurut FR-103 melengkapi target mingguan WHEN pemain mengklaim hak itu THEN ia memperoleh paket mingguan yang sama seperti ketika seluruh pasokan berasal dari mitra. Gunakan hasil undian yang sama.
-- GIVEN hak lama belum diambil dan target periode baru juga tercapai WHEN pemain mengklaim kedua hak dalam urutan berbeda THEN masing-masing memberi EXP pemain dan profesi saat targetnya tercapai tepat sekali. Uji harian dan mingguan terpisah.
+- GIVEN hak lama belum diambil dan target periode baru juga tercapai WHEN pemain mengklaim kedua hak dalam urutan berbeda THEN setiap klaim membayar EXP sekali kepada pemain dan profesi yang aktif ketika target terkait tercapai (FR-068). Uji harian dan mingguan terpisah.
 - GIVEN hak mingguan tersedia WHEN klaim sah bersaing lalu diulang THEN satu paket memuat `HASIL_LANGKA` unit bahan langka dan satu barang khas quest bila undian `PELUANG_LANGKA` berhasil. Jika undian gagal, bahan dan EXP tetap cair tanpa barang khas atau kesempatan kedua.
 - GIVEN bahan langka quest mencukupi WHEN pembuat mencoba mengganti hasil wajib salah satu profesi dengan bahan tersebut pada Mahakarya THEN pembuatan gagal tanpa konsumsi. Dengan pasokan lengkap bahan hanya memenuhi kebutuhan tambahan.
 
@@ -1673,13 +1677,15 @@ Sistem harus menerapkan masa penangguhan menurut urutan pelanggaran terbukti. Gu
 
 Sistem harus menutup penawaran, permintaan dan lelang milik akun yang diblokir permanen. Untuk lelang yang tertunda pada tenggat, uji blokir penjual dan pemenang secara terpisah.
 
-- Sumber: GAME-543, GAME-819, GAME-821
+- Sumber: GAME-542, GAME-543, GAME-819, GAME-821, OQ-119
 - Prioritas usulan: Must
-- Memuat USULAN: GAME-543, GAME-819, GAME-821
+- Memuat USULAN: GAME-542, GAME-543, GAME-819, GAME-821
 - GIVEN pemilik bot mengesahkan blokir atas pelanggaran terberat yang terbukti WHEN blokir berlaku THEN akun tetap diblokir setelah masa penangguhan biasa lewat dan penawaran serta permintaan terbukanya tidak dapat dipenuhi lagi.
 - GIVEN lelang akun itu masih terbuka dengan penawar tertinggi WHEN blokir berlaku sebelum penutupan dan keputusan diproses ulang THEN lelang batal dan dana penawar kembali bebas tepat sekali tanpa pembelian atau potongan.
 - GIVEN lelang tertunda karena pembekuan pada tenggat WHEN pemilik memblokir permanen pihak yang dibekukan THEN barang kembali kepada penjual dan seluruh dana kembali kepada pemenang tanpa potongan. Pengulangan penutupan tidak melunasi lelang atau mengembalikan aset lagi.
 - GIVEN penjualan sudah lunas WHEN pemilik memblokir salah satu pihak THEN hasil penjualan dan entri semula tetap utuh.
+- GIVEN lelang penjual aktif dengan penawar tertinggi yang telah melampaui tawaran lain WHEN pemilik memblokir permanen penawar tertinggi sebelum tenggat dan mengulang keputusan THEN tawaran itu gugur dan seluruh dananya bebas sekali. Tawaran lama tidak berlaku kembali. Barang tetap dalam lelang dengan harga awal dan tenggat terakhir yang sama. Tanpa tawaran baru, barang kembali sekali menurut FR-081.
+- GIVEN lelang itu masih terbuka WHEN pemain lain menawar di luar jendela perpanjangan THEN gunakan syarat tawaran pertama FR-080. Satu satuan di bawah harga awal ditolak. Tepat pada harga awal diterima dan hanya dana baru itu yang disisihkan. Uji juga tawaran sah dalam jendela akhir menurut FR-080.
 
 ### FR-118 · Keluhan kehilangan dan banding
 
@@ -1986,14 +1992,26 @@ Sistem harus mengganti seri masukan dengan satu karya bermutu lebih tinggi. FR-0
 
 ### FR-143 · Dashboard dan kesehatan ekonomi
 
-Web admin harus menampilkan indikator ekonomi pada dashboard. OQ-117 masih terbuka untuk definisi pemain aktif, dasar pendapatan rata-rata dan periode pengukuran.
+Web admin harus menampilkan indikator ekonomi pada dashboard. Menurut OQ-117, pemain aktif ialah akun yang menjalankan sedikitnya satu pekerjaan dalam 7 hari permainan terakhir. Untuk setiap profesi, bagi jumlah uang yang diterima dari pemain lain dan Onee-sama selama 7 hari itu dengan jumlah pemain aktif pada profesi tersebut. Definisi untuk panel ini tidak mengubah penilaian profesi sepi dengan `JENDELA_AKTIF` di FR-041.
 
-- Sumber: OQ-005/OQ-007, OQ-109, OQ-117
+- Sumber: OQ-005/OQ-007, OQ-109, OQ-117, OQ-122 dan OQ-123
 - Prioritas usulan: Must
 - GIVEN akun berwenang masuk ke situs yang sama dengan pemain (OQ-013) WHEN ia membuka dashboard admin THEN panel kesehatan ekonomi tersedia tanpa mengubah nilai pemain.
 - GIVEN saldo dan arus uang harian diketahui WHEN staf memeriksa panel THEN jumlah uang beredar cocok dengan saldo keseluruhan. Uang masuk dan keluar tampil terpisah untuk tiap hari. Uji dua hari dengan selisih bersih sama tetapi arus berbeda.
-- GIVEN harga pasar dan aktivitas per profesi diketahui WHEN staf memeriksa panel THEN harga rata-rata barang di pasar, jumlah pemain aktif dan pendapatan rata-rata per profesi cocok dengan data pembanding. Uji profesi dengan hasil berbeda menurut definisi dan periode yang kelak diputuskan melalui OQ-117.
+- GIVEN harga pasar pembanding serta beberapa profesi yang masing-masing memiliki pemain aktif, tanpa perpindahan atau penerimaan oleh akun tidak aktif WHEN staf membuka panel THEN harga rata-rata barang sesuai pembanding. Hitung tiap akun aktif sekali meski bekerja di beberapa server. Sertakan pemain aktif tanpa penerimaan dalam pembagi. Cocokkan rata-rata tiap profesi dengan jumlah penerimaan dari kedua sumber dibagi jumlah akun aktifnya, tanpa mengurangi pengeluaran.
+- GIVEN periode 7 hari permainan terakhir dengan batas hari menurut FR-059 WHEN staf memeriksa periode itu THEN pekerjaan dan penerimaan tepat pada pukul 00.00 WIB hari pertama masuk hitungan, sedangkan yang sesaat sebelumnya tidak. Pekerjaan pada hari terakhir juga masuk hitungan. Geser periode satu hari. Akun yang hanya bekerja pada hari pertama keluar dari hitungan aktif, dan penerimaan hari itu keluar dari perhitungan.
 - GIVEN akun pemain tanpa kewenangan admin WHEN ia meminta dashboard THEN tidak ada data panel admin yang dikirim.
+
+**Pendapatan per profesi (OQ-122)**
+
+- GIVEN pemain bekerja dan menerima uang sebelum dan sesudah pindah profesi secara sah dalam 7 hari permainan terakhir WHEN staf membandingkan kedua profesi THEN setiap pekerjaan dan penerimaan masuk ke profesi yang aktif saat kejadian. Pemain masuk sekali dalam pembagi tiap profesi tempat ia bekerja. Setiap penerimaan masuk sekali dalam pembilang profesi terkait.
+- GIVEN pemain menerima uang di dua profesi tetapi hanya bekerja di salah satunya selama periode itu WHEN staf memeriksa rata-rata THEN panel menghitung akun itu hanya pada profesi tempat ia bekerja dan hanya menyertakan uang yang diterimanya saat profesi itu aktif. Uji juga akun yang tidak bekerja sama sekali. Penerimaannya tidak menambah pembilang profesi mana pun.
+- GIVEN suatu profesi tidak memiliki pemain aktif selama periode itu WHEN staf melihat pendapatan rata-ratanya THEN panel menampilkan “belum ada data”. Bandingkan dengan profesi yang memiliki pemain aktif tanpa penerimaan sama sekali. Rata-ratanya nol.
+
+**Harga rata-rata barang (OQ-123)**
+
+- GIVEN pembelian penawaran pasar dengan jumlah unit dan harga per unit berbeda WHEN staf memeriksa 7 hari permainan yang sama THEN panel mengelompokkan semua pembelian itu menurut jenis, tahap, tingkat dan mutu. Untuk tiap kelompok, bagi jumlah harga sebelum potongan dengan jumlah unit yang dibeli. Ubah satu ciri barang tiap kali dan pastikan kelompoknya terpisah.
+- GIVEN pembelian penawaran tepat pada awal periode dan sesaat sebelumnya serta transaksi barang sejenis melalui permintaan, lelang dan jual beli langsung WHEN staf memeriksa harga rata-rata THEN hanya pembelian penawaran tepat pada awal periode yang masuk hitungan. Uji juga penawaran yang belum dibeli. Penawaran itu tidak menambah harga maupun jumlah unit.
 
 ### FR-144 · Konfigurasi yang diizinkan
 
@@ -2094,16 +2112,29 @@ PO menetapkan ambang NFR-001 sampai NFR-007 melalui OQ-074 dan ambang log melalu
 
 | ID | Aspek | Kondisi uji | Ambang |
 |---|---|---|---|
-| NFR-001 | Performa, respons awal | 100 pemain aktif, 20 perintah serentak | p95 paling lama 1 detik |
-| NFR-002 | Performa, hasil akhir | Beban NFR-001 | p95 paling lama 3 detik |
-| NFR-003 | Skalabilitas | Beban NFR-001 | NFR-001 dan NFR-002 tetap terpenuhi |
+| NFR-001 | Performa, respons awal | 100 pemain aktif, 20 perintah serentak selama 1 jam (OQ-117) | p95 paling lama 1 detik |
+| NFR-002 | Performa, hasil akhir | Beban NFR-001 selama 1 jam (OQ-117) | p95 paling lama 3 detik |
+| NFR-003 | Skalabilitas | Beban NFR-001 selama 1 jam (OQ-117) | NFR-001 dan NFR-002 tetap terpenuhi |
 | NFR-004 | Keandalan | Proses dimatikan mendadak di tengah aksi yang mengubah nilai, lalu permintaan diulang | Nol uang atau barang yang hilang atau ganda |
 | NFR-005 | Observability | Bot atau situs berhenti melayani | Terdeteksi paling lambat 5 menit |
 | NFR-006 | Maintainability | Seluruh FR berprioritas Must | 100% memiliki uji otomatis yang terlacak |
 | NFR-007 | Ketersediaan | Setelah pindah ke AWS, per bulan. Tidak ada target selama lokal | Paling sedikit 99% |
-| NFR-008 | Ukuran dan keutuhan log (OQ-077) | Bagi total byte log setelah kompresi dengan jumlah aksi asal. Cocokkan kembali setiap catatan §6.3 dengan catatan sebelum kompresi. | Rata-rata paling banyak 40 byte per aksi dan tidak ada catatan yang hilang |
+| NFR-008 | Ukuran dan keutuhan log (OQ-077) | Seluruh aksi asal dan catatan §6.3 setelah kompresi dan pemulihan. | Rata-rata paling banyak 40 byte per aksi dan tidak ada catatan yang hilang |
 
-Jendela ukur NFR-001 sampai NFR-003 menunggu OQ-117. Tetapkan cara verifikasi rinci sebelum G2. Untuk NFR-008, rata-rata tepat 40 byte per aksi lulus bila semua catatan utuh. Uji dua kegagalan secara terpisah. Rata-rata di atas batas gagal meski log utuh. Satu catatan hilang juga menggagalkan uji meski rata-rata di bawah batas.
+### Cara verifikasi
+
+Gunakan data awal dan urutan permintaan yang sama pada pengulangan. Catat beban, waktu pengamatan dan hasil tiap percobaan. Cara menghitung p95 dan waktu tersedia di bawah merupakan metode uji untuk tinjauan PO.
+
+| Verifikasi | Langkah dan pembanding |
+|---|---|
+| Uji NFR-001 | Siapkan 100 akun aktif. Simpan daftar command dan waktu pengiriman relatif terhadap awal uji. Selama 1 jam kirim kelompok berisi 20 command sah serentak dari akun berbeda. Putar akun, pertahankan jenis dan jadwal command yang sama saat mengulang uji, serta patuhi SEC-009. Untuk setiap command yang diterima selama jam itu, ukur selang dari penerimaan sampai respons pertama. Urutkan selang dari yang terpendek dan ambil nilai pada posisi 95% dari jumlah command, dibulatkan ke atas. Bandingkan dengan 1 detik. Periksa juga batas tiap interaksi di §8 secara terpisah. |
+| Uji NFR-002 | Untuk kumpulan command yang sama, ukur dari penerimaan sampai hasil akhir, termasuk hasil yang tiba setelah jam ukur berakhir. Hitung p95 dengan cara yang sama dan bandingkan dengan 3 detik. Laporkan respons atau hasil yang hilang. Sampel yang tidak lengkap tidak membuktikan kedua target. |
+| Uji NFR-003 | Cocokkan jumlah akun berbeda, waktu dan banyaknya command serentak dengan jadwal NFR-001 selama 1 jam. Beban yang kurang tidak membuktikan target. Pada beban yang sesuai, kedua p95 harus memenuhi batas dalam pengamatan yang sama. |
+| Uji NFR-004 | Catat saldo dan unit kedua pihak. Selesaikan pembelian FR-018 tanpa gangguan sebagai pembanding. Dari keadaan awal yang sama, hentikan layanan sebelum pelunasan saat aksi berlangsung, lalu ulangi permintaan yang sama setelah layanan pulih. Ulangi untuk gangguan sesudah pelunasan sebelum jawaban. Cocokkan uang, potongan, unit dan riwayat dengan satu penyelesaian sah menurut SEC-006 dan SEC-007. Ulangi untuk tiap jenis mutasi nilai dengan hasil normal FR terkait. |
+| Uji NFR-005 | Dalam pengujian, hentikan layanan bot dan situs secara bergantian. Untuk tiap gangguan, hitung selang sejak layanan berhenti melayani hingga deteksi pertama. Tanpa deteksi atau bila selang melebihi 5 menit, uji gagal. |
+| Uji NFR-006 | Daftarkan semua ID FR Must pada versi yang diuji. Telusuri tiap ID sampai ke uji otomatis yang memeriksa kriterianya dan jalankan kembali. Hitung persentase ID Must yang memiliki bukti eksekusi yang cocok. Hitung setiap ID sekali. Laporkan ID tanpa bukti dan hasil gagal secara terpisah. Cakupan harus 100%. |
+| Uji NFR-007 | Setelah pindah ke AWS, gunakan satu bulan kalender penuh. Batasi setiap selang gangguan bot atau situs pada bulan itu dan gabungkan waktu yang tumpang tindih. Kurangi durasi bulan dengan total waktu tidak tersedia, lalu bagi hasilnya dengan durasi bulan. Bandingkan persentase tanpa pembulatan dengan 99%. Jangan simpulkan ketersediaan dari periode tanpa data. |
+| Uji NFR-008 | Gunakan kumpulan aksi asal yang sama dengan contoh dari tiap baris §6.3. Catat jumlah aksi dan seluruh catatan awal. Bagi jumlah byte setelah kompresi dengan jumlah aksi asal, lalu pulihkan dan cocokkan setiap catatan beserta atributnya. Tepat 40 byte per aksi lulus bila semua catatan utuh. Uji terpisah rata-rata di atas batas dengan catatan utuh dan satu catatan hilang di bawah batas. Keduanya gagal. |
 
 ## 6. Security requirements dan audit
 
@@ -2210,14 +2241,25 @@ Saat menyelesaikan aksi, sistem harus memeriksa ketersediaan dana dan unit serta
 
 #### SEC-009 · Batas permintaan
 
-Sistem harus membatasi permintaan menurut `BATAS_LAJU` dalam `JENDELA_LAJU` untuk `LINGKUP_LAJU`. Definisi kelompok permintaan, cara menghitung jendela dan ambang menunggu keputusan PO melalui OQ-116. Uji tiap kelompok secara terpisah dari jeda permainan FR-060 dan penghitungan keramaian FR-125.
+Setiap akun memiliki dua jatah terpisah. Command Discord di semua server dan aksi pemain yang mengubah data di situs berbagi jatah 5 permintaan per 10 detik bergulir. Panel admin membatasi akun yang sama hingga 5 aksi yang mengubah data per 10 detik bergulir. Saat permintaan tiba, keluarkan dari hitungan terkait setiap permintaan yang sudah berumur 10 detik atau lebih.
 
-- Sumber: Playbook Phase 3 §E dan §G, OQ-075, OQ-116. Usulan kontrol laju, tanpa penetapan sanksi (GAME-814).
+Hanya penolakan karena batas permintaan yang tidak memakai jatah. Sistem menyebut sisa waktu tunggu saat menolak karena batas ini. Command yang ditolak karena aturan permainan tetap memakai satu kesempatan. Bedakan kedua jatah dari statistik sepanjang waktu FR-149, jeda FR-060 dan keramaian FR-125.
+
+- Sumber: OQ-116, OQ-121, OQ-075, OQ-109, Playbook Phase 3 §E dan §G. Klik ganda saja tidak membuktikan kesengajaan (GAME-814).
 - Prioritas usulan: Must
-- GIVEN pemakaian kurang satu dari batas dan permintaan sah WHEN permintaan tiba THEN sistem melayaninya. Setelah pemakaian kembali di bawah batas, permintaan sah berikutnya dapat dilayani lagi.
-- GIVEN batas tercapai WHEN permintaan tambahan tiba dalam jendela yang sama THEN sistem menolaknya tanpa hasil terlindungi, biaya, perubahan nilai atau perpanjangan jeda permainan. Percobaan tetap tercatat menurut SEC-005. Kelompok lain yang masih memiliki jatah tetap dapat dilayani.
-- GIVEN jatah habis dan waktu pemulihan jatah diketahui WHEN permintaan sah tiba sesaat sebelum atau tepat saat jatah itu kembali tersedia THEN percobaan pertama ditolak dan yang kedua dilayani. Uji dari keadaan awal yang sama secara terpisah menurut batas waktu yang disetujui PO.
-- GIVEN tersisa satu kesempatan WHEN dua permintaan sah tiba serentak dalam kelompok yang sama THEN hanya satu lolos pembatasan dan kedua percobaan dapat ditelusuri.
+- GIVEN jatah akun masih utuh WHEN akun mengirim lima command sah bergantian di dua server pada detik 0, 2, 4, 6 dan 8 THEN kelimanya diterima. Akun lain dengan jatah utuh tetap dapat mengirim command.
+- GIVEN lima command diterima pada detik 0, 2, 4, 6 dan 8 WHEN command keenam tiba pada detik 9 THEN sistem menolak dan menyebut sisa tunggu 1 detik. Tepat pada detik 10, command detik 0 keluar dari hitungan dan satu command sah diterima lagi. Ulangi dari keadaan yang sama dengan percobaan sesaat sebelum detik 10 yang masih harus ditolak. Teks pemberitahuan mengikuti Message Catalogue.
+- GIVEN jatah pemain habis WHEN sistem menolak command karena batas permintaan THEN percobaan masuk audit SEC-005 dan statistik FR-149 tanpa memakai jatah tambahan, energi, uang atau barang. Waktu tunggu dan jeda permainan tidak bertambah.
+- GIVEN empat command sudah terhitung dan belum ada yang berumur 10 detik WHEN pemain mengirim command kelima yang gagal karena syarat permainan THEN penolakan tercatat menurut SEC-005 dan FR-149 serta memakai kesempatan terakhir. Command sah berikutnya ditolak karena batas sampai command pertama keluar dari hitungan.
+- GIVEN tersisa satu kesempatan WHEN dua command sah akun yang sama tiba serentak di server berbeda THEN tepat satu diterima. Keduanya tercatat dan penolakan menyebut waktu hingga jatah berikutnya.
+- GIVEN jatah habis dan pilihan cerita masih sah WHEN pemain mengeklik dua kali tombol pilihan yang sama THEN sistem memproses pilihan sekali menurut FR-007 atau FR-046. Klik tidak memakai jatah command. Uji juga dengan jatah utuh dan periksa bahwa kelima kesempatan masih tersedia.
+- GIVEN konfirmasi beli dari command yang sudah terbuka masih sah dan jatah pemain habis WHEN pemain mengeklik dua kali tombol konfirmasi yang sama THEN sistem menyelesaikan satu pembelian. Ulangi dengan jatah utuh. Tombol lanjutan tidak memakai satu pun dari lima kesempatan.
+- GIVEN empat command Discord masih terhitung WHEN pemain melakukan satu aksi sah yang mengubah data di situs lalu mengirim command di server lain sebelum jatah pulih THEN aksi situs berhasil dan command ditolak karena batas. Ulangi dengan empat aksi situs dan satu command. Aksi situs berikutnya ditolak tanpa mengubah data sampai kesempatan pertama kembali tersedia.
+- GIVEN staf juga bermain dan kedua jatahnya utuh WHEN ia membuka halaman pemain dan membaca panel admin sesuai izin THEN kedua jatah tetap utuh. Ulangi saat keduanya habis. Halaman tetap dapat dibaca. Bandingkan dengan command baca `profile` di Discord yang tunduk pada batas pemain.
+- GIVEN staf berwenang melakukan lima aksi panel yang mengubah data pada detik 0, 2, 4, 6 dan 8 WHEN ia mencoba perubahan keenam pada detik 9 THEN sistem menolak tanpa mengubah sasaran atau memakai jatah tambahan dan menyebut sisa tunggu 1 detik. Tepat pada detik 10 satu perubahan sah dapat dilakukan lagi. Jatah staf lain tetap utuh bila belum dipakai.
+- GIVEN staf telah memakai seluruh jatah pemain dan belum memakai jatah panel WHEN ia melakukan perubahan yang sah di panel sebelum jatah pemain pulih THEN perubahan berhasil dan hanya memakai satu kesempatan panel. Uji arah sebaliknya dengan jatah panel habis dan jatah pemain utuh. Command sah berhasil dan hanya memakai satu kesempatan pemain.
+
+Perlindungan terhadap banjir permintaan di luar kedua hitungan dibahas pada Phase 9 (OQ-121).
 
 ## 7. Aturan bisnis lintas fitur
 
@@ -2260,4 +2302,4 @@ Batas Discord dicocokkan dengan dokumentasi resminya pada 2026-12-30.
 
 [OS-RTM-001](OS-RTM-001_Requirement-Traceability-Matrix.md) mencatat setiap sumber. [OS-SRS-002](OS-SRS-002_Use-Case-User-Story-Catalogue.md) memuat aktor, prasyarat, alur utama, alternatif, kegagalan, hasil dan FR terkait untuk alur bertahap serta setiap fungsi admin.
 
-Sebelum G2, periksa duplikasi, konflik, sumber tanpa FR, uji otomatis, kelengkapan SEC dan ambang NFR sesuai Phase 3 §K–P. Tinjau ulang cakupan setelah keputusan PO. Draf ini belum memenuhi Exit Criteria.
+[Hasil TASK-048](../ai/tasks/TASK-048-keputusan-oq-116-119-dan-kesiapan-g2.md#hasil) mencatat pemeriksaan Phase 3 §K dan §O. [Hasil TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) memperbarui butir yang berubah setelah CR-010 dan keputusan OQ-121. Setelah itu PO menyetujui OQ-122 dan OQ-123 pada FR-143. PO belum menyetujui baseline Phase 3.

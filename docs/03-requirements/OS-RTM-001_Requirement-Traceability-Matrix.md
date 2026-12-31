@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-RTM-001 |
 | Title | Requirement Traceability Matrix |
-| Version | 0.9.2 |
+| Version | 0.9.5 |
 | Status | Review |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
@@ -10,20 +10,22 @@
 | Approved By | — |
 | Approval Date | — |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010 |
 | Supersedes | — |
 
 # Requirement Traceability Matrix
 
-[SRS 0.9.2](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.5](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan web admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
+[SRS 0.9.5](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.6](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan web admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
 
 ## Cakupan awal
 
-Dari 544 ID Rule Index 1.5, sebanyak 533 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Hitungan ini tidak menentukan lingkup MVP.
+Dari 544 ID Rule Index 1.6, sebanyak 533 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Hitungan ini tidak menentukan lingkup MVP.
 
-Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memuat 150 termasuk GAME-580, dan Bab 21–25 memuat 91. Matriks memuat 867 pasangan GAME dan FR. [Hasil TASK-040](../ai/tasks/TASK-040-fr-bab-01-05.md#hasil), [Hasil TASK-041](../ai/tasks/TASK-041-fr-bab-06-12.md#hasil), [Hasil TASK-042](../ai/tasks/TASK-042-fr-bab-14-20.md#hasil), [Hasil TASK-044](../ai/tasks/TASK-044-fr-bab-21-25-admin.md#hasil) dan [Hasil TASK-046](../ai/tasks/TASK-046-selaraskan-srs-cr-009.md#hasil) merinci cakupan dan pertanyaan terbuka.
+Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memuat 150 termasuk GAME-580, dan Bab 21–25 memuat 91. Matriks memuat 869 pasangan GAME dan FR. [Hasil TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) merinci pemeriksaan dua arah dan batas cakupan.
 
-“Awal” berarti sedikitnya satu aspek sudah memiliki FR draf. Periksa seluruh teks aturan sebelum menyatakan cakupan lengkap. “Belum” berarti belum ada FR. Tanda — pada kolom lanjutan berarti belum dipetakan. Isi nama literal entitas dan operasi saat tersedia sesuai Playbook §5. Tambahkan baris bila relasi memerlukan bukti berbeda.
+[CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) mengubah GAME-580 dan GAME-821. FR-088 dan UC-004 memakai biaya resep satu barang gabungan pada tahap dan tingkat warisan GAME-290, disesuaikan dengan sisa daya tahan. Tanpa tahap, biaya acuannya nol (OQ-118). FR-117 dan UC-003 menguji blokir permanen penawar tertinggi sebelum tenggat. Tawarannya gugur, dananya bebas dan lelang berlanjut dari harga awal dengan tenggat yang sama. Tawaran berikutnya mengikuti syarat tawaran pertama GAME-542 (OQ-119).
+
+“Awal” berarti sedikitnya satu aspek sudah memiliki FR draf. Periksa seluruh teks aturan sebelum menyatakan cakupan lengkap. Baris tanpa FR bertanda DEPRECATED atau Draf Post-MVP. Tanda — pada kolom lanjutan berarti belum dipetakan. Isi nama literal entitas dan operasi saat tersedia sesuai Playbook §5. Tambahkan baris bila relasi memerlukan bukti berbeda.
 
 ## [Bab 01 · Player](../02-gdd/01-player.md)
 
@@ -250,7 +252,7 @@ Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memua
 | GAME-287 | FR-049 | Awal | — | — | — | — |
 | GAME-288 | FR-008, FR-028, FR-049 | Awal | — | — | — | — |
 | GAME-289 | FR-031 | Awal | — | — | — | — |
-| GAME-290 | FR-027, FR-031, FR-050 | Awal | — | — | — | — |
+| GAME-290 | FR-027, FR-031, FR-050, FR-088 | Awal | — | — | — | — |
 | GAME-291 | FR-024, FR-050 | Awal | — | — | — | — |
 | GAME-292 | FR-038 | Awal | — | — | — | — |
 | GAME-293 | FR-030, FR-049 | Awal | — | — | — | — |
@@ -418,7 +420,7 @@ Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memua
 | GAME-539 | FR-079 | Awal | — | — | — | — |
 | GAME-540 | FR-079 | Awal | — | — | — | — |
 | GAME-541 | FR-032, FR-080 | Awal | — | — | — | — |
-| GAME-542 | FR-080, FR-081 | Awal | — | — | — | — |
+| GAME-542 | FR-080, FR-081, FR-117 | Awal | — | — | — | — |
 | GAME-543 | FR-020, FR-080, FR-081, FR-115, FR-117 | Awal | — | — | — | — |
 | GAME-544 | FR-080 | Awal | — | — | — | — |
 | GAME-545 | FR-021, FR-081 | Awal | — | — | — | — |
@@ -696,11 +698,11 @@ Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memua
 
 ## Web admin
 
-OQ-005 dan OQ-007 menjadi sumber dua belas fungsi web admin. Seluruh baris memiliki tautan awal. FR-006 juga berlaku pada setiap perubahan nilai atau hak akses. FR-115–121 menguji aturan moderasi terkait di GDD secara terpisah. Cakupan log mengikuti OQ-075. OQ-013 dan OQ-021 membahas situs pemain. OQ-109 sampai OQ-112 memperinci indikator, konfigurasi, maintenance dan pencarian. Definisi dan periode panel menunggu OQ-117. Lihat [pemetaan panel](#alur-panel) untuk SEC dan use case tiap fungsi.
+OQ-005 dan OQ-007 menjadi sumber dua belas fungsi web admin. Seluruh baris memiliki tautan awal. FR-006 juga berlaku pada setiap perubahan nilai atau hak akses. FR-115–121 menguji aturan moderasi terkait di GDD secara terpisah. Cakupan log mengikuti OQ-075. OQ-013 dan OQ-021 membahas situs pemain. OQ-109 sampai OQ-112 memperinci indikator, konfigurasi, maintenance dan pencarian. OQ-117 menetapkan periode 7 hari permainan untuk pemain aktif dan pendapatan rata-rata per profesi (FR-143, UC-010). OQ-122 menetapkan pengelompokan pendapatan per profesi dan OQ-123 menetapkan harga rata-rata barang di pasar. Lihat [pemetaan panel](#alur-panel) untuk SEC dan use case tiap fungsi.
 
 | Sumber dan fungsi | Requirement | Status | Komponen | Entitas DB | Endpoint / Command | Test Case |
 |---|---|---|---|---|---|---|
-| OQ-005/OQ-007, OQ-109, OQ-117 · Dashboard dan panel kesehatan ekonomi | FR-143 | Awal | — | — | — | — |
+| OQ-005/OQ-007, OQ-109, OQ-117, OQ-122 dan OQ-123 · Dashboard dan panel kesehatan ekonomi | FR-143 | Awal | — | — | — | — |
 | OQ-005/OQ-007, OQ-103, OQ-110 · Konfigurasi | FR-144 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Koreksi saldo melalui entri ledger kompensasi | FR-145 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Edit inventory pemain | FR-146 | Awal | — | — | — | — |
@@ -717,7 +719,8 @@ OQ-005 dan OQ-007 menjadi sumber dua belas fungsi web admin. Seluruh baris memil
 
 | Sumber | Requirement | Pemeriksaan |
 |---|---|---|
-| OQ-074, OQ-117 | NFR-001, NFR-002, NFR-003 | Beban dan ambang menurut OQ-074. Jendela ukur menunggu OQ-117. |
+| OQ-074, OQ-117 | NFR-001, NFR-002, NFR-003 | Beban dan ambang menurut OQ-074. Ukur selama 1 jam menurut OQ-117. |
+| OQ-074 | NFR-004, NFR-005, NFR-006, NFR-007 | Pemulihan nilai, deteksi gangguan, cakupan uji otomatis dan ketersediaan menurut [SRS §5](OS-SRS-001_Software-Requirements-Specification.md#5-non-functional-requirements). |
 | OQ-077 | NFR-008 | Ukuran log setelah kompresi dan keutuhan catatan menurut [SRS §5](OS-SRS-001_Software-Requirements-Specification.md#5-non-functional-requirements) dan SEC-005. |
 
 ## Kontrol keamanan
@@ -734,11 +737,11 @@ OQ-005 dan OQ-007 menjadi sumber dua belas fungsi web admin. Seluruh baris memil
 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai) | Keadaan dan riwayat nilai | FR-005, FR-018, FR-081, FR-088, FR-145, FR-146 |
 | [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti) | Perubahan dan bukti tidak terpisah | Setiap mutasi nilai, termasuk FR-004, FR-018, FR-120 |
 | [SEC-008](OS-SRS-001_Software-Requirements-Specification.md#sec-008--persaingan-lintas-kanal) | Persaingan dan pembekuan | FR-004, FR-019, FR-078, FR-081, FR-115, FR-117, FR-124 |
-| [SEC-009](OS-SRS-001_Software-Requirements-Specification.md#sec-009--batas-permintaan) | Laju permintaan, menunggu OQ-116 | Lintas alur. Bedakan dari FR-060, FR-082 dan FR-125 |
+| [SEC-009](OS-SRS-001_Software-Requirements-Specification.md#sec-009--batas-permintaan) | OQ-116 dan OQ-121. Tiap akun memiliki dua jatah terpisah, masing-masing 5 aksi per 10 detik bergulir. Uji keduanya pada staf yang juga bermain. | FR-007, FR-009, FR-046, FR-061, FR-149 dan seluruh alur panel. Bedakan dari FR-060, FR-082 dan FR-125 |
 
 ## Alur pemain
 
-[OS-SRS-002](OS-SRS-002_Use-Case-User-Story-Catalogue.md) merinci tiap alur. SEC-001 dan SEC-005 berlaku di semua baris, SEC-002 untuk akses pribadi di situs. Terapkan SEC-009 sesuai kelompok yang kelak ditetapkan.
+[OS-SRS-002](OS-SRS-002_Use-Case-User-Story-Catalogue.md) merinci tiap alur. SEC-001 dan SEC-005 berlaku di semua baris, SEC-002 untuk akses pribadi di situs. SEC-009 menghitung command Discord lintas server bersama aksi pemain yang mengubah data di situs. Membaca halaman, memilih jawaban cerita dan menekan tombol lanjutan command tidak memakai jatah. Klik ganda pada tombol yang sama diproses sekali. Setiap penolakan command tercatat. Penolakan karena aturan permainan memakai satu kesempatan. Hanya penolakan karena batas permintaan yang tidak memakai jatah.
 
 | Use case | Alur | FR terkait | Kontrol tambahan |
 |---|---|---|---|
@@ -754,7 +757,7 @@ OQ-005 dan OQ-007 menjadi sumber dua belas fungsi web admin. Seluruh baris memil
 
 ## Alur panel
 
-Setiap fungsi OQ-005/OQ-007 memakai SEC-002, SEC-003 dan SEC-005. SEC-009 masih menunggu OQ-116. Kolom terakhir menambahkan kontrol khusus. FR utama mengikuti urutan tabel [Web admin](#web-admin). FR pendukung tercantum pada tiap use case.
+Setiap fungsi OQ-005/OQ-007 memakai SEC-002, SEC-003 dan SEC-005. Menurut SEC-009 (OQ-116 dan OQ-121), hanya aksi panel yang mengubah data yang memakai jatah admin. Membaca halaman tidak memakai jatah. Batas panel dan pemain berlaku sendiri-sendiri untuk akun yang sama. Kolom terakhir menambahkan kontrol khusus. FR utama mengikuti urutan tabel [Web admin](#web-admin). FR pendukung tercantum pada tiap use case.
 
 | Use case | Fungsi | FR utama | Kontrol tambahan |
 |---|---|---|---|
