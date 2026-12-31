@@ -6,7 +6,7 @@
 | Status | Aktif |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-21 |
-| Last Updated | 2026-12-28 |
+| Last Updated | 2026-12-31 |
 | Approved By | — |
 | Related ADR | — |
 | Related CR | — |
@@ -15,6 +15,27 @@
 # Gate Log
 
 Format mengikuti OS-PLAYBOOK-001 v2.3 §12.1. Entri hanya ditambah, terbaru di paling atas.
+
+## G2: penutupan Phase 3
+
+| Field | Nilai |
+|---|---|
+| Gate | G2 |
+| Tanggal | 2026-12-31 |
+| Fase Tercakup | Phase 3 |
+| Status | GO WITH CONDITIONS |
+| Deliverables | OS-SRS-001 1.0, OS-RTM-001 1.0, OS-SRS-002 1.0 (Approved). System Constraints ada di SRS §8 |
+| Conditions | OQ-003 (tujuan gambling): PO, sebelum desain rinci atau implementasi gambling dimulai. OQ-022 (dasar ukuran kriteria 10%): PO, sebelum Gate 5. Keduanya terbawa dari G1 |
+| Open Questions | blocking jatuh tempo: 0 / blocking terjadwal: 7 (OQ-003, OQ-009a, OQ-009b, OQ-010, OQ-012, OQ-021, OQ-051 lingkup MVP) / non-blocking: 15 (OQ-011, OQ-022, OQ-023, OQ-024, OQ-030, OQ-034, OQ-081, OQ-082, OQ-084, OQ-087, OQ-097, OQ-098, OQ-114, OQ-115, OQ-120) |
+| Jeda Tinjau | revisi terakhir dan tinjau 2026-12-31. Jeda satu hari §12.2 tidak dipenuhi, karena PO meminta pengesahan dipercepat |
+| Approved By | Vivaldi (Product Owner), 2026-12-31 15:20 (UTC+9) |
+
+Catatan:
+- Kelengkapan: skrip mencocokkan 544 ID GDD dengan Rule Index dan 869 pasangan GAME dan FR dua arah. Setiap dari 152 FR punya sumber dan kriteria.
+- Pertentangan: Claude membaca seluruh FR dan alur terhadap GDD 1.6 di sesi terpisah dari penulisan dan tidak menemukan pertentangan.
+- PO memutuskan OQ-124 dan OQ-125 bersama gate ini. Blok kriteria OQ-125 ditulis sesudah keputusan PO.
+- Persetujuan 1.0 mencakup aturan berlabel USULAN sebagai sumber dan usulan metode uji NFR. Prioritas Must belum menetapkan rilis. Lingkup rilis ditentukan di Phase 4.
+- Rincian: `docs/03-requirements/phase3-exit-review.md`. Pemeriksaan AI adalah masukan; keputusan oleh PO.
 
 ## G1: penutupan (Phase 1 dan Phase 2)
 

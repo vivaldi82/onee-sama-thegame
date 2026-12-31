@@ -2,13 +2,13 @@
 |---|---|
 | Document ID | OS-SRS-001 |
 | Title | Software Requirements Specification |
-| Version | 0.9.5 |
-| Status | Review |
+| Version | 1.0 |
+| Status | Approved |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-31 |
-| Approved By | — |
-| Approval Date | — |
+| Approved By | Vivaldi (Product Owner) |
+| Approval Date | 2026-12-31 |
 | Related ADR | — |
 | Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010 |
 | Supersedes | — |
@@ -17,7 +17,7 @@
 
 ## 1. Pendahuluan dan pemeriksaan masuk
 
-Versi tinjauan ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan dua belas fungsi web admin. PO belum menilai G2.
+Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan dua belas fungsi web admin. PO menilai G2 pada 2026-12-31 ([Gate Log](../00-project/OS-GATE-001_Gate-Log.md)).
 
 | Phase 3 §C | Hasil 29 Desember 2026 | Bukti lokal |
 |---|---|---|
@@ -709,7 +709,7 @@ Sistem harus mengakui pekerjaan pelaksana saat selesai. Uji dengan profesi di ba
 
 ### FR-044 · Perbandingan pendapatan profesi
 
-Peninjau parameter Phase 7 harus membandingkan pendapatan per energi kelima profesi. Kriteria ini menunggu definisi pengukuran di Hasil TASK-041 dan tidak menyatakan hasil simulasi.
+Peninjau parameter Phase 7 harus membandingkan pendapatan per energi kelima profesi. Kriteria ini menunggu definisi pengukuran di OQ-082 dan tidak menyatakan hasil simulasi.
 
 - Sumber: GAME-231
 - Prioritas usulan: Must
@@ -2077,13 +2077,15 @@ Web admin harus menampilkan jumlah pemakaian tiap perintah sepanjang waktu untuk
 
 Web admin harus memungkinkan perubahan status maintenance global. Gunakan FR-006 untuk kedua arah perubahan.
 
-- Sumber: OQ-005/OQ-007, OQ-111
+- Sumber: OQ-005/OQ-007, OQ-111, OQ-125
 - Prioritas usulan: Must
 - GIVEN status maintenance tidak aktif WHEN pelaku berwenang mengaktifkannya lalu membaca kembali status THEN status aktif. Uji arah sebaliknya dari keadaan aktif.
 - GIVEN pelaku tanpa kewenangan WHEN ia mencoba mengaktifkan atau menonaktifkan maintenance THEN status semula tetap dan percobaan tercatat sebagai penolakan.
 - GIVEN perubahan status diajukan WHEN pelaku belum memenuhi FR-006 THEN status dan hak tetap. Uji pengiriman ulang keputusan sah tanpa pembalikan status kedua.
 - GIVEN aksi pemain sedang berjalan WHEN maintenance mulai berlaku THEN aksi itu selesai sekali. Sistem menolak aksi baru pemain dengan pemberitahuan tanpa biaya atau hasil. Uji di kedua kanal. Staf tetap dapat memakai panel sesuai izin.
 - GIVEN lelang, party, temuan, permintaan pemain dan permintaan Onee-sama masih terbuka WHEN maintenance berlangsung lalu berakhir THEN setiap tenggat bertambah sebesar durasi maintenance. Uji tenggat lama yang terlewati selama maintenance. Sisa waktu saat layanan kembali sama dengan saat maintenance dimulai, termasuk setelah pengiriman ulang keputusan. Aksi baru yang sah kembali diterima.
+- GIVEN cerita belum dijawab, penawaran pasar, spesialti aktif dan musim masih berjalan WHEN maintenance berlangsung lalu berakhir THEN masing-masing berlanjut dengan sisa waktu yang sama seperti saat maintenance dimulai. Uji masa yang semula berakhir di tengah maintenance. Cerita tidak terselesaikan otomatis dan paket tidak kembali ke penjual sebelum sisa waktunya habis (OQ-125).
+- GIVEN jeda aksi, jeda pindah profesi, sanksi berwaktu dan hari WIB masih berjalan WHEN maintenance berlangsung melewati akhirnya THEN masing-masing berakhir pada waktu semula (OQ-125).
 
 ### FR-151 · Pencarian dan profil pemain
 
@@ -2127,7 +2129,7 @@ Gunakan data awal dan urutan permintaan yang sama pada pengulangan. Catat beban,
 
 | Verifikasi | Langkah dan pembanding |
 |---|---|
-| Uji NFR-001 | Siapkan 100 akun aktif. Simpan daftar command dan waktu pengiriman relatif terhadap awal uji. Selama 1 jam kirim kelompok berisi 20 command sah serentak dari akun berbeda. Putar akun, pertahankan jenis dan jadwal command yang sama saat mengulang uji, serta patuhi SEC-009. Untuk setiap command yang diterima selama jam itu, ukur selang dari penerimaan sampai respons pertama. Urutkan selang dari yang terpendek dan ambil nilai pada posisi 95% dari jumlah command, dibulatkan ke atas. Bandingkan dengan 1 detik. Periksa juga batas tiap interaksi di §8 secara terpisah. |
+| Uji NFR-001 | Siapkan 100 akun aktif. Simpan daftar command dan waktu pengiriman relatif terhadap awal uji. Selama 1 jam kirim satu kelompok berisi 20 command sah serentak dari akun berbeda setiap 10 detik (OQ-124). Jumlahnya 360 kelompok atau 7.200 command. Putar akun, pertahankan jenis dan jadwal command yang sama saat mengulang uji, serta patuhi SEC-009. Untuk setiap command yang diterima selama jam itu, ukur selang dari penerimaan sampai respons pertama. Urutkan selang dari yang terpendek dan ambil nilai pada posisi 95% dari jumlah command, dibulatkan ke atas. Bandingkan dengan 1 detik. Periksa juga batas tiap interaksi di §8 secara terpisah. |
 | Uji NFR-002 | Untuk kumpulan command yang sama, ukur dari penerimaan sampai hasil akhir, termasuk hasil yang tiba setelah jam ukur berakhir. Hitung p95 dengan cara yang sama dan bandingkan dengan 3 detik. Laporkan respons atau hasil yang hilang. Sampel yang tidak lengkap tidak membuktikan kedua target. |
 | Uji NFR-003 | Cocokkan jumlah akun berbeda, waktu dan banyaknya command serentak dengan jadwal NFR-001 selama 1 jam. Beban yang kurang tidak membuktikan target. Pada beban yang sesuai, kedua p95 harus memenuhi batas dalam pengamatan yang sama. |
 | Uji NFR-004 | Catat saldo dan unit kedua pihak. Selesaikan pembelian FR-018 tanpa gangguan sebagai pembanding. Dari keadaan awal yang sama, hentikan layanan sebelum pelunasan saat aksi berlangsung, lalu ulangi permintaan yang sama setelah layanan pulih. Ulangi untuk gangguan sesudah pelunasan sebelum jawaban. Cocokkan uang, potongan, unit dan riwayat dengan satu penyelesaian sah menurut SEC-006 dan SEC-007. Ulangi untuk tiap jenis mutasi nilai dengan hasil normal FR terkait. |
@@ -2279,7 +2281,7 @@ Status USULAN pada aturan asal tetap berlaku. Kolom FR menunjukkan tempat penguj
 | Pernikahan tidak memberi kuasa atas aset pasangan. Kedua pihak tetap harus menyetujui isi jual beli yang sama. Hadiah ulang tahun ikut mengurangi batas pengirim. | GAME-561, GAME-562, GAME-566, GAME-576, GAME-603, GAME-610 | FR-088, FR-089, FR-090, FR-092 |
 | Pembekuan lebih dahulu menggagalkan transaksi biasa bagi kedua pihak. Hasil yang sudah lunas tetap berlaku. Lelang pada tenggat mengikuti SEC-008. Bonus aman cerita dan paket event yang tertahan tidak boleh terbit dua kali. | GAME-235, GAME-543, GAME-807, GAME-815, GAME-845 | FR-007, FR-046, FR-078, FR-081, FR-112, FR-115 |
 | Setiap perubahan nilai atau hak oleh staf maupun pemilik memerlukan alasan dan dua langkah konfirmasi. Koreksi memerlukan persetujuan pemilik, menambah entri kompensasi sebesar selisih terbukti dan tidak membuka kembali klaim. | OQ-005/OQ-007, OQ-075, GAME-802, GAME-803, GAME-811, GAME-813, GAME-847 | FR-005, FR-006, FR-120, FR-123, FR-145, FR-146, FR-147, FR-152 |
-| Saat maintenance, aksi baru pemain ditolak dengan pemberitahuan, aksi berjalan diselesaikan dan staf tetap dapat memakai panel. Tenggat lelang, party, temuan dan permintaan bertambah selama maintenance. | OQ-005/OQ-007, OQ-111 | FR-150, FR-081, FR-082, FR-087, FR-127, FR-130 |
+| Saat maintenance, aksi baru pemain ditolak dengan pemberitahuan, aksi berjalan diselesaikan dan staf tetap dapat memakai panel. Tenggat lelang, party, temuan dan permintaan bertambah selama maintenance. Sisa waktu cerita, penawaran pasar, spesialti aktif dan musim ikut berhenti lalu berlanjut (OQ-125). Jeda tunggu, sanksi dan pergantian hari atau minggu tetap berjalan. | OQ-005/OQ-007, OQ-111, OQ-125 | FR-150, FR-081, FR-082, FR-087, FR-127, FR-130 |
 
 ## 8. System Constraints Register
 
@@ -2302,4 +2304,4 @@ Batas Discord dicocokkan dengan dokumentasi resminya pada 2026-12-30.
 
 [OS-RTM-001](OS-RTM-001_Requirement-Traceability-Matrix.md) mencatat setiap sumber. [OS-SRS-002](OS-SRS-002_Use-Case-User-Story-Catalogue.md) memuat aktor, prasyarat, alur utama, alternatif, kegagalan, hasil dan FR terkait untuk alur bertahap serta setiap fungsi admin.
 
-[Hasil TASK-048](../ai/tasks/TASK-048-keputusan-oq-116-119-dan-kesiapan-g2.md#hasil) mencatat pemeriksaan Phase 3 §K dan §O. [Hasil TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) memperbarui butir yang berubah setelah CR-010 dan keputusan OQ-121. Setelah itu PO menyetujui OQ-122 dan OQ-123 pada FR-143. PO belum menyetujui baseline Phase 3.
+[Hasil TASK-048](../ai/tasks/TASK-048-keputusan-oq-116-119-dan-kesiapan-g2.md#hasil) mencatat pemeriksaan Phase 3 §K dan §O. [Hasil TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) memperbarui butir yang berubah setelah CR-010 dan keputusan OQ-121. Setelah itu PO menyetujui OQ-122 dan OQ-123 pada FR-143. PO menyetujui baseline Phase 3 pada 2026-12-31. [Tinjauan akhir](phase3-exit-review.md) memuat pemeriksaannya.

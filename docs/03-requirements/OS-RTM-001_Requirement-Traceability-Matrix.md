@@ -2,20 +2,20 @@
 |---|---|
 | Document ID | OS-RTM-001 |
 | Title | Requirement Traceability Matrix |
-| Version | 0.9.5 |
-| Status | Review |
+| Version | 1.0 |
+| Status | Approved |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-31 |
-| Approved By | — |
-| Approval Date | — |
+| Approved By | Vivaldi (Product Owner) |
+| Approval Date | 2026-12-31 |
 | Related ADR | — |
 | Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010 |
 | Supersedes | — |
 
 # Requirement Traceability Matrix
 
-[SRS 0.9.5](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.6](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan web admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
+[SRS 1.0](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.6](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan web admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
 
 ## Cakupan awal
 
@@ -709,7 +709,7 @@ OQ-005 dan OQ-007 menjadi sumber dua belas fungsi web admin. Seluruh baris memil
 | OQ-005/OQ-007 · Role dan kewenangan staf | FR-147 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Log aktivitas staf dan pemilik | FR-148 | Awal | — | — | — | — |
 | OQ-005/OQ-007, OQ-075, OQ-109 · Statistik pemain | FR-149 | Awal | — | — | — | — |
-| OQ-005/OQ-007, OQ-111 · Switch maintenance | FR-150 | Awal | — | — | — | — |
+| OQ-005/OQ-007, OQ-111, OQ-125 · Switch maintenance | FR-150 | Awal | — | — | — | — |
 | OQ-005/OQ-007, OQ-112 · Pencarian dan profil pemain | FR-151 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Riwayat ledger per pemain (hanya baca) | FR-005 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Freeze/suspend pemain | FR-152 | Awal | — | — | — | — |

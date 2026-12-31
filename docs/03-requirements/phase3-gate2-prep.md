@@ -1,5 +1,7 @@
 # Persiapan Gate 2
 
+Gate 2 sudah dinilai pada 2026-12-31. Lihat [Gate Log](../00-project/OS-GATE-001_Gate-Log.md) dan [tinjauan akhir](phase3-exit-review.md). Isi di bawah adalah catatan sebelum penilaian.
+
 Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31 atas SRS dan RTM 0.9.5, OS-SRS-002 0.9.4 dan GDD 1.6. Keadaan setiap butir §K dan §O beserta buktinya ada di [TASK-048](../ai/tasks/TASK-048-keputusan-oq-116-119-dan-kesiapan-g2.md#hasil) dan [TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil).
 
 ## Yang harus selesai sebelum penilaian

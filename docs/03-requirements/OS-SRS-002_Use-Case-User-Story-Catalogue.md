@@ -2,13 +2,13 @@
 |---|---|
 | Document ID | OS-SRS-002 |
 | Title | Use Case & User Story Catalogue |
-| Version | 0.9.4 |
-| Status | Review |
+| Version | 1.0 |
+| Status | Approved |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
-| Approved By | — |
-| Approval Date | — |
+| Approved By | Vivaldi (Product Owner) |
+| Approval Date | 2026-12-31 |
 | Related ADR | — |
 | Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010 |
 | Supersedes | — |
@@ -268,7 +268,7 @@ Sebagai pengelola layanan, saya ingin menghentikan aksi baru sementara pekerjaan
 | Alur utama | Staf mengaktifkan maintenance melalui UC-021 dan memeriksa status. Aksi berjalan selesai, pemain mendapat pemberitahuan saat aksi baru ditolak dan staf tetap dapat memakai panel. |
 | Alternatif | Dari keadaan aktif, staf menonaktifkan maintenance dengan pengaman yang sama dan memeriksa status kembali. |
 | Kegagalan | Tanpa kewenangan atau konfirmasi lengkap, status tidak berubah. |
-| Hasil | Tenggat lelang, party, temuan dan permintaan bertambah sebesar durasi maintenance (OQ-111). Pengulangan keputusan tidak membalikkan status. |
+| Hasil | Tenggat lelang, party, temuan dan permintaan bertambah sebesar durasi maintenance (OQ-111). Sisa waktu cerita, penawaran pasar, spesialti aktif dan musim ikut berhenti lalu berlanjut (OQ-125). Pengulangan keputusan tidak membalikkan status. |
 | FR terkait | FR-150, FR-006 |
 
 ### UC-018 · Mencari dan memeriksa profil
