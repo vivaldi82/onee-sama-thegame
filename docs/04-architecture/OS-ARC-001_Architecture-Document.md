@@ -261,7 +261,14 @@ PO meminta dashboard yang menunjukkan arti setiap angka dan pengaruhnya pada eko
 | Akun dan profesi | Hari, akun dan profesi yang aktif saat kejadian | Penanda pernah bekerja dan uang yang diterima dari pemain lain serta Onee-sama |
 | Harga | Hari, jenis, tahap, tingkat dan mutu | Jumlah harga sebelum potongan dan jumlah unit dari pembelian penawaran pasar |
 
-Pendapatan rata-rata per profesi (FR-143) dihitung dari ringkasan kedua. Akun yang tidak bekerja di profesi itu selama periode dikeluarkan bersama penerimaannya. Dua angka usulan di OS-UX-005 §3, yaitu barang buatan yang laku dan uang di 10% pemain teratas, menunggu keputusan PO dan belum memiliki ringkasan.
+Pendapatan rata-rata per profesi (FR-143) dihitung dari ringkasan kedua. Akun yang tidak bekerja di profesi itu selama periode dikeluarkan bersama penerimaannya.
+
+PO memilih menambah dua angka (2026-12-31 17:59). Keduanya masih usulan sampai CR Major setelah CR-016 disetujui. Rumusnya ada di OS-UX-005 §3:
+
+| Angka usulan | Data yang diperlukan |
+|---|---|
+| Barang buatan yang laku per profesi | Jumlah unit dibuat dan unit yang dibeli atau diserahkan untuk permintaan, per hari dan profesi pembuat. Rumus utama juga memerlukan hari pembuatan pada setiap tumpukan. Pilihan yang lebih ringan membagi unit terjual dengan unit dibuat pada periode yang sama, dan hasilnya dapat melebihi 100%. Pilihan menunggu hasil TASK-059 |
+| Uang di 10% pemain teratas | Saldo akun aktif saat dashboard dibuka. Untuk perubahan mingguan, satu nilai per hari disimpan berdasarkan saldo pada pergantian hari menurut ledger |
 
 - Rata-rata mingguan dihitung dari jumlah dan banyaknya data, bukan dari rata-rata harian.
 - Ledger tetap menjadi acuan. Pemeriksaan malam mencocokkan ringkasan hari terakhir dengan ledger. Ringkasan dapat dihapus dan dibuat ulang.
