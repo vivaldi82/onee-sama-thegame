@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-006 |
 | Title | Story Catalogue |
-| Version | 0.3 |
+| Version | 0.4 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -57,26 +57,34 @@ Kit menaikkan peluang (GAME-236), sehingga kalimat dengan kit tidak pernah lebih
 
 ## 3. Susunan pesan
 
-Teks ini menggantikan kunci bernama sama di OS-UX-003 bagian 5 setelah TASK-058 selesai. Kunci lain di sana tetap berlaku.
+Teks ini sudah dipindahkan ke OS-UX-003 0.3 bagian 5 pada cabang `claude/phase10-perbaikan-ux`. Bila keduanya berbeda, OS-UX-003 yang berlaku.
+
+Isi cerita dan akhirnya tampil di channel. Pilihan, petunjuk peluang dan semua kalimat tentang kit hanya terlihat oleh pemain, supaya orang lain tidak mengetahui isi tasnya (OQ-129, temuan T10 di TASK-058).
 
 | Kunci | Teks |
 |---|---|
 | `cerita.pilihan` | {pilihan_aman}: bonus kecil yang pasti kamu dapat. {pilihan_berisiko}: bonusnya lebih besar, tetapi pilihan ini {peluang}. Kalau gagal, tidak ada bonus. |
-| `cerita.kit` | {kalimat_kit} Kalau berhasil, kamu juga mendapat {bahan}. Satu kit habis, berhasil atau tidak. |
+| `cerita.kit` | {kalimat_kit} Kalau berhasil, kamu juga mendapat {bahan} yang terikat padamu dan tidak bisa dijual. Satu kit habis, berhasil atau tidak. |
 | `cerita.aman` | {hasil_aman} Kamu menerima {bonus}. |
 | `cerita.sukses` | {hasil_berhasil} Kamu menerima {bonus}. |
-| `cerita.sukses_kit` | {hasil_berhasil} Kamu menerima {bonus}. Kitmu juga berguna: {bahan} masuk ke tasmu dan terikat padamu. |
+| `cerita.sukses_kit` | Kitmu berguna: {bahan} masuk ke tasmu dan terikat padamu. Kitnya sudah habis. |
 | `cerita.gagal` | {hasil_gagal} Tidak ada bonus kali ini. Hasil kerjamu tetap utuh. |
 | `cerita.habis_waktu` | Waktu memilih sudah habis, jadi kamu mengambil jalan aman. {hasil_aman} Kamu menerima {bonus}. |
 
-Tombolnya memuat tulisan pada kolom Aman dan Berisiko, ditambah **Pakai kit** untuk cerita `work`. Pada saat memilih, jumlah bonus tidak ditulis. Jumlahnya tampil setelah hasil keluar. Ini tafsir Claude atas permintaan supaya cerita tidak berpaku pada angka.
+Pesan di channel hanya memiliki tombol **Jawab cerita**. Tombol pada pilihan pribadi memuat tulisan pada kolom Aman dan Berisiko, ditambah **Pakai kit** untuk cerita `work` bila pemain memilikinya. Pada saat memilih, jumlah bonus tidak ditulis. Jumlahnya tampil setelah hasil keluar. Ini tafsir Claude atas permintaan supaya cerita tidak berpaku pada angka.
 
 Contoh lengkap, dengan peluang tingkat 2 yang hanya dipakai sebagai contoh:
 
-> Upahmu sudah diterima. Sekarang ada satu keputusan.
->
+Di channel:
+
 > Kamu menyusuri tambang sampai lorongnya bercabang dua. Di kiri, kamu mengenali tiang-tiang yang pernah kamu lewati. Dari kanan, angin dingin menyentuh wajahmu, padahal seharusnya itu jalan buntu. Kamu mengangkat lampu ke arah sana, dan jauh di dalam gelap, sesuatu balas berkilau.
 >
+> Upahmu sudah diterima, jadi pilihlah dengan tenang.
+>
+> [Jawab cerita]
+
+Hanya terlihat pemain, setelah tombol itu ditekan:
+
 > **Lewat lorong kiri**: bonus kecil yang pasti kamu dapat.
 >
 > **Masuk lorong kanan**: bonusnya lebih besar, tetapi pilihan ini lebih sering gagal. Kalau gagal, tidak ada bonus.
