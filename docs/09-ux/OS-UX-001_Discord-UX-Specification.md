@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-001 |
 | Title | Discord UX Specification |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | CR-017, CR-018 dan CR-019, semuanya di luar draf ini |
+| Related CR | CR-016, CR-017 dan CR-018. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
 # Rancangan pengalaman di Discord
@@ -20,8 +20,8 @@ Dokumen ini adalah eksplorasi Phase 10 untuk [lingkup rilis pertama](../01-produ
 
 | Masukan yang disyaratkan Phase 10 | Keadaan pada 2026-12-31 |
 |---|---|
-| GDD 1.0 atau lebih | Ada, OS-GDD-001 1.8 |
-| MVP Scope Baseline | Ada, OS-MVP-001 1.0 |
+| GDD 1.0 atau lebih | Ada, OS-GDD-001 1.9 (CR-018) |
+| MVP Scope Baseline | Ada, OS-MVP-001 1.1 |
 | API Specification, Internal Service Contract dan Error Code Catalogue | Belum ada, menunggu Phase 8 |
 | Permission Matrix | Belum ada, menunggu Phase 9 |
 
@@ -31,9 +31,9 @@ Penanda berikut dipakai di keempat dokumen UX:
 - **USULAN**: pilihan rancangan Claude yang belum dinilai Product Owner.
 - `NAMA_PARAMETER`: angka milik GDD atau Economy Design Document. Draf ini tidak mengisi nilainya.
 
-Dokumen pasangan: [katalog command](OS-UX-002_Command-Catalogue.md), [katalog pesan](OS-UX-003_Message-and-Error-Copy-Catalogue.md) dan [rancangan situs](OS-UX-004_Web-UX-and-Wireframes.md).
+Dokumen pasangan: [katalog command](OS-UX-002_Command-Catalogue.md), [katalog pesan](OS-UX-003_Message-and-Error-Copy-Catalogue.md) dan [rancangan situs dan aplikasi Owner](OS-UX-004_Web-UX-and-Wireframes.md).
 
-Versi 0.3 memperbaiki temuan [TASK-058](../ai/tasks/TASK-058-periksa-draf-ux.md#hasil-diisi-pelaksana). Isi cerita ada di OS-UX-006 pada cabang `claude/phase10-cerita`. Rujukan ke OS-ARC-001 berarti draf arsitektur pada cabang `claude/phase5-arsitektur`, yang belum disetujui dan belum dicoba di Discord.
+Versi 0.3 memperbaiki temuan [TASK-058](../ai/tasks/TASK-058-periksa-draf-ux.md#hasil-diisi-pelaksana). Versi 0.5 mengikuti CR-016 dan CR-017 yang disetujui di Gate 4. Isi cerita ada di OS-UX-006 dan layar Ringkasan Owner di OS-UX-005. Pola jawaban pada OS-ARC-001 1.0 sudah disetujui, tetapi belum dicoba di Discord.
 
 ## 2. Prinsip
 
@@ -204,7 +204,7 @@ Setelah lulus, bot menampilkan tingkat Intermediate, EXP tertahan yang masuk dan
 
 ### 8.5 Keluhan dan banding
 
-`/report complaint` membuka formulir berisi jenis masalah dan cerita pemain. `/report appeal` hanya tersedia bagi akun yang sedang ditangguhkan. Keduanya tetap dapat dipakai saat akun dibekukan. Product Owner memutuskan keduanya juga diterima saat maintenance dan ditindak setelahnya (OQ-137). Perubahan FR-150 diusulkan di CR-017. Sampai CR itu disahkan, SRS yang berlaku masih menolaknya. Jawaban menyatakan bahwa Owner akan meninjau, tanpa menjanjikan hasil atau lama tunggu.
+`/report complaint` membuka formulir berisi jenis masalah dan cerita pemain. `/report appeal` hanya tersedia bagi akun yang sedang ditangguhkan. Keduanya tetap dapat dipakai saat akun dibekukan. Product Owner memutuskan keduanya juga diterima saat maintenance dan ditindak setelahnya (OQ-137, FR-150). Saat maintenance, jawabannya menyebut bahwa kasus baru ditindak setelah perawatan selesai. Bila bot mati sepenuhnya, keduanya tidak dapat dikirim. Jawaban menyatakan bahwa Owner akan meninjau, tanpa menjanjikan hasil atau lama tunggu.
 
 Bila satu pembatasan berakhir, pesannya menyebut pembatasan itu dan yang masih berlaku. Akun baru dinyatakan bebas bila tidak ada pembatasan lain.
 
@@ -216,7 +216,8 @@ Bila satu pembatasan berakhir, pesannya menyebut pembatasan itu dan yang masih b
 | Energi kurang | Kebutuhan, jatah yang membatasi (harian atau mingguan) dan waktu jatah itu terisi menurut WIB. Bila jatah mingguan habis, waktu yang tampil adalah awal pekan berikutnya |
 | Akhir pekan | Hanya sisa jatah mingguan yang ditampilkan |
 | Jatah permintaan habis | Sisa waktu tunggu. Command Discord dan perubahan di situs berbagi satu jatah. Membaca situs tetap bisa |
-| Maintenance | Tindakan baru belum diterima dan tenggat pasar serta cerita dihentikan sementara |
+| Maintenance | Tindakan baru belum diterima, kecuali keluhan dan banding. Tenggat pasar, permintaan dan cerita dihentikan sementara |
+| Layanan sempat terputus lebih lama dari `BATAS_SINYAL` | Tenggat pasar, permintaan dan cerita yang tampil sudah digeser selama gangguan. Jeda, sanksi berwaktu dan pergantian hari tetap memakai waktu semula (FR-150) |
 | Satu fitur dimatikan | Nama fitur dan sisa tenggat yang dihentikan. Penawaran dan permintaan dapat ditarik oleh akun tanpa pembatasan, selama maintenance tidak aktif. Bila keduanya aktif, tenggat berjalan lagi setelah kedua penghentian berakhir |
 | Akun dibekukan atau ditangguhkan | Profil dan keluhan tetap tersedia. Tindakan yang mengubah nilai berhenti, termasuk menarik penawaran |
 | Bot ditambahkan ke server yang belum disetujui | Alasan bila bot dapat menulis, lalu bot keluar |
@@ -261,13 +262,13 @@ Tabel ini mencakup semua FR yang masuk rilis pertama, utuh maupun sebagian. FR t
 | FR-003, FR-004, FR-026, FR-075 | `/practice` |
 | FR-023, FR-024, FR-025, FR-032, FR-156 | `/bag`, halaman Tas |
 | FR-009, FR-018, FR-019, FR-020, FR-077, FR-078 | `/market`, halaman Pasar |
-| FR-082, FR-083, FR-085, FR-086, FR-087 | `/request`, papan permintaan, panel Quest Onee-sama |
+| FR-082, FR-083, FR-085, FR-086, FR-087 | `/request`, papan permintaan, halaman Quest Onee-sama |
 | FR-021, FR-079 | `/shop`, halaman Toko dan biaya pada setiap konfirmasi |
 | FR-084 | Pemberitahuan transaksi dan `/settings` |
 | FR-103, FR-104, FR-106, FR-107 | `/quest`, Beranda |
-| FR-115, FR-116, FR-117, FR-118, FR-120, FR-123 | Pesan pembatasan, `/report`, panel Kasus |
+| FR-115, FR-116, FR-117, FR-118, FR-120, FR-123 | Pesan pembatasan, `/report`, halaman Kasus |
 | FR-157 | Pencarian pemain di situs |
-| FR-005, FR-006, FR-044, FR-072, FR-119, FR-143, FR-144, FR-145, FR-146, FR-147, FR-148, FR-149, FR-150, FR-151, FR-152, FR-153, FR-154, FR-155, FR-158 | Panel admin pada OS-UX-004 |
+| FR-005, FR-006, FR-044, FR-072, FR-119, FR-143, FR-144, FR-145, FR-146, FR-147, FR-148, FR-149, FR-150, FR-151, FR-152, FR-153, FR-154, FR-155, FR-158 | Aplikasi Owner pada OS-UX-004 |
 
 FR-044 dan FR-072 menguji keseimbangan. Panel ekonomi membantu Owner melihat hasilnya, tetapi ujinya tetap milik Phase 7.
 
@@ -279,7 +280,7 @@ Diputuskan Product Owner (OQ-131). Pemain menerima kabar barang laku dan permint
 
 ## 14. Keputusan dan pertanyaan terbuka
 
-Product Owner memutuskan OQ-129 sampai OQ-138 pada 2026-12-31. [Register](../00-project/OS-OQ-001_Open-Questions-Register.md) memuat rinciannya. OQ-137 dan OQ-138 baru berlaku setelah CR masing-masing disahkan.
+Product Owner memutuskan OQ-129 sampai OQ-138 pada 2026-12-31. [Register](../00-project/OS-OQ-001_Open-Questions-Register.md) memuat rinciannya. OQ-137 berlaku lewat [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md). OQ-138 baru berlaku setelah CR-019 disahkan.
 
 Tiga pertanyaan dari TASK-058 memakai saran Claude sebagai pegangan sampai Product Owner mengoreksinya.
 
