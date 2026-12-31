@@ -9,7 +9,7 @@
 | Last Updated | 2026-12-31 |
 | Approved By | menunggu PO di Gate 4 |
 | Related ADR | ADR-003, ADR-005, ADR-010, ADR-012, ADR-013, ADR-014, ADR-015, ADR-016 |
-| Related CR | CR-016 (Proposed) |
+| Related CR | CR-015, CR-016 (Proposed) |
 | Supersedes | — |
 
 # Architecture Diagrams
@@ -55,7 +55,6 @@ flowchart TB
   plat[packages/platform]
   db[packages/db]
   pg[(PostgreSQL 16)]
-  redis[(Redis 7)]
 
   bot --> core
   kerja --> core
@@ -70,7 +69,6 @@ flowchart TB
   core --> db
   plat --> db
   db --> pg
-  plat --> redis
 ```
 
 Panah menunjukkan arah panggilan. Tidak ada panah dari `game-core` ke aplikasi atau Discord.
@@ -81,13 +79,12 @@ Panah menunjukkan arah panggilan. Tidak ada panah dari `game-core` ke aplikasi a
 sequenceDiagram
   actor P as Pembeli
   participant A as Bot atau situs
-  participant R as Redis
   participant C as game-core
   participant D as PostgreSQL
   participant K as Pekerja
   P->>A: Tekan Konfirmasi beli
   A-->>P: Sedang diproses
-  A->>R: Periksa batas permintaan
+  A->>D: Periksa batas permintaan
   A->>C: Beli dengan ID percobaan dan ID pengajuan
   C->>D: Mulai transaksi, ambil gerbang, simpan ID percobaan
   C->>D: Kunci pembeli dan penjual, lalu penawaran dan barang
@@ -123,7 +120,6 @@ flowchart TB
       adm[admin, hanya 127.0.0.1]
       bot[bot dan pekerja]
       pg[(postgres, volume Docker)]
-      redis[(redis, volume Docker)]
     end
     cad[Cadangan di cakram lain]
   end
@@ -137,9 +133,6 @@ flowchart TB
   web --> pg
   adm --> pg
   bot --> pg
-  web --> redis
-  adm --> redis
-  bot --> redis
   bot --> awas
   web --> awas
   pg --> cad --> luar

@@ -18,7 +18,7 @@
 
 ## 1. Ringkasan
 
-Onee-sama terdiri dari satu bot Discord, satu situs pemain dan satu aplikasi Windows untuk Owner. Ketiganya menjalankan aturan yang sama dari `packages/game-core` dan menyimpan nilai di satu PostgreSQL. Redis mengantar pekerjaan dan menghitung batas permintaan. Semua berjalan di laptop PO dengan Docker Compose, lalu dapat dipindahkan ke satu EC2 ARM tanpa mengubah kode.
+Onee-sama terdiri dari satu bot Discord, satu situs pemain dan satu aplikasi Windows untuk Owner. Ketiganya menjalankan aturan yang sama dari `packages/game-core` dan menyimpan nilai di satu PostgreSQL. PostgreSQL juga menyimpan antrian pekerjaan dan hitungan batas permintaan, sehingga tidak ada layanan data kedua. Semua berjalan di laptop PO dengan Docker Compose, lalu dapat dipindahkan ke satu EC2 ARM tanpa mengubah kode.
 
 Dokumen ini menentukan komponen mana yang boleh memanggil komponen lain. Alasan tiap pilihan ada di ADR. Tabel basis data ditulis di Phase 6, angka permainan di Phase 7, kontrak di Phase 8 dan rincian keamanan di Phase 9.
 
@@ -30,14 +30,14 @@ PO menetapkan performa dan ketersediaan sebagai prioritas utama (2026-12-31 16:5
 2. Lalu yang memakai memori, koneksi dan data jaringan lebih sedikit.
 3. Lalu yang lebih sedikit kodenya untuk dirawat.
 
-Keutuhan uang dan barang (NFR-004) adalah syarat, sehingga tidak ditukar dengan kecepatan. Karena itu `fsync` tetap menyala. Menurut urutan ini, CR-015 lebih baik daripada mempertahankan Redis: satu layanan yang dapat menghentikan permainan hilang. Next.js dipertahankan karena halaman pertama dibuat di server dan masih muat dalam target §13.
+Keutuhan uang dan barang (NFR-004) adalah syarat, sehingga tidak ditukar dengan kecepatan. Karena itu `fsync` tetap menyala. Menurut urutan ini, rilis pertama berjalan tanpa Redis (CR-015), sehingga satu layanan yang dapat menghentikan permainan hilang. Next.js dipertahankan karena halaman pertama dibuat di server dan masih muat dalam target §13.
 
 | Hal | Acuan | Akibat pada rancangan |
 |---|---|---|
 | Aksi yang terputus tidak boleh menghilangkan atau menggandakan uang dan barang | NFR-004, SEC-007 | Satu aksi adalah satu transaksi PostgreSQL |
 | Situs dan Discord dapat memakai saldo yang sama bersamaan | SEC-008 | Kedua kanal memakai aksi dan kunci yang sama |
 | 20 command serentak, respons awal p95 1 detik dan hasil p95 3 detik | NFR-001 sampai NFR-003 | Bot menunda respons lebih dahulu. Tidak ada panggilan ke Discord di dalam transaksi |
-| Laptop dapat mati mendadak dan biayanya Rp0 | RSK-016, OQ-017 | Tidak ada nilai yang hanya hidup di memori atau Redis. Pengawas berada di luar laptop |
+| Laptop dapat mati mendadak dan biayanya Rp0 | RSK-016, OQ-017 | Tidak ada nilai yang hanya hidup di memori proses. Pengawas berada di luar laptop |
 | Program inti sekecil dan seringan mungkin, tetap dapat diperbesar | PO 2026-12-31, OQ-077 | Batas memori dan koneksi di §13. Fitur di luar rilis pertama tidak dibuat |
 | Pindah ke satu EC2 ARM | Charter, SRS §8 | Citra dan konfigurasi yang sama di kedua tempat |
 | Satu pengembang dibantu AI | SRS §8 | Proses sesedikit mungkin dan batas lapisan diperiksa otomatis |
@@ -47,7 +47,7 @@ Keutuhan uang dan barang (NFR-004) adalah syarat, sehingga tidak ditukar dengan 
 | Pertimbangan | Modular monolith | Microservices | Hybrid (pasar terpisah) |
 |---|---|---|---|
 | Satu pembelian mengubah uang, barang, quest dan audit | Satu transaksi | Transaksi dibagi antarlayanan dan dipulihkan dengan langkah pembatalan | Tetap terbagi di pasar |
-| Dijalankan di laptop | Bot, situs, PostgreSQL dan Redis | Proses tambahan untuk tiap layanan | Sedikitnya satu proses tambahan |
+| Dijalankan di laptop | Bot, situs, layanan admin dan PostgreSQL | Proses tambahan untuk tiap layanan | Sedikitnya satu proses tambahan |
 | Dirawat satu orang | Satu rilis | Versi antarlayanan harus dicocokkan | Dua jalur rilis |
 | Memperbesar satu bagian saja | Tidak bisa | Bisa | Bisa untuk pasar |
 
@@ -63,10 +63,9 @@ Pilihannya modular monolith ([ADR-013](../14-adr/ADR-013-modular-monolith.md)). 
 | `apps/admin`, layanan admin | Fungsi Owner dan tampilannya, hanya di `127.0.0.1` atau jaringan pribadi ([ADR-016](../14-adr/ADR-016-aplikasi-owner.md)) | `game-core`, `platform`, OAuth2 Discord | Dibuka ke internet, atau mengubah nilai tanpa alasan dan dua konfirmasi | FR-005, FR-006, FR-143 sampai FR-155, FR-158, SEC-002 sampai SEC-004 |
 | Aplikasi Owner (Tauri) | Jendela Windows yang membuka tampilan `apps/admin` | `apps/admin` | Menyimpan rahasia, memuat aturan atau menghubungi basis data | CR-016 |
 | `packages/game-core` | Semua aturan permainan, aksi, pembacaan dan perhitungan waktu permainan | `db`, `platform` | Mengenal Discord, Next.js, HTTP atau teks untuk pemain | FR pada §6 |
-| `packages/platform` | Pembungkus transaksi, kunci, audit, gerbang, izin, outbox, antrian, konfigurasi dan log | `db`, Redis | Mengenal aturan permainan | SEC-003 sampai SEC-009, NFR-004, NFR-008 |
+| `packages/platform` | Pembungkus transaksi, kunci, audit, gerbang, izin, outbox, antrian, konfigurasi dan log | `db` | Mengenal aturan permainan | SEC-003 sampai SEC-009, NFR-004, NFR-008 |
 | `packages/db` | Skema, migrasi, koneksi dan pembatas integritas | PostgreSQL | Mengimpor paket lain di repo | SEC-006, SEC-007 |
 | PostgreSQL 16 | Menyimpan semua nilai, hak, riwayat, sesi dan pekerjaan yang belum selesai | — | — | NFR-004, SEC-006 |
-| Redis 7 | Antrian, batas permintaan, cache baca | — | Menyimpan satu-satunya salinan hak pemain | SEC-009, FR-084 |
 | Pengawas luar | Memberi kabar bila sinyal bot atau situs berhenti | — | Menerima data pemain | NFR-005 |
 
 ## 5. Layer Dependency Rules
@@ -122,7 +121,7 @@ Angka acak dibuat di server oleh fungsi yang diberikan kepada aksi, dan hasilnya
 ## 7. Alur satu aksi
 
 1. Aplikasi menerima interaksi. Bot langsung menunda respons Discord.
-2. Aplikasi memeriksa identitas. `platform` memeriksa batas permintaan di Redis. Percobaan yang ditolak karena batas ini tetap masuk audit.
+2. Aplikasi memeriksa identitas. `platform` memeriksa batas permintaan di PostgreSQL. Percobaan yang ditolak karena batas ini tetap masuk audit.
 3. Aplikasi memanggil aksi dengan masukan, pelaku, ID percobaan dan ID server bila ada.
 4. Pembungkus membuka transaksi, mengambil gerbang, menyimpan ID percobaan, lalu memeriksa izin.
 5. Aksi mengunci baris menurut urutan [ADR-010](../14-adr/ADR-010-transaksi-dan-kunci.md), memeriksa aturan dan menulis perubahan.
@@ -142,7 +141,7 @@ Pola ini perlu dicoba di Discord sebelum OS-UX-001 disetujui.
 
 Bot memeriksa status server saat menerima interaksi. Interaksi dari server yang belum disetujui ditolak sebelum aksi permainan dipanggil.
 
-## 8. Pemilik tulisan dan peran Redis
+## 8. Pemilik tulisan, antrian dan batas permintaan
 
 | Data | Satu-satunya jalur tulis | Proses yang boleh menjalankan |
 |---|---|---|
@@ -150,20 +149,19 @@ Bot memeriksa status server saat menerima interaksi. Interaksi dari server yang 
 | Ledger, audit, catatan aksi, outbox | Pembungkus di `platform`, dalam transaksi aksi | Bot, situs, layanan admin, pekerja |
 | Sesi situs dan sesi Owner, terpisah | `platform` | Situs untuk pemain, layanan admin untuk Owner |
 | Status pengiriman outbox | `platform` | Pekerja |
+| Hitungan batas permintaan | `platform` | Bot, situs, layanan admin |
 | Status maintenance, tombol fitur dan server yang disetujui | Aksi operasi | Layanan admin. Bot dan situs hanya membaca |
 | Skema | Migrasi bernomor | Perintah migrasi sebelum aplikasi dinyalakan |
 
 Beberapa proses dapat menjalankan jalur yang sama, tetapi tidak ada data dengan dua jalur tulis. Tafsir larangan dua penulis ini memerlukan keputusan PO ([ADR-005](../14-adr/ADR-005-bot-dan-situs-terpisah.md)).
 
-Redis boleh memuat:
+Redis dan BullMQ tidak dipakai pada rilis pertama (PO 2026-12-31 17:12, [CR-015](../15-change-requests/CR-015-tanpa-bullmq-dan-redis.md)). PostgreSQL menggantikannya:
 
-- antrian BullMQ yang salinan pekerjaannya ada di PostgreSQL;
-- hitungan batas permintaan SEC-009 selama jendela 10 detik;
-- cache baca yang boleh dibuang, hanya setelah pengukuran menunjukkan perlu.
+- **Antrian.** Pesan keluar dan tenggat adalah baris di PostgreSQL. Pekerja mengambil sekelompok baris dengan `FOR UPDATE SKIP LOCKED`, menandainya dengan batas waktu pengerjaan, lalu menutup transaksi sebelum menghubungi Discord. Bila pekerja mati, baris itu dapat diambil lagi setelah batasnya lewat.
+- **Pengiriman ulang.** Setiap baris menyimpan jumlah percobaan dan waktu percobaan berikutnya. Jedanya memanjang setiap kali gagal. Setelah batas percobaan, baris ditandai gagal beserta alasannya.
+- **Batas permintaan.** Setiap akun memiliki satu catatan per hitungan (pemain dan panel admin) yang memuat waktu lima kesempatan terakhir. Catatan diperiksa dan diubah dalam satu perintah sebelum transaksi aksi dibuka. Hitungan ini boleh kosong setelah PostgreSQL mati mendadak, karena jendelanya hanya 10 detik.
 
-Redis tidak boleh menentukan saldo, kepemilikan, hak klaim, sisa energi, jeda, sanksi, sesi atau izin. Tidak ada kunci ekonomi di Redis. Redis disetel `noeviction` supaya tugas BullMQ tidak terbuang, dan AOF dinyalakan. Mengosongkan Redis saat sistem berhenti tidak boleh mengubah hasil permainan.
-
-Bila Redis mati, command dan aksi pengubah data ditolak dengan pemberitahuan karena SEC-009 tidak dapat ditegakkan. Halaman baca tetap terbuka.
+Bila Redis ditambahkan nanti, Redis tidak boleh menentukan saldo, kepemilikan, hak klaim, sisa energi, jeda, sanksi, sesi atau izin. Mengosongkannya tidak boleh mengubah hasil permainan. Tanda peninjauannya ada di CR-015.
 
 ## 9. Waktu, tenggat dan pekerja
 
@@ -184,12 +182,12 @@ Pekerja berada di proses bot pada rilis pertama, dengan berkas masuk sendiri. Ku
 
 ## 10. Berjalan di laptop dan pindah ke AWS
 
-Pada uji dengan pemain, Compose menjalankan `postgres`, `redis`, `bot`, `web` dan `admin`. Migrasi dijalankan sebelum ketiga aplikasi. Hanya situs yang dibuka ke internet ([ADR-014](../14-adr/ADR-014-operasi-di-laptop.md)). Layanan admin hanya menerima koneksi dari laptop. Setelah pindah ke AWS, aplikasi Owner mencapainya lewat jaringan pribadi Tailscale ([ADR-016](../14-adr/ADR-016-aplikasi-owner.md)).
+Pada uji dengan pemain, Compose menjalankan `postgres`, `bot`, `web` dan `admin`. Migrasi dijalankan sebelum ketiga aplikasi. Hanya situs yang dibuka ke internet ([ADR-014](../14-adr/ADR-014-operasi-di-laptop.md)). Layanan admin hanya menerima koneksi dari laptop. Setelah pindah ke AWS, aplikasi Owner mencapainya lewat jaringan pribadi Tailscale ([ADR-016](../14-adr/ADR-016-aplikasi-owner.md)).
 
 Setelah mati mendadak:
 
 1. PostgreSQL memulihkan transaksi yang sudah tuntas dari WAL. `fsync`, `full_page_writes` dan `synchronous_commit` harus menyala.
-2. Bot dan situs menunggu PostgreSQL serta Redis sehat.
+2. Bot, situs dan layanan admin menunggu PostgreSQL sehat.
 3. Pekerja membaca outbox dan tenggat yang tertinggal.
 4. Pemeriksaan saldo dan barang dijalankan sekali sebelum aksi pemain dibuka.
 
@@ -231,11 +229,12 @@ Di AWS, layanan membaca rahasia yang sama dari tempat yang dipilih di Phase 16. 
 
 Setiap percobaan mendapat satu ID aksi yang muncul di log proses, audit, ledger dan outbox. Log proses memakai JSON dan tidak memuat token, cookie, isi pesan atau catatan bebas pemain. Audit permainan disimpan di PostgreSQL dan berbeda dari log proses.
 
-Pemeriksaan sehat bot mencakup koneksi Discord, PostgreSQL, Redis dan umur putaran pekerja terakhir. Situs memeriksa PostgreSQL dan Redis. Ukuran yang dicatat sejak uji pertama:
+Pemeriksaan sehat bot mencakup koneksi Discord, PostgreSQL dan umur putaran pekerja terakhir. Situs dan layanan admin memeriksa PostgreSQL. Ukuran yang dicatat sejak uji pertama:
 
 - waktu respons awal dan hasil akhir, dipisah menurut command;
 - lama menunggu kunci dan jumlah transaksi yang diulang;
 - waktu isi utama dan tanggapan sentuhan di peramban pemain, tanpa identitas pemain;
+- lama pemeriksaan batas permintaan dan bagian waktu PostgreSQL yang dipakai pekerja;
 - umur pesan outbox tertua dan tenggat tertua yang belum diproses;
 - jumlah penolakan batas permintaan dan galat;
 - ukuran log per aksi dan sisa ruang cakram;
@@ -253,8 +252,7 @@ Angka di bagian ini adalah usulan sampai diukur di laptop dengan aturan permaina
 | Situs | 300 MB | 512 MB | Pool 10 |
 | Layanan admin | 100 MB | 192 MB | Pool 3 |
 | PostgreSQL | 300 MB, termasuk `shared_buffers` 128 MB | 768 MB | `max_connections` 40 |
-| Redis | 32 MB | 96 MB, `maxmemory` 64 MB | — |
-| Jumlah | 932 MB | 1.952 MB | 24 terpakai, 16 cadangan untuk migrasi, cadangan data dan pemeriksaan |
+| Jumlah | 900 MB | 1.856 MB | 24 terpakai, 16 cadangan untuk migrasi, cadangan data dan pemeriksaan |
 
 WSL2 dan Docker Desktop memakai memori tambahan di luar jumlah itu. Laptop memiliki 15,6 GB, tetapi hanya 2,5 GB kosong saat diperiksa pada 2026-12-31, sehingga program lain perlu ditutup saat uji beban.
 
@@ -290,7 +288,7 @@ Aturan koneksi:
 | 3. Beberapa shard | Discord mewajibkannya, atau satu koneksi tidak lagi memenuhi NFR-001 | Pakai ShardingManager. Kunci instans dipindahkan dari bot ke tiap shard. Hitung ulang pool, atau pasang PgBouncer |
 | 4. Beberapa mesin | Mesin terbesar sesuai anggaran tidak cukup | ADR baru dan perubahan constraint satu mesin |
 
-Hal yang sudah disiapkan: tidak ada keadaan permainan di memori, waktu berasal dari PostgreSQL, batas permintaan dihitung bersama di Redis, dan pesan keluar membawa server tujuan. Hal yang akan menyulitkan: menyimpan cerita di memori, memakai cache anggota Discord untuk keputusan, dan menganggap pekerja selalu satu proses dengan bot. Ketiganya dilarang.
+Hal yang sudah disiapkan: tidak ada keadaan permainan di memori, waktu berasal dari PostgreSQL, batas permintaan dihitung bersama di PostgreSQL, dan pesan keluar membawa server tujuan. Hal yang akan menyulitkan: menyimpan cerita di memori, memakai cache anggota Discord untuk keputusan, dan menganggap pekerja selalu satu proses dengan bot. Ketiganya dilarang.
 
 ## 15. Keputusan yang belum ada
 
@@ -298,7 +296,7 @@ Hal yang sudah disiapkan: tidak ada keadaan permainan di memori, waktu berasal d
 |---|---|
 | OQ-012, bonus di server PO | Setiap aksi dari Discord mencatat ID server. Bonus, bila ada, menjadi langkah terpisah dengan sumber ledger sendiri dan batas menurut RSK-017. Tanpa bonus, langkah itu tidak dibuat. Aksi situs tidak memiliki server |
 | CR-016, aplikasi Owner terpisah | Rancangan ini sudah memakainya karena PO menyetujui arahnya. Bila tidak disahkan, layanan admin kembali menjadi bagian situs, sedangkan aksi Owner tetap |
-| CR-015, rilis pertama tanpa BullMQ dan Redis | Pekerja dan batas permintaan berada di `platform`. Bila disetujui, isi `platform`, §8 dan Compose berubah, sedangkan `game-core` tetap |
+| CR-015, menambahkan Redis nanti | Antrian dan batas permintaan hanya berada di `platform`, sehingga dapat dipindahkan ke Redis tanpa mengubah `game-core` |
 | OQ-126, daftar tombol fitur | Tiap aksi membawa kelompok fitur. Daftar kelompok ditetapkan sebelum Gate 7 |
 | OQ-127, laptop mati tanpa maintenance | Daftar rentang penghentian dapat menampung rentang dari sinyal terakhir sampai layanan pulih |
 | OQ-128, salinan cadangan | Tujuan salinan hanya nilai konfigurasi |

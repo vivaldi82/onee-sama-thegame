@@ -12,7 +12,7 @@
 
 ## Context
 
-PostgreSQL dan Redis harus berjalan dengan versi yang sama di laptop dan di AWS. Lingkungan lama pernah mengalami bentrokan porta 5432 (RSK-014).
+PostgreSQL harus berjalan dengan versi yang sama di laptop dan di AWS. Lingkungan lama pernah mengalami bentrokan porta 5432 (RSK-014).
 
 ## Options considered
 
@@ -22,7 +22,7 @@ PostgreSQL dan Redis harus berjalan dengan versi yang sama di laptop dan di AWS.
 
 ## Decision
 
-PostgreSQL dan Redis berjalan lewat Docker Compose. Saat pengembangan, bot dan situs berjalan langsung dengan Node.js. Saat uji dengan pemain, bot dan situs juga berjalan sebagai kontainer dari berkas Compose yang sama.
+PostgreSQL berjalan lewat Docker Compose. Saat pengembangan, bot dan situs berjalan langsung dengan Node.js. Saat uji dengan pemain, bot dan situs juga berjalan sebagai kontainer dari berkas Compose yang sama.
 
 ## Reasoning
 

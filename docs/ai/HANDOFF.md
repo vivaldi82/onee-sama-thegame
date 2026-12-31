@@ -54,6 +54,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
 
+### 2026-12-31 17:14 — Claude — Phase 5: rilis pertama tanpa Redis dan BullMQ
+- Instruksi PO: (17:12) "Baiklah, Redis bisa kita tambahkan nanti jika bot sudah mulai mengalami lag".
+- Dikerjakan oleh Claude: menjadikan antrian dan batas permintaan di PostgreSQL sebagai rancangan utama dan memperbarui TASK-057. Codex menguji rancangan ini di TASK-057 setelah 20:09.
+- Berkas berubah: OS-ARC-001, OS-ARC-002, ADR-003, ADR-006, ADR-009, ADR-011, ADR-012, ADR-014, CR-014, CR-015, TASK-057, bahan Gate 4, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: PO memilih tanpa Redis. CR-015 disahkan di Gate 4, lalu RULEBOOK §1 dan Charter disesuaikan.
+- Berikutnya: hasil TASK-057.
+
 ### 2026-12-31 17:06 — Claude — Phase 5: fungsi Owner dipisah ke aplikasi Windows
 - Instruksi PO: (17:01) "Bagaimana kalau dashboard Master Administrator dipisah dari website, dan dibuat aplikasi executable seperti dashboard ini? [...]". (17:03) "Ok ini bagus, seluruh rangkaian yang butuh privilege adminstrator dari bot owner dipisahkan ke program executable diluar dari website, [...]". (17:07) "Ok, lalu kalau bisa ditambahkan layer security tambahan seperti Pin untuk masuk, [...]". (17:08) "[...] ok saya setuju dengan ini, aplikasi executablenya juga buat seringan mungkin, kalau bisa dibawah 10MB".
 - Dikerjakan oleh Claude: menulis CR-016 (termasuk PIN dan batas 10 MB) dan ADR-016, menyesuaikan dokumen arsitektur, diagram dan bahan Gate 4. Codex tidak dilibatkan karena kuotanya habis sampai 20:09 dan bagian ini hanya rancangan.

@@ -8,7 +8,7 @@
 | Kelas | Major. Perubahan ini menambah ambang pada SRS. |
 | Requested Change | Tambahkan NFR-009 tentang memori, NFR-010 tentang ukuran halaman dan NFR-011 tentang waktu buka halaman. |
 | Reason | PO: "ok saya mau size dari core programnya sekecil mungkin dan seringan mungkin, agar seluruh proses responsif namun tetap scalable". PO juga menetapkan performa dan ketersediaan sebagai hal utama, serta situs yang "terbuka dengan smooth dan lancar" (16:56). SRS belum memiliki target untuk situs. SRS §5 menyatakan batas ukuran bot dan situs belum diputuskan (OQ-077). |
-| Affected Systems | Bot, situs, PostgreSQL dan Redis. |
+| Affected Systems | Bot, situs dan PostgreSQL. |
 | Affected Documents | OS-SRS-001, OS-RTM-001 dan OS-MVP-001. |
 | Affected Requirements | NFR-009 sampai NFR-011 baru. NFR-001 sampai NFR-003 tetap mengukur kecepatan. |
 | Database Impact | Tidak ada perubahan skema. |
@@ -26,7 +26,7 @@
 
 | ID | Aspek | Kondisi uji | Ambang usulan | Rilis |
 |---|---|---|---|---|
-| NFR-009 | Memori | Beban NFR-001 selama 1 jam di laptop PO | Bot dan pekerja paling banyak 200 MB, situs 300 MB, PostgreSQL 300 MB, Redis 32 MB | MVP |
+| NFR-009 | Memori | Beban NFR-001 selama 1 jam di laptop PO | Bot dan pekerja paling banyak 200 MB, situs 300 MB, PostgreSQL 300 MB | MVP |
 | NFR-010 | Ukuran halaman | Kunjungan pertama ke tiap halaman pemain, setelah kompresi | JavaScript paling banyak 250 KB. Seluruh halaman termasuk gambar paling banyak 1 MB | MVP |
 | NFR-011 | Waktu buka halaman | Kunjungan ponsel ke beranda, pasar, papan, quest dan tas lewat alamat publik situs | Pada 75% kunjungan, isi utama terlihat paling lama 2,5 detik dan tanggapan sentuhan paling lama 200 milidetik | MVP |
 

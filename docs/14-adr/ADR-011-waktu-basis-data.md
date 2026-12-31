@@ -18,7 +18,7 @@ Jeda, tenggat dan pergantian hari harus sama di bot dan situs. Sebagian tenggat 
 
 1. Waktu PostgreSQL, dengan daftar rentang penghentian. Sisa waktu dapat dihitung ulang kapan saja.
 2. Geser setiap tenggat saat penghentian berakhir. Pembacaan lebih sederhana, tetapi satu tombol menulis banyak baris dan pengulangan dapat menggeser dua kali.
-3. Waktu proses Node dan tugas tertunda. Tenggat hilang atau salah bila proses atau Redis mati.
+3. Waktu proses Node dan tugas tertunda. Tenggat hilang atau salah bila proses mati.
 
 ## Decision
 

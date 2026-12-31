@@ -12,29 +12,34 @@
 
 ## Context
 
-Penjualan perlu memberi tahu pemain, dan panel perlu meminta bot keluar dari server. Bila sistem menyimpan transaksi lalu menulis ke Redis secara terpisah, laptop dapat mati di antara keduanya.
+Penjualan perlu memberi tahu pemain, dan panel perlu meminta bot keluar dari server. Bila sistem menyimpan transaksi lalu menulis ke antrian lain secara terpisah, laptop dapat mati di antara keduanya.
 
 ## Options considered
 
 1. Tulis pesan keluar di transaksi yang sama, lalu antarkan lewat BullMQ.
 2. Tulis langsung ke BullMQ setelah transaksi. Lebih sedikit tabel, tetapi pesan dapat hilang.
 3. Kirim ke Discord di dalam transaksi. Kunci basis data tertahan selama menunggu Discord, dan pesan dapat terkirim untuk transaksi yang batal.
-
-4. Tulis pesan keluar di PostgreSQL dan biarkan pekerja mengambilnya langsung, tanpa BullMQ. Satu layanan lebih sedikit, tetapi pengiriman ulang ditulis sendiri. Pilihan ini memerlukan [CR-015](../15-change-requests/CR-015-tanpa-bullmq-dan-redis.md), yang disarankan Claude dan menunggu PO.
+4. Tulis pesan keluar di PostgreSQL dan biarkan pekerja mengambilnya langsung, tanpa BullMQ. Satu layanan lebih sedikit, tetapi pengiriman ulang ditulis sendiri. PO memilih ini lewat [CR-015](../15-change-requests/CR-015-tanpa-bullmq-dan-redis.md).
 
 ## Decision
 
-Aksi menulis pesan keluar ke PostgreSQL di dalam transaksinya. Pekerja di proses bot mengantarkannya lewat BullMQ dan menandai yang selesai. Saat mulai dan secara berkala, pekerja mencari pesan yang belum selesai. Pekerja juga membaca tenggat langsung dari PostgreSQL. Setiap tugas yang mengubah nilai memakai pembungkus ADR-010.
+Aksi menulis pesan keluar ke PostgreSQL di dalam transaksinya. Pekerja di proses bot mengantarkannya:
+
+1. Ambil sekelompok baris yang sudah waktunya dengan `FOR UPDATE SKIP LOCKED`, tandai pengambil dan batas waktu pengerjaannya, lalu tuntaskan transaksi.
+2. Kirim ke Discord di luar transaksi.
+3. Tandai selesai, atau simpan alasan dan waktu percobaan berikutnya. Penandaan hanya berlaku bila baris masih dipegang pengambil yang sama.
+
+Pekerja memeriksa baris baru setiap detik dan segera setelah aksi di bot tuntas. Baris yang batas pengerjaannya lewat dapat diambil lagi. Bila Discord memberi waktu tunggu, waktu itu yang dipakai. Tenggat permainan dibaca langsung dari PostgreSQL. Setiap tugas yang mengubah nilai memakai pembungkus ADR-010.
 
 ## Reasoning
 
-PostgreSQL menyimpan pekerjaan yang harus terjadi. Redis hanya mempercepat dan mengatur pengulangannya. BullMQ dapat menjalankan ulang tugas ketika pekerjanya mati, sehingga tugas harus aman diulang.
+PostgreSQL sudah menyimpan pekerjaan yang harus terjadi, sehingga antrian kedua hanya menyalinnya. Pekerja dapat mati di tengah tugas, jadi setiap tugas harus aman diulang.
 
 ## Consequences
 
-Positif: mengosongkan Redis tidak menghilangkan pesan atau pengembalian barang.
+Positif: pesan dan pengembalian barang ikut tersimpan bersama transaksinya, dan tidak ada layanan antrian yang dapat mati.
 
-Negatif: pesan dapat terkirim dua kali bila bot mati setelah Discord menerima pesan dan sebelum statusnya tersimpan. Pesan ganda diterima, nilai ganda tidak. Ada penundaan sampai pekerja membaca ulang.
+Negatif: pesan dapat terkirim dua kali bila bot mati setelah Discord menerima pesan dan sebelum statusnya tersimpan. Pesan ganda diterima, nilai ganda tidak. Ada penundaan sampai pekerja membaca ulang. Jeda ulang, batas percobaan dan pengambilan harus ditulis serta diuji sendiri (TASK-057).
 
 ## Risks
 
@@ -42,4 +47,4 @@ Pesan yang selalu gagal dapat menumpuk, misalnya karena pemain menutup DM. Batas
 
 ## Revisit condition
 
-Pesan tertua yang belum selesai berumur lebih dari 5 menit saat Discord sehat, atau pekerja mengganggu respons bot pada uji NFR-001.
+Pesan tertua yang belum selesai berumur lebih dari 5 menit saat Discord sehat, pekerja mengganggu respons bot pada uji NFR-001, atau salah satu tanda di CR-015 muncul.

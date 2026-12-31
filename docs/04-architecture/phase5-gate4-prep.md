@@ -18,7 +18,7 @@ Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31
 | 100 FR rilis pertama memiliki tempat | OS-ARC-001 §6, dicocokkan dengan skrip: tidak ada yang kurang atau dobel | Terpenuhi dalam draf |
 | Aturan lapisan dan rencana pemeriksaan otomatis | OS-ARC-001 §5, L1 sampai L8 | Terpenuhi dalam draf |
 | `game-core` tidak mengenal Discord | L1 dan OS-ARC-002 §2 | Terpenuhi dalam draf |
-| Batas Redis | OS-ARC-001 §8, ADR-003 | Terpenuhi dalam draf |
+| Batas Redis | OS-ARC-001 §8, ADR-003. Redis tidak dipakai pada rilis pertama | Terpenuhi dalam draf |
 | Waktu dari basis data | OS-ARC-001 §9, ADR-011 | Terpenuhi dalam draf |
 | Sedikitnya enam ADR dengan akibat negatif dan syarat tinjau ulang | 16 ADR | Tertulis, belum Accepted |
 | ADR untuk keputusan lama | ADR-001 sampai ADR-009 | Tertulis, belum Accepted |
@@ -30,7 +30,7 @@ Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31
 - Situs boleh mengubah permainan langsung lewat `game-core`, tanpa menunggu bot (ADR-005). Ini menafsirkan larangan dua penulis di RULEBOOK §5.4.
 - Situs dibuka lewat Tailscale Funnel selama berjalan di laptop (ADR-014). PO perlu membuat akun sebelum uji dengan pemain.
 - Kabar gangguan dikirim oleh Healthchecks.io paket gratis (ADR-015). PO perlu membuat akun sebelum uji dengan pemain.
-- [CR-015](../15-change-requests/CR-015-tanpa-bullmq-dan-redis.md), pilihan PO: rilis pertama tanpa BullMQ dan Redis (disarankan), atau tetap memakai keduanya. Bila tetap dipakai, pemain tidak dapat bertindak saat Redis mati.
+- [CR-015](../15-change-requests/CR-015-tanpa-bullmq-dan-redis.md): rilis pertama tanpa BullMQ dan Redis. PO sudah memilihnya (17:12), sehingga Gate 4 hanya mengesahkannya.
 - [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md): batas memori, ukuran halaman dan waktu buka halaman 2,5 detik menjadi kebutuhan resmi. Angkanya diuji pada irisan pertama.
 - [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md): fungsi Owner pindah ke aplikasi Windows. PO sudah menyetujui arahnya. Yang masih perlu disahkan:
   - panel staf di situs tidak dibuat pada rilis pertama, karena belum ada staf;
