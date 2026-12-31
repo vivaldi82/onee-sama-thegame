@@ -47,7 +47,7 @@ Bahan dari Claude untuk PO, bukan persetujuan (RULEBOOK §8). Disusun 2026-12-31
 
 | Hal | Tenggat |
 |---|---|
-| OQ-022, dasar ukuran kriteria 10% | Sebelum Gate 5 |
+| OQ-022, dasar ukuran kriteria 10% | Dijawab PO (20:57): nilai Rosa Coins antarpemain dibagi semua perpindahan dalam 7 hari. Charter dan FR-143 disesuaikan lewat CR. Kondisi G3 untuk OQ ini terjawab |
 | OQ-012, bentuk dan besaran bonus server PO | Ditunda PO sampai ada data uji (20:05). Tidak masuk rilis pertama. OS-MVP-001 §6 dan tenggat di Charter disesuaikan lewat CR |
 | OQ-128, salinan cadangan | Sebelum uji dengan pemain |
 | Login Discord dari aplikasi Owner ke `127.0.0.1` | Dicoba di Phase 9 |

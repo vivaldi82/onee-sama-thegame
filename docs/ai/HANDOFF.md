@@ -54,6 +54,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
 
+### 2026-12-31 20:58 — Claude — Ukuran target 10% antarpemain
+- Instruksi PO: (20:57) "ok setuju, tapi ingat seluruh transaksi termasuk player dengan toko bot harus tetap di catat data historynya".
+- Dikerjakan oleh Claude: mencatat keputusan, menggolongkan jenis baris ledger dan menulis cara menghitungnya. Codex tidak dilibatkan karena sedang mendapat TASK-057 dan bagian ini hanya rancangan.
+- Berkas berubah: OS-ARC-001, OS-OQ-001, bahan Gate 4, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: OQ-022 diputuskan. Kondisi G3 yang tersisa hanya OQ-003.
+- Berikutnya: Charter dan FR-143 disesuaikan lewat CR setelah Gate 4.
+
 ### 2026-12-31 20:53 — Claude — Tempat menyimpan urutan cerita per pemain
 - Instruksi PO: (20:51) "Turunkan lagi ke 10 persen untuk peluang muncul ceritanya, [...] setelah diacak sekali seperti itu, player mulai dari cerita 5, selanjutnya cerita 2, dan terus hingga angka terakhir, baru di acak lagi,".
 - Dikerjakan oleh Claude: menulis rancangan data di OS-ARC-001 §8 dan mengukur ukurannya. Codex tidak dilibatkan karena bagian ini kecil dan TASK-057 sudah dijadwalkan untuknya.

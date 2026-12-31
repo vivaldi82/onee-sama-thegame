@@ -163,6 +163,19 @@ Redis dan BullMQ tidak dipakai pada rilis pertama (PO 2026-12-31 17:12, [CR-015]
 
 Bila Redis ditambahkan nanti, Redis tidak boleh menentukan saldo, kepemilikan, hak klaim, sisa energi, jeda, sanksi, sesi atau izin. Mengosongkannya tidak boleh mengubah hasil permainan. Tanda peninjauannya ada di CR-015.
 
+### Jenis baris ledger
+
+PO meminta seluruh transaksi tercatat riwayatnya, termasuk pembelian dari Toko bot (2026-12-31 20:57). Setiap baris ledger memuat waktu, ID aksi, akun, jumlah, jenis dan nomor transaksi. Barangnya dapat ditelusuri lewat nomor yang sama. Baris ledger tidak diubah atau dihapus. Koreksi ditulis sebagai baris baru.
+
+| Golongan | Contoh jenis pada rilis pertama | Bagian antarpemain (OQ-022) |
+|---|---|---|
+| Pemain ke pemain | Penerimaan penjual dari pasar, dan pembayaran permintaan pemain | Dihitung. Jual langsung ikut bila fiturnya sudah ada |
+| Sistem ke pemain | Upah `work`, hadiah quest, hadiah tujuh hari, bayaran permintaan Onee-sama | Hanya masuk pembagi |
+| Pemain ke sistem | Toko bot, kosmetik, biaya pasar, biaya pindah profesi | Hanya masuk pembagi |
+| Bukan perpindahan | Uang disisihkan atau dikembalikan, koreksi Owner | Dicatat, tetapi tidak dihitung |
+
+Satu pembayaran dihitung sekali meski ledger mencatat pembayar dan penerima. Pada penjualan dengan potongan, uang yang diterima penjual masuk golongan pertama dan potongannya masuk golongan ketiga. Setiap jenis hanya memiliki satu golongan. Jenis yang tidak dikenal ditolak oleh basis data.
+
 ### Urutan cerita per pemain
 
 PO meminta peluang cerita 10% dan urutan acak yang tersimpan untuk setiap pemain (2026-12-31 20:51). Aturan permainannya ditulis di CR-018 pada cabang `claude/phase10-cerita` dan menunggu pengesahan PO. Rancangan datanya:
@@ -278,11 +291,13 @@ PO meminta dashboard yang menunjukkan arti setiap angka dan pengaruhnya pada eko
 
 | Ringkasan harian | Satu baris untuk | Isi |
 |---|---|---|
-| Uang | Hari dan sumber atau tujuan uang | Jumlah masuk, keluar dan koreksi |
+| Uang | Hari dan jenis baris ledger | Jumlah uang dan jumlah transaksi |
 | Akun dan profesi | Hari, akun dan profesi yang aktif saat kejadian | Penanda pernah bekerja dan uang yang diterima dari pemain lain serta Onee-sama |
 | Harga | Hari, jenis, tahap, tingkat dan mutu | Jumlah harga sebelum potongan dan jumlah unit dari pembelian penawaran pasar |
 
 Pendapatan rata-rata per profesi (FR-143) dihitung dari ringkasan kedua. Akun yang tidak bekerja di profesi itu selama periode dikeluarkan bersama penerimaannya.
+
+Target produk 10% (OQ-022) dihitung dari ringkasan uang selama 7 hari permainan: nilai pemain ke pemain dibagi nilai semua perpindahan pada tabel golongan di §8. Dashboard juga menampilkan jumlah transaksinya, karena satu transaksi mahal dapat menaikkan persentase. Bila belum ada perpindahan, layar menulis "belum ada data".
 
 PO memilih menambah dua angka (2026-12-31 17:59). Keduanya masih usulan sampai CR Major setelah CR-016 disetujui. Rumusnya ada di OS-UX-005 §3:
 
