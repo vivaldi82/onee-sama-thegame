@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-005 |
 | Title | Onee-sama Owner Dashboard |
-| Version | 0.5 |
+| Version | 0.6 |
 | Status | Working Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
@@ -114,10 +114,32 @@ Profesi tanpa pemain aktif menampilkan "belum ada data", sedangkan pemain aktif 
 - Warna di luar tiga warna OQ-134 ikut diterima PO sebagai bagian dari gaya ini. Warna kartu tidak menunjukkan baik atau buruk. Kartu yang perlu diperiksa mendapat garis tepi kuning `#F2BE63`.
 - Hiasan mawar kertas berlapis di kanan atas merujuk pada nama Rosa Coins. Gambarnya SVG di dalam halaman, tanpa berkas gambar, dan diabaikan pembaca layar.
 - Grafik kecil menempel di dasar kartu. Grafik utama memakai garis halus dan menampilkan angka hari itu saat ditunjuk.
-- Gerakan hanya saat grafik pertama muncul dan saat panel dibuka. Keduanya mati bila Windows diatur mengurangi animasi.
+- Gerakan mengikuti §5.1.
 - Keadaan memakai label gelap dengan tanda dan kata: hijau untuk Dalam batas, kuning untuk Perlu diperiksa.
 - Huruf memakai Segoe UI, Sitka dan Georgia yang sudah ada di Windows, sehingga tidak menambah ukuran aplikasi (NFR-012 usulan).
 - Tidak ada animasi pembuka seperti pada video contoh. Dari video itu diambil menu kiri, kartu berwarna, ikon dan grafik di layar pertama. Claude hanya melihat gambar diamnya.
+
+### 5.1 Gerakan
+
+Arahan PO (19:01): "Tetap perhatikan Animasinya agar saya tetap nyaman menggunakannya sebagaimana kamu mengurus web calc-it-out". Tempo dan kurva utama diambil dari kode web Calc It Out. Nilai panel dan grafik disesuaikan untuk aplikasi ini.
+
+| Saat | Gerakan | Lama |
+|---|---|---|
+| Aplikasi dibuka | Empat kartu dan grafik naik 9 px berurutan, tanpa memudar | 0,41 detik, jeda 45, 80 dan 115 milidetik |
+| Aplikasi dibuka | Garis grafik muncul dari kiri ke kanan | 0,62 detik |
+| Pindah halaman atau tab | Isi muncul dan naik 10 px | 0,36 detik |
+| Tab Barang laku dibuka | Batang memanjang dari kiri | 0,45 detik |
+| Panel dibuka | Panel bergeser 32 px dari kanan, latar meredup | 0,29 dan 0,22 detik |
+| Panel ditutup | Panel dan latar memudar | 0,15 detik |
+| Kursor di atas kartu atau tombol Lihat | Naik 2 px | 0,24 detik |
+| Tombol ditekan | Mengecil ke 96,5%, kartu ke 98,5% | 0,24 detik |
+| Kursor di atas grafik | Keterangan hari muncul | 0,18 detik |
+
+- Satu kurva untuk gerakan masuk, tekan dan geser: `cubic-bezier(.18,.78,.22,1)`.
+- Angka langsung terbaca saat aplikasi dibuka. Angka tidak dihitung naik dari nol.
+- Pembukaan hanya terjadi sekali. Membuka dan menutup panel tidak mengulang gerakan kartu atau grafik.
+- Tidak ada gerakan yang berulang terus.
+- Semua gerakan mati bila Windows diatur mengurangi animasi.
 
 ## 6. Open Questions
 
