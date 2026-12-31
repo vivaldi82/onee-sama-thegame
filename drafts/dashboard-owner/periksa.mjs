@@ -212,4 +212,18 @@ console.log('Sketsa 3 hari', sedikitI, sedikitO, persen(sedikitO/sedikitI))
 console.log('Sketsa 25–31 vs 18–24 penuh', kiniI, kiniO, lamaI, lamaO,
   persen(perubahan(kiniI,lamaI)), persen(perubahan(kiniO,lamaO)), persen(kiniO/kiniI), persen(lamaO/lamaI))
 console.log('24 Des 16.40 tersirat, belum terbukti', implisitI-enamI, mungkinO[0]-enamO, 's.d.', mungkinO.at(-1)-enamO)
-console.log('Lulus. Batas kesehatan belum ditetapkan. Perputaran mengikuti skenario ARC, OQ-022 terbuka.')
+// Angka yang ditambahkan Claude setelah TASK-059: potongan 24 Desember dan perputaran (OQ-022).
+const laluI = enamI + 1750, laluO = enamO + 1365, awalLalu = 119520 - lamaI + lamaO
+assert.deepEqual([laluI, laluO], [18140, 14115])
+assert.equal((100 * perubahan(kiniO, laluO)).toFixed(1), '-13.0')
+assert.equal((100 * laluO / laluI).toFixed(0), '78')
+assert.equal((100 * (laluI - laluO) / awalLalu).toFixed(1), '3.5')
+const terima = 12*410 + 9*520 + 8*465 + 10*495 + 3*310, antar = terima - 3600
+assert.equal(antar, 15600)
+assert.equal((100 * antar / (antar + kiniI + kiniO)).toFixed(0), '32')
+const antar3 = 2*320 + 280 + 260 + 310 + 240
+assert.equal(antar3, 1730)
+assert.equal((100 * antar3 / (antar3 + sedikitI + sedikitO)).toFixed(0), '25')
+for (const [a, b, p] of [[123,150,82],[27,38,71],[38,50,76],[41,52,79],[3,8,38]]) assert.equal(Math.round(100*a/b), p)
+for (const v of ['18.140','14.115','15.600','1.730','123 dari 150']) assert.ok(html.includes(v), v)
+console.log('Lulus. Batas kesehatan belum ditetapkan. Perputaran mengikuti keputusan OQ-022.')
