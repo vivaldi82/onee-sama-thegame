@@ -1,0 +1,120 @@
+{
+ "0.2": {
+  "semua": {
+   "pasar": 40,
+   "sehat": 40,
+   "builder60": 40,
+   "unitBuilder": 0.9621217321839239,
+   "nilaiBuilder": 0.979339286730417,
+   "kitDibuat": 10344,
+   "kitLaku": 10144,
+   "unitTerjualPerBuilder": 46.44500000000001,
+   "kasPerPekan": {
+    "Miner": -0.8462500000000001,
+    "Blacksmith": -0.7830000000000001,
+    "Jewelcraft": -0.8042499999999999,
+    "Alchemy": -0.8679999999999998,
+    "Builder": -0.7404999999999998
+   },
+   "bonusGraf": 16801,
+   "bahanTerikatDipakai": 12362
+  },
+  "minat25": {
+   "pasar": 20,
+   "sehat": 20,
+   "builder60": 20,
+   "unitBuilder": 0.9561734709023435,
+   "nilaiBuilder": 0.9763201731799838,
+   "kitDibuat": 5016,
+   "kitLaku": 4917,
+   "unitTerjualPerBuilder": 43.355000000000004,
+   "kasPerPekan": {
+    "Miner": -0.732,
+    "Blacksmith": -0.6795,
+    "Jewelcraft": -0.672,
+    "Alchemy": -0.729,
+    "Builder": -0.6439999999999999
+   },
+   "bonusGraf": 7317,
+   "bahanTerikatDipakai": 5882
+  },
+  "minat65": {
+   "pasar": 20,
+   "sehat": 20,
+   "builder60": 20,
+   "unitBuilder": 0.9680699934655037,
+   "nilaiBuilder": 0.9823584002808499,
+   "kitDibuat": 5328,
+   "kitLaku": 5227,
+   "unitTerjualPerBuilder": 49.535000000000004,
+   "kasPerPekan": {
+    "Miner": -0.9605000000000002,
+    "Blacksmith": -0.8865000000000001,
+    "Jewelcraft": -0.9365000000000002,
+    "Alchemy": -1.007,
+    "Builder": -0.837
+   },
+   "bonusGraf": 9484,
+   "bahanTerikatDipakai": 6480
+  }
+ },
+ "0.1": {
+  "semua": {
+   "pasar": 40,
+   "sehat": 40,
+   "builder60": 40,
+   "unitBuilder": 0.9539660840937474,
+   "nilaiBuilder": 0.9778854613206143,
+   "kitDibuat": 6420,
+   "kitLaku": 6181,
+   "unitTerjualPerBuilder": 40.357499999999995,
+   "kasPerPekan": {
+    "Miner": -0.8759999999999998,
+    "Blacksmith": -0.7677500000000002,
+    "Jewelcraft": -0.7947500000000003,
+    "Alchemy": -0.8832500000000001,
+    "Builder": -0.7180000000000002
+   },
+   "bonusGraf": 8514,
+   "bahanTerikatDipakai": 7590
+  },
+  "minat25": {
+   "pasar": 20,
+   "sehat": 20,
+   "builder60": 20,
+   "unitBuilder": 0.9497667767715405,
+   "nilaiBuilder": 0.9764149188291089,
+   "kitDibuat": 3168,
+   "kitLaku": 3052,
+   "unitTerjualPerBuilder": 37.9525,
+   "kasPerPekan": {
+    "Miner": -0.744,
+    "Blacksmith": -0.6704999999999999,
+    "Jewelcraft": -0.6519999999999999,
+    "Alchemy": -0.7589999999999999,
+    "Builder": -0.639
+   },
+   "bonusGraf": 3733,
+   "bahanTerikatDipakai": 3664
+  },
+  "minat65": {
+   "pasar": 20,
+   "sehat": 20,
+   "builder60": 20,
+   "unitBuilder": 0.9581653914159544,
+   "nilaiBuilder": 0.9793560038121196,
+   "kitDibuat": 3252,
+   "kitLaku": 3129,
+   "unitTerjualPerBuilder": 42.7625,
+   "kasPerPekan": {
+    "Miner": -1.008,
+    "Blacksmith": -0.8649999999999999,
+    "Jewelcraft": -0.9375,
+    "Alchemy": -1.0074999999999998,
+    "Builder": -0.7969999999999999
+   },
+   "bonusGraf": 4781,
+   "bahanTerikatDipakai": 3926
+  }
+ }
+}

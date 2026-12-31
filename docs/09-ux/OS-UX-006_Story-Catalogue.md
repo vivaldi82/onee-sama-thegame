@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-006 |
 | Title | Story Catalogue |
-| Version | 0.2 |
+| Version | 0.3 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | Tidak ada |
+| Related CR | [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) (Proposed) |
 | Supersedes | Contoh isi cerita di OS-UX-003 bagian 5, setelah dokumen ini disetujui |
 
 # Katalog cerita rilis pertama
@@ -555,14 +555,15 @@ Bonusnya setara hasil dasar dan mengikuti FR-046.
   - Berhasil: Kamu mengangkat palu dan menghantam sudutnya. Tutup itu melompat terbuka, dan kristal yang berbaring di atas jerami memantulkan matahari ke seluruh dinding.
   - Gagal: Kamu mengangkat palu dan menghantam tutupnya. Peti itu terbuka, begitu juga semua yang ada di dalamnya. Kamu memandangi serbuk berkilau di atas jerami.
 
-## 7. Yang belum diputuskan
+## 7. Kemunculan dan urutan cerita
 
-```
-OPEN QUESTION (OQ-140): Bagaimana sistem memilih cerita supaya tidak berulang terlalu cepat?
-Context : GAME-232 menetapkan kapan cerita muncul, bukan cerita mana yang dipilih.
-Blocking: Tidak
-Options : (a) acak penuh; (b) acak tanpa mengulang cerita terakhir pemain pada asal yang sama
-Impact  : Acak penuh dapat menampilkan cerita yang sama dua kali berturut-turut. Pilihan (b) perlu mencatat cerita terakhir.
-```
+Product Owner memutuskan keduanya pada 2026-12-31 20:51 (OQ-140). Aturannya berlaku setelah [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) disetujui.
+
+- Peluang cerita muncul 10% untuk setiap aksi yang memenuhi syarat GAME-232.
+- Setiap pemain memiliki urutan acak sendiri untuk tiap kelompok: lima cerita `work` per profesi dan dua cerita per cabang. Contoh urutan `work` seorang Miner adalah 4, 2, 5, 1, 3.
+- Pemain menjalani urutan itu sampai habis, lalu urutannya diacak lagi. Cerita pertama pada urutan baru tidak sama dengan cerita terakhir.
+- Kelompok cabang hanya berisi dua cerita, sehingga keduanya bergantian. Cerita cabang tambahan dapat ditulis kemudian tanpa mengubah aturan.
+
+## 8. Yang belum diputuskan
 
 Batas tingkat di bagian 2 dan kalimatnya masih usulan. Teks Inggris ditulis setelah nada bahasa Indonesia disetujui (OQ-020).
