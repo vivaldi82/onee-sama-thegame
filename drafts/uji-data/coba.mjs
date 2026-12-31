@@ -1,0 +1,124 @@
+// Jalankan: DATABASE_URL=postgres://... node coba.mjs   (basis data kosong, hanya untuk uji)
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import * as a from './alat.mjs'
+const url = process.env.DATABASE_URL, pool = a.pools(url, 20), q = async (t, v) => (await pool.query(t, v)).rows
+const all = f => Promise.all(f), ok = r => r.filter(x => x.ok && !x.repeat).length, out = {}
+await pool.query('drop schema public cascade; create schema public'); await pool.query(readFileSync(new URL('skema.sql', import.meta.url), 'utf8'))
+await a.seed(pool, 100)
+const N = 100, rnd = n => 1 + Math.floor(Math.random() * n)
+const done = async name => { assert.deepEqual(await a.verify(pool), {}, name); console.log('lulus', name, out[name] ?? '') }
+
+// 1. pekan dibuka sekali oleh 20 aksi serentak
+await all(Array.from({ length: 20 }, (_, i) => a.work(pool, i + 1))); assert.equal((await q('select * from week')).length, 1); await done('pembukaan pekan serentak')
+// 2. klik ganda
+for (let i = 0; i < 100; i++) { const r = await all([a.work(pool, 1, 'd:' + i), a.work(pool, 1, 'd:' + i)]); assert.equal(ok(r), 1); assert.equal(r[0].id, r[1].id) }
+await done('klik ganda satu upah')
+// 2b. tombol konfirmasi ditekan dua kali: interaksi berbeda, pengajuan sama. Penolakan tidak menghabiskan pengajuan.
+for (let i = 0; i < 100; i++) {
+  await a.craft(pool, 1, null, 1); const o = (await a.sell(pool, 1, 1, 3, i ? 40 : 90)).offer
+  const [{ id: d }] = await q("insert into draft(id,expires_at,player_id,command,payload) values(gen_random_uuid(),now()+interval '15 minutes',8,5,'{}') returning id")
+  if (!i) { const x = await a.buy(pool, 8, o, 'd:r0', d); assert.equal(x.code, 10) }
+  await a.work(pool, 8)
+  const r = await all([a.buy(pool, 8, o, `d:k${i}a`, d), a.buy(pool, 8, o, `d:k${i}b`, d)]); assert.equal(ok(r), 1); assert.equal(r[0].id, r[1].id); assert.ok(r[0].ok && r[1].ok)
+}
+await done('tombol konfirmasi dua kali')
+// 2c. pekerja datang terlalu cepat, lalu datang lagi setelah tenggat
+{
+  await a.craft(pool, 1, null, 1); const o = (await a.sell(pool, 1, 1, 3, 40, 0.3)).offer
+  assert.equal((await a.close(pool, o, 3)).code, 16); await new Promise(r => setTimeout(r, 350))
+  const r = await all([a.close(pool, o, 3), a.close(pool, o, 3)]); assert.equal(ok(r), 1)
+}
+await done('pekerja terlalu cepat')
+// 3. perebutan paket: dua pembeli, penarikan dan kedaluwarsa
+const win = {}
+for (let i = 0; i < 90; i++) await all([a.work(pool, 2), a.work(pool, 3)])
+for (let i = 0; i < 100; i++) {
+  await a.craft(pool, 1, null, 1); const o = (await a.sell(pool, 1, 1, 3, 40, i % 2 ? 0.03 : 3600)).offer
+  if (i % 2) await new Promise(r => setTimeout(r, Math.random() * 30))
+  const late = f => new Promise(r => setTimeout(r, Math.random() * 12)).then(f)
+  const r = await all([a.buy(pool, 2, o), a.buy(pool, 3, o), late(() => a.close(pool, o, 2)), ...(i % 2 ? [late(() => a.close(pool, o, 3))] : [])])
+  if (!ok(r)) await a.close(pool, o, 2)
+  assert.ok(ok(r) <= 1); const k = ['beli A', 'beli B', 'tarik', 'kedaluwarsa'][r.findIndex(x => x.ok)] ?? 'tidak ada'; win[k] = (win[k] ?? 0) + 1
+}
+out['satu akhir per paket'] = win; await done('satu akhir per paket')
+// 4. saldo cukup untuk satu dari dua pembelian
+for (let i = 0; i < 50; i++) {
+  await a.craft(pool, 1, null, 1); await a.craft(pool, 4, null, 1)
+  const c = (await q('select coins from player where id=5'))[0].coins || (await a.work(pool, 5), 50)
+  const [x, y] = await all([a.sell(pool, 1, 1, 1, c), a.sell(pool, 4, 1, 1, c)])
+  const r = await all([a.buy(pool, 5, x.offer), a.buy(pool, 5, y.offer)]); assert.equal(ok(r), 1)
+  await all([a.close(pool, x.offer, 2), a.close(pool, y.offer, 2)]); await a.work(pool, 5)
+}
+await done('satu saldo dua pembelian')
+// 5. nomor seri serentak
+await all(Array.from({ length: 60 }, (_, i) => a.forge(pool, i % 30 + 1, 4))); await done('seri serentak')
+// 6. dua koreksi atas satu selisih
+await q("insert into case_file(player_id,kind,body) values(9,1,'uji')")
+await q("insert into correction(coins,origin_action_id,case_id,player_id) values(500,1,1,9)")
+await assert.rejects(q("insert into correction(coins,origin_action_id,case_id,player_id) values(500,1,1,9)"), /correction_coins/)
+{ const r = await all([a.correct(pool, 1), a.correct(pool, 1), a.correct(pool, 1)]); assert.equal(ok(r), 1) } await done('satu koreksi per selisih')
+// 7. cerita: setiap putaran lengkap, tidak berulang di batas putaran, kiriman ulang tidak maju
+for (const n of [5, 2]) {
+  const seen = []
+  for (let i = 0; i < n * 40; i++) { const r = await all([a.tale(pool, 7, 1, n === 5 ? 0 : 1, n, `d:t${n}-${i}`), a.tale(pool, 7, 1, n === 5 ? 0 : 1, n, `d:t${n}-${i}`)]); assert.equal(r[0].story, r[1].story); seen.push(r[0].story) }
+  for (let i = 0; i < seen.length; i += n) assert.equal(new Set(seen.slice(i, i + n)).size, n)
+  for (let i = 1; i < seen.length; i++) assert.notEqual(seen[i], seen[i - 1])
+}
+await done('urutan cerita')
+// 8. asal: 10 dibuat baru, dicampur stok lama, 6 terjual, 4 dijual ulang
+{
+  const [A, B, C] = [51, 52, 53]
+  for (let i = 0; i < 6; i++) { await a.work(pool, B); await a.work(pool, C) }
+  for (let i = 0; i < 2; i++) await a.craft(pool, A, null, 1)
+  const t = (await q('select clock_timestamp() t'))[0].t
+  for (let i = 0; i < 4; i++) await a.craft(pool, A, null, 1)
+  const o = (await a.sell(pool, A, 1, 12, 60)).offer; await a.buy(pool, B, o)
+  const o2 = (await a.sell(pool, B, 1, 8, 60)).offer; await a.buy(pool, C, o2)
+  const s = (await q(`select (select sum(qty) from lot where maker_id=$1 and made_at>$2) made,
+    (select coalesce(sum(m.qty),0) from item_move m join lot l on l.id=m.lot_id where m.first_sale and l.maker_id=$1 and l.made_at>$2) sold`, [A, t]))[0]
+  // 12 terjual dari stok tertua: 6 lama dan 6 baru. 8 yang dijual ulang tidak dihitung lagi.
+  assert.deepEqual([Number(s.made), Number(s.sold)], [12, 6]); out['asal dan penyerahan pertama'] = '6 dari 12 unit baru'
+}
+await done('asal dan penyerahan pertama')
+// 9. jeda: tenggat berhenti selama selang jeda, selang tumpang tindih dihitung sekali
+{
+  const T = s => `timestamptz '2027-01-04 00:00+07' + ${s} * interval '1 second'`
+  await q("insert into switch(feature) values(1),(2) on conflict do nothing")
+  await q(`insert into pause(from_at,until_at,feature,cause) values(${T(10)},${T(20)},0,1),(${T(15)},${T(30)},1,2),(${T(40)},${T(45)},2,2)`)
+  const due = async t => (await q(`select is_due(1::smallint,${T(0)},${T(50)},${T(t)}) d`))[0].d
+  assert.deepEqual([await due(69), await due(70)], [false, true]); await q('delete from pause')
+}
+await done('jeda')
+// 10. beban campuran 20 serentak, saldo dicatat pada waktu acak untuk diuji balik
+{
+  const snaps = [], t0 = Date.now(), lat = [], err = {}; let n = 0, stop = false
+  const snap = (async () => { while (!stop) { await new Promise(r => setTimeout(r, 700)); const c = await pool.connect()
+    await c.query('begin'); await c.query('select pg_advisory_xact_lock(1)')
+    snaps.push({ t: (await c.query('select clock_timestamp()::text t')).rows[0].t, b: (await c.query('select id,coins,held from player order by id')).rows }); await c.query('commit'); c.release() } })()
+  const one = async () => { while (Date.now() - t0 < Number(process.env.DETIK ?? 20) * 1000) {
+    const p = rnd(N), k = Math.random(), b = performance.now()
+    try {
+      if (k < .3) await a.work(pool, p); else if (k < .5) await a.craft(pool, p, null, 1); else if (k < .6) await a.craft(pool, p, 1, 2)
+      else if (k < .75) await a.sell(pool, p, rnd(2), 1 + rnd(3), 10 + rnd(60))
+      else if (k < .93) { const [o] = await q('select id from offer where state=0 order by random() limit 1'); if (o) await (k < .9 ? a.buy(pool, p, o.id) : a.close(pool, o.id, 2)) }
+      else if (k < .96) await a.ask(pool, p, rnd(2), rnd(3), 10 + rnd(60))
+      else { const [r] = await q('select id from buy_request where state=0 order by random() limit 1'); if (r) await a.supply(pool, p, r.id) }
+      lat.push(performance.now() - b); n++
+    } catch (e) { err[e.code ?? e.message] = (err[e.code ?? e.message] ?? 0) + 1 }
+  } }
+  await all(Array.from({ length: 20 }, one)); stop = true; await snap
+  lat.sort((x, y) => x - y)
+  for (const s of snaps) assert.deepEqual(await q('select p.id,b.coins,b.held from player p,balance_at(p.id,$1) b order by p.id', [s.t]), s.b)
+  out['beban campuran'] = { aksi: n, perDetik: Math.round(n / (Date.now() - t0) * 1000), p95ms: +lat[Math.floor(lat.length * .95)].toFixed(1), galat: err, saldoDiujiBalik: snaps.length * N }
+}
+await done('beban campuran')
+// 11. hak akses
+for (const [role, sql] of [['game_bot', 'update ledger set coins_delta=1'], ['game_admin', 'delete from ledger'], ['game_bot', 'delete from activity'], ['game_admin', 'delete from item_move'], ['game_site', 'select * from owner_pin'], ['game_bot', 'select * from owner_pin'],
+  ['game_site', 'insert into correction(coins,origin_action_id,case_id,player_id) values(1,1,1,1)'], ['game_site', "insert into sanction(starts_at,action_id,player_id,kind) values(now(),1,1,1)"], ['game_site', 'update switch set closed=true']]) {
+  const c = await pool.connect(); await c.query('set role ' + role); await assert.rejects(c.query(sql), /permission denied/, role + ' ' + sql); await c.query('reset role'); c.release()
+}
+for (const sql of ['update player set coins=-1 where id=1', "insert into ledger values(1,now(),5,0,5,0,1,99,77,1)", "insert into ledger values(1,now(),5,0,5,0,1,99,1,1)",
+  "insert into lot(action_id,made_at,qty,kind_id,source) values(1,now(),1,4,3)", "insert into unit(action_id,made_at,kind_id,source) values(1,now(),1,3)"]) await assert.rejects(q(sql))
+await done('hak akses dan constraint')
+console.log(JSON.stringify(out['beban campuran'])); await pool.end()
