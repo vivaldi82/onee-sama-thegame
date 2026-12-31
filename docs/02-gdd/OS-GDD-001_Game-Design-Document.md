@@ -55,7 +55,7 @@ Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosys
 | 18 Quest | `18-quest.md` | GAME-681 s.d. 720 | 1.5 |
 | 19 Achievement | `19-achievement.md` | GAME-721 s.d. 760 | 1.0 |
 | 20 Event | `20-event.md` | GAME-761 s.d. 800 | 1.1 |
-| 21 Moderation | `21-moderation.md` | GAME-801 s.d. 840 | 1.6 |
+| 21 Moderation | `21-moderation.md` | GAME-801 s.d. 840 | 1.8 |
 | 22 Anti-Exploit Rules | `22-anti-exploit.md` | GAME-841 s.d. 900 | 1.1 |
 | 23 Temuan server (CR-002) | `23-temuan.md` | GAME-901 s.d. 930 | 1.5 |
 | 24 Boss (CR-002) | `24-boss.md` | GAME-931 s.d. 965 | 1.5 |
@@ -70,12 +70,13 @@ Bagian ini hanya berlaku untuk rilis pertama dan menang atas aturan yang disebut
 | Hal | Berlaku pada rilis pertama | Acuan |
 |---|---|---|
 | Umur alat | Perbaikan mandiri, perbaikan oleh profesi dan permintaan jasa tidak tersedia. Jumlah pemakaian alat baru tidak lebih sedikit daripada alat sejenis dan semutu yang sudah menjalani seluruh perbaikan sah. `AUS_PER_PAKAI` tidak dinaikkan, dan urutan keawetan menurut mutu tetap. | GAME-163 s.d. GAME-182, GAME-246, GAME-548, GAME-558 |
+| Perbandingan profesi | Upah perbaikan tidak dihitung. | GAME-231 |
 | Akhir alat | Alat keluar permanen ketika daya tahannya habis. Pemakaian terakhir tetap menghasilkan barang. Tempat kerja tetap permanen. | GAME-182 |
 | Ujian | Hanya ujian level 25 yang dibuka. Bukti untuk ujian 50, 75 dan 100 tidak dicatat. Kelebihan EXP di level 50 disimpan per profesi, dan lisensi tetap Intermediate. | GAME-446 s.d. GAME-458, GAME-685 s.d. GAME-687 |
-| Barang graf | Dasar, lintas profesi dan lanjutan tingkat 1. Pasar dan papan permintaan menolak tingkat yang belum dapat dibuat. | GAME-448, GAME-460 |
+| Barang graf | Dasar, lintas profesi dan lanjutan tingkat 1. Penawaran, permintaan dan praktik menolak tingkat yang belum dapat dibuat. | GAME-448, GAME-460, GAME-468, GAME-522, GAME-547 |
 | Barang tambahan Builder | Kit, peningkatan bengkel dan paket perawatan. Perabot menunggu rumah. | GAME-157, GAME-344, GAME-659 |
 | Sumber EXP dan pencapaian | Hanya kegiatan yang sudah dibuka. Imbalan kegiatan yang ditunda tidak diganti. | GAME-442 s.d. GAME-445, GAME-684, GAME-722 |
-| Staf | Hanya Owner. Keluhan dan banding langsung ke Owner. | GAME-802, GAME-816 s.d. GAME-820 |
+| Staf | Hanya Owner. Keluhan dan banding langsung ke Owner. `JEDA_EVENT` tidak dapat diubah langsung karena event belum dibuka. | GAME-802, GAME-816 s.d. GAME-820, GAME-822, GAME-823 |
 | Kegiatan yang menyusul | Boss, Mahakarya, pernikahan, rumah, pencurian, lelang, spesialti, quest mingguan, temuan, galeri, penggabungan mutu, jual beli langsung, hadiah ulang tahun, musim, event, latihan dan pameran. | OS-MVP-002 |
 
 Dokumen pendamping: [Rule Index](OS-GDD-002_Rule-Index.md) dan [Source & Sink Inventory](OS-GDD-003_Source-Sink-Inventory.md).

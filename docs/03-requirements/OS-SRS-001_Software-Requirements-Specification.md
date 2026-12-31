@@ -17,7 +17,7 @@
 
 ## 1. Pendahuluan dan pemeriksaan masuk
 
-Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan dua belas fungsi web admin. PO menilai G2 pada 2026-12-31 ([Gate Log](../00-project/OS-GATE-001_Gate-Log.md)).
+Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan lima belas fungsi web admin. PO menilai G2 pada 2026-12-31 ([Gate Log](../00-project/OS-GATE-001_Gate-Log.md)).
 
 | Phase 3 §C | Hasil 29 Desember 2026 | Bukti lokal |
 |---|---|---|
@@ -2117,9 +2117,9 @@ Web admin harus memungkinkan Owner menghentikan satu fitur tanpa maintenance glo
 - Prioritas usulan: Must
 - GIVEN dua fitur aktif WHEN Owner mematikan salah satunya sesuai FR-006 THEN aksi baru pada fitur itu ditolak di kedua kanal dengan pemberitahuan, tanpa biaya atau hasil. Fitur lain tetap berjalan. Setelah dinyalakan, aksi yang sah kembali diterima.
 - GIVEN pelaku tanpa kewenangan atau Owner yang belum menuntaskan FR-006 WHEN ia mengajukan perubahan status THEN status semula tetap dan percobaan tercatat. Pengiriman ulang keputusan sah tidak membalikkan status.
-- GIVEN aksi pada fitur sedang berjalan WHEN fitur dimatikan THEN aksi itu selesai sekali atau batal seluruhnya. Tidak ada uang atau barang yang hilang atau ganda.
-- GIVEN penawaran dan permintaan terbuka menyisihkan barang dan uang WHEN pasar atau papan permintaan dimatikan THEN keduanya tetap tersisih dan pihak lain tidak dapat menyelesaikannya. Pemilik tetap dapat menarik penawaran atau permintaannya dan menerima kembali isinya utuh sekali. Uji pada akun tanpa pembatasan.
-- GIVEN fitur memiliki tenggat atau masa klaim WHEN fitur dimatikan melewati akhir masa itu lalu dinyalakan THEN sisa waktunya sama dengan saat dimatikan. Jeda aksi, sanksi serta pergantian hari dan pekan tetap berjalan. Uji pula saat maintenance global bertumpang tindih, tanpa menambah waktu dua kali.
+- GIVEN aksi sah pada fitur sedang berjalan WHEN fitur dimatikan THEN aksi itu selesai sekali menurut aturannya. Penonaktifan hanya menolak aksi baru dan tidak menjadi alasan pembatalan. Tidak ada uang atau barang yang hilang atau ganda.
+- GIVEN penawaran pasar dan permintaan di papan masih terbuka WHEN hanya salah satu fitur itu dimatikan THEN isi yang tersisih pada fitur itu tetap aman dan pihak lain tidak dapat menyelesaikannya, sedangkan fitur satunya tetap berjalan. Uji keduanya bergantian. Pemilik tanpa pembatasan akun dapat menarik miliknya di luar maintenance dan menerima kembali isinya utuh sekali. Penarikan oleh akun yang dibekukan atau ditangguhkan, atau selama maintenance global, ditolak dan sisihan tetap.
+- GIVEN fitur memiliki tenggat atau masa klaim WHEN fitur dimatikan melewati akhir masa itu lalu dinyalakan THEN sisa waktunya sama dengan saat dimatikan. Jeda aksi, sanksi serta pergantian hari dan pekan tetap berjalan. Bila maintenance global bertumpang tindih, hitung waktu tumpang tindih sekali dan lanjutkan tenggat setelah kedua penghentian berakhir. Uji kedua urutan berakhirnya.
 - GIVEN fitur lain bergantung pada fitur yang dipilih WHEN Owner meminta perubahan THEN panel menyebut fitur yang terdampak sebelum konfirmasi pertama.
 
 ### FR-154 · Persetujuan server selama masa uji
@@ -2130,7 +2130,7 @@ Sistem harus membatasi bot pada server yang disetujui Owner dan diundang oleh pe
 - Prioritas usulan: Must
 - GIVEN server sudah disetujui WHEN pemilik server itu mengundang bot THEN bot tetap di server dan perintah permainan dapat dipakai.
 - GIVEN salah satu syarat tidak terpenuhi WHEN bot diundang THEN bot memberi pesan alasan bila ada tempat yang dapat ditulisi, lalu keluar. Tidak ada data permainan yang dibuat. Uji terpisah server yang belum disetujui dan pengundang yang bukan pemilik server.
-- GIVEN bot aktif di server yang disetujui WHEN Owner mencabut persetujuan sesuai FR-006 THEN bot memberi pesan lalu keluar. Akun, saldo dan barang pemain tetap utuh dan dapat dipakai dari server lain.
+- GIVEN bot aktif di server yang disetujui WHEN Owner mencabut persetujuan sesuai FR-006 THEN bot memberi pesan bila ada tempat yang dapat ditulisi, lalu keluar. Pesan yang gagal terkirim tidak menahan bot di server. Akun, saldo dan barang pemain tetap utuh dan dapat dipakai dari server lain.
 - GIVEN pelaku tanpa kewenangan WHEN ia meminta daftar, persetujuan atau pencabutan THEN permintaan ditolak tanpa perubahan dan tercatat.
 
 ### FR-155 · Quest Onee-sama melalui panel
@@ -2162,7 +2162,7 @@ Situs harus memungkinkan pemain yang sudah masuk mencari pemain lain dengan nama
 - Sumber: OQ-013, OQ-021, CR-012
 - Prioritas usulan: Should
 - GIVEN dua pemain bernama sama WHEN pemain lain mencari nama itu THEN keduanya tampil dan masing-masing membuka profil publik yang sesuai.
-- GIVEN pemain membuka hasil pencarian WHEN situs mengirim data THEN hanya isi profil publik yang diterima. Saldo, isi tas, ruang belajar, sanksi dan riwayat tidak dikirim, termasuk pada permintaan langsung.
+- GIVEN pemain menerima daftar hasil atau membuka salah satu profilnya WHEN situs mengirim data THEN hanya isi profil publik yang diterima. Saldo, isi tas, ruang belajar, sanksi dan riwayat tidak dikirim, termasuk pada permintaan langsung.
 - GIVEN tidak ada nama yang cocok atau pengunjung belum masuk WHEN pencarian diminta THEN tidak ada profil yang diungkap.
 
 ## 5. Non-functional requirements

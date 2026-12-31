@@ -338,7 +338,7 @@ Sebagai Owner, saya ingin menghentikan satu fitur yang bermasalah tanpa menghent
 | Alur utama | Owner memilih fitur, membaca daftar fitur yang terdampak dan menuntaskan UC-021. Aksi baru pada fitur itu ditolak dengan pemberitahuan. |
 | Alternatif | Setelah masalah selesai, Owner menyalakan fitur lewat UC-021. Tenggat berlanjut dari sisa waktunya. |
 | Kegagalan | Bila konfirmasi tidak dituntaskan, status fitur tetap. |
-| Hasil | Uang dan barang yang tersisih tetap aman. Pemilik tetap dapat menarik penawaran atau permintaannya. |
+| Hasil | Aksi yang sudah berjalan selesai. Uang dan barang yang tersisih tetap aman. Pemilik tanpa pembatasan akun dapat menarik penawaran atau permintaannya di luar maintenance. |
 | FR terkait | FR-153, FR-006, FR-148 |
 
 ### UC-023 · Menyetujui server
@@ -350,7 +350,7 @@ Sebagai Owner, saya ingin menentukan server mana yang boleh memakai bot selama m
 | Aktor | Owner dan pemilik server. |
 | Prasyarat | Server dikenal dan belum disetujui. |
 | Alur utama | Owner menyetujui server lewat UC-021. Pemilik server mengundang bot, lalu bot memeriksa kedua syarat dan tetap di server. |
-| Alternatif | Owner mencabut persetujuan lewat UC-021. Bot memberi pesan lalu keluar. |
+| Alternatif | Owner mencabut persetujuan lewat UC-021. Bot memberi pesan bila dapat, lalu keluar. |
 | Kegagalan | Bila server belum disetujui atau pengundang bukan pemiliknya, bot memberi pesan lalu keluar tanpa membuat data permainan. |
 | Hasil | Hanya server yang disetujui memakai bot. Data pemain tidak terhapus oleh pencabutan. |
 | FR terkait | FR-154, FR-006, FR-148 |

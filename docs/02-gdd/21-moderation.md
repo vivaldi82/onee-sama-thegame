@@ -85,7 +85,7 @@ Bandingkan salah sasaran pada pemasok yang rutin bertransaksi dengan kasus penge
 
 ## OPEN QUESTION
 
-OQ-030 masih membatasi pembuktian independensi akun. Kewenangan rinci dan audit mengikuti Phase 9. OQ-007 menunda penghentian per fitur dan penanganan permintaan data pemain.
+OQ-030 masih membatasi pembuktian independensi akun. Kewenangan rinci dan audit mengikuti Phase 9. Penghentian per fitur masuk rilis pertama lewat CR-012, dan daftar tombolnya menunggu OQ-126. OQ-007 menunda penanganan permintaan data pemain.
 
 ```text
 DIPUTUSKAN PO 2026-12-24: OQ-070 Berapa lama jeda antarevent dan berapa batas hadiah tiap event bagi pengelola event?

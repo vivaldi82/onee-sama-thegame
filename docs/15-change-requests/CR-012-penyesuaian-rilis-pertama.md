@@ -20,7 +20,7 @@
 | Decision Date | 2026-12-31 |
 | Decision Rationale | PO menjawab enam pertanyaan lingkup pada 2026-12-31 15:50 UTC+9: "[...] untuk hal lainnya saya oke saja". Pertanyaan itu menyebut bahwa persetujuan atas semuanya juga mengesahkan CR ini. |
 | Related ADR | — |
-| Implemented In | Dokumen pada 2026-12-31: Charter 1.1, GDD 1.8, OS-GDD-003 1.3, SRS dan RTM 1.2, OS-SRS-002 1.1, register dan OS-MVP-001. Rule Index tetap 1.7 karena teks aturan tidak berubah. Belum ada implementasi bot. |
+| Implemented In | Dokumen pada 2026-12-31: Charter 1.1, GDD 1.8, OS-GDD-003 1.3, SRS dan RTM 1.2, OS-SRS-002 1.1, register dan OS-MVP-001. Rule Index tetap 1.7 karena teks aturan tidak berubah. Diperjelas setelah tinjauan Codex (TASK-055). Belum ada implementasi bot. |
 
 Aturan jangka panjang di GDD tidak dihapus. Bagian A dan B dimasukkan ke OS-GDD-001 sebagai bab pendek "Pengecualian rilis pertama" dan gugur satu per satu saat sistemnya dibuka.
 
@@ -62,7 +62,7 @@ Status teknis bot dan penanganan permintaan data pemain tetap ditunda. Konfigura
 
 **D1. Mematikan satu fitur.** Owner dapat mematikan dan menyalakan kembali satu fitur dari panel.
 - Aksi baru pada fitur itu ditolak dengan pemberitahuan. Aksi yang sedang berjalan diselesaikan.
-- Barang dan uang yang sedang disisihkan tetap aman. Pemilik tetap dapat menarik penawaran atau permintaannya.
+- Barang dan uang yang sedang disisihkan tetap aman. Pemilik tetap dapat menarik penawaran atau permintaannya, kecuali akunnya dibatasi atau maintenance global berlangsung.
 - Tenggat dan masa klaim fitur itu berhenti, lalu berlanjut dari sisa waktunya saat dinyalakan.
 - Fitur lain tetap berjalan. Bila fitur lain bergantung padanya, panel menyebutkannya sebelum konfirmasi.
 
