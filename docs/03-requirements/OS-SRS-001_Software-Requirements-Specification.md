@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-SRS-001 |
 | Title | Software Requirements Specification |
-| Version | 1.0 |
-| Status | Approved |
+| Version | 1.2 |
+| Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner) |
+| Approved By | Vivaldi (Product Owner), CR-012 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012 |
 | Supersedes | — |
 
 # Software Requirements Specification
@@ -28,9 +28,9 @@ Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan dua belas fungsi we
 
 ## 2. Ruang lingkup dan acuan
 
-SRS mengikuti GDD 1.6 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) dan [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md). [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.4 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
+SRS mengikuti GDD 1.8 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
 
-Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Pembagian rilis situs dan lingkup boss menunggu OQ-021 dan OQ-051 sebelum G3. OQ-022 jatuh tempo sebelum G5. PO menetapkan `UNTUNG_MINIMAL` sebesar 5% untuk jual beli langsung (OQ-100). Pengujian parameter ekonomi tetap di Phase 7.
+Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Untuk rilis pertama, blok yang berlaku mengikuti [OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) §2 dan [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) (OQ-021, OQ-034, OQ-051, OQ-054). FR-036 pada rilis pertama menguji alat yang keluar permanen saat daya tahannya habis, tanpa jatah perbaikan. OQ-022 jatuh tempo sebelum G5. PO menetapkan `UNTUNG_MINIMAL` sebesar 5% untuk jual beli langsung (OQ-100). Pengujian parameter ekonomi tetap di Phase 7.
 
 ## 3. Definisi
 
@@ -46,7 +46,7 @@ Untuk FR-040–076, penolakan tanpa efek mempertahankan nilai, hak, progres, per
 
 Untuk FR-077–114, gunakan arti penolakan tanpa efek dan kendali undian di atas. Periksa sisa dana yang disisihkan, status persetujuan dan kuota setelah tiap percobaan. Uji persaingan dalam setiap urutan yang mungkin dan pengiriman ulang sesudah layanan dimulai kembali menurut NFR-004. Gunakan batas waktu §8 dan periode FR-059. Uji transaksi Bab 14 di kedua kanal dengan syarat dan hasil yang sama, kecuali pelaksanaan jasa dan praktik yang hanya tersedia di Discord (FR-009, FR-075). Pembagian rilis situs, cabang dan boss mengikuti OQ-021, OQ-034 dan OQ-051. Gunakan asal tercatat untuk pemeriksaan pembuat (OQ-030).
 
-Untuk FR-115–152, uji tiap penolakan tanpa efek dan setiap persaingan menurut ketentuan di atas. Gunakan pengaman FR-006 untuk seluruh tindakan staf yang mengubah nilai atau hak akses, termasuk tindakan pemilik. Keputusan staf dalam skenario uji menjadi kondisi masukan. Sistem tidak menyimpulkan kesengajaan dari pola aktivitas saja (OQ-030). Lingkup rilis temuan dan boss mengikuti OQ-054 dan OQ-051. Uji boss solo dan party. FR-136 membandingkan parameter Phase 7.
+Untuk FR-115–157, uji tiap penolakan tanpa efek dan setiap persaingan menurut ketentuan di atas. Gunakan pengaman FR-006 untuk seluruh tindakan staf yang mengubah nilai atau hak akses, termasuk tindakan pemilik. Keputusan staf dalam skenario uji menjadi kondisi masukan. Sistem tidak menyimpulkan kesengajaan dari pola aktivitas saja (OQ-030). Lingkup rilis temuan dan boss mengikuti OQ-054 dan OQ-051. Uji boss solo dan party. FR-136 membandingkan parameter Phase 7.
 
 Untuk seluruh FR, cocokkan catatan dengan §6 dan OQ-075, termasuk aktivitas situs sejak login. Uji pengajuan dan penyelesaian perdagangan sebagai kegiatan terpisah dengan satu nomor transaksi antarpemain. Untuk jual beli dan ajakan, catat alasan sistem bila sistem menolak. Pemain yang menolak memilih dari daftar pendek yang memuat “tanpa alasan”, tanpa isian bebas (OQ-113, SEC-005). Cocokkan saldo dan persediaan terkini dengan riwayat yang hanya bertambah.
 
@@ -60,7 +60,8 @@ Bedakan jatah permainan dari batas permintaan SEC-009. Command yang ditolak kare
 | Quest, achievement dan event | 18–20 | FR-009, FR-012–013, FR-016, FR-030, FR-032, FR-039, FR-052, FR-060, FR-065, FR-068, FR-070–071, FR-074, FR-076, FR-102–114 |
 | Moderasi dan anti-exploit | 21–22 | FR-002, FR-004–007, FR-019, FR-026, FR-033, FR-039, FR-041, FR-054–055, FR-074, FR-076, FR-078, FR-086, FR-098, FR-103, FR-110, FR-112–124 |
 | Temuan, boss dan Mahakarya | 23–25 | FR-030–033, FR-050, FR-060, FR-064, FR-066, FR-070, FR-125–142 |
-| Web admin | OQ-005/007, OQ-075, OQ-103, OQ-109–112, OQ-117, OQ-122 dan OQ-123 | FR-005–006, FR-143–152 |
+| Web admin | OQ-005/007, OQ-075, OQ-103, OQ-109–112, OQ-117, OQ-122, OQ-123 dan CR-012 | FR-005–006, FR-143–155 |
+| Situs pemain | OQ-013/021 dan CR-012 | FR-009–010, FR-156–157 |
 
 ### FR-001 · Profil lintas server
 
@@ -159,7 +160,7 @@ Jalankan kasus berikut untuk perubahan nilai dan perubahan hak akses secara terp
 
 ### FR-007 · Hadiah cerita `work`
 
-Sistem hanya boleh memberi bahan terikat jika pilihan berisiko pada cerita `work` berhasil setelah satu kit habis. Profesi saat `work` menentukan hak memakai kit dan jenis bahan.
+Sistem hanya boleh memberi bahan terikat jika pilihan berisiko pada cerita `work` berhasil setelah satu kit habis. Setiap profesi boleh memakai kit. Profesi saat `work` menentukan jenis bahan.
 
 - Sumber: GAME-086, GAME-155, GAME-158, GAME-223, GAME-224, GAME-232, GAME-233, GAME-234, GAME-235, GAME-236, GAME-237, GAME-238, GAME-240, GAME-380, GAME-402, GAME-806, GAME-807, GAME-849
 - Prioritas usulan: Must
@@ -176,8 +177,8 @@ Uji tabel pada akun tanpa pembatasan dengan satu cerita `work` yang belum dijawa
 
 - GIVEN saldo hitungan n sebelum `work` WHEN pekerjaan berhasil dan cerita muncul THEN sebelum jawaban pemain telah menerima upah, EXP pemain dan EXP profesi asal, saldo hitungan n + 1 serta tidak ada bahan cerita. Tampilkan pilihan aman dan berisiko, petunjuk peluang serta akibat memakai kit, termasuk kit habis saat gagal.
 - GIVEN setiap profesi asal dengan dan tanpa kit WHEN pelaksana menjawab aman atau berisiko tanpa kit sebelum tenggat THEN hasil sesuai tabel. Untuk risiko gunakan `PELUANG_TANPA_KIT` dan uji kedua hasil undian. Pemain yang memiliki kit tetap dapat memilih tanpa memakainya.
-- GIVEN Blacksmith atau Jewelcraft saat `work`, kit tersedia dan hadiah muat WHEN pelaksana memilih risiko dengan kit tepat sebelum tenggat THEN habiskan satu kit sebelum satu undian dengan `PELUANG_DENGAN_KIT` sesuai petunjuk. Uji sukses dan gagal menurut tabel. Saat sukses berikan Tambang logam untuk Blacksmith atau Tambang kristal untuk Jewelcraft. Ulangi setelah beralih dari Blacksmith ke Jewelcraft, sebaliknya, dan setelah pindah ke profesi lain.
-- GIVEN profesi asal selain Blacksmith dan Jewelcraft dengan satu kit tersedia WHEN pemain mencoba menjawab dengan kit, termasuk setelah beralih ke salah satu profesi yang berhak THEN tolak tanpa undian, konsumsi atau bonus. Pemain tetap dapat memilih aman atau berisiko tanpa kit sebelum tenggat.
+- GIVEN masing-masing dari kelima profesi saat `work`, kit tersedia dan hadiah muat WHEN pelaksana memilih risiko dengan kit tepat sebelum tenggat THEN habiskan satu kit sebelum satu undian dengan `PELUANG_DENGAN_KIT` sesuai petunjuk. Uji sukses dan gagal menurut tabel. Saat sukses berikan Peracikan ekstraktan untuk Miner, Tambang logam untuk Blacksmith, Tambang kristal untuk Jewelcraft dan Pemurnian mineral untuk Alchemy. Builder menerima Pemotongan kristal atau Peracikan pengikat sesuai pilihannya sebelum undian. Uji kedua pilihan. Permintaan Builder tanpa pilihan bahan ditolak tanpa konsumsi atau undian. Ulangi setelah pelaksana pindah profesi sebelum menjawab. Jenis bahan tetap mengikuti profesi saat `work`.
+- GIVEN Builder memiliki Pemotongan kristal dan Peracikan pengikat terikat dari kit yang cukup untuk satu resep GAME-344 WHEN ia membuat tiap barang tambahan tanpa bahan bebas, atau dengan hanya salah satu bahan yang bebas THEN produksi ditolak tanpa konsumsi, energi, jeda atau hasil dan ikatan tetap. Bahan bebas untuk resep yang sama berhasil. Bahan terikat itu tetap dapat dipakai untuk Konstruksi lintas profesi.
 - GIVEN pelaksana berhak memakai kit WHEN ia meminta opsi dengan kit saat stok kit habis atau, bila kapasitas berlaku, hadiah tidak muat setelah konsumsi THEN tolak sebelum undian, tanpa konsumsi atau bonus. Uji kedua sebab terpisah. Jawaban biasa yang sah sebelum tenggat tetap berhasil tanpa mengulang `work`. Bila ada batas, ulangi dengan hadiah yang tepat muat setelah konsumsi dan undian sukses. Kit harus habis dan seluruh hadiah diterima.
 - GIVEN cerita masih terbuka WHEN akun lain menjawab THEN tidak ada undian, konsumsi atau bonus pada kedua akun dan pelaksana tetap dapat menjawab. Uji terpisah dengan pelaksana yang berhak, satu kit dan ruang yang cukup. Jika sampai tepat `MASA_KEJADIAN` berakhir belum ada jawaban sah, selesaikan aman sekali meski jawaban dengan kit datang tepat pada batas atau sesudahnya.
 - GIVEN dua jawaban atas cerita yang sama dari server berbeda WHEN keduanya bersaing dengan tenggat lalu dikirim ulang THEN hanya jawaban sah pertama sebelum tenggat yang berlaku, atau aman jika tidak ada. Sediakan dua kit dan ruang yang cukup agar kekurangan stok tidak menutupi pengulangan. Uji dua permintaan dengan kit, lalu satu dengan kit melawan satu tanpa kit. Periksa satu hasil sesuai tabel, paling banyak satu undian dan tidak ada konsumsi atau bonus kedua.
@@ -755,7 +756,7 @@ Sistem harus membedakan hasil tambang dari imbalan `work` Miner. Pisahkan quest,
 - GIVEN Miner aktif tanpa pembeli WHEN ia menambang pada tiap tahap yang terbuka tanpa bonus atau efek lain THEN ia langsung menerima `JUMLAH_HASIL` bahan mentah menurut cabang dan tahap serta EXP profesi, tanpa upah.
 - GIVEN hasil kedua tambang tersedia WHEN Blacksmith memilih bahan untuk Tempa atau Jewelcraft untuk pengolahan THEN hanya logam diterima untuk Blacksmith dan hanya kristal untuk Jewelcraft. Penolakan tidak memakai bahan.
 - GIVEN Miner baru menyelesaikan satu cabang WHEN ia beralih cabang atau meminta `work` selama jeda THEN kedua percobaan ditolak tanpa perubahan sisa energi dan akhir jeda. Setelah jeda, gunakan sisa yang sama untuk membayar aksi baru. Uji pula urutan sebaliknya.
-- GIVEN Miner memiliki kit WHEN ia menyelesaikan `work` dan cerita menurut FR-007 THEN persediaan bahan dan kit tetap pada setiap hasil cerita. Hanya uang dan EXP yang diterima sebagai imbalan, di samping hitungan FR-002.
+- GIVEN Miner memiliki kit WHEN ia menyelesaikan `work` dan cerita menurut FR-007 THEN `work` sendiri hanya memberi uang dan EXP, di samping hitungan FR-002. Persediaan bahan bertambah hanya dari pilihan berisiko dengan kit yang berhasil, berupa ekstraktan terikat. Pilihan lain tidak mengubah persediaan bahan dan kit.
 
 ### FR-048 · Pasokan dan perebutan ekstraktan
 
@@ -2108,6 +2109,62 @@ Web admin harus menerapkan pembatasan sementara pada akun yang dipilih. Gunakan 
 - GIVEN akun sedang dibekukan untuk pemeriksaan WHEN pelaku berwenang mencabut pembekuan dari panel THEN pembekuan yang dipilih berakhir tanpa mencabut penangguhan lain yang masih berlaku.
 - GIVEN pembekuan untuk pemeriksaan dan penangguhan sama-sama aktif WHEN penangguhan berakhir lalu staf memeriksa akun lewat panel THEN pembekuan untuk pemeriksaan masih berlaku. Uji juga pengiriman ulang keputusan penangguhan semula tanpa mengaktifkannya kembali.
 
+### FR-153 · Mematikan dan menyalakan satu fitur
+
+Web admin harus memungkinkan Owner menghentikan satu fitur tanpa maintenance global. Gunakan FR-006 untuk kedua arah perubahan. Daftar fitur yang memiliki tombol menunggu OQ-126.
+
+- Sumber: OQ-005/OQ-007, CR-012
+- Prioritas usulan: Must
+- GIVEN dua fitur aktif WHEN Owner mematikan salah satunya sesuai FR-006 THEN aksi baru pada fitur itu ditolak di kedua kanal dengan pemberitahuan, tanpa biaya atau hasil. Fitur lain tetap berjalan. Setelah dinyalakan, aksi yang sah kembali diterima.
+- GIVEN pelaku tanpa kewenangan atau Owner yang belum menuntaskan FR-006 WHEN ia mengajukan perubahan status THEN status semula tetap dan percobaan tercatat. Pengiriman ulang keputusan sah tidak membalikkan status.
+- GIVEN aksi pada fitur sedang berjalan WHEN fitur dimatikan THEN aksi itu selesai sekali atau batal seluruhnya. Tidak ada uang atau barang yang hilang atau ganda.
+- GIVEN penawaran dan permintaan terbuka menyisihkan barang dan uang WHEN pasar atau papan permintaan dimatikan THEN keduanya tetap tersisih dan pihak lain tidak dapat menyelesaikannya. Pemilik tetap dapat menarik penawaran atau permintaannya dan menerima kembali isinya utuh sekali. Uji pada akun tanpa pembatasan.
+- GIVEN fitur memiliki tenggat atau masa klaim WHEN fitur dimatikan melewati akhir masa itu lalu dinyalakan THEN sisa waktunya sama dengan saat dimatikan. Jeda aksi, sanksi serta pergantian hari dan pekan tetap berjalan. Uji pula saat maintenance global bertumpang tindih, tanpa menambah waktu dua kali.
+- GIVEN fitur lain bergantung pada fitur yang dipilih WHEN Owner meminta perubahan THEN panel menyebut fitur yang terdampak sebelum konfirmasi pertama.
+
+### FR-154 · Persetujuan server selama masa uji
+
+Sistem harus membatasi bot pada server yang disetujui Owner dan diundang oleh pemilik server itu. Pemeriksaan pemilik dilakukan saat bot diundang. Gunakan FR-006 untuk pemberian dan pencabutan persetujuan.
+
+- Sumber: OQ-005/OQ-007, CR-012
+- Prioritas usulan: Must
+- GIVEN server sudah disetujui WHEN pemilik server itu mengundang bot THEN bot tetap di server dan perintah permainan dapat dipakai.
+- GIVEN salah satu syarat tidak terpenuhi WHEN bot diundang THEN bot memberi pesan alasan bila ada tempat yang dapat ditulisi, lalu keluar. Tidak ada data permainan yang dibuat. Uji terpisah server yang belum disetujui dan pengundang yang bukan pemilik server.
+- GIVEN bot aktif di server yang disetujui WHEN Owner mencabut persetujuan sesuai FR-006 THEN bot memberi pesan lalu keluar. Akun, saldo dan barang pemain tetap utuh dan dapat dipakai dari server lain.
+- GIVEN pelaku tanpa kewenangan WHEN ia meminta daftar, persetujuan atau pencabutan THEN permintaan ditolak tanpa perubahan dan tercatat.
+
+### FR-155 · Quest Onee-sama melalui panel
+
+Web admin harus memungkinkan Owner memasang dan membatalkan permintaan Onee-sama. FR-085–087 menguji hadiah, anggaran, kuota dan akhir permintaan. Gunakan FR-006 untuk pemasangan dan pembatalan.
+
+- Sumber: OQ-005/OQ-007, CR-012
+- Prioritas usulan: Must
+- GIVEN isi, hadiah dan anggaran sah WHEN Owner menuntaskan pemasangan lewat panel THEN permintaan yang sama tampil sekali di situs dan Discord. Pengiriman ulang tidak menambah permintaan atau pemakaian anggaran.
+- GIVEN permintaan melanggar FR-085–087 WHEN Owner mengajukannya THEN panel menolak dan menyebut syarat yang gagal, tanpa permintaan atau pemakaian anggaran.
+- GIVEN sebagian kuota sudah terpenuhi WHEN Owner membatalkan permintaan THEN pemenuhan baru ditolak, dan hadiah yang sudah diterima tetap.
+- GIVEN pelaku tanpa kewenangan WHEN ia mencoba memasang atau membatalkan THEN tidak ada perubahan dan percobaan tercatat.
+
+### FR-156 · Kunci barang oleh pemain
+
+Sistem harus menyediakan kunci sukarela yang dapat dibuka kembali oleh pemilik. Kunci ini terpisah dari ikatan permanen dan stok yang disisihkan.
+
+- Sumber: OQ-021, CR-012
+- Prioritas usulan: Should
+- GIVEN barang bebas milik pemain WHEN ia menguncinya di tas THEN penjualan, penyerahan dan pemakaian barang itu ditolak di kedua kanal tanpa biaya. Unit lain sejenis yang tidak dikunci tetap dapat dipakai.
+- GIVEN barang terkunci WHEN pemilik membuka kuncinya THEN barang kembali dapat dipakai dan diperdagangkan sesuai asal dan ikatannya. Barang terikat tetap terikat.
+- GIVEN barang sedang ditawarkan WHEN pemilik mencoba menguncinya THEN permintaan ditolak dan penawaran tetap. Uji penguncian dan penawaran atas unit yang sama secara serentak. Hanya satu yang berhasil.
+- GIVEN pemain lain WHEN ia mencoba mengunci atau membuka kunci barang itu THEN permintaan ditolak tanpa perubahan.
+
+### FR-157 · Pencarian profil publik
+
+Situs harus memungkinkan pemain yang sudah masuk mencari pemain lain dengan nama. FR-010 membatasi isi profil publik. FR-151 menguji pencarian admin secara terpisah.
+
+- Sumber: OQ-013, OQ-021, CR-012
+- Prioritas usulan: Should
+- GIVEN dua pemain bernama sama WHEN pemain lain mencari nama itu THEN keduanya tampil dan masing-masing membuka profil publik yang sesuai.
+- GIVEN pemain membuka hasil pencarian WHEN situs mengirim data THEN hanya isi profil publik yang diterima. Saldo, isi tas, ruang belajar, sanksi dan riwayat tidak dikirim, termasuk pada permintaan langsung.
+- GIVEN tidak ada nama yang cocok atau pengunjung belum masuk WHEN pencarian diminta THEN tidak ada profil yang diungkap.
+
 ## 5. Non-functional requirements
 
 PO menetapkan ambang NFR-001 sampai NFR-007 melalui OQ-074 dan ambang log melalui OQ-077 pada 2026-12-30. Target untuk beban lebih besar serta batas ukuran bot dan situs belum diputuskan. Ukuran bot dan situs diukur setelah keduanya dibangun.
@@ -2166,7 +2223,7 @@ Sistem harus mensyaratkan sesi yang masih sah untuk data pribadi pemain dan seti
 
 #### SEC-003 · Izin per tindakan
 
-Sistem harus memeriksa izin untuk tindakan dan sasaran yang diminta pada setiap akses panel, termasuk permintaan langsung. Uji pada FR-005, FR-006 dan FR-143 sampai FR-152. FR-119 menguji peran dalam permainan.
+Sistem harus memeriksa izin untuk tindakan dan sasaran yang diminta pada setiap akses panel, termasuk permintaan langsung. Uji pada FR-005, FR-006 dan FR-143 sampai FR-155. FR-119 menguji peran dalam permainan.
 
 - Sumber: OQ-005/OQ-007
 - Prioritas usulan: Must
@@ -2280,7 +2337,7 @@ Status USULAN pada aturan asal tetap berlaku. Kolom FR menunjukkan tempat penguj
 | Hadiah tanpa tahap produksi tidak menggantikan pasokan wajib. Penggabungan tidak boleh membebaskan hadiah terikat. | GAME-290, GAME-690, GAME-846, GAME-938, GAME-978 | FR-032, FR-070, FR-122, FR-131, FR-139 |
 | Pernikahan tidak memberi kuasa atas aset pasangan. Kedua pihak tetap harus menyetujui isi jual beli yang sama. Hadiah ulang tahun ikut mengurangi batas pengirim. | GAME-561, GAME-562, GAME-566, GAME-576, GAME-603, GAME-610 | FR-088, FR-089, FR-090, FR-092 |
 | Pembekuan lebih dahulu menggagalkan transaksi biasa bagi kedua pihak. Hasil yang sudah lunas tetap berlaku. Lelang pada tenggat mengikuti SEC-008. Bonus aman cerita dan paket event yang tertahan tidak boleh terbit dua kali. | GAME-235, GAME-543, GAME-807, GAME-815, GAME-845 | FR-007, FR-046, FR-078, FR-081, FR-112, FR-115 |
-| Setiap perubahan nilai atau hak oleh staf maupun pemilik memerlukan alasan dan dua langkah konfirmasi. Koreksi memerlukan persetujuan pemilik, menambah entri kompensasi sebesar selisih terbukti dan tidak membuka kembali klaim. | OQ-005/OQ-007, OQ-075, GAME-802, GAME-803, GAME-811, GAME-813, GAME-847 | FR-005, FR-006, FR-120, FR-123, FR-145, FR-146, FR-147, FR-152 |
+| Setiap perubahan nilai atau hak oleh staf maupun pemilik memerlukan alasan dan dua langkah konfirmasi. Koreksi memerlukan persetujuan pemilik, menambah entri kompensasi sebesar selisih terbukti dan tidak membuka kembali klaim. | OQ-005/OQ-007, OQ-075, GAME-802, GAME-803, GAME-811, GAME-813, GAME-847 | FR-005, FR-006, FR-120, FR-123, FR-145, FR-146, FR-147, FR-152, FR-153, FR-154, FR-155 |
 | Saat maintenance, aksi baru pemain ditolak dengan pemberitahuan, aksi berjalan diselesaikan dan staf tetap dapat memakai panel. Tenggat lelang, party, temuan dan permintaan bertambah selama maintenance. Sisa waktu cerita, penawaran pasar, spesialti aktif dan musim ikut berhenti lalu berlanjut (OQ-125). Jeda tunggu, sanksi dan pergantian hari atau minggu tetap berjalan. | OQ-005/OQ-007, OQ-111, OQ-125 | FR-150, FR-081, FR-082, FR-087, FR-127, FR-130 |
 
 ## 8. System Constraints Register

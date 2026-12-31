@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-GDD-002 |
 | Title | Onee-sama Rule Index |
-| Version | 1.6 |
+| Version | 1.7 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-010 |
+| Approved By | Vivaldi (Product Owner), CR-011 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009, CR-010 |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011 |
 | Supersedes | OS-GDD-002 1.1 |
 
 # Rule Index
@@ -21,7 +21,7 @@ Status "USULAN" berarti seluruh atau sebagian aturan itu adalah rincian susunan 
 
 Jumlah: 544 aturan, 283 di antaranya memuat usulan.
 
-[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) mengubah kalimat setelah ringkasan. Lihat [GAME-153](04-item.md) untuk pengecualian EXP resep tambahan Builder dan [GAME-236](06-job.md) untuk syarat konsumsi kit. [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menambah penahanan bonus pada [GAME-235](06-job.md). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menambah kalimat setelah ringkasan pada GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menambah GAME-580 dan kalimat setelah ringkasan pada 26 aturan yang mencantumkannya sebagai rujukan. [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) menambah satu baris pada tabel biaya GAME-580 dan kalimat setelah ringkasan pada GAME-821.
+[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) mengubah kalimat setelah ringkasan. Lihat [GAME-153](04-item.md) untuk pengecualian EXP resep tambahan Builder dan [GAME-236](06-job.md) untuk syarat konsumsi kit. [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menambah penahanan bonus pada [GAME-235](06-job.md). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menambah kalimat setelah ringkasan pada GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menambah GAME-580 dan kalimat setelah ringkasan pada 26 aturan yang mencantumkannya sebagai rujukan. [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) menambah satu baris pada tabel biaya GAME-580 dan kalimat setelah ringkasan pada GAME-821. [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) mengubah kalimat setelah ringkasan pada GAME-236, GAME-237 dan GAME-250.
 
 ## Bab 01 · Player
 
@@ -210,8 +210,8 @@ Jumlah: 544 aturan, 283 di antaranya memuat usulan.
 | GAME-233 | Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul dan tidak berkurang karena pilihan pemain. | USULAN | CR-005, CR-008, OQ-083 |
 | GAME-234 | Bonus cerita pekerjaan graf berupa bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar tanpa pembuat pemain. | USULAN | CR-005, CR-008, OQ-083, RSK-002 |
 | GAME-235 | Hanya pelaksana dapat menjawab sekali sebelum `MASA_KEJADIAN` berakhir. | USULAN | CR-005, CR-007, OQ-076 |
-| GAME-236 | Peluang berhasil pada pilihan berisiko cerita `work` adalah `PELUANG_TANPA_KIT`. | USULAN | CR-005, CR-006 |
-| GAME-237 | Hanya pemilik yang boleh menghabiskan bahan GAME-236 untuk resep produksi lintas profesi yang sesuai saat profesi itu aktif. | USULAN | CR-005 |
+| GAME-236 | Peluang berhasil pada pilihan berisiko cerita `work` adalah `PELUANG_TANPA_KIT`. | USULAN | CR-005, CR-006, CR-011 |
+| GAME-237 | Hanya pemilik yang boleh menghabiskan bahan GAME-236 untuk resep produksi lintas profesi yang sesuai saat profesi itu aktif. | USULAN | CR-005, CR-011 |
 | GAME-238 | Jika kit tidak tersedia atau persediaan tidak dapat menampung kemungkinan hadiah setelah konsumsi, pilihan dengan kit ditolak sebelum undian. | USULAN | CR-005 |
 | GAME-239 | Sebelum Legendary, pemain boleh menyertakan latihan dengan alat GAME-184 pada `work` yang berhasil. | USULAN | CR-005 |
 | GAME-240 | Setiap `work` yang berhasil menambah satu hitungan kerja yang belum dipakai untuk praktik pada akun pemain. | USULAN | CR-005 |
@@ -229,7 +229,7 @@ Jumlah: 544 aturan, 283 di antaranya memuat usulan.
 | GAME-247 | Jika Miner memilih hasil Peracikan pengikat atau Konstruksi bengkel, penambangan lintas profesi dan lanjutan gagal tanpa konsumsi atau keausan. | Tanpa label | — |
 | GAME-248 | Jika hasil tidak muat setelah konsumsi, sistem menolak aksi sebelum memotong energi atau mengubah stok. | USULAN | OQ-041 |
 | GAME-249 | Bab 09 menentukan jumlah dan tahap hasil. | Tanpa label | — |
-| GAME-250 | Penambangan menghasilkan bahan tanpa upah langsung. | USULAN | CR-002, CR-005, OQ-037 |
+| GAME-250 | Penambangan menghasilkan bahan tanpa upah langsung. | USULAN | CR-002, CR-005, CR-011, OQ-037 |
 | GAME-251 | Beralih cabang atau menjalankan `work` tetap memakai sisa energi dan jeda kerja yang sama. | USULAN | CR-002, OQ-046 |
 | GAME-252 | Jika dua penambangan memerlukan ekstraktan terakhir, hanya penambangan yang memperolehnya dapat mengauskan struktur dan memberi hasil. | Tanpa label | — |
 | GAME-253 | Pengulangan permintaan yang sama dari server lain tidak menambah bahan atau EXP lagi. | Tanpa label | — |

@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-LOOP-001 |
 | Title | Onee-sama Core Loop Document |
-| Version | 1.4 |
+| Version | 1.5 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-21 |
-| Last Updated | 2026-12-29 |
-| Approved By | Vivaldi (Product Owner), CR-005 |
-| Approval Date | 2026-12-29 |
+| Last Updated | 2026-12-31 |
+| Approved By | Vivaldi (Product Owner), CR-011 |
+| Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005 |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-011 |
 | Supersedes | — |
 
 # Core Loop Document
@@ -41,7 +41,7 @@ Contoh dari [Job Ecosystem Map](OS-LOOP-002_Job-Ecosystem-Map.md). Builder membu
 | Pemain memakai masukan dari seluruh pemasok wajib dalam pekerjaan lanjutan | EXP tahap lanjut bagi pelaksana dalam profesi aktif (OQ-029 diputuskan; OQ-025 sebagian) | Mencari hasil spesialisasi pemain lain untuk pekerjaan berikutnya. |
 | Command `work` selesai | EXP pemain, EXP profesi aktif dan uang, dengan memakai jatah mingguan serta jatah harian pada hari kerja (CR-002, CR-005) | Tersedia saat pasokan mitra belum ada. EXP ini tidak membuka tahap lanjut (OQ-029). |
 | Pekerjaan memunculkan kejadian singkat | Bonus kecil dari pilihan aman atau berisiko, tanpa mengurangi hasil kerja (CR-004) | Membaca petunjuk dan menebak dengan alasan. |
-| Pemain memakai kit pada cerita berisiko saat `work` | Blacksmith atau Jewelcraft berpeluang memperoleh bahan dasar terikat tanpa mengubah upah | Menimbang biaya kit terhadap kebutuhan logam atau kristal. |
+| Pemain memakai kit pada cerita berisiko saat `work` | Pemain dari setiap profesi berpeluang memperoleh bahan dasar terikat tanpa mengubah upah | Menimbang biaya kit terhadap kebutuhan bahan produksi lintas profesinya. |
 | Pemain berlatih saat `work` atau mengikuti pameran sesudah pekerjaan graf | Alat tingkat 3 membantu latihan profesi sebelum Legendary atau menambah detail saat bahan pameran diserahkan | Menilai manfaat pemakaian alat dan biaya perbaikan. |
 | Pemain memakai hitungan `work` dan membeli satu hasil profesi lain untuk praktik | EXP pemain. Bahan habis atau alat disimpan permanen | Memanfaatkan waktu tunggu tanpa menggantikan ujian. |
 | Pemain membuat sketsa pribadi | Poin dan tempat galeri yang dapat diisi kemudian dengan barang terikat | Mengoleksi ilustrasi ketika pasokan tersedia. |

@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-GDD-001 |
 | Title | Onee-sama Game Design Document |
-| Version | 1.6 |
+| Version | 1.8 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-010 |
+| Approved By | Vivaldi (Product Owner), CR-012 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009, CR-010 |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012 |
 | Supersedes | OS-GDD-001 1.1 |
 
 # Game Design Document
@@ -19,7 +19,9 @@ Berkas ini adalah induk GDD. Isi aturan ada di berkas per bab di direktori yang 
 
 Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md), [Vision](../01-product/OS-VIS-001_Product-Vision.md), [Charter](../00-project/OS-CHT-001_Project-Charter.md), [Open Questions Register](../00-project/OS-OQ-001_Open-Questions-Register.md).
 
-[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) memperjelas syarat bahan terikat pada cerita `work` (GAME-236) dan pengecualian bonus EXP barang event pada resep tambahan Builder (GAME-153). [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menahan bonus cerita selama akun dibekukan atau ditangguhkan (GAME-235). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menuliskan enam keputusan dari penyusunan SRS (GAME-018, GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686). [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menuliskan keputusan kedua dari penyusunan SRS, termasuk aturan baru GAME-580 tentang harga terendah jual beli langsung. Versi bab lain tetap. [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) menetapkan biaya acuan barang hasil penggabungan pada GAME-580 dan nasib lelang saat penawar tertinggi diblokir permanen pada GAME-821.
+[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) memperjelas syarat bahan terikat pada cerita `work` (GAME-236) dan pengecualian bonus EXP barang event pada resep tambahan Builder (GAME-153). [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menahan bonus cerita selama akun dibekukan atau ditangguhkan (GAME-235). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menuliskan enam keputusan dari penyusunan SRS (GAME-018, GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686). [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menuliskan keputusan kedua dari penyusunan SRS, termasuk aturan baru GAME-580 tentang harga terendah jual beli langsung. Versi bab lain tetap. [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) menetapkan biaya acuan barang hasil penggabungan pada GAME-580 dan nasib lelang saat penawar tertinggi diblokir permanen pada GAME-821. [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) memperluas pemakai kit cerita `work` ke kelima profesi (GAME-236, GAME-237 dan GAME-250).
+
+[CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) menambahkan bagian Pengecualian rilis pertama tanpa mengubah teks aturan di bab.
 
 ## Aturan penulisan
 
@@ -38,8 +40,8 @@ Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosys
 | 03 Inventory | `03-inventory.md` | GAME-081 s.d. 120 | 1.1 |
 | 04 Item | `04-item.md` | GAME-121 s.d. 160 | 1.2 |
 | 05 Equipment | `05-equipment.md` | GAME-161 s.d. 200 | 1.4 |
-| 06 Job | `06-job.md` | GAME-201 s.d. 240 | 1.4 |
-| 07 Gathering | `07-gathering.md` | GAME-241 s.d. 280 | 1.1 |
+| 06 Job | `06-job.md` | GAME-201 s.d. 240 | 1.7 |
+| 07 Gathering | `07-gathering.md` | GAME-241 s.d. 280 | 1.7 |
 | 08 Crafting | `08-crafting.md` | GAME-281 s.d. 320 | 1.0 |
 | 09 Recipe | `09-recipe.md` | GAME-321 s.d. 360 | 1.1 |
 | 10 Cooldown dan energi | `10-cooldown.md` | GAME-361 s.d. 400 | 1.1 |
@@ -60,5 +62,20 @@ Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosys
 | 25 Mahakarya (CR-002) | `25-mahakarya.md` | GAME-966 s.d. 999 | 1.5 |
 
 Gambling tetap Post-MVP (OQ-006); babnya hanya draf berlabel, tidak ikut disetujui sebagai baseline, dan tidak menutup OQ-003. Bab itu dilengkapi lewat CR sebelum gambling dikerjakan.
+
+## Pengecualian rilis pertama
+
+Bagian ini hanya berlaku untuk rilis pertama dan menang atas aturan yang disebut di kolom acuan ([CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md)). Aturan asal tetap menjadi rancangan jangka panjang. Tiap baris gugur saat sistemnya dibuka. Rincian per requirement ada di [OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md).
+
+| Hal | Berlaku pada rilis pertama | Acuan |
+|---|---|---|
+| Umur alat | Perbaikan mandiri, perbaikan oleh profesi dan permintaan jasa tidak tersedia. Jumlah pemakaian alat baru tidak lebih sedikit daripada alat sejenis dan semutu yang sudah menjalani seluruh perbaikan sah. `AUS_PER_PAKAI` tidak dinaikkan, dan urutan keawetan menurut mutu tetap. | GAME-163 s.d. GAME-182, GAME-246, GAME-548, GAME-558 |
+| Akhir alat | Alat keluar permanen ketika daya tahannya habis. Pemakaian terakhir tetap menghasilkan barang. Tempat kerja tetap permanen. | GAME-182 |
+| Ujian | Hanya ujian level 25 yang dibuka. Bukti untuk ujian 50, 75 dan 100 tidak dicatat. Kelebihan EXP di level 50 disimpan per profesi, dan lisensi tetap Intermediate. | GAME-446 s.d. GAME-458, GAME-685 s.d. GAME-687 |
+| Barang graf | Dasar, lintas profesi dan lanjutan tingkat 1. Pasar dan papan permintaan menolak tingkat yang belum dapat dibuat. | GAME-448, GAME-460 |
+| Barang tambahan Builder | Kit, peningkatan bengkel dan paket perawatan. Perabot menunggu rumah. | GAME-157, GAME-344, GAME-659 |
+| Sumber EXP dan pencapaian | Hanya kegiatan yang sudah dibuka. Imbalan kegiatan yang ditunda tidak diganti. | GAME-442 s.d. GAME-445, GAME-684, GAME-722 |
+| Staf | Hanya Owner. Keluhan dan banding langsung ke Owner. | GAME-802, GAME-816 s.d. GAME-820 |
+| Kegiatan yang menyusul | Boss, Mahakarya, pernikahan, rumah, pencurian, lelang, spesialti, quest mingguan, temuan, galeri, penggabungan mutu, jual beli langsung, hadiah ulang tahun, musim, event, latihan dan pameran. | OS-MVP-002 |
 
 Dokumen pendamping: [Rule Index](OS-GDD-002_Rule-Index.md) dan [Source & Sink Inventory](OS-GDD-003_Source-Sink-Inventory.md).

@@ -2,28 +2,32 @@
 |---|---|
 | Document ID | OS-RTM-001 |
 | Title | Requirement Traceability Matrix |
-| Version | 1.0 |
-| Status | Approved |
+| Version | 1.2 |
+| Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner) |
+| Approved By | Vivaldi (Product Owner), CR-012 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012 |
 | Supersedes | — |
 
 # Requirement Traceability Matrix
 
-[SRS 1.0](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.6](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan web admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
+[SRS 1.2](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.7](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan web admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
 
 ## Cakupan awal
 
-Dari 544 ID Rule Index 1.6, sebanyak 533 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Hitungan ini tidak menentukan lingkup MVP.
+Dari 544 ID Rule Index 1.7, sebanyak 533 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Hitungan ini tidak menentukan lingkup MVP.
 
 Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memuat 150 termasuk GAME-580, dan Bab 21–25 memuat 91. Matriks memuat 869 pasangan GAME dan FR. [Hasil TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) merinci pemeriksaan dua arah dan batas cakupan.
 
 [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) mengubah GAME-580 dan GAME-821. FR-088 dan UC-004 memakai biaya resep satu barang gabungan pada tahap dan tingkat warisan GAME-290, disesuaikan dengan sisa daya tahan. Tanpa tahap, biaya acuannya nol (OQ-118). FR-117 dan UC-003 menguji blokir permanen penawar tertinggi sebelum tenggat. Tawarannya gugur, dananya bebas dan lelang berlanjut dari harga awal dengan tenggat yang sama. Tawaran berikutnya mengikuti syarat tawaran pertama GAME-542 (OQ-119).
+
+[CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) mengubah GAME-236, GAME-237 dan GAME-250. FR-007 menguji kit untuk kelima profesi, pilihan bahan Builder dan larangan memakai bahan terikat pada resep GAME-344. FR-047 menguji imbalan Miner. Pasangan GAME dan FR tidak berubah.
+
+[CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) menambah FR-153 sampai FR-157 dari keputusan OQ-007, OQ-013 dan OQ-021. Pasangan GAME dan FR tidak berubah.
 
 “Awal” berarti sedikitnya satu aspek sudah memiliki FR draf. Periksa seluruh teks aturan sebelum menyatakan cakupan lengkap. Baris tanpa FR bertanda DEPRECATED atau Draf Post-MVP. Tanda — pada kolom lanjutan berarti belum dipetakan. Isi nama literal entitas dan operasi saat tersedia sesuai Playbook §5. Tambahkan baris bila relasi memerlukan bukti berbeda.
 
@@ -698,7 +702,7 @@ Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memua
 
 ## Web admin
 
-OQ-005 dan OQ-007 menjadi sumber dua belas fungsi web admin. Seluruh baris memiliki tautan awal. FR-006 juga berlaku pada setiap perubahan nilai atau hak akses. FR-115–121 menguji aturan moderasi terkait di GDD secara terpisah. Cakupan log mengikuti OQ-075. OQ-013 dan OQ-021 membahas situs pemain. OQ-109 sampai OQ-112 memperinci indikator, konfigurasi, maintenance dan pencarian. OQ-117 menetapkan periode 7 hari permainan untuk pemain aktif dan pendapatan rata-rata per profesi (FR-143, UC-010). OQ-122 menetapkan pengelompokan pendapatan per profesi dan OQ-123 menetapkan harga rata-rata barang di pasar. Lihat [pemetaan panel](#alur-panel) untuk SEC dan use case tiap fungsi.
+OQ-005 dan OQ-007 menjadi sumber lima belas fungsi web admin, termasuk tiga tambahan dari CR-012. Seluruh baris memiliki tautan awal. FR-006 juga berlaku pada setiap perubahan nilai atau hak akses. FR-115–121 menguji aturan moderasi terkait di GDD secara terpisah. Cakupan log mengikuti OQ-075. OQ-013 dan OQ-021 membahas situs pemain. OQ-109 sampai OQ-112 memperinci indikator, konfigurasi, maintenance dan pencarian. OQ-117 menetapkan periode 7 hari permainan untuk pemain aktif dan pendapatan rata-rata per profesi (FR-143, UC-010). OQ-122 menetapkan pengelompokan pendapatan per profesi dan OQ-123 menetapkan harga rata-rata barang di pasar. Lihat [pemetaan panel](#alur-panel) untuk SEC dan use case tiap fungsi.
 
 | Sumber dan fungsi | Requirement | Status | Komponen | Entitas DB | Endpoint / Command | Test Case |
 |---|---|---|---|---|---|---|
@@ -714,6 +718,11 @@ OQ-005 dan OQ-007 menjadi sumber dua belas fungsi web admin. Seluruh baris memil
 | OQ-005/OQ-007 · Riwayat ledger per pemain (hanya baca) | FR-005 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Freeze/suspend pemain | FR-152 | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Konfirmasi dua langkah dan alasan wajib untuk perubahan nilai atau hak akses | FR-006 | Awal | — | — | — | — |
+| OQ-005/OQ-007, OQ-126, CR-012 · Mematikan dan menyalakan satu fitur | FR-153 | Awal | — | — | — | — |
+| OQ-005/OQ-007, CR-012 · Persetujuan server selama masa uji | FR-154 | Awal | — | — | — | — |
+| OQ-005/OQ-007, CR-012 · Quest Onee-sama melalui panel | FR-155 | Awal | — | — | — | — |
+| OQ-021, CR-012 · Kunci barang oleh pemain (situs dan Discord) | FR-156 | Awal | — | — | — | — |
+| OQ-013, OQ-021, CR-012 · Pencarian profil publik di situs | FR-157 | Awal | — | — | — | — |
 
 ## Kriteria mutu terkait keputusan PO
 
@@ -773,3 +782,6 @@ Setiap fungsi OQ-005/OQ-007 memakai SEC-002, SEC-003 dan SEC-005. Menurut SEC-00
 | [UC-019](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-019--membaca-ledger-pemain) | Membaca ledger pemain | FR-005 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai) |
 | [UC-020](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-020--membatasi-akun-sementara) | Membatasi akun sementara | FR-152 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi), [SEC-008](OS-SRS-001_Software-Requirements-Specification.md#sec-008--persaingan-lintas-kanal) |
 | [UC-021](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-021--mengesahkan-perubahan-nilai-atau-hak-akses) | Mengesahkan perubahan nilai atau hak akses | FR-006 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi), [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti) (SEC-006 dan SEC-007 untuk mutasi nilai) |
+| [UC-022](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-022--mematikan-satu-fitur) | Mematikan satu fitur | FR-153 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi) |
+| [UC-023](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-023--menyetujui-server) | Menyetujui server | FR-154 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi) |
+| [UC-024](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-024--memasang-quest-onee-sama) | Memasang quest Onee-sama | FR-155 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi) |

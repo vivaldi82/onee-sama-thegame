@@ -32,7 +32,7 @@ GAME-248 Jika hasil tidak muat setelah konsumsi, sistem menolak aksi sebelum mem
 
 GAME-249 Bab 09 menentukan jumlah dan tahap hasil. Bab 12 menghitung EXP pelaksana tanpa menunggu pembeli (GAME-214–215).
 
-GAME-250 Penambangan menghasilkan bahan tanpa upah langsung. Pada Miner, `work` dan ceritanya hanya memberi uang dan EXP secara keseluruhan, tanpa bahan atau kit (OQ-037, CR-002, GAME-224, USULAN, CR-005).
+GAME-250 Penambangan menghasilkan bahan tanpa upah langsung. Pada Miner, `work` hanya memberi uang dan EXP. Bahan hanya mungkin dari cerita dengan kit menurut GAME-236 (OQ-037, CR-002, GAME-224, USULAN, CR-005, CR-011).
 
 GAME-251 Beralih cabang atau menjalankan `work` tetap memakai sisa energi dan jeda kerja yang sama (USULAN, OQ-046, CR-002).
 

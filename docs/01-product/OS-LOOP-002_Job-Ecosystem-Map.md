@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-LOOP-002 |
 | Title | Onee-sama Job Ecosystem Map |
-| Version | 1.4 |
+| Version | 1.5 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-21 |
-| Last Updated | 2026-12-29 |
-| Approved By | Vivaldi (Product Owner), CR-005 |
-| Approval Date | 2026-12-29 |
+| Last Updated | 2026-12-31 |
+| Approved By | Vivaldi (Product Owner), CR-011 |
+| Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-001, CR-003, CR-004, CR-005 |
+| Related CR | CR-001, CR-003, CR-004, CR-005, CR-011 |
 | Supersedes | — |
 
 # Job Ecosystem Map
@@ -52,7 +52,7 @@ flowchart LR
 
 ### Pemakaian tambahan di luar graf wajib (CR-005)
 
-Builder memakai Pemotongan kristal dan Peracikan pengikat untuk kit kerja, peningkatan bengkel pribadi, paket perawatan dan perabot. Blacksmith dan Jewelcraft dapat memakai kit untuk peluang bahan dasar terikat saat `work`. Semua profesi dapat meningkatkan bengkel pribadi untuk tambahan hasil dan memasang perabot rumah. Peningkatan ini tidak menggantikan tungku atau penyangga. Perawatan berlaku setelah peningkatan maksimal.
+Builder memakai Pemotongan kristal dan Peracikan pengikat untuk kit kerja, peningkatan bengkel pribadi, paket perawatan dan perabot. Semua profesi dapat memakai kit untuk peluang bahan dasar terikat saat `work`. Semua profesi dapat meningkatkan bengkel pribadi untuk tambahan hasil dan memasang perabot rumah. Peningkatan ini tidak menggantikan tungku atau penyangga. Perawatan berlaku setelah peningkatan maksimal.
 
 Praktik menghabiskan bahan profesi lain atau menyimpan alat utuh secara permanen. Galeri mengikat hasil profesi lain sebagai ilustrasi. Latihan dan pameran memakai alat tingkat 3 pada jalur konsumen di tabel, dengan pilihan Tempa presisi atau industri bagi Builder. Pameran juga dapat menghabiskan bahan tingkat 3. Kegiatan tersebut tidak mengubah syarat ujian, resep graf atau umur alat per pemakaian.
 

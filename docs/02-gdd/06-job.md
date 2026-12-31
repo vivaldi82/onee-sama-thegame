@@ -44,9 +44,9 @@ GAME-234 Bonus cerita pekerjaan graf berupa bahan mentah, bahan olahan atau bara
 
 GAME-226 Pindah profesi mengeluarkan `BIAYA_PINDAH` dari saldo pemain ke luar ekonomi. Pemilihan profesi pertama gratis (PO 2026-12-22 23:06).
 
-GAME-236 Peluang berhasil pada pilihan berisiko cerita `work` adalah `PELUANG_TANPA_KIT`. Blacksmith atau Jewelcraft boleh menghabiskan satu kit sebelum undian untuk menaikkannya menjadi `PELUANG_DENGAN_KIT` sesuai petunjuk. Hanya pilihan berisiko pada cerita `work` yang berhasil setelah menghabiskan satu kit memberi tambahan `BAHAN_KIT` unit dasar terikat tanpa pembuat pemain. Blacksmith mendapat Tambang logam dan Jewelcraft mendapat Tambang kristal. Keberhasilan tanpa kit hanya memberi bonus EXP pemain menurut GAME-233 dan GAME-234. Gunakan profesi saat pekerjaan asal. Kegagalan tetap menghabiskan kit. Profesi lain serta pemain tanpa kit tetap mendapat kedua pilihan biasa (USULAN, CR-005, CR-006).
+GAME-236 Peluang berhasil pada pilihan berisiko cerita `work` adalah `PELUANG_TANPA_KIT`. Pemain dari setiap profesi boleh menghabiskan satu kit sebelum undian untuk menaikkannya menjadi `PELUANG_DENGAN_KIT` sesuai petunjuk. Hanya pilihan berisiko pada cerita `work` yang berhasil setelah menghabiskan satu kit memberi tambahan `BAHAN_KIT` unit dasar terikat tanpa pembuat pemain. Jenis bahannya mengikuti profesi saat pekerjaan asal: Miner mendapat Peracikan ekstraktan, Blacksmith Tambang logam, Jewelcraft Tambang kristal dan Alchemy Pemurnian mineral. Builder memilih Pemotongan kristal atau Peracikan pengikat sebelum undian. Keberhasilan tanpa kit hanya memberi bonus EXP pemain menurut GAME-233 dan GAME-234. Kegagalan tetap menghabiskan kit. Pemain tanpa kit tetap mendapat kedua pilihan biasa (USULAN, CR-005, CR-006, CR-011).
 
-GAME-237 Hanya pemilik yang boleh menghabiskan bahan GAME-236 untuk resep produksi lintas profesi yang sesuai saat profesi itu aktif. Larangan penyerahan termasuk hadiah, perantara dan jasa. Bahan ini tidak dapat digabung untuk menghapus asal atau dipakai langsung pada pekerjaan lanjutan, ujian, boss, Mahakarya, praktik, galeri atau pameran. Hasil produksi sah tetap mengikuti GAME-122. Pengembalian bahan mempertahankan ikatan (USULAN, CR-005).
+GAME-237 Hanya pemilik yang boleh menghabiskan bahan GAME-236 untuk resep produksi lintas profesi yang sesuai saat profesi itu aktif. Larangan penyerahan termasuk hadiah, perantara dan jasa. Bahan ini tidak dapat digabung untuk menghapus asal atau dipakai langsung pada pekerjaan lanjutan, ujian, boss, Mahakarya, praktik, galeri atau pameran. Bahan ini tidak dapat dipakai pada resep barang tambahan Builder GAME-344. Hasil produksi sah tetap mengikuti GAME-122. Pengembalian bahan mempertahankan ikatan (USULAN, CR-005, CR-011).
 
 GAME-238 Jika kit tidak tersedia atau persediaan tidak dapat menampung kemungkinan hadiah setelah konsumsi, pilihan dengan kit ditolak sebelum undian. Pemain masih dapat menjawab sebelum batas GAME-235 tanpa mengulang pekerjaan (USULAN, CR-005).
 
@@ -126,7 +126,7 @@ Bandingkan pemain menetap dengan pemain yang pindah setiap kali jeda berakhir, t
 | `MASA_KEJADIAN` | Jam | Jarak antarsesi Bersambung |
 | `PELUANG_TANPA_KIT` | Persen sukses tanpa kit | Bandingkan pilihan aman dan berisiko pada work dan pekerjaan graf |
 | `PELUANG_DENGAN_KIT` | Persen sukses per petunjuk | Uji laba pembeli terhadap harga dan risiko |
-| `BAHAN_KIT` | Unit dasar terikat per keberhasilan dengan kit | Uji penggantian penjualan Miner |
+| `BAHAN_KIT` | Unit dasar terikat per keberhasilan dengan kit | Uji penggantian penjualan pemasok tiap jenis bahan |
 | `TOLERANSI_PENDAPATAN` | Persen | Simulasi pendapatan per energi di Phase 7 |
 
 ## OPEN QUESTION

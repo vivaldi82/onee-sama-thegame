@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-SRS-002 |
 | Title | Use Case & User Story Catalogue |
-| Version | 1.0 |
-| Status | Approved |
+| Version | 1.1 |
+| Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
 | Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner) |
+| Approved By | Vivaldi (Product Owner), CR-012 |
 | Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-012 |
 | Supersedes | — |
 
 # Katalog use case dan user story
@@ -25,7 +25,7 @@ Panel admin memiliki jatah sendiri untuk 5 aksi yang mengubah data per akun dala
 
 ## Alur pemain
 
-Acuan alur pemain adalah [GDD 1.6](../02-gdd/OS-GDD-001_Game-Design-Document.md). Status USULAN tetap mengikuti aturan asal. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) dan [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) berlaku pada alur terkait. Pembagian rilis situs, cabang dan boss menunggu OQ-021, OQ-034 dan OQ-051. Pemeriksaan pembuat memakai asal tercatat tanpa menyimpulkan independensi akun (OQ-030).
+Acuan alur pemain adalah [GDD 1.8](../02-gdd/OS-GDD-001_Game-Design-Document.md). Status USULAN tetap mengikuti aturan asal. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) dan [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) berlaku pada alur terkait. Pada rilis pertama, UC-003 sampai UC-008, UC-011 dan UC-014 belum tersedia ([OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md)). Pemeriksaan pembuat memakai asal tercatat tanpa menyimpulkan independensi akun (OQ-030).
 
 ### UC-001 · Menempa perlengkapan lanjutan
 
@@ -326,3 +326,45 @@ Sebagai pelaksana, saya ingin memeriksa sasaran dan alasan sebelum perubahan ber
 | Kegagalan | Alasan kosong, perubahan sasaran, sesi berakhir atau pelaku berbeda menggagalkan penyelesaian. |
 | Hasil | Hanya perubahan yang diperiksa berlaku sekali. Log membedakan pelaku dan hasil setiap tahap, termasuk saat pemilik bertindak. |
 | FR terkait | FR-006, FR-148 |
+
+### UC-022 · Mematikan satu fitur
+
+Sebagai Owner, saya ingin menghentikan satu fitur yang bermasalah tanpa menghentikan seluruh permainan.
+
+| Unsur | Rincian |
+|---|---|
+| Aktor | Owner. |
+| Prasyarat | Fitur aktif dan memiliki tombol (OQ-126). |
+| Alur utama | Owner memilih fitur, membaca daftar fitur yang terdampak dan menuntaskan UC-021. Aksi baru pada fitur itu ditolak dengan pemberitahuan. |
+| Alternatif | Setelah masalah selesai, Owner menyalakan fitur lewat UC-021. Tenggat berlanjut dari sisa waktunya. |
+| Kegagalan | Bila konfirmasi tidak dituntaskan, status fitur tetap. |
+| Hasil | Uang dan barang yang tersisih tetap aman. Pemilik tetap dapat menarik penawaran atau permintaannya. |
+| FR terkait | FR-153, FR-006, FR-148 |
+
+### UC-023 · Menyetujui server
+
+Sebagai Owner, saya ingin menentukan server mana yang boleh memakai bot selama masa uji.
+
+| Unsur | Rincian |
+|---|---|
+| Aktor | Owner dan pemilik server. |
+| Prasyarat | Server dikenal dan belum disetujui. |
+| Alur utama | Owner menyetujui server lewat UC-021. Pemilik server mengundang bot, lalu bot memeriksa kedua syarat dan tetap di server. |
+| Alternatif | Owner mencabut persetujuan lewat UC-021. Bot memberi pesan lalu keluar. |
+| Kegagalan | Bila server belum disetujui atau pengundang bukan pemiliknya, bot memberi pesan lalu keluar tanpa membuat data permainan. |
+| Hasil | Hanya server yang disetujui memakai bot. Data pemain tidak terhapus oleh pencabutan. |
+| FR terkait | FR-154, FR-006, FR-148 |
+
+### UC-024 · Memasang quest Onee-sama
+
+Sebagai Owner, saya ingin memasang permintaan atas nama Onee-sama dari panel.
+
+| Unsur | Rincian |
+|---|---|
+| Aktor | Owner dan pemain pemenuh. |
+| Prasyarat | Anggaran pekan cukup dan hadiah termasuk jenis yang diizinkan. |
+| Alur utama | Owner mengisi permintaan, hadiah, kuota dan tenggat, lalu menuntaskan UC-021. Permintaan tampil di situs dan Discord. |
+| Alternatif | Owner membatalkan permintaan lewat UC-021. Hadiah yang sudah diterima tetap. |
+| Kegagalan | Anggaran yang kurang atau hadiah terlarang menggagalkan pemasangan tanpa memakai anggaran. |
+| Hasil | Pemenuhan mengikuti kuota dan tenggat. Isi tidak dapat diubah setelah dipasang. |
+| FR terkait | FR-155, FR-006, FR-085, FR-086, FR-087 |

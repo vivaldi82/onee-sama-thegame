@@ -2,20 +2,22 @@
 |---|---|
 | Document ID | OS-GDD-003 |
 | Title | Onee-sama Source & Sink Inventory |
-| Version | 1.1 |
+| Version | 1.3 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2026-12-29 |
-| Approved By | Vivaldi (Product Owner), CR-005 |
-| Approval Date | 2026-12-29 |
+| Last Updated | 2026-12-31 |
+| Approved By | Vivaldi (Product Owner), CR-012 |
+| Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-004, CR-005 |
+| Related CR | CR-001, CR-002, CR-004, CR-005, CR-011, CR-012 |
 | Supersedes | — |
 
 # Source & Sink Inventory
 
 Daftar asal dan jalan keluar uang serta barang menurut [OS-GDD-001](OS-GDD-001_Game-Design-Document.md). Dokumen ini menjadi masukan model ekonomi Phase 7. Belum ada angka di sini.
+
+Pada rilis pertama, arus yang bergantung pada sistem tertunda tidak berjalan, termasuk biaya dan bahan perbaikan. Lihat [Pengecualian rilis pertama](OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) ([CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md)).
 
 ## Uang
 
@@ -50,7 +52,7 @@ Keempat sumber uang dan jenis sink sudah diputuskan PO. Kecukupan sink belum ter
 | Barang habis pakai | Alchemy | Builder, Miner, perbaikan struktur, rumah, boss, Mahakarya | Habis dipakai | GAME-322, GAME-323, GAME-330, GAME-331, GAME-335 |
 | Struktur | Builder, alat sederhana hari pertama, hadiah permintaan Onee-sama | Miner, Blacksmith, boss, Mahakarya | Rusak total atau digabung | GAME-163, GAME-168, GAME-285, GAME-554, GAME-702 |
 | Tambahan hasil graf | Peningkatan dan perawatan bengkel pribadi | Mengikuti hasil biasa | Sama dengan unit asal, tanpa pengulangan bonus | GAME-346 sampai GAME-349 |
-| Kit kerja | Resep tambahan Builder | Pilihan berisiko Blacksmith atau Jewelcraft | Habis sebelum undian, termasuk saat gagal | GAME-157, GAME-236, GAME-344 |
+| Kit kerja | Resep tambahan Builder | Pilihan berisiko cerita `work` kelima profesi | Habis sebelum undian, termasuk saat gagal | GAME-157, GAME-236, GAME-344 |
 | Bahan dasar terikat | Sukses dengan kit | Produksi lintas profesi pemilik | Habis sesuai resep, pengembalian tetap terikat | GAME-237, GAME-402 |
 | Peningkatan dan paket perawatan | Resep tambahan Builder | Bengkel pribadi | Unit habis saat dipasang atau diaktifkan, manfaat perawatan terpakai sekali | GAME-158, GAME-345 sampai GAME-347 |
 | Perabot | Resep tambahan Builder | Dekorasi rumah | Unit dagang habis saat dipasang, tampilan tetap | GAME-659 |

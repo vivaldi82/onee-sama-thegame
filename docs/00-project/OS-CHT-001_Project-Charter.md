@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-CHT-001 |
 | Title | Onee-sama Project Charter |
-| Version | 1.0 |
-| Status | Approved (Baseline) |
+| Version | 1.1 |
+| Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-20 |
-| Last Updated | 2026-12-21 |
-| Approved By | Vivaldi (Product Owner), Gate 0 |
-| Approval Date | 2026-12-21 |
+| Last Updated | 2026-12-31 |
+| Approved By | Vivaldi (Product Owner), CR-012 |
+| Approval Date | 2026-12-31 |
 | Related ADR | — |
-| Related CR | — |
+| Related CR | CR-012 |
 | Supersedes | — |
 
 # Project Charter
@@ -30,7 +30,7 @@ Dasar rumusan ini adalah [jawaban PO](phase0-po-input.md) Q1 dan Q9. Menurut PO,
 
 **OQ-001 diputuskan PO pada 2026-12-20 (Q3).** Semua server Discord berbagi satu ekonomi agar pemain lintas server berpartisipasi dalam sirkulasi yang sama. PO menginginkan bonus kecil di server miliknya untuk menarik pemain ke sana. Nilai tambahan yang diperoleh di satu server dapat memengaruhi pemain di semua server. Bentuk, besaran, dan pencegahan penyalahgunaan bonus ditunda PO dan wajib diputuskan sebelum Gate 5 (OQ-012).
 
-Web admin masuk MVP sebatas OQ-005 dan OQ-007. Situs pemain juga masuk MVP (OQ-013, diputuskan PO 2026-12-20): pemain melihat profil sendiri, store, lelang, dan profil pemain lain; situs yang sama menjadi admin panel bila akun admin login. **OPEN QUESTION OQ-021** (sebelum G3): apakah store dan lelang di web bisa bertransaksi, dan apakah kosmetik profil masuk MVP.
+Web admin masuk MVP sebatas OQ-005 dan OQ-007. Situs pemain juga masuk MVP (OQ-013, diputuskan PO 2026-12-20): pemain melihat profil sendiri, store, dan profil pemain lain; situs yang sama menjadi admin panel bila akun admin login. Lelang dan halamannya menyusul setelah rilis pertama. Pasar, papan permintaan, store, sebagian kosmetik dan klaim quest dapat dipakai di situs dan Discord (OQ-021, [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md)).
 
 ## Non-Goals
 
