@@ -1,0 +1,104 @@
+{
+ "players": 100,
+ "days": 42,
+ "size": {
+  "activity": {
+   "baris": 840000,
+   "bytePerBaris": 70,
+   "denganIndeks": 125
+  },
+  "ledger": {
+   "baris": 71400,
+   "bytePerBaris": 93,
+   "denganIndeks": 210
+  },
+  "item_move": {
+   "baris": 142800,
+   "bytePerBaris": 78,
+   "denganIndeks": 132
+  },
+  "trade": {
+   "baris": 16800,
+   "bytePerBaris": 85,
+   "denganIndeks": 170
+  },
+  "lot": {
+   "baris": 42000,
+   "bytePerBaris": 77,
+   "denganIndeks": 133
+  },
+  "stack": {
+   "baris": 10500,
+   "bytePerBaris": 80,
+   "denganIndeks": 193
+  }
+ },
+ "pack": {
+  "activity": {
+   "catatan": 20000,
+   "bytePerCatatan": 6.9
+  },
+  "ledger": {
+   "catatan": 1700,
+   "bytePerCatatan": 8.3
+  },
+  "item_move": {
+   "catatan": 3400,
+   "bytePerCatatan": 6.1
+  },
+  "bytePerAksi": 8.7,
+  "msPerHari": 830
+ },
+ "query": {
+  "saldo 100 akun tujuh hari lalu": {
+   "ms": 1.49,
+   "indeks": "ledger_player",
+   "seq": "player"
+  },
+  "uang masuk dan keluar 14 hari": {
+   "ms": 12.34,
+   "indeks": "ledger_time",
+   "seq": ""
+  },
+  "barang laku 7 hari": {
+   "ms": 6.63,
+   "indeks": "item_move_time lot_made",
+   "seq": ""
+  },
+  "harga acuan 10 penjualan terakhir": {
+   "ms": 0.06,
+   "indeks": "trade_price",
+   "seq": ""
+  },
+  "halaman pasar": {
+   "ms": 0.03,
+   "indeks": "offer_pkey",
+   "seq": ""
+  },
+  "isi tas satu akun": {
+   "ms": 0.38,
+   "indeks": "stack_same lot_pkey",
+   "seq": ""
+  },
+  "riwayat uang satu akun": {
+   "ms": 0.02,
+   "indeks": "ledger_player",
+   "seq": ""
+  },
+  "log satu akun 7 hari": {
+   "ms": 0.07,
+   "indeks": "activity_player",
+   "seq": ""
+  },
+  "jejak satu asal barang": {
+   "ms": 0.01,
+   "indeks": "item_move_lot",
+   "seq": ""
+  },
+  "command sepanjang waktu satu akun": {
+   "ms": 6.74,
+   "indeks": "command_total_pkey activity_player",
+   "seq": ""
+  }
+ }
+}

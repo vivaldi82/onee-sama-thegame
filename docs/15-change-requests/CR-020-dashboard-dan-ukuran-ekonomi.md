@@ -16,11 +16,11 @@
 | Security Impact | Angka baru hanya tersedia di aplikasi Owner (SEC-010). Uang di 10% pemain teratas tampil sebagai jumlah kelompok, tanpa daftar nama. |
 | Migration Required | Tidak ada. Belum ada implementasi. |
 | Player Communication | Tidak ada. Bonus server belum pernah diumumkan kepada pemain. |
-| Decision | Proposed |
-| Decision Date | — |
-| Decision Rationale | — |
+| Decision | Approved |
+| Decision Date | 2027-01-01 |
+| Decision Rationale | PO memilih "Sahkan dan masukkan ke main" pada kartu yang memuat isi CR ini, 2027-01-01 09:26 UTC+9. |
 | Related ADR | ADR-016 |
-| Implemented In | — |
+| Implemented In | Dokumen pada 2027-01-01: Charter 1.3, OS-MVP-001 dan OS-MVP-002 1.2, SRS dan RTM 1.6, OS-SRS-002 1.4, OS-ARC-001 1.1, OS-OQ-001 dan OS-UX-005. Belum ada implementasi. |
 
 ## Teks usulan
 
