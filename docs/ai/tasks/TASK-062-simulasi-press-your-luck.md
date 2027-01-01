@@ -5,7 +5,7 @@
 - Dikerjakan oleh: Codex (GPT-6.3-Astra)
 - Reasoning effort: high
 - Skill: karpathy-guidelines, antislop, antislop-copywriting
-- Status: Open
+- Status: Done (menunggu tinjauan Claude)
 
 ## Fase dan batas
 Fase aktif: Phase 7 dalam jendela desain bersama. Ini eksplorasi setelah rilis pertama. Sebelum Phase 7 selesai, dilarang menetapkan angka ekonomi atau menjanjikan besaran reward. Jangan menulis kode produk.
@@ -54,16 +54,39 @@ Folder `drafts/simulasi-ekonomi/press-your-luck/` berisi model, skrip, `hasil.js
 8. Daftar celah eksploitasi, termasuk tenggat, dua cerita aktif dan akun yang dibekukan.
 
 ## Kriteria selesai
-- [ ] Pembanding tanpa langkah lanjutan sama persis dengan TASK-074: 75/80 acak dan 77/80 termurah
-- [ ] Semua hasil dapat diulang dengan satu perintah
-- [ ] Ada jawaban jelas: aman untuk `work`, aman untuk pekerjaan graf, atau belum
-- [ ] Teks entri HANDOFF ditulis di Hasil
+- [x] Pembanding tanpa langkah lanjutan sama persis dengan TASK-074: 75/80 acak dan 77/80 termurah
+- [x] Semua hasil dapat diulang dengan satu perintah
+- [x] Ada jawaban jelas: aman untuk `work`, aman untuk pekerjaan graf, atau belum
+- [x] Teks entri HANDOFF ditulis di Hasil
 
 ---
 
 ## Hasil (diisi pelaksana)
-- Ringkasan:
-- Berkas berubah:
-- OPEN QUESTION:
-- Asumsi:
-- Hal yang belum selesai / risiko:
+- Ringkasan: [Laporan](../../../drafts/simulasi-ekonomi/press-your-luck/HASIL.md). Tangga 3–4–6 dan 2–3–5 aman menurut ketiga syarat untuk `work` dan perluasan ke graf. Selalu lanjut pada 3–4–6 mengurangi EXP cerita sekitar 21%. Delapan kombinasi yang gagal semuanya memakai 3–6–12 dengan sebagian atau semua pemain melanjutkan.
+- Bukti: `node drafts/simulasi-ekonomi/press-your-luck/periksa.mjs` keluar dengan kode 0. Hasil 1.440 pasar unik identik dengan [hasil.json](../../../drafts/simulasi-ekonomi/press-your-luck/hasil.json) untuk 36 kombinasi pada dua cara membeli. Kedua hash hasil pembanding cocok dengan TASK-074.
+- Berkas berubah: brief ini dan `drafts/simulasi-ekonomi/press-your-luck/` (salinan model, parameter beku, skrip, hasil dan laporan). Sesuai batasan salinan kerja, HANDOFF tetap utuh.
+- OPEN QUESTION: tidak ada OQ baru. Belum ada data minat pemain nyata.
+- Asumsi: semua cerita dalam lingkup memenuhi syarat, pemain langsung menjawab dan tas cukup. Campuran memilih lanjut sampai akhir pada 50% keberhasilan berisiko. Model TASK-074 menentukan pembelian kit dari nilai bahan. EXP pemain tidak memengaruhi tindakan. Rincian dan galat antarbenih ada di laporan dan JSON.
+- Hal yang belum selesai / risiko: klaim §4 gagal untuk peluang pecahan party (54,5% menjadi 54%). Bar kalah maksimal 9/10. Tenggat, dua cerita aktif dan pembekuan diperiksa sebagai skenario penyalahgunaan, tanpa implementasi. Claude belum meninjau hasil.
+
+### Teks entri HANDOFF untuk Claude
+
+```md
+### 2027-01-01 — Codex — TASK-062, simulasi Press Your Luck
+- Instruksi: brief TASK-062 dari Claude
+- Dikerjakan oleh Codex: menguji 36 kombinasi dan mengulang 1.440 pasar unik. Pembanding TASK-074 identik (75/80 acak dan 77/80 termurah). Claude menyusun rancangan dan brief.
+- Berkas berubah: [simulasi dan laporan](../../drafts/simulasi-ekonomi/press-your-luck/HASIL.md), [TASK-062](tasks/TASK-062-simulasi-press-your-luck.md#hasil-diisi-pelaksana).
+- Keputusan / OQ baru: tidak ada. Tangga 3–4–6 dan 2–3–5 lolos untuk work dan graf. Tangga 3–6–12 gagal saat pemain lanjut. Ketahanan boss bulat mengurangi peluang pecahan party.
+- Berikutnya: Claude meninjau TASK-062 dan temuan §4. Eksplorasi setelah rilis pertama.
+```
+
+## Tinjauan Claude (2027-01-01)
+
+Diterima dengan satu saran. `periksa.mjs` dijalankan ulang: 1.440 pasar identik dan pembandingnya sama dengan TASK-074. Perubahan model diperiksa. Undian lanjutan memakai aliran acak tersendiri dan bahan kit tidak ikut dipertaruhkan.
+
+- **Jawaban untuk pertanyaan asal:** aman untuk `work` dan untuk pekerjaan graf selama peluang × pembesaran tidak lebih dari 1. Tangga pelanggar menaikkan EXP cerita 57% dan barang cerita 28%, walau pasarnya tetap lulus. Artinya, uji kelulusan pasar saja tidak cukup untuk menangkap pelanggaran ini.
+- **Tangga 3–4–6 dengan peluang 2/3 dan 3/5 aman, tetapi pilihannya timpang.** Pemain yang menghitung akan selalu pulang: 3, lalu rata-rata 2,67 dan 2,4.
+- **Saran:** pakai 3–4–6 dengan peluang 3/4 dan 2/3. Nilai harapannya tetap 3 di setiap langkah dan 50% pemain yang selalu lanjut mencapai puncak. Claude mengujinya saat semua pemain selalu lanjut pada kedua lingkup, dengan 20 benih TASK-074 dan 20 benih lain. Lulus 75 sampai 78 dari 80 pasar. Kit, penjualan Miner dan Builder berubah paling banyak 0,56%, barang cerita −1,07% sampai +0,12%. Uji ini dijalankan pada salinan sementara dan tidak disimpan. EXP `work` tidak diukur terpisah.
+- **Boss §4 perlu diperbaiki.** Ketahanan bulat 1 sampai 100 menurunkan peluang pecahan, misalnya 54,5% menjadi 54%. Simpan undian dengan presisi penuh dan bulatkan hanya tampilannya.
+
+**Masa berlaku.** Pada 2027-01-01 PO menolak upah yang turun bersama potongan pasar yang naik, yaitu rancangan uang yang dipakai sebagai dasar uji ini. Angka kelulusan pasarnya perlu diulang pada rancangan pengganti. Syarat peluang × pembesaran, pembulatan, daftar celah dan temuan boss tidak bergantung pada rancangan uang itu.

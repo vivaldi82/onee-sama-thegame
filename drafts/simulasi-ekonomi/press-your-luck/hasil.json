@@ -1,0 +1,7222 @@
+{
+  "beku": {
+    "pilihan": "tahap diminta, potongan dua langkah",
+    "x": {
+      "potongan": 15,
+      "tetap": 0,
+      "upah": 15,
+      "quest": 200,
+      "hadiah": 20,
+      "acuan": 1000,
+      "global": false,
+      "risiko": 3,
+      "paket": 5,
+      "pilihan": true,
+      "stok": 4,
+      "titip": 0.7,
+      "ongkos": 0,
+      "tangga": [
+        [
+          100,
+          90
+        ],
+        [
+          107,
+          80
+        ],
+        [
+          115,
+          70
+        ],
+        [
+          122,
+          60
+        ],
+        [
+          130,
+          50
+        ]
+      ],
+      "expHarian": 200,
+      "expTitipan": 100,
+      "termurah": false,
+      "jumlah": {
+        "Miner": 2,
+        "Jewelcraft": 2,
+        "Alchemy": 2
+      },
+      "minta": [
+        1,
+        1,
+        1
+      ],
+      "tarif": [
+        [
+          105,
+          10
+        ],
+        [
+          115,
+          15
+        ]
+      ]
+    },
+    "seeds": [
+      1253518012,
+      1273704530,
+      1327360013,
+      1426500271,
+      1677308151,
+      1660353529,
+      1179040134,
+      1684238043,
+      1381690138,
+      1285562674,
+      1977495428,
+      1131193460,
+      1615875570,
+      1428405470,
+      1848202606,
+      1268263902,
+      1301715679,
+      1745594908,
+      1836605847,
+      1376351795
+    ],
+    "cari": [
+      50,
+      55,
+      60,
+      65
+    ]
+  },
+  "pasarDihitung": 1440,
+  "pembanding": {
+    "3Biasa": {
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 222807,
+          "expTotal": 295687007,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 223527,
+          "expTotal": 294882227,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      }
+    },
+    "2Biasa": {
+      "acak": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.967007568530734,
+            "Jewelcraft": 0.964096564555032,
+            "Alchemy": 0.9717437405894518,
+            "Builder": 0.8862035725244173,
+            "Blacksmith": 1.222744169702509
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.086771
+        },
+        "total": {
+          "amanWork": 49026,
+          "lolosWork": 56992,
+          "lolosKit": 56992,
+          "bahanKit": 113984,
+          "barangGraf": 103946,
+          "risikoWork": 82070,
+          "risikoGraf": 0,
+          "expLain": 295570800,
+          "kit": 88576,
+          "pakaiKit": 82070,
+          "miner": 351828,
+          "builder": 273389,
+          "produksi": 280598,
+          "lulus": 77,
+          "uangAktif": 5825859,
+          "exp": 163010,
+          "expTotal": 295733810,
+          "barang": 217930
+        },
+        "lakuBuilder": 0.974308,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "6fff68a277f233de8a472c47586cf7c3e4fe382b5e81b51aed1903fc520e84b3"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9781159888632808,
+            "Jewelcraft": 0.8406173155341288,
+            "Alchemy": 1.0218094291626993,
+            "Builder": 0.916180133072328,
+            "Blacksmith": 1.2680642425042605
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.083304
+        },
+        "total": {
+          "amanWork": 51118,
+          "lolosWork": 56708,
+          "lolosKit": 56708,
+          "bahanKit": 113416,
+          "barangGraf": 100720,
+          "risikoWork": 81640,
+          "risikoGraf": 0,
+          "expLain": 294602900,
+          "kit": 88052,
+          "pakaiKit": 81640,
+          "miner": 341610,
+          "builder": 270713,
+          "produksi": 278035,
+          "lulus": 77,
+          "uangAktif": 5893592,
+          "exp": 164534,
+          "expTotal": 294767434,
+          "barang": 214136
+        },
+        "lakuBuilder": 0.973665,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3fc8b572d8a8d228c5546dc55cb4e5e719b6173777b38ef12157bd60b30492b4"
+      }
+    },
+    "3Semua": {
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 222807,
+          "expTotal": 295687007,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 223527,
+          "expTotal": 294882227,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      }
+    },
+    "2Semua": {
+      "acak": {
+        "oq": {
+          "skor": 74,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9749191986007354,
+            "Jewelcraft": 0.9570503209970481,
+            "Alchemy": 0.9960932552135956,
+            "Builder": 0.8962094806911374,
+            "Blacksmith": 1.1881449313449828
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 6,
+          "saldo180per60": 1.0948
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74407,
+          "lolosKit": 57410,
+          "bahanKit": 114820,
+          "barangGraf": 72652,
+          "risikoWork": 130714,
+          "risikoGraf": 104127,
+          "expLain": 295423500,
+          "kit": 89368,
+          "pakaiKit": 82587,
+          "miner": 355837,
+          "builder": 273713,
+          "produksi": 281158,
+          "lulus": 74,
+          "uangAktif": 5832424,
+          "exp": 148814,
+          "expTotal": 295572314,
+          "barang": 187472
+        },
+        "lakuBuilder": 0.97352,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "69ae8c9287884595387c41418d77ef54ad1a3a665b598e275992c8e587eaf2d2"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9586385295793134,
+            "Jewelcraft": 0.874060726941651,
+            "Alchemy": 1.010338365011389,
+            "Builder": 0.9210718044209412,
+            "Blacksmith": 1.256012537352892
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.083375
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74862,
+          "lolosKit": 57056,
+          "bahanKit": 114112,
+          "barangGraf": 70642,
+          "risikoWork": 132521,
+          "risikoGraf": 100937,
+          "expLain": 294427200,
+          "kit": 88336,
+          "pakaiKit": 81737,
+          "miner": 343435,
+          "builder": 270995,
+          "produksi": 278186,
+          "lulus": 77,
+          "uangAktif": 5887297,
+          "exp": 149724,
+          "expTotal": 294576924,
+          "barang": 184754
+        },
+        "lakuBuilder": 0.97415,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "6c7894bf0efa1ca3e6e279f5e89097ec5dc6d8663cee66f50e7e865244216a07"
+      }
+    }
+  },
+  "kombinasi": [
+    {
+      "dasar": "3Biasa",
+      "t": [
+        3,
+        4,
+        6
+      ],
+      "lingkup": "work",
+      "perilaku": "pulang",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 222807,
+          "expTotal": 295687007,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 223527,
+          "expTotal": 294882227,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Biasa",
+      "t": [
+        3,
+        4,
+        6
+      ],
+      "lingkup": "work",
+      "perilaku": "campur",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 198762,
+          "expTotal": 295662962,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -10.791851,
+            "sePoin": 0.468108
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.008132,
+            "sePoin": 0.000343
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 199413,
+          "expTotal": 294858113,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -10.787959,
+            "sePoin": 0.463069
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.008178,
+            "sePoin": 0.000346
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Biasa",
+      "t": [
+        3,
+        4,
+        6
+      ],
+      "lingkup": "work",
+      "perilaku": "lanjut",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 176106,
+          "expTotal": 295640306,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -20.960293,
+            "sePoin": 0.581159
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.015794,
+            "sePoin": 0.000434
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 176496,
+          "expTotal": 294835196,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -21.040411,
+            "sePoin": 0.565484
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.015949,
+            "sePoin": 0.000444
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Biasa",
+      "t": [
+        3,
+        4,
+        6
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "pulang",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 222807,
+          "expTotal": 295687007,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 223527,
+          "expTotal": 294882227,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Biasa",
+      "t": [
+        3,
+        4,
+        6
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "campur",
+      "acak": {
+        "oq": {
+          "skor": 78,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9659237599180007,
+            "Jewelcraft": 0.9960816846023003,
+            "Alchemy": 0.936893229025967,
+            "Builder": 0.9138263315090274,
+            "Blacksmith": 1.1969030544333372
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 2,
+          "saldo180per60": 1.091067
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74168,
+          "lolosKit": 56635,
+          "bahanKit": 113270,
+          "barangGraf": 97647,
+          "risikoWork": 130923,
+          "risikoGraf": 104139,
+          "expLain": 295269400,
+          "kit": 88089,
+          "pakaiKit": 81322,
+          "miner": 353147,
+          "builder": 272438,
+          "produksi": 279636,
+          "lulus": 78,
+          "uangAktif": 5838449,
+          "exp": 198426,
+          "expTotal": 295467826,
+          "barang": 210917
+        },
+        "lakuBuilder": 0.974259,
+        "delta": {
+          "kit": {
+            "persen": -0.223138,
+            "sePoin": 0.581275
+          },
+          "miner": {
+            "persen": 0.605375,
+            "sePoin": 0.427703
+          },
+          "builder": {
+            "persen": -0.185752,
+            "sePoin": 0.248244
+          },
+          "exp": {
+            "persen": -10.942654,
+            "sePoin": 0.52084
+          },
+          "barang": {
+            "persen": -5.673026,
+            "sePoin": 0.413957
+          },
+          "barangGraf": {
+            "persen": -10.936901,
+            "sePoin": 0.894
+          },
+          "bahanKit": {
+            "persen": -0.608964,
+            "sePoin": 0.443649
+          },
+          "expTotal": {
+            "persen": -0.074126,
+            "sePoin": 0.052199
+          },
+          "uangAktif": {
+            "persen": -0.11471,
+            "sePoin": 0.242006
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "5799d8358e9389af1e3e970e949c4671ac9790013f4b763e8500f515939de35f"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 79,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9362055302969566,
+            "Jewelcraft": 0.8554673036377428,
+            "Alchemy": 1.0238906702788713,
+            "Builder": 0.933765226493036,
+            "Blacksmith": 1.2770595651656504
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 1,
+          "saldo180per60": 1.079201
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74520,
+          "lolosKit": 56452,
+          "bahanKit": 112904,
+          "barangGraf": 94902,
+          "risikoWork": 132309,
+          "risikoGraf": 101097,
+          "expLain": 294678600,
+          "kit": 87587,
+          "pakaiKit": 81067,
+          "miner": 343277,
+          "builder": 270679,
+          "produksi": 277881,
+          "lulus": 79,
+          "uangAktif": 5887605,
+          "exp": 199392,
+          "expTotal": 294877992,
+          "barang": 207806
+        },
+        "lakuBuilder": 0.974082,
+        "delta": {
+          "kit": {
+            "persen": 0.619199,
+            "sePoin": 0.451869
+          },
+          "miner": {
+            "persen": 0.806092,
+            "sePoin": 0.393228
+          },
+          "builder": {
+            "persen": 0.202123,
+            "sePoin": 0.195687
+          },
+          "exp": {
+            "persen": -10.797353,
+            "sePoin": 0.6468
+          },
+          "barang": {
+            "persen": -4.843761,
+            "sePoin": 0.476444
+          },
+          "barangGraf": {
+            "persen": -10.53733,
+            "sePoin": 1.018318
+          },
+          "bahanKit": {
+            "persen": 0.534264,
+            "sePoin": 0.622935
+          },
+          "expTotal": {
+            "persen": -0.001436,
+            "sePoin": 0.048727
+          },
+          "uangAktif": {
+            "persen": -0.212672,
+            "sePoin": 0.287552
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "718da10abbd906235c055326ab522afdeaf0e5936888d8ad98f8086ca542399b"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Biasa",
+      "t": [
+        3,
+        4,
+        6
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "lanjut",
+      "acak": {
+        "oq": {
+          "skor": 76,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.976580710912093,
+            "Jewelcraft": 0.9945947267454796,
+            "Alchemy": 0.9649386727837133,
+            "Builder": 0.9230864531110348,
+            "Blacksmith": 1.1460620420233683
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 4,
+          "saldo180per60": 1.094244
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74307,
+          "lolosKit": 56927,
+          "bahanKit": 113854,
+          "barangGraf": 87702,
+          "risikoWork": 131041,
+          "risikoGraf": 103918,
+          "expLain": 295404400,
+          "kit": 88516,
+          "pakaiKit": 81888,
+          "miner": 354809,
+          "builder": 273049,
+          "produksi": 280183,
+          "lulus": 76,
+          "uangAktif": 5845139,
+          "exp": 175902,
+          "expTotal": 295580302,
+          "barang": 201556
+        },
+        "lakuBuilder": 0.974538,
+        "delta": {
+          "kit": {
+            "persen": 0.260517,
+            "sePoin": 0.533917
+          },
+          "miner": {
+            "persen": 1.07885,
+            "sePoin": 0.466184
+          },
+          "builder": {
+            "persen": 0.038103,
+            "sePoin": 0.252089
+          },
+          "exp": {
+            "persen": -21.051852,
+            "sePoin": 0.702999
+          },
+          "barang": {
+            "persen": -9.859482,
+            "sePoin": 0.496771
+          },
+          "barangGraf": {
+            "persen": -20.007662,
+            "sePoin": 1.242376
+          },
+          "bahanKit": {
+            "persen": -0.096522,
+            "sePoin": 0.529488
+          },
+          "expTotal": {
+            "persen": -0.036087,
+            "sePoin": 0.033047
+          },
+          "uangAktif": {
+            "persen": -0.000257,
+            "sePoin": 0.180311
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "c2317d6fbe463734a9b7592163744ee2531ba9851636241210bd98ef37b7c91d"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 78,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9402039646407535,
+            "Jewelcraft": 0.8747255581809186,
+            "Alchemy": 1.0255983704380678,
+            "Builder": 0.9202866655399563,
+            "Blacksmith": 1.2654010966387026
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 2,
+          "saldo180per60": 1.083944
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74506,
+          "lolosKit": 56400,
+          "bahanKit": 112800,
+          "barangGraf": 85560,
+          "risikoWork": 132347,
+          "risikoGraf": 101086,
+          "expLain": 294386900,
+          "kit": 87531,
+          "pakaiKit": 81117,
+          "miner": 343768,
+          "builder": 270214,
+          "produksi": 277414,
+          "lulus": 78,
+          "uangAktif": 5900673,
+          "exp": 176634,
+          "expTotal": 294563534,
+          "barang": 198360
+        },
+        "lakuBuilder": 0.974046,
+        "delta": {
+          "kit": {
+            "persen": 0.554866,
+            "sePoin": 0.332397
+          },
+          "miner": {
+            "persen": 0.950278,
+            "sePoin": 0.392827
+          },
+          "builder": {
+            "persen": 0.029985,
+            "sePoin": 0.16023
+          },
+          "exp": {
+            "persen": -20.978674,
+            "sePoin": 0.716543
+          },
+          "barang": {
+            "persen": -9.16917,
+            "sePoin": 0.576224
+          },
+          "barangGraf": {
+            "persen": -19.343891,
+            "sePoin": 1.278549
+          },
+          "bahanKit": {
+            "persen": 0.441658,
+            "sePoin": 0.417977
+          },
+          "expTotal": {
+            "persen": -0.108075,
+            "sePoin": 0.039691
+          },
+          "uangAktif": {
+            "persen": 0.008813,
+            "sePoin": 0.250049
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "ab8e0c045fc857523bcd2c7380816762833d681a83d9ed9f03a8ac0659daa6ea"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "2Biasa",
+      "t": [
+        2,
+        3,
+        5
+      ],
+      "lingkup": "work",
+      "perilaku": "pulang",
+      "acak": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.967007568530734,
+            "Jewelcraft": 0.964096564555032,
+            "Alchemy": 0.9717437405894518,
+            "Builder": 0.8862035725244173,
+            "Blacksmith": 1.222744169702509
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.086771
+        },
+        "total": {
+          "amanWork": 49026,
+          "lolosWork": 56992,
+          "lolosKit": 56992,
+          "bahanKit": 113984,
+          "barangGraf": 103946,
+          "risikoWork": 82070,
+          "risikoGraf": 0,
+          "expLain": 295570800,
+          "kit": 88576,
+          "pakaiKit": 82070,
+          "miner": 351828,
+          "builder": 273389,
+          "produksi": 280598,
+          "lulus": 77,
+          "uangAktif": 5825859,
+          "exp": 163010,
+          "expTotal": 295733810,
+          "barang": 217930
+        },
+        "lakuBuilder": 0.974308,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "6fff68a277f233de8a472c47586cf7c3e4fe382b5e81b51aed1903fc520e84b3"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9781159888632808,
+            "Jewelcraft": 0.8406173155341288,
+            "Alchemy": 1.0218094291626993,
+            "Builder": 0.916180133072328,
+            "Blacksmith": 1.2680642425042605
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.083304
+        },
+        "total": {
+          "amanWork": 51118,
+          "lolosWork": 56708,
+          "lolosKit": 56708,
+          "bahanKit": 113416,
+          "barangGraf": 100720,
+          "risikoWork": 81640,
+          "risikoGraf": 0,
+          "expLain": 294602900,
+          "kit": 88052,
+          "pakaiKit": 81640,
+          "miner": 341610,
+          "builder": 270713,
+          "produksi": 278035,
+          "lulus": 77,
+          "uangAktif": 5893592,
+          "exp": 164534,
+          "expTotal": 294767434,
+          "barang": 214136
+        },
+        "lakuBuilder": 0.973665,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3fc8b572d8a8d228c5546dc55cb4e5e719b6173777b38ef12157bd60b30492b4"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "2Biasa",
+      "t": [
+        2,
+        3,
+        5
+      ],
+      "lingkup": "work",
+      "perilaku": "campur",
+      "acak": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.967007568530734,
+            "Jewelcraft": 0.964096564555032,
+            "Alchemy": 0.9717437405894518,
+            "Builder": 0.8862035725244173,
+            "Blacksmith": 1.222744169702509
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.086771
+        },
+        "total": {
+          "amanWork": 49026,
+          "lolosWork": 56992,
+          "lolosKit": 56992,
+          "bahanKit": 113984,
+          "barangGraf": 103946,
+          "risikoWork": 82070,
+          "risikoGraf": 0,
+          "expLain": 295570800,
+          "kit": 88576,
+          "pakaiKit": 82070,
+          "miner": 351828,
+          "builder": 273389,
+          "produksi": 280598,
+          "lulus": 77,
+          "uangAktif": 5825859,
+          "exp": 161349,
+          "expTotal": 295732149,
+          "barang": 217930
+        },
+        "lakuBuilder": 0.974308,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -1.018956,
+            "sePoin": 0.449166
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.000562,
+            "sePoin": 0.000247
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "6fff68a277f233de8a472c47586cf7c3e4fe382b5e81b51aed1903fc520e84b3"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9781159888632808,
+            "Jewelcraft": 0.8406173155341288,
+            "Alchemy": 1.0218094291626993,
+            "Builder": 0.916180133072328,
+            "Blacksmith": 1.2680642425042605
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.083304
+        },
+        "total": {
+          "amanWork": 51118,
+          "lolosWork": 56708,
+          "lolosKit": 56708,
+          "bahanKit": 113416,
+          "barangGraf": 100720,
+          "risikoWork": 81640,
+          "risikoGraf": 0,
+          "expLain": 294602900,
+          "kit": 88052,
+          "pakaiKit": 81640,
+          "miner": 341610,
+          "builder": 270713,
+          "produksi": 278035,
+          "lulus": 77,
+          "uangAktif": 5893592,
+          "exp": 162930,
+          "expTotal": 294765830,
+          "barang": 214136
+        },
+        "lakuBuilder": 0.973665,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -0.974874,
+            "sePoin": 0.446294
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.000544,
+            "sePoin": 0.000248
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3fc8b572d8a8d228c5546dc55cb4e5e719b6173777b38ef12157bd60b30492b4"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "2Biasa",
+      "t": [
+        2,
+        3,
+        5
+      ],
+      "lingkup": "work",
+      "perilaku": "lanjut",
+      "acak": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.967007568530734,
+            "Jewelcraft": 0.964096564555032,
+            "Alchemy": 0.9717437405894518,
+            "Builder": 0.8862035725244173,
+            "Blacksmith": 1.222744169702509
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.086771
+        },
+        "total": {
+          "amanWork": 49026,
+          "lolosWork": 56992,
+          "lolosKit": 56992,
+          "bahanKit": 113984,
+          "barangGraf": 103946,
+          "risikoWork": 82070,
+          "risikoGraf": 0,
+          "expLain": 295570800,
+          "kit": 88576,
+          "pakaiKit": 82070,
+          "miner": 351828,
+          "builder": 273389,
+          "produksi": 280598,
+          "lulus": 77,
+          "uangAktif": 5825859,
+          "exp": 161376,
+          "expTotal": 295732176,
+          "barang": 217930
+        },
+        "lakuBuilder": 0.974308,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -1.002392,
+            "sePoin": 0.559389
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.000553,
+            "sePoin": 0.000308
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "6fff68a277f233de8a472c47586cf7c3e4fe382b5e81b51aed1903fc520e84b3"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9781159888632808,
+            "Jewelcraft": 0.8406173155341288,
+            "Alchemy": 1.0218094291626993,
+            "Builder": 0.916180133072328,
+            "Blacksmith": 1.2680642425042605
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.083304
+        },
+        "total": {
+          "amanWork": 51118,
+          "lolosWork": 56708,
+          "lolosKit": 56708,
+          "bahanKit": 113416,
+          "barangGraf": 100720,
+          "risikoWork": 81640,
+          "risikoGraf": 0,
+          "expLain": 294602900,
+          "kit": 88052,
+          "pakaiKit": 81640,
+          "miner": 341610,
+          "builder": 270713,
+          "produksi": 278035,
+          "lulus": 77,
+          "uangAktif": 5893592,
+          "exp": 162938,
+          "expTotal": 294765838,
+          "barang": 214136
+        },
+        "lakuBuilder": 0.973665,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -0.970012,
+            "sePoin": 0.571803
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.000541,
+            "sePoin": 0.000318
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3fc8b572d8a8d228c5546dc55cb4e5e719b6173777b38ef12157bd60b30492b4"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "2Biasa",
+      "t": [
+        2,
+        3,
+        5
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "pulang",
+      "acak": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.967007568530734,
+            "Jewelcraft": 0.964096564555032,
+            "Alchemy": 0.9717437405894518,
+            "Builder": 0.8862035725244173,
+            "Blacksmith": 1.222744169702509
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.086771
+        },
+        "total": {
+          "amanWork": 49026,
+          "lolosWork": 56992,
+          "lolosKit": 56992,
+          "bahanKit": 113984,
+          "barangGraf": 103946,
+          "risikoWork": 82070,
+          "risikoGraf": 0,
+          "expLain": 295570800,
+          "kit": 88576,
+          "pakaiKit": 82070,
+          "miner": 351828,
+          "builder": 273389,
+          "produksi": 280598,
+          "lulus": 77,
+          "uangAktif": 5825859,
+          "exp": 163010,
+          "expTotal": 295733810,
+          "barang": 217930
+        },
+        "lakuBuilder": 0.974308,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "6fff68a277f233de8a472c47586cf7c3e4fe382b5e81b51aed1903fc520e84b3"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9781159888632808,
+            "Jewelcraft": 0.8406173155341288,
+            "Alchemy": 1.0218094291626993,
+            "Builder": 0.916180133072328,
+            "Blacksmith": 1.2680642425042605
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.083304
+        },
+        "total": {
+          "amanWork": 51118,
+          "lolosWork": 56708,
+          "lolosKit": 56708,
+          "bahanKit": 113416,
+          "barangGraf": 100720,
+          "risikoWork": 81640,
+          "risikoGraf": 0,
+          "expLain": 294602900,
+          "kit": 88052,
+          "pakaiKit": 81640,
+          "miner": 341610,
+          "builder": 270713,
+          "produksi": 278035,
+          "lulus": 77,
+          "uangAktif": 5893592,
+          "exp": 164534,
+          "expTotal": 294767434,
+          "barang": 214136
+        },
+        "lakuBuilder": 0.973665,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3fc8b572d8a8d228c5546dc55cb4e5e719b6173777b38ef12157bd60b30492b4"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "2Biasa",
+      "t": [
+        2,
+        3,
+        5
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "campur",
+      "acak": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.967007568530734,
+            "Jewelcraft": 0.964096564555032,
+            "Alchemy": 0.9717437405894518,
+            "Builder": 0.8862035725244173,
+            "Blacksmith": 1.222744169702509
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.086771
+        },
+        "total": {
+          "amanWork": 49026,
+          "lolosWork": 56992,
+          "lolosKit": 56992,
+          "bahanKit": 113984,
+          "barangGraf": 103946,
+          "risikoWork": 82070,
+          "risikoGraf": 0,
+          "expLain": 295570800,
+          "kit": 88576,
+          "pakaiKit": 82070,
+          "miner": 351828,
+          "builder": 273389,
+          "produksi": 280598,
+          "lulus": 77,
+          "uangAktif": 5825859,
+          "exp": 161349,
+          "expTotal": 295732149,
+          "barang": 217930
+        },
+        "lakuBuilder": 0.974308,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -1.018956,
+            "sePoin": 0.449166
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.000562,
+            "sePoin": 0.000247
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "6fff68a277f233de8a472c47586cf7c3e4fe382b5e81b51aed1903fc520e84b3"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9781159888632808,
+            "Jewelcraft": 0.8406173155341288,
+            "Alchemy": 1.0218094291626993,
+            "Builder": 0.916180133072328,
+            "Blacksmith": 1.2680642425042605
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.083304
+        },
+        "total": {
+          "amanWork": 51118,
+          "lolosWork": 56708,
+          "lolosKit": 56708,
+          "bahanKit": 113416,
+          "barangGraf": 100720,
+          "risikoWork": 81640,
+          "risikoGraf": 0,
+          "expLain": 294602900,
+          "kit": 88052,
+          "pakaiKit": 81640,
+          "miner": 341610,
+          "builder": 270713,
+          "produksi": 278035,
+          "lulus": 77,
+          "uangAktif": 5893592,
+          "exp": 162930,
+          "expTotal": 294765830,
+          "barang": 214136
+        },
+        "lakuBuilder": 0.973665,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -0.974874,
+            "sePoin": 0.446294
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.000544,
+            "sePoin": 0.000248
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3fc8b572d8a8d228c5546dc55cb4e5e719b6173777b38ef12157bd60b30492b4"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "2Biasa",
+      "t": [
+        2,
+        3,
+        5
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "lanjut",
+      "acak": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.967007568530734,
+            "Jewelcraft": 0.964096564555032,
+            "Alchemy": 0.9717437405894518,
+            "Builder": 0.8862035725244173,
+            "Blacksmith": 1.222744169702509
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.086771
+        },
+        "total": {
+          "amanWork": 49026,
+          "lolosWork": 56992,
+          "lolosKit": 56992,
+          "bahanKit": 113984,
+          "barangGraf": 103946,
+          "risikoWork": 82070,
+          "risikoGraf": 0,
+          "expLain": 295570800,
+          "kit": 88576,
+          "pakaiKit": 82070,
+          "miner": 351828,
+          "builder": 273389,
+          "produksi": 280598,
+          "lulus": 77,
+          "uangAktif": 5825859,
+          "exp": 161376,
+          "expTotal": 295732176,
+          "barang": 217930
+        },
+        "lakuBuilder": 0.974308,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -1.002392,
+            "sePoin": 0.559389
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.000553,
+            "sePoin": 0.000308
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "6fff68a277f233de8a472c47586cf7c3e4fe382b5e81b51aed1903fc520e84b3"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9781159888632808,
+            "Jewelcraft": 0.8406173155341288,
+            "Alchemy": 1.0218094291626993,
+            "Builder": 0.916180133072328,
+            "Blacksmith": 1.2680642425042605
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.083304
+        },
+        "total": {
+          "amanWork": 51118,
+          "lolosWork": 56708,
+          "lolosKit": 56708,
+          "bahanKit": 113416,
+          "barangGraf": 100720,
+          "risikoWork": 81640,
+          "risikoGraf": 0,
+          "expLain": 294602900,
+          "kit": 88052,
+          "pakaiKit": 81640,
+          "miner": 341610,
+          "builder": 270713,
+          "produksi": 278035,
+          "lulus": 77,
+          "uangAktif": 5893592,
+          "exp": 162938,
+          "expTotal": 294765838,
+          "barang": 214136
+        },
+        "lakuBuilder": 0.973665,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -0.970012,
+            "sePoin": 0.571803
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.000541,
+            "sePoin": 0.000318
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3fc8b572d8a8d228c5546dc55cb4e5e719b6173777b38ef12157bd60b30492b4"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Biasa",
+      "t": [
+        3,
+        6,
+        12
+      ],
+      "lingkup": "work",
+      "perilaku": "pulang",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 222807,
+          "expTotal": 295687007,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 223527,
+          "expTotal": 294882227,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Biasa",
+      "t": [
+        3,
+        6,
+        12
+      ],
+      "lingkup": "work",
+      "perilaku": "campur",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 285072,
+          "expTotal": 295749272,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 27.945711,
+            "sePoin": 0.941098
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0.021058,
+            "sePoin": 0.000786
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 285957,
+          "expTotal": 294944657,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 27.929512,
+            "sePoin": 0.924891
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0.021171,
+            "sePoin": 0.000771
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": false
+    },
+    {
+      "dasar": "3Biasa",
+      "t": [
+        3,
+        6,
+        12
+      ],
+      "lingkup": "work",
+      "perilaku": "lanjut",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 352212,
+          "expTotal": 295816412,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 58.079414,
+            "sePoin": 1.162319
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0.043764,
+            "sePoin": 0.001092
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 352992,
+          "expTotal": 295011692,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 57.919178,
+            "sePoin": 1.130969
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0.043904,
+            "sePoin": 0.001054
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": false
+    },
+    {
+      "dasar": "3Biasa",
+      "t": [
+        3,
+        6,
+        12
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "pulang",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 222807,
+          "expTotal": 295687007,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 223527,
+          "expTotal": 294882227,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Biasa",
+      "t": [
+        3,
+        6,
+        12
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "campur",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9217647966690046,
+            "Jewelcraft": 0.934756683918724,
+            "Alchemy": 0.9529210997772838,
+            "Builder": 0.9313121884545359,
+            "Blacksmith": 1.2761611951797545
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.094566
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74134,
+          "lolosKit": 56430,
+          "bahanKit": 112860,
+          "barangGraf": 140490,
+          "risikoWork": 131306,
+          "risikoGraf": 103747,
+          "expLain": 295493700,
+          "kit": 87750,
+          "pakaiKit": 81208,
+          "miner": 349100,
+          "builder": 272058,
+          "produksi": 279257,
+          "lulus": 75,
+          "uangAktif": 5862393,
+          "exp": 284553,
+          "expTotal": 295778253,
+          "barang": 253350
+        },
+        "lakuBuilder": 0.974221,
+        "delta": {
+          "kit": {
+            "persen": -0.607118,
+            "sePoin": 0.489593
+          },
+          "miner": {
+            "persen": -0.547544,
+            "sePoin": 0.397905
+          },
+          "builder": {
+            "persen": -0.324974,
+            "sePoin": 0.213915
+          },
+          "exp": {
+            "persen": 27.712774,
+            "sePoin": 0.866571
+          },
+          "barang": {
+            "persen": 13.303995,
+            "sePoin": 0.728601
+          },
+          "barangGraf": {
+            "persen": 28.139879,
+            "sePoin": 1.637055
+          },
+          "bahanKit": {
+            "persen": -0.968727,
+            "sePoin": 0.523871
+          },
+          "expTotal": {
+            "persen": 0.030859,
+            "sePoin": 0.048934
+          },
+          "uangAktif": {
+            "persen": 0.294928,
+            "sePoin": 0.279646
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "adc6abdfe97411b69982f505935fb20585189808d067e2349ff5d3fb1b7fb6db"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9450483457804398,
+            "Jewelcraft": 0.8349729614924525,
+            "Alchemy": 1.0108723397731498,
+            "Builder": 0.9046139359217297,
+            "Blacksmith": 1.332547665665383
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.079431
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74156,
+          "lolosKit": 55672,
+          "bahanKit": 111344,
+          "barangGraf": 137016,
+          "risikoWork": 132425,
+          "risikoGraf": 101058,
+          "expLain": 294690100,
+          "kit": 86078,
+          "pakaiKit": 79713,
+          "miner": 337735,
+          "builder": 268707,
+          "produksi": 275872,
+          "lulus": 75,
+          "uangAktif": 5882468,
+          "exp": 284460,
+          "expTotal": 294974560,
+          "barang": 248360
+        },
+        "lakuBuilder": 0.974028,
+        "delta": {
+          "kit": {
+            "persen": -1.114328,
+            "sePoin": 0.471769
+          },
+          "miner": {
+            "persen": -0.821362,
+            "sePoin": 0.315499
+          },
+          "builder": {
+            "persen": -0.527888,
+            "sePoin": 0.213066
+          },
+          "exp": {
+            "persen": 27.259794,
+            "sePoin": 1.044979
+          },
+          "barang": {
+            "persen": 13.72628,
+            "sePoin": 0.689157
+          },
+          "barangGraf": {
+            "persen": 29.162896,
+            "sePoin": 1.471723
+          },
+          "bahanKit": {
+            "persen": -0.854823,
+            "sePoin": 0.421562
+          },
+          "expTotal": {
+            "persen": 0.031312,
+            "sePoin": 0.035507
+          },
+          "uangAktif": {
+            "persen": -0.299738,
+            "sePoin": 0.241833
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "244358aac7e377a96a3a1cbe59b50aee510058c7d17925eb8e82222f87b8d3e3"
+      },
+      "aman": false
+    },
+    {
+      "dasar": "3Biasa",
+      "t": [
+        3,
+        6,
+        12
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "lanjut",
+      "acak": {
+        "oq": {
+          "skor": 74,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9113194816648172,
+            "Jewelcraft": 0.8995713723947311,
+            "Alchemy": 0.96750644609949,
+            "Builder": 0.9099718765724907,
+            "Blacksmith": 1.333416270306782
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 6,
+          "saldo180per60": 1.086805
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 73770,
+          "lolosKit": 55682,
+          "bahanKit": 111364,
+          "barangGraf": 175872,
+          "risikoWork": 131037,
+          "risikoGraf": 104137,
+          "expLain": 295668200,
+          "kit": 86560,
+          "pakaiKit": 80106,
+          "miner": 342667,
+          "builder": 271565,
+          "produksi": 278849,
+          "lulus": 74,
+          "uangAktif": 5835081,
+          "exp": 349740,
+          "expTotal": 296017940,
+          "barang": 287236
+        },
+        "lakuBuilder": 0.973878,
+        "delta": {
+          "kit": {
+            "persen": -1.95501,
+            "sePoin": 0.522357
+          },
+          "miner": {
+            "persen": -2.380193,
+            "sePoin": 0.470127
+          },
+          "builder": {
+            "persen": -0.505596,
+            "sePoin": 0.257906
+          },
+          "exp": {
+            "persen": 56.969934,
+            "sePoin": 1.330493
+          },
+          "barang": {
+            "persen": 28.458601,
+            "sePoin": 1.156861
+          },
+          "barangGraf": {
+            "persen": 60.411536,
+            "sePoin": 2.328738
+          },
+          "bahanKit": {
+            "persen": -2.281422,
+            "sePoin": 0.551825
+          },
+          "expTotal": {
+            "persen": 0.11192,
+            "sePoin": 0.046367
+          },
+          "uangAktif": {
+            "persen": -0.172331,
+            "sePoin": 0.291189
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "c3bb589ce811d2556ed6abe9aae5186bd9aa252acd06491b04143a5bd97b7912"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 74,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.8923379855013377,
+            "Jewelcraft": 0.7890757651364285,
+            "Alchemy": 1.0113617985482546,
+            "Builder": 0.9267081323697438,
+            "Blacksmith": 1.4291399295692708
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 6,
+          "saldo180per60": 1.087774
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 73964,
+          "lolosKit": 54912,
+          "bahanKit": 109824,
+          "barangGraf": 170532,
+          "risikoWork": 132756,
+          "risikoGraf": 100840,
+          "expLain": 294575300,
+          "kit": 85324,
+          "pakaiKit": 78958,
+          "miner": 331216,
+          "builder": 267822,
+          "produksi": 275110,
+          "lulus": 74,
+          "uangAktif": 5934598,
+          "exp": 350376,
+          "expTotal": 294925676,
+          "barang": 280356
+        },
+        "lakuBuilder": 0.973509,
+        "delta": {
+          "kit": {
+            "persen": -1.980516,
+            "sePoin": 0.315513
+          },
+          "miner": {
+            "persen": -2.735719,
+            "sePoin": 0.391088
+          },
+          "builder": {
+            "persen": -0.855505,
+            "sePoin": 0.181868
+          },
+          "exp": {
+            "persen": 56.748849,
+            "sePoin": 1.297998
+          },
+          "barang": {
+            "persen": 28.377537,
+            "sePoin": 1.114003
+          },
+          "barangGraf": {
+            "persen": 60.757919,
+            "sePoin": 2.082339
+          },
+          "bahanKit": {
+            "persen": -2.208292,
+            "sePoin": 0.425309
+          },
+          "expTotal": {
+            "persen": 0.014734,
+            "sePoin": 0.05819
+          },
+          "uangAktif": {
+            "persen": 0.583798,
+            "sePoin": 0.208668
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "46bf9009c42c12556dc3fa9bba1a881700d07cae968aa78317e0da0b4937a507"
+      },
+      "aman": false
+    },
+    {
+      "dasar": "3Semua",
+      "t": [
+        3,
+        4,
+        6
+      ],
+      "lingkup": "work",
+      "perilaku": "pulang",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 222807,
+          "expTotal": 295687007,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 223527,
+          "expTotal": 294882227,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Semua",
+      "t": [
+        3,
+        4,
+        6
+      ],
+      "lingkup": "work",
+      "perilaku": "campur",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 198762,
+          "expTotal": 295662962,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -10.791851,
+            "sePoin": 0.468108
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.008132,
+            "sePoin": 0.000343
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 199413,
+          "expTotal": 294858113,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -10.787959,
+            "sePoin": 0.463069
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.008178,
+            "sePoin": 0.000346
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Semua",
+      "t": [
+        3,
+        4,
+        6
+      ],
+      "lingkup": "work",
+      "perilaku": "lanjut",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 176106,
+          "expTotal": 295640306,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -20.960293,
+            "sePoin": 0.581159
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.015794,
+            "sePoin": 0.000434
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 176496,
+          "expTotal": 294835196,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -21.040411,
+            "sePoin": 0.565484
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.015949,
+            "sePoin": 0.000444
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Semua",
+      "t": [
+        3,
+        4,
+        6
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "pulang",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 222807,
+          "expTotal": 295687007,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 223527,
+          "expTotal": 294882227,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Semua",
+      "t": [
+        3,
+        4,
+        6
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "campur",
+      "acak": {
+        "oq": {
+          "skor": 78,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9659237599180007,
+            "Jewelcraft": 0.9960816846023003,
+            "Alchemy": 0.936893229025967,
+            "Builder": 0.9138263315090274,
+            "Blacksmith": 1.1969030544333372
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 2,
+          "saldo180per60": 1.091067
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74168,
+          "lolosKit": 56635,
+          "bahanKit": 113270,
+          "barangGraf": 97647,
+          "risikoWork": 130923,
+          "risikoGraf": 104139,
+          "expLain": 295269400,
+          "kit": 88089,
+          "pakaiKit": 81322,
+          "miner": 353147,
+          "builder": 272438,
+          "produksi": 279636,
+          "lulus": 78,
+          "uangAktif": 5838449,
+          "exp": 198426,
+          "expTotal": 295467826,
+          "barang": 210917
+        },
+        "lakuBuilder": 0.974259,
+        "delta": {
+          "kit": {
+            "persen": -0.223138,
+            "sePoin": 0.581275
+          },
+          "miner": {
+            "persen": 0.605375,
+            "sePoin": 0.427703
+          },
+          "builder": {
+            "persen": -0.185752,
+            "sePoin": 0.248244
+          },
+          "exp": {
+            "persen": -10.942654,
+            "sePoin": 0.52084
+          },
+          "barang": {
+            "persen": -5.673026,
+            "sePoin": 0.413957
+          },
+          "barangGraf": {
+            "persen": -10.936901,
+            "sePoin": 0.894
+          },
+          "bahanKit": {
+            "persen": -0.608964,
+            "sePoin": 0.443649
+          },
+          "expTotal": {
+            "persen": -0.074126,
+            "sePoin": 0.052199
+          },
+          "uangAktif": {
+            "persen": -0.11471,
+            "sePoin": 0.242006
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "5799d8358e9389af1e3e970e949c4671ac9790013f4b763e8500f515939de35f"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 79,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9362055302969566,
+            "Jewelcraft": 0.8554673036377428,
+            "Alchemy": 1.0238906702788713,
+            "Builder": 0.933765226493036,
+            "Blacksmith": 1.2770595651656504
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 1,
+          "saldo180per60": 1.079201
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74520,
+          "lolosKit": 56452,
+          "bahanKit": 112904,
+          "barangGraf": 94902,
+          "risikoWork": 132309,
+          "risikoGraf": 101097,
+          "expLain": 294678600,
+          "kit": 87587,
+          "pakaiKit": 81067,
+          "miner": 343277,
+          "builder": 270679,
+          "produksi": 277881,
+          "lulus": 79,
+          "uangAktif": 5887605,
+          "exp": 199392,
+          "expTotal": 294877992,
+          "barang": 207806
+        },
+        "lakuBuilder": 0.974082,
+        "delta": {
+          "kit": {
+            "persen": 0.619199,
+            "sePoin": 0.451869
+          },
+          "miner": {
+            "persen": 0.806092,
+            "sePoin": 0.393228
+          },
+          "builder": {
+            "persen": 0.202123,
+            "sePoin": 0.195687
+          },
+          "exp": {
+            "persen": -10.797353,
+            "sePoin": 0.6468
+          },
+          "barang": {
+            "persen": -4.843761,
+            "sePoin": 0.476444
+          },
+          "barangGraf": {
+            "persen": -10.53733,
+            "sePoin": 1.018318
+          },
+          "bahanKit": {
+            "persen": 0.534264,
+            "sePoin": 0.622935
+          },
+          "expTotal": {
+            "persen": -0.001436,
+            "sePoin": 0.048727
+          },
+          "uangAktif": {
+            "persen": -0.212672,
+            "sePoin": 0.287552
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "718da10abbd906235c055326ab522afdeaf0e5936888d8ad98f8086ca542399b"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Semua",
+      "t": [
+        3,
+        4,
+        6
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "lanjut",
+      "acak": {
+        "oq": {
+          "skor": 76,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.976580710912093,
+            "Jewelcraft": 0.9945947267454796,
+            "Alchemy": 0.9649386727837133,
+            "Builder": 0.9230864531110348,
+            "Blacksmith": 1.1460620420233683
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 4,
+          "saldo180per60": 1.094244
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74307,
+          "lolosKit": 56927,
+          "bahanKit": 113854,
+          "barangGraf": 87702,
+          "risikoWork": 131041,
+          "risikoGraf": 103918,
+          "expLain": 295404400,
+          "kit": 88516,
+          "pakaiKit": 81888,
+          "miner": 354809,
+          "builder": 273049,
+          "produksi": 280183,
+          "lulus": 76,
+          "uangAktif": 5845139,
+          "exp": 175902,
+          "expTotal": 295580302,
+          "barang": 201556
+        },
+        "lakuBuilder": 0.974538,
+        "delta": {
+          "kit": {
+            "persen": 0.260517,
+            "sePoin": 0.533917
+          },
+          "miner": {
+            "persen": 1.07885,
+            "sePoin": 0.466184
+          },
+          "builder": {
+            "persen": 0.038103,
+            "sePoin": 0.252089
+          },
+          "exp": {
+            "persen": -21.051852,
+            "sePoin": 0.702999
+          },
+          "barang": {
+            "persen": -9.859482,
+            "sePoin": 0.496771
+          },
+          "barangGraf": {
+            "persen": -20.007662,
+            "sePoin": 1.242376
+          },
+          "bahanKit": {
+            "persen": -0.096522,
+            "sePoin": 0.529488
+          },
+          "expTotal": {
+            "persen": -0.036087,
+            "sePoin": 0.033047
+          },
+          "uangAktif": {
+            "persen": -0.000257,
+            "sePoin": 0.180311
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "c2317d6fbe463734a9b7592163744ee2531ba9851636241210bd98ef37b7c91d"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 78,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9402039646407535,
+            "Jewelcraft": 0.8747255581809186,
+            "Alchemy": 1.0255983704380678,
+            "Builder": 0.9202866655399563,
+            "Blacksmith": 1.2654010966387026
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 2,
+          "saldo180per60": 1.083944
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74506,
+          "lolosKit": 56400,
+          "bahanKit": 112800,
+          "barangGraf": 85560,
+          "risikoWork": 132347,
+          "risikoGraf": 101086,
+          "expLain": 294386900,
+          "kit": 87531,
+          "pakaiKit": 81117,
+          "miner": 343768,
+          "builder": 270214,
+          "produksi": 277414,
+          "lulus": 78,
+          "uangAktif": 5900673,
+          "exp": 176634,
+          "expTotal": 294563534,
+          "barang": 198360
+        },
+        "lakuBuilder": 0.974046,
+        "delta": {
+          "kit": {
+            "persen": 0.554866,
+            "sePoin": 0.332397
+          },
+          "miner": {
+            "persen": 0.950278,
+            "sePoin": 0.392827
+          },
+          "builder": {
+            "persen": 0.029985,
+            "sePoin": 0.16023
+          },
+          "exp": {
+            "persen": -20.978674,
+            "sePoin": 0.716543
+          },
+          "barang": {
+            "persen": -9.16917,
+            "sePoin": 0.576224
+          },
+          "barangGraf": {
+            "persen": -19.343891,
+            "sePoin": 1.278549
+          },
+          "bahanKit": {
+            "persen": 0.441658,
+            "sePoin": 0.417977
+          },
+          "expTotal": {
+            "persen": -0.108075,
+            "sePoin": 0.039691
+          },
+          "uangAktif": {
+            "persen": 0.008813,
+            "sePoin": 0.250049
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "ab8e0c045fc857523bcd2c7380816762833d681a83d9ed9f03a8ac0659daa6ea"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "2Semua",
+      "t": [
+        2,
+        3,
+        5
+      ],
+      "lingkup": "work",
+      "perilaku": "pulang",
+      "acak": {
+        "oq": {
+          "skor": 74,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9749191986007354,
+            "Jewelcraft": 0.9570503209970481,
+            "Alchemy": 0.9960932552135956,
+            "Builder": 0.8962094806911374,
+            "Blacksmith": 1.1881449313449828
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 6,
+          "saldo180per60": 1.0948
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74407,
+          "lolosKit": 57410,
+          "bahanKit": 114820,
+          "barangGraf": 72652,
+          "risikoWork": 130714,
+          "risikoGraf": 104127,
+          "expLain": 295423500,
+          "kit": 89368,
+          "pakaiKit": 82587,
+          "miner": 355837,
+          "builder": 273713,
+          "produksi": 281158,
+          "lulus": 74,
+          "uangAktif": 5832424,
+          "exp": 148814,
+          "expTotal": 295572314,
+          "barang": 187472
+        },
+        "lakuBuilder": 0.97352,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "69ae8c9287884595387c41418d77ef54ad1a3a665b598e275992c8e587eaf2d2"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9586385295793134,
+            "Jewelcraft": 0.874060726941651,
+            "Alchemy": 1.010338365011389,
+            "Builder": 0.9210718044209412,
+            "Blacksmith": 1.256012537352892
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.083375
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74862,
+          "lolosKit": 57056,
+          "bahanKit": 114112,
+          "barangGraf": 70642,
+          "risikoWork": 132521,
+          "risikoGraf": 100937,
+          "expLain": 294427200,
+          "kit": 88336,
+          "pakaiKit": 81737,
+          "miner": 343435,
+          "builder": 270995,
+          "produksi": 278186,
+          "lulus": 77,
+          "uangAktif": 5887297,
+          "exp": 149724,
+          "expTotal": 294576924,
+          "barang": 184754
+        },
+        "lakuBuilder": 0.97415,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "6c7894bf0efa1ca3e6e279f5e89097ec5dc6d8663cee66f50e7e865244216a07"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "2Semua",
+      "t": [
+        2,
+        3,
+        5
+      ],
+      "lingkup": "work",
+      "perilaku": "campur",
+      "acak": {
+        "oq": {
+          "skor": 74,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9749191986007354,
+            "Jewelcraft": 0.9570503209970481,
+            "Alchemy": 0.9960932552135956,
+            "Builder": 0.8962094806911374,
+            "Blacksmith": 1.1881449313449828
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 6,
+          "saldo180per60": 1.0948
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74407,
+          "lolosKit": 57410,
+          "bahanKit": 114820,
+          "barangGraf": 72652,
+          "risikoWork": 130714,
+          "risikoGraf": 104127,
+          "expLain": 295423500,
+          "kit": 89368,
+          "pakaiKit": 82587,
+          "miner": 355837,
+          "builder": 273713,
+          "produksi": 281158,
+          "lulus": 74,
+          "uangAktif": 5832424,
+          "exp": 147122,
+          "expTotal": 295570622,
+          "barang": 187472
+        },
+        "lakuBuilder": 0.97352,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -1.13699,
+            "sePoin": 0.570282
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.000572,
+            "sePoin": 0.000285
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "69ae8c9287884595387c41418d77ef54ad1a3a665b598e275992c8e587eaf2d2"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9586385295793134,
+            "Jewelcraft": 0.874060726941651,
+            "Alchemy": 1.010338365011389,
+            "Builder": 0.9210718044209412,
+            "Blacksmith": 1.256012537352892
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.083375
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74862,
+          "lolosKit": 57056,
+          "bahanKit": 114112,
+          "barangGraf": 70642,
+          "risikoWork": 132521,
+          "risikoGraf": 100937,
+          "expLain": 294427200,
+          "kit": 88336,
+          "pakaiKit": 81737,
+          "miner": 343435,
+          "builder": 270995,
+          "produksi": 278186,
+          "lulus": 77,
+          "uangAktif": 5887297,
+          "exp": 148057,
+          "expTotal": 294575257,
+          "barang": 184754
+        },
+        "lakuBuilder": 0.97415,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -1.113382,
+            "sePoin": 0.573638
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.000566,
+            "sePoin": 0.00029
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "6c7894bf0efa1ca3e6e279f5e89097ec5dc6d8663cee66f50e7e865244216a07"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "2Semua",
+      "t": [
+        2,
+        3,
+        5
+      ],
+      "lingkup": "work",
+      "perilaku": "lanjut",
+      "acak": {
+        "oq": {
+          "skor": 74,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9749191986007354,
+            "Jewelcraft": 0.9570503209970481,
+            "Alchemy": 0.9960932552135956,
+            "Builder": 0.8962094806911374,
+            "Blacksmith": 1.1881449313449828
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 6,
+          "saldo180per60": 1.0948
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74407,
+          "lolosKit": 57410,
+          "bahanKit": 114820,
+          "barangGraf": 72652,
+          "risikoWork": 130714,
+          "risikoGraf": 104127,
+          "expLain": 295423500,
+          "kit": 89368,
+          "pakaiKit": 82587,
+          "miner": 355837,
+          "builder": 273713,
+          "produksi": 281158,
+          "lulus": 74,
+          "uangAktif": 5832424,
+          "exp": 146960,
+          "expTotal": 295570460,
+          "barang": 187472
+        },
+        "lakuBuilder": 0.97352,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -1.245851,
+            "sePoin": 0.722836
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.000627,
+            "sePoin": 0.000363
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "69ae8c9287884595387c41418d77ef54ad1a3a665b598e275992c8e587eaf2d2"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9586385295793134,
+            "Jewelcraft": 0.874060726941651,
+            "Alchemy": 1.010338365011389,
+            "Builder": 0.9210718044209412,
+            "Blacksmith": 1.256012537352892
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.083375
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74862,
+          "lolosKit": 57056,
+          "bahanKit": 114112,
+          "barangGraf": 70642,
+          "risikoWork": 132521,
+          "risikoGraf": 100937,
+          "expLain": 294427200,
+          "kit": 88336,
+          "pakaiKit": 81737,
+          "miner": 343435,
+          "builder": 270995,
+          "produksi": 278186,
+          "lulus": 77,
+          "uangAktif": 5887297,
+          "exp": 147870,
+          "expTotal": 294575070,
+          "barang": 184754
+        },
+        "lakuBuilder": 0.97415,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": -1.238278,
+            "sePoin": 0.713288
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": -0.000629,
+            "sePoin": 0.000361
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "6c7894bf0efa1ca3e6e279f5e89097ec5dc6d8663cee66f50e7e865244216a07"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "2Semua",
+      "t": [
+        2,
+        3,
+        5
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "pulang",
+      "acak": {
+        "oq": {
+          "skor": 74,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9749191986007354,
+            "Jewelcraft": 0.9570503209970481,
+            "Alchemy": 0.9960932552135956,
+            "Builder": 0.8962094806911374,
+            "Blacksmith": 1.1881449313449828
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 6,
+          "saldo180per60": 1.0948
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74407,
+          "lolosKit": 57410,
+          "bahanKit": 114820,
+          "barangGraf": 72652,
+          "risikoWork": 130714,
+          "risikoGraf": 104127,
+          "expLain": 295423500,
+          "kit": 89368,
+          "pakaiKit": 82587,
+          "miner": 355837,
+          "builder": 273713,
+          "produksi": 281158,
+          "lulus": 74,
+          "uangAktif": 5832424,
+          "exp": 148814,
+          "expTotal": 295572314,
+          "barang": 187472
+        },
+        "lakuBuilder": 0.97352,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "69ae8c9287884595387c41418d77ef54ad1a3a665b598e275992c8e587eaf2d2"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9586385295793134,
+            "Jewelcraft": 0.874060726941651,
+            "Alchemy": 1.010338365011389,
+            "Builder": 0.9210718044209412,
+            "Blacksmith": 1.256012537352892
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.083375
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74862,
+          "lolosKit": 57056,
+          "bahanKit": 114112,
+          "barangGraf": 70642,
+          "risikoWork": 132521,
+          "risikoGraf": 100937,
+          "expLain": 294427200,
+          "kit": 88336,
+          "pakaiKit": 81737,
+          "miner": 343435,
+          "builder": 270995,
+          "produksi": 278186,
+          "lulus": 77,
+          "uangAktif": 5887297,
+          "exp": 149724,
+          "expTotal": 294576924,
+          "barang": 184754
+        },
+        "lakuBuilder": 0.97415,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "6c7894bf0efa1ca3e6e279f5e89097ec5dc6d8663cee66f50e7e865244216a07"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "2Semua",
+      "t": [
+        2,
+        3,
+        5
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "campur",
+      "acak": {
+        "oq": {
+          "skor": 74,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9686862300300467,
+            "Jewelcraft": 0.9919831485869979,
+            "Alchemy": 0.9686445054334982,
+            "Builder": 0.9159164897414972,
+            "Blacksmith": 1.1619542004041292
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 6,
+          "saldo180per60": 1.095376
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74565,
+          "lolosKit": 57549,
+          "bahanKit": 115098,
+          "barangGraf": 72524,
+          "risikoWork": 130497,
+          "risikoGraf": 104317,
+          "expLain": 295497400,
+          "kit": 89453,
+          "pakaiKit": 82592,
+          "miner": 356216,
+          "builder": 274048,
+          "produksi": 281306,
+          "lulus": 74,
+          "uangAktif": 5838211,
+          "exp": 147402,
+          "expTotal": 295644802,
+          "barang": 187622
+        },
+        "lakuBuilder": 0.974199,
+        "delta": {
+          "kit": {
+            "persen": 0.095112,
+            "sePoin": 0.496674
+          },
+          "miner": {
+            "persen": 0.106509,
+            "sePoin": 0.338847
+          },
+          "builder": {
+            "persen": 0.122391,
+            "sePoin": 0.21417
+          },
+          "exp": {
+            "persen": -0.948835,
+            "sePoin": 0.543369
+          },
+          "barang": {
+            "persen": 0.080012,
+            "sePoin": 0.450322
+          },
+          "barangGraf": {
+            "persen": -0.176182,
+            "sePoin": 0.709283
+          },
+          "bahanKit": {
+            "persen": 0.242118,
+            "sePoin": 0.522682
+          },
+          "expTotal": {
+            "persen": 0.024525,
+            "sePoin": 0.044837
+          },
+          "uangAktif": {
+            "persen": 0.099221,
+            "sePoin": 0.354401
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "09282258846c4a5a98635a40a642343242a1d5afa73da961a2875fd3b8f361bd"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.94785706308746,
+            "Jewelcraft": 0.8532060549191958,
+            "Alchemy": 1.017881736728487,
+            "Builder": 0.9371807138684874,
+            "Blacksmith": 1.2662592415228469
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.088485
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74640,
+          "lolosKit": 56956,
+          "bahanKit": 113912,
+          "barangGraf": 70372,
+          "risikoWork": 132417,
+          "risikoGraf": 100967,
+          "expLain": 294525700,
+          "kit": 88229,
+          "pakaiKit": 81871,
+          "miner": 343474,
+          "builder": 270815,
+          "produksi": 278316,
+          "lulus": 77,
+          "uangAktif": 5932393,
+          "exp": 147586,
+          "expTotal": 294673286,
+          "barang": 184284
+        },
+        "lakuBuilder": 0.973049,
+        "delta": {
+          "kit": {
+            "persen": -0.121128,
+            "sePoin": 0.342989
+          },
+          "miner": {
+            "persen": 0.011356,
+            "sePoin": 0.400474
+          },
+          "builder": {
+            "persen": -0.066422,
+            "sePoin": 0.136128
+          },
+          "exp": {
+            "persen": -1.427961,
+            "sePoin": 0.635411
+          },
+          "barang": {
+            "persen": -0.254392,
+            "sePoin": 0.396259
+          },
+          "barangGraf": {
+            "persen": -0.382209,
+            "sePoin": 1.168375
+          },
+          "bahanKit": {
+            "persen": -0.175266,
+            "sePoin": 0.380956
+          },
+          "expTotal": {
+            "persen": 0.032712,
+            "sePoin": 0.038727
+          },
+          "uangAktif": {
+            "persen": 0.765988,
+            "sePoin": 0.33705
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "83dde208ee141c306111b333e855ee1223a05962fbefa07a84cff012ddeb5186"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "2Semua",
+      "t": [
+        2,
+        3,
+        5
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "lanjut",
+      "acak": {
+        "oq": {
+          "skor": 76,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9756557863430236,
+            "Jewelcraft": 1.0019221769006197,
+            "Alchemy": 0.9824910983852714,
+            "Builder": 0.9136915041348647,
+            "Blacksmith": 1.1329680619512204
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 4,
+          "saldo180per60": 1.097231
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 73931,
+          "lolosKit": 56638,
+          "bahanKit": 113276,
+          "barangGraf": 73630,
+          "risikoWork": 130350,
+          "risikoGraf": 104465,
+          "expLain": 295495100,
+          "kit": 88168,
+          "pakaiKit": 81394,
+          "miner": 358091,
+          "builder": 273086,
+          "produksi": 280454,
+          "lulus": 76,
+          "uangAktif": 5851964,
+          "exp": 146015,
+          "expTotal": 295641115,
+          "barang": 186906
+        },
+        "lakuBuilder": 0.973728,
+        "delta": {
+          "kit": {
+            "persen": -1.342763,
+            "sePoin": 0.405542
+          },
+          "miner": {
+            "persen": 0.633436,
+            "sePoin": 0.303745
+          },
+          "builder": {
+            "persen": -0.229072,
+            "sePoin": 0.209395
+          },
+          "exp": {
+            "persen": -1.880871,
+            "sePoin": 0.73158
+          },
+          "barang": {
+            "persen": -0.301912,
+            "sePoin": 0.589964
+          },
+          "barangGraf": {
+            "persen": 1.346143,
+            "sePoin": 1.278423
+          },
+          "bahanKit": {
+            "persen": -1.344713,
+            "sePoin": 0.520617
+          },
+          "expTotal": {
+            "persen": 0.023277,
+            "sePoin": 0.035243
+          },
+          "uangAktif": {
+            "persen": 0.335024,
+            "sePoin": 0.449002
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "eee6f01a01f30735f3dfa5e7f69aa7de093864b292852883ab797a25a66afcc0"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9498963465579706,
+            "Jewelcraft": 0.8803177623326042,
+            "Alchemy": 1.044288526426567,
+            "Builder": 0.9314437908598768,
+            "Blacksmith": 1.2158721611671468
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.082833
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74695,
+          "lolosKit": 56853,
+          "bahanKit": 113706,
+          "barangGraf": 71005,
+          "risikoWork": 132268,
+          "risikoGraf": 101070,
+          "expLain": 294614900,
+          "kit": 88519,
+          "pakaiKit": 81711,
+          "miner": 345047,
+          "builder": 271432,
+          "produksi": 278597,
+          "lulus": 77,
+          "uangAktif": 5890119,
+          "exp": 147595,
+          "expTotal": 294762495,
+          "barang": 184711
+        },
+        "lakuBuilder": 0.974282,
+        "delta": {
+          "kit": {
+            "persen": 0.207164,
+            "sePoin": 0.351041
+          },
+          "miner": {
+            "persen": 0.469376,
+            "sePoin": 0.404653
+          },
+          "builder": {
+            "persen": 0.161258,
+            "sePoin": 0.11381
+          },
+          "exp": {
+            "persen": -1.42195,
+            "sePoin": 0.753279
+          },
+          "barang": {
+            "persen": -0.023274,
+            "sePoin": 0.492689
+          },
+          "barangGraf": {
+            "persen": 0.513859,
+            "sePoin": 1.279172
+          },
+          "bahanKit": {
+            "persen": -0.355791,
+            "sePoin": 0.387472
+          },
+          "expTotal": {
+            "persen": 0.062996,
+            "sePoin": 0.047011
+          },
+          "uangAktif": {
+            "persen": 0.047934,
+            "sePoin": 0.268498
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "8221a6ac0d84e6d388f08c86114cef1b0655a9f2938734695dd0cabf9ed165ce"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Semua",
+      "t": [
+        3,
+        6,
+        12
+      ],
+      "lingkup": "work",
+      "perilaku": "pulang",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 222807,
+          "expTotal": 295687007,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 223527,
+          "expTotal": 294882227,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Semua",
+      "t": [
+        3,
+        6,
+        12
+      ],
+      "lingkup": "work",
+      "perilaku": "campur",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 285072,
+          "expTotal": 295749272,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 27.945711,
+            "sePoin": 0.941098
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0.021058,
+            "sePoin": 0.000786
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 285957,
+          "expTotal": 294944657,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 27.929512,
+            "sePoin": 0.924891
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0.021171,
+            "sePoin": 0.000771
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": false
+    },
+    {
+      "dasar": "3Semua",
+      "t": [
+        3,
+        6,
+        12
+      ],
+      "lingkup": "work",
+      "perilaku": "lanjut",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 352212,
+          "expTotal": 295816412,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 58.079414,
+            "sePoin": 1.162319
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0.043764,
+            "sePoin": 0.001092
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 352992,
+          "expTotal": 295011692,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 57.919178,
+            "sePoin": 1.130969
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0.043904,
+            "sePoin": 0.001054
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": false
+    },
+    {
+      "dasar": "3Semua",
+      "t": [
+        3,
+        6,
+        12
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "pulang",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9474262640989098,
+            "Jewelcraft": 0.9692865311997187,
+            "Alchemy": 0.9635839442235515,
+            "Builder": 0.8922667361860253,
+            "Blacksmith": 1.2426871868020606
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.091053
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74269,
+          "lolosKit": 56982,
+          "bahanKit": 113964,
+          "barangGraf": 109638,
+          "risikoWork": 130892,
+          "risikoGraf": 104217,
+          "expLain": 295464200,
+          "kit": 88286,
+          "pakaiKit": 81611,
+          "miner": 351022,
+          "builder": 272945,
+          "produksi": 280333,
+          "lulus": 75,
+          "uangAktif": 5845154,
+          "exp": 222807,
+          "expTotal": 295687007,
+          "barang": 223602
+        },
+        "lakuBuilder": 0.973646,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "3d5762d6ea24b548200ee0b27809eda2cfbf9ea885404b6c5f54efd34a421b0c"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 77,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9572189598739235,
+            "Jewelcraft": 0.8351906020824541,
+            "Alchemy": 1.018010166846296,
+            "Builder": 0.9250452987894168,
+            "Blacksmith": 1.291557827668824
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 3,
+          "saldo180per60": 1.08227
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74509,
+          "lolosKit": 56152,
+          "bahanKit": 112304,
+          "barangGraf": 106080,
+          "risikoWork": 132667,
+          "risikoGraf": 100787,
+          "expLain": 294658700,
+          "kit": 87048,
+          "pakaiKit": 80681,
+          "miner": 340532,
+          "builder": 270133,
+          "produksi": 277390,
+          "lulus": 77,
+          "uangAktif": 5900153,
+          "exp": 223527,
+          "expTotal": 294882227,
+          "barang": 218384
+        },
+        "lakuBuilder": 0.973838,
+        "delta": {
+          "kit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "miner": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "builder": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "exp": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barang": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "barangGraf": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "bahanKit": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "expTotal": {
+            "persen": 0,
+            "sePoin": 0
+          },
+          "uangAktif": {
+            "persen": 0,
+            "sePoin": 0
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          true
+        ],
+        "aman": true,
+        "sha256": "2ee4d2e1a80af200ddaf8d2fffec50114115fd4d61f4854aafb74da0bd3af115"
+      },
+      "aman": true
+    },
+    {
+      "dasar": "3Semua",
+      "t": [
+        3,
+        6,
+        12
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "campur",
+      "acak": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9217647966690046,
+            "Jewelcraft": 0.934756683918724,
+            "Alchemy": 0.9529210997772838,
+            "Builder": 0.9313121884545359,
+            "Blacksmith": 1.2761611951797545
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.094566
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74134,
+          "lolosKit": 56430,
+          "bahanKit": 112860,
+          "barangGraf": 140490,
+          "risikoWork": 131306,
+          "risikoGraf": 103747,
+          "expLain": 295493700,
+          "kit": 87750,
+          "pakaiKit": 81208,
+          "miner": 349100,
+          "builder": 272058,
+          "produksi": 279257,
+          "lulus": 75,
+          "uangAktif": 5862393,
+          "exp": 284553,
+          "expTotal": 295778253,
+          "barang": 253350
+        },
+        "lakuBuilder": 0.974221,
+        "delta": {
+          "kit": {
+            "persen": -0.607118,
+            "sePoin": 0.489593
+          },
+          "miner": {
+            "persen": -0.547544,
+            "sePoin": 0.397905
+          },
+          "builder": {
+            "persen": -0.324974,
+            "sePoin": 0.213915
+          },
+          "exp": {
+            "persen": 27.712774,
+            "sePoin": 0.866571
+          },
+          "barang": {
+            "persen": 13.303995,
+            "sePoin": 0.728601
+          },
+          "barangGraf": {
+            "persen": 28.139879,
+            "sePoin": 1.637055
+          },
+          "bahanKit": {
+            "persen": -0.968727,
+            "sePoin": 0.523871
+          },
+          "expTotal": {
+            "persen": 0.030859,
+            "sePoin": 0.048934
+          },
+          "uangAktif": {
+            "persen": 0.294928,
+            "sePoin": 0.279646
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "adc6abdfe97411b69982f505935fb20585189808d067e2349ff5d3fb1b7fb6db"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 75,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9450483457804398,
+            "Jewelcraft": 0.8349729614924525,
+            "Alchemy": 1.0108723397731498,
+            "Builder": 0.9046139359217297,
+            "Blacksmith": 1.332547665665383
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 5,
+          "saldo180per60": 1.079431
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 74156,
+          "lolosKit": 55672,
+          "bahanKit": 111344,
+          "barangGraf": 137016,
+          "risikoWork": 132425,
+          "risikoGraf": 101058,
+          "expLain": 294690100,
+          "kit": 86078,
+          "pakaiKit": 79713,
+          "miner": 337735,
+          "builder": 268707,
+          "produksi": 275872,
+          "lulus": 75,
+          "uangAktif": 5882468,
+          "exp": 284460,
+          "expTotal": 294974560,
+          "barang": 248360
+        },
+        "lakuBuilder": 0.974028,
+        "delta": {
+          "kit": {
+            "persen": -1.114328,
+            "sePoin": 0.471769
+          },
+          "miner": {
+            "persen": -0.821362,
+            "sePoin": 0.315499
+          },
+          "builder": {
+            "persen": -0.527888,
+            "sePoin": 0.213066
+          },
+          "exp": {
+            "persen": 27.259794,
+            "sePoin": 1.044979
+          },
+          "barang": {
+            "persen": 13.72628,
+            "sePoin": 0.689157
+          },
+          "barangGraf": {
+            "persen": 29.162896,
+            "sePoin": 1.471723
+          },
+          "bahanKit": {
+            "persen": -0.854823,
+            "sePoin": 0.421562
+          },
+          "expTotal": {
+            "persen": 0.031312,
+            "sePoin": 0.035507
+          },
+          "uangAktif": {
+            "persen": -0.299738,
+            "sePoin": 0.241833
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "244358aac7e377a96a3a1cbe59b50aee510058c7d17925eb8e82222f87b8d3e3"
+      },
+      "aman": false
+    },
+    {
+      "dasar": "3Semua",
+      "t": [
+        3,
+        6,
+        12
+      ],
+      "lingkup": "keduanya",
+      "perilaku": "lanjut",
+      "acak": {
+        "oq": {
+          "skor": 74,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.9113194816648172,
+            "Jewelcraft": 0.8995713723947311,
+            "Alchemy": 0.96750644609949,
+            "Builder": 0.9099718765724907,
+            "Blacksmith": 1.333416270306782
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 6,
+          "saldo180per60": 1.086805
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 73770,
+          "lolosKit": 55682,
+          "bahanKit": 111364,
+          "barangGraf": 175872,
+          "risikoWork": 131037,
+          "risikoGraf": 104137,
+          "expLain": 295668200,
+          "kit": 86560,
+          "pakaiKit": 80106,
+          "miner": 342667,
+          "builder": 271565,
+          "produksi": 278849,
+          "lulus": 74,
+          "uangAktif": 5835081,
+          "exp": 349740,
+          "expTotal": 296017940,
+          "barang": 287236
+        },
+        "lakuBuilder": 0.973878,
+        "delta": {
+          "kit": {
+            "persen": -1.95501,
+            "sePoin": 0.522357
+          },
+          "miner": {
+            "persen": -2.380193,
+            "sePoin": 0.470127
+          },
+          "builder": {
+            "persen": -0.505596,
+            "sePoin": 0.257906
+          },
+          "exp": {
+            "persen": 56.969934,
+            "sePoin": 1.330493
+          },
+          "barang": {
+            "persen": 28.458601,
+            "sePoin": 1.156861
+          },
+          "barangGraf": {
+            "persen": 60.411536,
+            "sePoin": 2.328738
+          },
+          "bahanKit": {
+            "persen": -2.281422,
+            "sePoin": 0.551825
+          },
+          "expTotal": {
+            "persen": 0.11192,
+            "sePoin": 0.046367
+          },
+          "uangAktif": {
+            "persen": -0.172331,
+            "sePoin": 0.291189
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "c3bb589ce811d2556ed6abe9aae5186bd9aa252acd06491b04143a5bd97b7912"
+      },
+      "termurah": {
+        "oq": {
+          "skor": 74,
+          "kas": true,
+          "rasio": {
+            "Miner": 0.8923379855013377,
+            "Jewelcraft": 0.7890757651364285,
+            "Alchemy": 1.0113617985482546,
+            "Builder": 0.9267081323697438,
+            "Blacksmith": 1.4291399295692708
+          },
+          "d1": 9,
+          "d90": 11,
+          "level": true,
+          "stabilGagal": 6,
+          "saldo180per60": 1.087774
+        },
+        "total": {
+          "amanWork": 0,
+          "lolosWork": 73964,
+          "lolosKit": 54912,
+          "bahanKit": 109824,
+          "barangGraf": 170532,
+          "risikoWork": 132756,
+          "risikoGraf": 100840,
+          "expLain": 294575300,
+          "kit": 85324,
+          "pakaiKit": 78958,
+          "miner": 331216,
+          "builder": 267822,
+          "produksi": 275110,
+          "lulus": 74,
+          "uangAktif": 5934598,
+          "exp": 350376,
+          "expTotal": 294925676,
+          "barang": 280356
+        },
+        "lakuBuilder": 0.973509,
+        "delta": {
+          "kit": {
+            "persen": -1.980516,
+            "sePoin": 0.315513
+          },
+          "miner": {
+            "persen": -2.735719,
+            "sePoin": 0.391088
+          },
+          "builder": {
+            "persen": -0.855505,
+            "sePoin": 0.181868
+          },
+          "exp": {
+            "persen": 56.748849,
+            "sePoin": 1.297998
+          },
+          "barang": {
+            "persen": 28.377537,
+            "sePoin": 1.114003
+          },
+          "barangGraf": {
+            "persen": 60.757919,
+            "sePoin": 2.082339
+          },
+          "bahanKit": {
+            "persen": -2.208292,
+            "sePoin": 0.425309
+          },
+          "expTotal": {
+            "persen": 0.014734,
+            "sePoin": 0.05819
+          },
+          "uangAktif": {
+            "persen": 0.583798,
+            "sePoin": 0.208668
+          }
+        },
+        "syarat": [
+          true,
+          true,
+          false
+        ],
+        "aman": false,
+        "sha256": "46bf9009c42c12556dc3fa9bba1a881700d07cae968aa78317e0da0b4937a507"
+      },
+      "aman": false
+    }
+  ]
+}
