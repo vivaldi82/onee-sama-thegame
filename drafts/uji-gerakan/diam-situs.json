@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "chrome": "Chrome/159.0.8154.113",
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.2079)",
+    "compositing": "enabled",
+    "screen": [
+      1536,
+      864,
+      1.25
+    ]
+  },
+  "results": [
+    {
+      "page": "situs",
+      "small": false,
+      "i": 1,
+      "valid": true,
+      "seconds": 30.014,
+      "before": {
+        "focus": true,
+        "visible": true,
+        "anim": 0
+      },
+      "after": {
+        "focus": true,
+        "visible": true,
+        "anim": 0
+      },
+      "changes": [],
+      "main": 0.026,
+      "chrome": 9.243
+    },
+    {
+      "page": "situs",
+      "small": false,
+      "i": 2,
+      "valid": true,
+      "seconds": 30.015,
+      "before": {
+        "focus": true,
+        "visible": true,
+        "anim": 0
+      },
+      "after": {
+        "focus": true,
+        "visible": true,
+        "anim": 0
+      },
+      "changes": [],
+      "main": 0.006,
+      "chrome": 1.537
+    },
+    {
+      "page": "situs",
+      "small": false,
+      "i": 3,
+      "valid": true,
+      "seconds": 30.007,
+      "before": {
+        "focus": true,
+        "visible": true,
+        "anim": 0
+      },
+      "after": {
+        "focus": true,
+        "visible": true,
+        "anim": 0
+      },
+      "changes": [],
+      "main": 0.005,
+      "chrome": 0.152
+    },
+    {
+      "page": "situs",
+      "small": true,
+      "i": 1,
+      "valid": true,
+      "seconds": 30.015,
+      "before": {
+        "focus": true,
+        "visible": true,
+        "anim": 0
+      },
+      "after": {
+        "focus": true,
+        "visible": true,
+        "anim": 0
+      },
+      "changes": [],
+      "main": 0.086,
+      "chrome": 100.256
+    },
+    {
+      "page": "situs",
+      "small": true,
+      "i": 2,
+      "valid": true,
+      "seconds": 30.015,
+      "before": {
+        "focus": true,
+        "visible": true,
+        "anim": 0
+      },
+      "after": {
+        "focus": true,
+        "visible": true,
+        "anim": 0
+      },
+      "changes": [],
+      "main": 0.024,
+      "chrome": 100.017
+    },
+    {
+      "page": "situs",
+      "small": true,
+      "i": 3,
+      "valid": true,
+      "seconds": 30.017,
+      "before": {
+        "focus": true,
+        "visible": true,
+        "anim": 0
+      },
+      "after": {
+        "focus": true,
+        "visible": true,
+        "anim": 0
+      },
+      "changes": [],
+      "main": 0.03,
+      "chrome": 100.065
+    }
+  ]
+}
