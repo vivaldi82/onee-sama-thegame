@@ -212,7 +212,7 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `kabar.laku` | {barang} ×{jumlah} laku. {bersih} masuk ke saldomu. | Lihat jualanku / Matikan kabar | FR-084 |
 | `kabar.permintaan` | Permintaan {barang} ×{jumlah} sudah dipenuhi. | Lihat tas / Matikan kabar | FR-084 |
 
-`{rincian_barang}` memuat cabang, tahap dan asal. Hasil lanjutan menambahkan tingkatnya, sedangkan alat dan struktur menambahkan mutu dan sisa pemakaian. `{tarif}` memuat potongan pekan berjalan. Barang laku dan permintaan terpenuhi tetap tampil di Beranda walaupun kabar DM dimatikan.
+`{rincian_barang}` memuat cabang, tahap dan asal. Barang yang dibeli dari Toko selalu memakai label "Barang Toko", juga setelah dijual lagi (OQ-151). Hasil lanjutan menambahkan tingkatnya, sedangkan alat dan struktur menambahkan mutu dan sisa pemakaian. `{tarif}` memuat potongan pekan berjalan. Barang laku dan permintaan terpenuhi tetap tampil di Beranda walaupun kabar DM dimatikan.
 
 `pasar.tidak_selesai` dipakai bila hambatannya ada pada pihak lain. Pesannya tidak menyebut sebab itu.
 

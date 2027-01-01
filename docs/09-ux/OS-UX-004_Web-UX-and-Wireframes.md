@@ -153,6 +153,7 @@ Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (O
 - Lihat paket membuka cabang, tahap, asal, potongan yang ditanggung penjual dan tombol Beli paket ini. Hasil lanjutan menyebut tingkatnya. Mutu hanya tampil pada alat dan struktur.
 - Potongan pekan ini, penanggungnya dan aturan bahwa pekan penyelesaian yang menentukan tampil sebelum pemain membeli, menjual, meminta atau menyerahkan. Batas harga terendah tetap memakai biaya pasar penuh pada pekan tanpa potongan (FR-020).
 - Alat dan struktur dibedakan lewat nomor seri, sisa pemakaian dan pembuat pada daftar, pilihan, konfirmasi dan Milikku. Barang yang bukan buatan pemain menyebut asalnya di tempat yang sama.
+- Barang umum dari Toko boleh dijual lagi di pasar (OQ-151). Label Barang Toko tampil pada kartu, daftar jualan dan tas, dan tetap ada setelah barangnya berpindah pemilik. Rincian paket menyebut bahwa barang itu tidak bisa dipakai untuk pekerjaan lanjutan, ujian atau permintaan Onee-sama.
 - Harga, jumlah dan bayaran hanya menerima angka bulat. Titik diterima sebagai pemisah ribuan yang letaknya benar, sehingga `1.500` sah dan `1.5` ditolak tanpa mengubah stok atau saldo.
 - Penolakan setelah persetujuan menyebut sebab, akibat pada barang dan uang, serta langkah berikutnya. Isian formulir tetap ada bila penolakannya berupa batas permintaan (SEC-009).
 - Papan permintaan menempatkan permintaan Onee-sama paling atas dengan hadiah, sisa kuota dan tenggat.
