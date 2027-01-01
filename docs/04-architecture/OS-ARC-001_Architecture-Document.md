@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-ARC-001 |
 | Title | Architecture Document |
-| Version | 1.1 |
+| Version | 1.2 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), Gate 4 dan CR-020 |
+| Approved By | Vivaldi (Product Owner), Gate 4 dan CR-020. Perubahan 1.2 menunggu persetujuan bersama ADR-017 |
 | Approval Date | 2027-01-01 |
-| Related ADR | ADR-001 sampai ADR-016 |
-| Related CR | CR-014, CR-015, CR-016, CR-017, CR-018, CR-020 |
+| Related ADR | ADR-001 sampai ADR-017 |
+| Related CR | CR-014, CR-015, CR-016, CR-017, CR-018, CR-020, CR-021 |
 | Supersedes | — |
 
 # Architecture Document
@@ -100,7 +100,7 @@ ID server, saluran dan pengguna masuk ke `game-core` sebagai teks biasa. `game-c
 | Bagian | Lapisan | Isi | FR rilis pertama |
 |---|---|---|---|
 | akun | Dasar | Pendaftaran, status, pembekuan, profil | FR-001, FR-010, FR-011, FR-013, FR-022, FR-151, FR-152, FR-157 |
-| ekonomi | Dasar | Saldo, sisihan, ledger, tarif pekan | FR-005, FR-016, FR-019, FR-020, FR-021, FR-145 |
+| ekonomi | Dasar | Saldo, sisihan, ledger, potongan pasar | FR-005, FR-016, FR-019, FR-020, FR-021, FR-145 |
 | persediaan | Dasar | Unit, tumpukan, asal, ikatan, keausan, kunci barang | FR-023, FR-024, FR-025, FR-026, FR-027, FR-028, FR-030, FR-032, FR-034, FR-035, FR-036, FR-146, FR-156 |
 | waktu | Dasar | Hari, pekan, jeda dan tenggat yang dapat berhenti | FR-059, FR-060 |
 | profesi | Modul | Profesi aktif, cabang, penyeimbang profesi sepi | FR-012, FR-040, FR-041, FR-042 |
@@ -173,7 +173,7 @@ PO meminta seluruh transaksi tercatat riwayatnya, termasuk pembelian dari Toko b
 |---|---|---|
 | Pemain ke pemain | Penerimaan penjual dari pasar, dan pembayaran permintaan pemain | Dihitung. Jual langsung ikut bila fiturnya sudah ada |
 | Sistem ke pemain | Upah `work`, hadiah quest, hadiah tujuh hari, bayaran permintaan Onee-sama | Hanya masuk pembagi |
-| Pemain ke sistem | Toko bot, kosmetik, biaya pasar, biaya pindah profesi | Hanya masuk pembagi |
+| Pemain ke sistem | Toko bot, bekal belajar, benda koleksi, hiasan profil, kosmetik, biaya pasar, biaya pindah profesi | Hanya masuk pembagi |
 | Bukan perpindahan | Uang disisihkan atau dikembalikan, koreksi Owner | Dicatat, tetapi tidak dihitung |
 
 Satu pembayaran dihitung sekali meski ledger mencatat pembayar dan penerima. Pada penjualan dengan potongan, uang yang diterima penjual masuk golongan pertama dan potongannya masuk golongan ketiga. Setiap jenis hanya memiliki satu golongan. Jenis yang tidak dikenal ditolak oleh basis data.
@@ -198,7 +198,7 @@ Rancangan waktu ada di [ADR-011](../14-adr/ADR-011-waktu-basis-data.md) dan peng
 | Mengembalikan paket atau bayaran yang habis masa | Pekerja membaca PostgreSQL setiap beberapa detik | Transaksi batal, lalu barisnya ditemukan lagi. Pembelian setelah tenggat tetap ditolak |
 | Mengakhiri cerita yang tidak dijawab | Sama, atau saat pemain beraksi lagi | Cerita diselesaikan sekali dengan kunci hak yang sama |
 | Hari dan energi baru | Dihitung dari waktu aksi | Tidak ada tugas tengah malam yang dapat terlewat |
-| Tarif pekan | Aksi pertama pekan baru atau pekerja, mana yang lebih dahulu | Kunci unik per pekan. Pembuka menunggu semua aksi yang sedang berjalan, memeriksa ulang, lalu menghitung saldo dalam transaksi terpisah (ADR-010) |
+| Anggaran pekan untuk permintaan Onee-sama | Permintaan Onee-sama pertama pekan itu | Baris pekan dan permintaannya tersimpan bersama atau tidak sama sekali. Pemain tidak menunggu pergantian pekan ([ADR-017](../14-adr/ADR-017-anggaran-pekan-saat-dibutuhkan.md)) |
 | Akhir pembekuan dan bonus tertahan | Status dibaca dari waktu. Pekerja memberi bonus yang sah | Kunci hak bonus mencegah pemberian kedua |
 | Mengirim pemberitahuan | Outbox | Dikirim ulang. Pesan ganda mungkin terjadi |
 | Menyimpan ringkasan harian dashboard | 10 menit setelah hari permainan berganti | Dihitung ulang dari ledger dan mengganti baris hari itu |
@@ -382,7 +382,7 @@ Hal yang sudah disiapkan: tidak ada keadaan permainan di memori, waktu berasal d
 Dua bagian masih perlu dibuktikan sebelum rancangan rincinya selesai:
 
 - FR-154 mensyaratkan pengundang adalah pemilik server. Peristiwa bot masuk server tidak menyebut pengundangnya. Phase 8 dan 9 perlu menguji pemasangan lewat OAuth2 situs, yang memberi identitas pengundang dan server, atau pembacaan audit log Discord, yang memerlukan izin tambahan.
-- Pola transaksi sudah lolos [TASK-057](../../drafts/uji-transaksi/HASIL.md). Pembukaan pekan dan penundaan tenggat diuji di [TASK-064](../ai/tasks/TASK-064-periksa-pekan-dan-tenggat.md#hasil-diisi-pelaksana), dan perbaikannya sudah masuk ADR-010 dan ADR-011. Yang tersisa adalah kedua hal itu di bawah beban di Phase 6 dan listrik laptop yang putus di Phase 16.
+- Pola transaksi sudah lolos [TASK-057](../../drafts/uji-transaksi/HASIL.md). Pembukaan pekan dan penundaan tenggat diuji di [TASK-064](../ai/tasks/TASK-064-periksa-pekan-dan-tenggat.md#hasil-diisi-pelaksana), dan perbaikannya sudah masuk ADR-010 dan ADR-011. Keduanya juga lolos uji beban di [TASK-065](../ai/tasks/TASK-065-uji-beban-pekan-dan-sinyal.md#hasil-diisi-pelaksana). Pembukaan pekan kemudian dihapus lewat ADR-017. Yang tersisa adalah listrik laptop yang putus di Phase 16.
 
 ## 16. Penerusan
 

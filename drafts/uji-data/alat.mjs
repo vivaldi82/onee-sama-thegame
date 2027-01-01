@@ -7,22 +7,8 @@ pg.types.setTypeParser(1184, s => s) // Date di JavaScript memotong mikrodetik, 
 export const GATE = 1, SIGNAL = 2, fee5 = p => Math.ceil(p * 5 / 100)
 export const pools = (url, max) => { const p = new pg.Pool({ connectionString: url, max }); p.on('error', () => {}); return p }
 export class Reject extends Error { constructor(code) { super('tolak ' + code); this.code = code } }
-class NeedWeek extends Error {}
 class Used extends Error { constructor(d) { super('pengajuan sudah dipakai'); this.d = d } }
 const TODAY = "(now() at time zone 'Asia/Jakarta')::date"
-const WEEK = `date_trunc('week', now() at time zone 'Asia/Jakarta')::date`
-
-export async function openWeek(pool) {
-  const c = await pool.connect()
-  try {
-    await c.query("begin; set local lock_timeout='2s'")
-    await c.query('select pg_advisory_xact_lock($1)', [GATE])
-    if (!(await c.query(`select 1 from week where start=${WEEK}`)).rowCount) {
-      await c.query(`insert into week select ${WEEK},clock_timestamp(),1000000,0,nextval('activity_id_seq'),1`)
-    }
-    await c.query('commit')
-  } catch (e) { await c.query('rollback'); throw e } finally { c.release() }
-}
 
 // Urutan kunci: gerbang, sinyal, kunci percobaan, akun, objek dagang, barang, hak, penghitung bersama.
 export async function act(pool, o, fn) {
@@ -44,10 +30,8 @@ export async function act(pool, o, fn) {
         await log(1, old.action_id); await c.query('commit')
         return { ...old.reply, repeat: true }
       }
-      const w = (await c.query(`select * from week where start=${WEEK}`)).rows[0]
-      if (!w) throw new NeedWeek()
       await c.query('savepoint s')
-      const x = ctx(c, id, w, o.draft)
+      const x = ctx(c, id, o.draft)
       let reply
       try {
         reply = { ok: true, id, ...(await fn(x)) }; await x.flush(); await log(0, o.ref, x.detail)
@@ -65,17 +49,16 @@ export async function act(pool, o, fn) {
       return reply
     } catch (e) {
       await c.query('rollback').catch(() => {})
-      if (e instanceof NeedWeek) { c.release(); c.done = true; await openWeek(pool); continue }
       if (['40P01'].includes(e.code) && tries < 3) continue
       throw e
-    } finally { if (!c.done) c.release(); else c.done = false }
+    } finally { c.release() }
   }
 }
 
-function ctx(c, id, week, draft) {
+function ctx(c, id, draft) {
   let line = 0, at; const P = {}, money = [], moves = []
   const x = {
-    c, id, week, q: (t, v) => c.query(t, v), detail: null,
+    c, id, q: (t, v) => c.query(t, v), detail: null,
     async lock(...ids) {
       const r = await c.query('select * from player where id=any($1) order by id for update', [[...new Set(ids)]])
       for (const p of r.rows) P[p.id] = p
@@ -266,31 +249,61 @@ export const decorate = (pool, p, ref, key) => act(pool, { player: p, command: 9
   await x.lock(p); x.pay(p, 37, -100)
   if (!(await x.q(`insert into player_right values($1,7,$2,${TODAY},$3) on conflict do nothing`, [p, ref, x.id])).rowCount) throw new Reject(22)
 })
-// Giliran profesi dilanjutkan dari baris terakhir. Profesi aktif dilewati. swap mengganti profesi hari ini tanpa biaya.
-export const errandOf = (pool, p, swap, key) => act(pool, { player: p, command: 95, key }, async x => {
+// Barang yang dapat dibeli dari pemain lain untuk titipan: buatan profesi itu, bukan buatan sendiri, bukan barang Toko, alat belum terpakai.
+// Uji ini memakai daya tahan awal 20 untuk semua alat.
+const USABLE = `l.source=1 and l.maker_id<>$1`, FRESH = `u.source=1 and u.maker_id<>$1 and u.durability is not distinct from 20`
+const onMarket = async (x, p, prof, stage) => (await x.q(`select 1 from offer o join item_kind k on k.id=o.kind_id
+  cross join lateral (select (select coalesce(sum(s.qty),0) from stack s join lot l on l.id=s.lot_id where s.offer_id=o.id and ${USABLE})
+    +(select count(*) from unit u where u.offer_id=o.id and ${FRESH}) n) g
+  where o.state=0 and o.seller_id<>$1 and k.profession=$2 and ($3::smallint is null or k.stage=$3) and not is_due(1::smallint,o.opened_at,o.due_at,clock_timestamp())
+  group by k.id,k.class having sum(g.n)>=case when $3::smallint is null then 1 when k.class in (3,4) then 1 else 2 end limit 1`, [p, prof, stage ?? null])).rowCount > 0
+// Giliran profesi dilanjutkan dari baris terakhir. Profesi aktif dilewati (asumsi sampai OQ-167 dijawab). swap mengganti profesi hari ini tanpa biaya.
+export const STARTER = 6 // nomor langkah pemula terakhir pada data uji
+export const errandOf = (pool, p, swap, key) => act(pool, { player: p, command: 95, signal: true, key }, async x => {
   const [me] = await x.lock(p), last = (await x.q(`select *,day=${TODAY} today from errand where player_id=$1 order by day desc limit 1`, [p])).rows[0]
+  if (!(await x.q('select 1 from player_right where player_id=$1 and kind=1 and ref=$2', [p, STARTER])).rowCount) throw new Reject(24)
   if (last?.today && !swap) return { profession: last.profession }
   if (last?.today && last.claim_action_id) throw new Reject(23)
+  if (swap && (!last?.today || await onMarket(x, p, last.profession))) throw new Reject(25)
   let rest = (last?.remaining ?? []).filter(v => v !== me.profession)
   if (!rest.length) rest = shuffle([1, 2, 3, 4, 5].filter(v => v !== me.profession && !(swap && v === last.profession)))
   const now = rest.shift(); if (swap) rest.push(last.profession)
   await x.q(`insert into errand(player_id,day,profession,stage,remaining) values($1,${TODAY},$2,1,$3) on conflict(player_id,day) do update set profession=excluded.profession,remaining=excluded.remaining`, [p, now, rest])
   return { profession: now }
 })
-export const handIn = (pool, p, item, key) => act(pool, { player: p, command: 96, ref: item, key }, async x => {
+// give: { kind } untuk dua bahan sejenis atau { unit } untuk satu alat atau struktur
+export const handIn = (pool, p, item, give, key) => act(pool, { player: p, command: 96, signal: true, ref: item, key }, async x => {
   await x.lock(p)
   const e = (await x.q(`select * from errand where player_id=$1 and day=${TODAY}`, [p])).rows[0]
   if (!e || e.claim_action_id) throw new Reject(23)
-  let need = 2
-  for (const s of (await x.q(`select s.* from stack s join lot l on l.id=s.lot_id join item_kind k on k.id=s.kind_id where s.owner_id=$1 and s.offer_id is null and not s.locked and s.bound=0
-    and l.source=1 and l.maker_id<>$1 and l.maker_profession=$2 and k.stage=$3 order by s.id for update of s`, [p, e.profession, e.stage])).rows) {
-    const n = Math.min(need, s.qty); if (!n) break; need -= n
-    if (n === s.qty) await x.q('delete from stack where id=$1', [s.id]); else await x.q('update stack set qty=qty-$2 where id=$1', [s.id, n])
-    x.move({ lot: s.lot_id, from: p, qty: n, reason: 6 })
+  let k
+  if (give.unit) {
+    k = (await x.q(`select k.* from unit u join item_kind k on k.id=u.kind_id where u.id=$2 and u.owner_id=$1 and u.offer_id is null and not u.locked and u.bound=0 and k.class in (3,4) and ${FRESH} for update of u`, [p, give.unit])).rows[0]
+    if (!k) throw new Reject(11)
+    await x.q('update unit set owner_id=null,gone_at=clock_timestamp() where id=$1', [give.unit]); x.move({ unit: give.unit, from: p, reason: 6 })
+  } else {
+    k = (await x.q('select * from item_kind where id=$1', [give.kind])).rows[0]; let need = 2
+    for (const s of (await x.q(`select s.* from stack s join lot l on l.id=s.lot_id where s.owner_id=$1 and s.kind_id=$2 and s.offer_id is null and not s.locked and s.bound=0 and ${USABLE} order by s.id for update of s`, [p, give.kind])).rows) {
+      const n = Math.min(need, s.qty); if (!n) break; need -= n
+      if (n === s.qty) await x.q('delete from stack where id=$1', [s.id]); else await x.q('update stack set qty=qty-$2 where id=$1', [s.id, n])
+      x.move({ lot: s.lot_id, from: p, qty: n, reason: 6 })
+    }
+    if (need) throw new Reject(11)
   }
-  if (need) throw new Reject(11)
+  if (k.profession !== e.profession || (k.stage !== e.stage && await onMarket(x, p, e.profession, e.stage))) throw new Reject(26)
   await x.q(`update errand set claim_action_id=$2 where player_id=$1 and day=${TODAY}`, [p, x.id])
   await x.q('update player set exp=exp+100 where id=$1', [p]); await gain(x, p, item)
+})
+// Anggaran permintaan Onee-sama. Baris pekan dibuat oleh permintaan pertama pekan itu (ADR-017). Anggaran uji 1.000.
+export const post = (pool, p, coins, quota, key, wait = 0) => act(pool, { player: p, command: 70, key }, async x => {
+  await x.lock(p)
+  const wk = (await x.q("select date_trunc('week',$1::timestamptz at time zone 'Asia/Jakarta')::date::text d", [x.at])).rows[0].d
+  await x.q('insert into week values($1,$2,1000,0,$3,1) on conflict(start) do nothing', [wk, x.at, x.id])
+  const w = (await x.q('select * from week where start=$1 for update', [wk])).rows[0]
+  if (w.quest_reserved + coins * quota > w.quest_budget) throw new Reject(27)
+  await x.q('update week set quest_reserved=quest_reserved+$2 where start=$1', [wk, coins * quota])
+  await x.q("insert into onee_quest(opened_at,due_at,reward_coins,action_id,week_start,goal_qty,quota) values($1,$1::timestamptz+interval '1 day',$2,$3,$4,1,$5)", [x.at, coins, x.id, wk, quota])
+  if (wait) await x.q('select pg_sleep($1)', [wait])
 })
 
 // Uang di 10% akun aktif teratas pada waktu t (FR-143). Aktif: pekerjaan berhasil dalam 7 hari permainan sampai t. Command 1 sampai 3 adalah pekerjaan pada data uji.

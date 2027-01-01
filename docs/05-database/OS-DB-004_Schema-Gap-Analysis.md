@@ -2,13 +2,13 @@
 |---|---|
 | Document ID | OS-DB-004 |
 | Title | Schema Gap Analysis |
-| Version | 0.9.2 |
+| Version | 0.9.3 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
-| Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016 |
+| Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016, ADR-017 |
 | Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-020, CR-021 |
 | Supersedes | — |
 
@@ -16,7 +16,7 @@
 
 [Domain](OS-DOM-001_Domain-Model.md) · [ERD](OS-ERD-001_Entity-Relationship-Diagram.md) · [Tabel](OS-DB-001_Database-Specification.md) · [Transaksi](OS-DB-002_Concurrency-Transaction-Design.md) · [Migrasi](OS-DB-003_Migration-Strategy.md) · [Cakupan](OS-DB-004_Schema-Gap-Analysis.md)
 
-Playbook meminta skema lama dibandingkan dengan kebutuhan. PO menutup OQ-008 pada 2026-12-20: proyek dimulai dari nol dan 15 tabel lama tidak dipakai. Karena itu tidak ada selisih yang perlu diputuskan. Dokumen ini memeriksa cakupan skema baru terhadap SRS 1.6 dan lingkup rilis pertama.
+Playbook meminta skema lama dibandingkan dengan kebutuhan. PO menutup OQ-008 pada 2026-12-20: proyek dimulai dari nol dan 15 tabel lama tidak dipakai. Karena itu tidak ada selisih yang perlu diputuskan. Dokumen ini memeriksa cakupan skema baru terhadap SRS 1.7 dan lingkup rilis pertama.
 
 ## 1. Kategori
 
@@ -48,7 +48,7 @@ Batas `tier` 0 sampai 3 mengikuti aturan GDD tentang tiga tingkat lanjutan. Rili
 
 ## 3. Cakupan kebutuhan
 
-SRS 1.6 memuat 111 FR dan SEC untuk rilis pertama. Sebanyak 100 memakai tabel dan sebelas tidak memerlukannya.
+SRS 1.7 memuat 113 FR dan SEC untuk rilis pertama. Sebanyak 102 memakai tabel dan sebelas tidak memerlukannya.
 
 Dibuat oleh `node drafts/uji-data/buat-spesifikasi.mjs --tulis`. Skrip berhenti bila tabel merujuk kebutuhan yang tidak ada, merujuk kebutuhan setelah rilis pertama, atau bila ada kebutuhan rilis pertama tanpa tabel dan tanpa alasan.
 
@@ -104,7 +104,7 @@ Dibuat oleh `node drafts/uji-data/buat-spesifikasi.mjs --tulis`. Skrip berhenti 
 | FR-056 | `lot` |
 | FR-057 | `workshop_group` |
 | FR-058 | `player`, `day_energy` |
-| FR-059 | `player`, `week`, `pause` |
+| FR-059 | `player`, `pause` |
 | FR-060 | `player`, `receipt` |
 | FR-061 | Aturan aksi tanpa energi |
 | FR-062 | Diselesaikan kunci baris player |
@@ -155,6 +155,8 @@ Dibuat oleh `node drafts/uji-data/buat-spesifikasi.mjs --tulis`. Skrip berhenti 
 | FR-156 | `stack`, `unit` |
 | FR-157 | `player_identity` |
 | FR-158 | `case_file`, `sanction` |
+| FR-159 | `player_right`, `errand`, `collectible`, `item_move` |
+| FR-160 | `ledger_kind`, `player`, `player_right`, `collectible`, `ledger` |
 | SEC-001 | `staff` |
 | SEC-002 | `site_session` |
 | SEC-003 | Aturan izin di game-core. Hak peran basis data ada di OS-DB-001 §7 |
@@ -169,7 +171,5 @@ Dibuat oleh `node drafts/uji-data/buat-spesifikasi.mjs --tulis`. Skrip berhenti 
 
 <!-- /CAKUPAN -->
 Tabel `story_order` mengikuti CR-018 yang sudah disetujui. Cerita yang ditarik dilewati saat dibaca dari `remaining`. Cerita baru ikut pada pengacakan berikutnya. Kedua hal itu dikerjakan aplikasi dan belum diuji di purwarupa.
-
-CR-021 memakai `errand`, `collectible`, `player`, `player_right` dan `ledger_kind`. FR barunya dimasukkan ke daftar di atas setelah SRS diperbarui.
 
 Kebutuhan data CR-020 diperiksa di OS-DB-001 §2.

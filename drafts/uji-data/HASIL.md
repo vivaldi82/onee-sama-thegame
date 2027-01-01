@@ -1,6 +1,6 @@
 # Uji rancangan data Phase 6
 
-Dijalankan Claude pada 2026-12-31 dan diulang 2027-01-01 setelah TASK-065, CR-020 dan CR-021, PostgreSQL 16.16 di mesin cloud. Semua harga, resep dan sebaran aksi adalah data uji. Kecepatannya bukan ukuran laptop PO.
+Dijalankan Claude pada 2026-12-31 dan diulang 2027-01-01 setelah TASK-065, CR-020, CR-021 dan ADR-017, PostgreSQL 16.16 di mesin cloud. Semua harga, resep dan sebaran aksi adalah data uji. Kecepatannya bukan ukuran laptop PO.
 
 ## Isi folder
 
@@ -20,7 +20,8 @@ Dua belas pencocokan OS-DB-002 §7 diperiksa setelah setiap kelompok, dan semuan
 
 | Uji | Hasil |
 |---|---|
-| 20 aksi serentak membuka pekan | Satu baris pekan |
+| 20 permintaan Onee-sama serentak pada pekan kosong, 20 kali | Selalu delapan yang muat dalam anggaran, dengan satu baris pekan |
+| Permintaan pertama pekan baru macet 1,5 detik, 15 pemain terus bekerja | 2.269 aksi selesai, terlama 16 ms |
 | Klik ganda, 100 kali | Satu upah setiap kali |
 | Tombol konfirmasi ditekan dua kali dengan interaksi berbeda, 100 kali | Satu pembelian. Penolakan karena uang kurang tidak menghabiskan pengajuan |
 | Pekerja datang sebelum tenggat | Ditolak, lalu berhasil setelah tenggat |
@@ -35,9 +36,13 @@ Dua belas pencocokan OS-DB-002 §7 diperiksa setelah setiap kelompok, dan semuan
 | Tiga transaksi panjang terus memegang kunci sinyal selama 9 detik | Umur sinyal paling lama 2,5 detik dengan batas yang kembali 2 detik. Dengan 500 ms tetap, sinyal tidak pernah tersimpan |
 | Satu sumber dan satu pengeluaran baru | Cukup didaftarkan di `ledger_kind` |
 | Bekal belajar dibeli 10 kali serentak, koleksi 20 kali serentak dengan jatah 8 | 1 dan 8 berhasil. Benda di tingkat tertinggi tidak memotong uang |
-| Titipan selama 12 hari, tiap hari diserahkan 5 kali serentak | Satu berhasil setiap hari. Keempat profesi lain muncul sekali sebelum berulang |
-| Profesi titipan diganti | Profesi yang diganti tetap mendapat giliran berikutnya |
-| 20 aksi serentak selama 10 detik | 12.877 percobaan, 1.197 per detik, p95 28,0 ms, tanpa galat |
+| Titipan selama 12 hari, tiap hari diserahkan 5 kali serentak | Satu berhasil setiap hari, tanpa mengubah jumlah uang. Keempat profesi lain muncul sekali sebelum berulang |
+| Isi titipan | Dua bahan sejenis dari dua pembuat diterima. Satu unit, dua jenis berbeda dan profesi lain ditolak tanpa efek |
+| Titipan berupa alat | Satu alat baru diterima sekali. Buatan sendiri, Toko dan alat terpakai ditolak |
+| Barang tahap lain | Diterima hanya bila pasar tidak menawarkan dua unit sejenis pada tahap yang diminta |
+| Profesi titipan diganti | Ditolak selama pasar punya penawarannya. Profesi yang diganti tetap mendapat giliran |
+| Quest pemula belum selesai | Tidak ada titipan |
+| 20 aksi serentak selama 10 detik | 13.121 percobaan, 1.215 per detik, p95 28,0 ms, tanpa galat |
 | Saldo pada waktu lampau | 1.500 dari 1.500 sama dengan salinan saat itu |
 | Dashboard dibuka 72 kali selama beban: uang awal ditambah arus dibanding uang akhir | Selalu cocok dalam satu snapshot. Tanpa snapshot, 71 dari 72 menampilkan selisih semu |
 | Uang di 10% akun teratas pada 15 waktu lampau | Sama dengan salinan saat itu |
@@ -63,8 +68,8 @@ Data: 100 akun, 200 percobaan sehari, 42 hari. Rinciannya ada di OS-DB-001 §3 d
 
 ## Belum diuji
 
-- Praktik, permintaan Onee-sama, ujian, bengkel dan blokir permanen.
-- Titipan berupa alat atau struktur, dan aturan menerima tahap lain saat pasar kosong.
+- Praktik, pemenuhan permintaan Onee-sama, ujian, bengkel dan blokir permanen.
+- Giliran titipan menurut jawaban OQ-167.
 - Cerita yang ditarik atau ditambahkan saat urutan berjalan.
 - Pencocokan malam yang memakai riwayat padat, dan ukuran pada pola main yang sebenarnya.
 - Batas tunggu sinyal yang kembali 2 detik di laptop PO. Pembukaan pekan dan kunci sinyal sudah diuji di sana lewat TASK-065.

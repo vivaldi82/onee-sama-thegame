@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-GDD-003 |
 | Title | Onee-sama Source & Sink Inventory |
-| Version | 1.3 |
+| Version | 1.4 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-012 |
-| Approval Date | 2026-12-31 |
+| Last Updated | 2027-01-01 |
+| Approved By | Vivaldi (Product Owner), CR-012 dan CR-021 |
+| Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-004, CR-005, CR-011, CR-012 |
+| Related CR | CR-001, CR-002, CR-004, CR-005, CR-011, CR-012, CR-021 |
 | Supersedes | — |
 
 # Source & Sink Inventory
@@ -27,7 +27,7 @@ Pada rilis pertama, arus yang bergantung pada sistem tertunda tidak berjalan, te
 | Upah `work` | Source, berulang, dibatasi energi | GAME-056, GAME-057, GAME-062, GAME-377 | Diputuskan (OQ-037), naik menurut tingkat keahlian (PO 2026-12-24). Rumus USULAN |
 | Hadiah tujuh hari | Source, sekali per akun | GAME-699, GAME-701 | Diputuskan (PO 2026-12-24). Isi USULAN |
 | Hadiah permintaan Onee-sama | Source, dibatasi anggaran mingguan pemilik bot serta jeda dan batas pengelola event | GAME-552, GAME-555, GAME-820 | Diputuskan (PO 2026-12-24, OQ-070) |
-| Biaya pasar dan permintaan pemain | Sink hanya pada pekan berbayar, sekali saat selesai | GAME-059, GAME-063, GAME-064, GAME-524, GAME-550 | Tarif penuh atau nol berlaku global (CR-005) |
+| Biaya pasar dan permintaan pemain | Sink, sekali pada setiap transaksi selesai | GAME-059, GAME-063, GAME-064, GAME-524, GAME-550 | Persentase tetap setiap pekan (OQ-160, CR-021) |
 | Potongan lelang | Sink, setiap barang langka laku | GAME-545 | Diputuskan. Tata cara USULAN (GAME-542–544) |
 | Biaya pertukaran langsung | Sink, berulang | GAME-059, `BIAYA_TRANSFER` | Diputuskan. Jual beli langsung tersedia (OQ-049) |
 | Biaya perbaikan mandiri | Sink, berulang | GAME-178 | Diputuskan |
@@ -35,6 +35,9 @@ Pada rilis pertama, arus yang bergantung pada sistem tertunda tidak berjalan, te
 | Biaya peningkatan rumah | Sink, berhenti pada tingkat maksimal | GAME-642 | Biaya diputuskan. Rincian diputuskan (OQ-065) |
 | Kosmetik profil | Sink, berulang selama ada kosmetik baru | GAME-060 | Diputuskan. Dibeli di Toko (OQ-021) |
 | Barang umum dari sistem, dijual di Toko | Sink, berulang | GAME-537–540 | Diputuskan. Batas USULAN |
+| Bekal belajar | Sink, paling banyak sekali sehari | GAME-711 | Arah diputuskan (OQ-165, CR-021). Rincian USULAN |
+| Benda koleksi | Sink, berulang dengan jatah harian dan set bulanan | GAME-712, GAME-713 | Arah diputuskan (OQ-165, CR-021). Rincian USULAN |
+| Hiasan profil | Sink, berulang selama ada pilihan baru | GAME-715 | Diputuskan bersama CR-021. Rincian USULAN |
 | Harga jual beli dan bayaran permintaan | Perpindahan antarpemain | GAME-042, GAME-524, GAME-550 | Harga berpindah antarpemain. Hanya potongan aktual keluar |
 | Cadangan pencurian | Perpindahan antarpeserta | GAME-645, GAME-646 | Diputuskan (OQ-066), rincian USULAN |
 | Koreksi yang disetujui pemilik bot | Penyesuaian terukur | GAME-802, GAME-811, GAME-818 | Bukan sumber atau sink permainan |
@@ -65,18 +68,19 @@ Keempat sumber uang dan jenis sink sudah diputuskan PO. Kecukupan sink belum ter
 
 Temuan, kejadian graf atau keberhasilan dengan kit dan hadiah tujuh hari menambah barang setara hasil dasar tanpa pembuat pemain (GAME-234, GAME-236, GAME-701–703, GAME-907). Potret Onee-sama hanya pajangan dan tidak memiliki sink (GAME-919).
 
-Sistem juga dapat memasok bahan mentah, bahan olahan dan barang habis pakai setara hasil dasar (GAME-537–540, USULAN jenis barangnya). Barang yang diserahkan untuk permintaan Onee-sama keluar dari peredaran (GAME-555).
+Sistem juga dapat memasok bahan mentah, bahan olahan dan barang habis pakai setara hasil dasar (GAME-537–540, USULAN jenis barangnya). Barang yang diserahkan untuk permintaan Onee-sama keluar dari peredaran (GAME-555). Barang titipan buatan pemain lain juga keluar dari peredaran saat diserahkan, dari hasil kelima profesi (GAME-706 sampai GAME-709).
 
 ## Bukan barang
 
 EXP, gelar dan tampilan tidak dapat dipindahkan dan tidak memiliki sink. Energi terpakai saat bekerja dan diganti pada periode berikutnya (Bab 10).
 
-Poin koleksi dari sketsa, ilustrasi dan pameran tidak dapat dipindahtangankan atau ditukar. Latihan memberi EXP profesi dan praktik memberi EXP pemain. Hitungan dari `work` habis saat praktik. Hak perawatan berakhir ketika unit bonusnya terbit (CR-005).
+Poin koleksi dari sketsa, ilustrasi dan pameran tidak dapat dipindahtangankan atau ditukar. Benda koleksi dari titipan dan Toko terikat pada akun (GAME-714). Latihan memberi EXP profesi dan praktik memberi EXP pemain. Hitungan dari `work` habis saat praktik. Hak perawatan berakhir ketika unit bonusnya terbit (CR-005).
 
 ## Celah yang diteruskan
 
 - Barang umum dari sistem menambah barang tanpa pekerjaan pemain. Jumlahnya perlu dibatasi (OQ-069).
 - Efek hemat bahan dari barang langka quest mengurangi pemakaian bahan. Dampaknya diuji di Phase 7 (GAME-153).
 - Barang yang dibuat pemain dan hanya disimpan tidak pernah mencapai sink (RSK-019).
-- Praktik dan galeri menarik barang yang semula dapat dipakai. Uji pasokan untuk produksi serta pertumbuhan uang saat biaya dibebaskan (CR-005).
+- Praktik dan galeri menarik barang yang semula dapat dipakai. Uji pasokan untuk produksi serta pertumbuhan uang (CR-005).
+- Uang hanya tertahan bila cukup banyak pemain mengisi titipan dan rutin berbelanja, juga setelah level 50. Periksa dengan pemain sungguhan (CR-021).
 - Penumpukan Mahakarya pada mutu tertinggi hanya memengaruhi koleksi karena karya itu tidak dapat dijual atau dipakai bekerja (GAME-977).

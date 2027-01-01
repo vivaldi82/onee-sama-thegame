@@ -9,8 +9,24 @@ await a.seed(pool, 100)
 const N = 100, rnd = n => 1 + Math.floor(Math.random() * n)
 const done = async name => { assert.deepEqual(await a.verify(pool), {}, name); console.log('lulus', name, out[name] ?? '') }
 
-// 1. pekan dibuka sekali oleh 20 aksi serentak
-await all(Array.from({ length: 20 }, (_, i) => a.work(pool, i + 1))); assert.equal((await q('select * from week')).length, 1); await done('pembukaan pekan serentak')
+// 1. aksi pemain tidak memerlukan baris pekan, dan anggaran Onee-sama dibuka oleh permintaan pertama pekan itu (ADR-017)
+await all(Array.from({ length: 20 }, (_, i) => a.work(pool, i + 1))); assert.equal((await q('select * from week')).length, 0)
+for (let i = 0; i < 20; i++) {
+  await q('delete from onee_quest'); await q('delete from week')
+  const r = await all(Array.from({ length: 20 }, (_, p) => a.post(pool, p + 1, 60, 2, `s:p${i}-${p}`))); assert.equal(ok(r), 8); assert.ok(r.every(x => x.ok || x.code === 27))
+  const [w] = await q('select w.*,(select sum(reward_coins*quota) from onee_quest where week_start=w.start) s from week w'); assert.deepEqual([Number(w.quest_reserved), Number(w.s)], [960, 960])
+  const again = r.findIndex(x => x.ok); assert.ok((await a.post(pool, again + 1, 60, 2, `s:p${i}-${again}`)).repeat); assert.equal((await q('select * from onee_quest')).length, 8)
+}
+assert.equal((await a.post(pool, 1, 41, 1)).code, 27); assert.ok((await a.post(pool, 1, 40, 1)).ok)
+await done('anggaran pekan serentak')
+// 1b. permintaan pertama pekan baru yang macet 1,5 detik tidak menahan pemain lain
+{
+  await q('delete from onee_quest'); await q('delete from week')
+  const slow = a.post(pool, 99, 10, 1, undefined, 1.5); await new Promise(r => setTimeout(r, 200)); let max = 0, n = 0; const t0 = Date.now()
+  await all(Array.from({ length: 15 }, async (_, i) => { while (Date.now() - t0 < 1100) { const b = performance.now(); await a.work(pool, i + 80); max = Math.max(max, performance.now() - b); n++ } }))
+  assert.equal((await q('select * from week')).length, 0); assert.ok((await slow).ok); out['pekan baru tidak menahan pemain'] = { aksi: n, terlamaMs: Math.round(max) }; assert.ok(max < 500)
+}
+await done('pekan baru tidak menahan pemain')
 // 2. klik ganda
 for (let i = 0; i < 100; i++) { const r = await all([a.work(pool, 1, 'd:' + i), a.work(pool, 1, 'd:' + i)]); assert.equal(ok(r), 1); assert.equal(r[0].id, r[1].id) }
 await done('klik ganda satu upah')
@@ -130,22 +146,42 @@ await done('jenis uang baru')
   await q("update player set collect_day=collect_day-1 where id=$1", [p]); for (let i = 0; i < 8; i++) await a.collect(pool, p, 1)
   await q("update player set collect_day=collect_day-1 where id=$1", [p]); const r = []; for (let i = 0; i < 6; i++) r.push(await a.collect(pool, p, 1))
   assert.equal(ok(r), 4); assert.equal(await lv(1), 20); assert.equal((await q('select collect_used n from player where id=$1', [p]))[0].n, 4) // tingkat penuh tidak memotong uang atau jatah
-  const me = (await q('select profession from player where id=$1', [p]))[0].profession, seen = []
+  const me = (await q('select profession from player where id=$1', [p]))[0].profession, seen = [], late = () => q('update errand set day=day-1 where player_id=$1', [p])
+  for (const { id } of await q('select id from offer where state=0')) await a.close(pool, id, 2)
+  // Jenis uji: 11 sampai 15 dan 21 sampai 25 bahan tahap 1, 31 sampai 35 bahan tahap 2, 41 sampai 45 alat tahap 1. Angka satuannya nomor profesi.
+  await q(`insert into item_kind(id,code,class,profession,branch,stage) select t*10+p,'uji'||t||p,case t when 4 then 3 else 1 end,p,1,case t when 3 then 2 else 1 end from generate_series(1,4) t,generate_series(1,5) p`)
+  await q('insert into serial_counter select id,1 from item_kind where id between 41 and 45')
+  const makers = async v => (await q('select id from player where profession=$1 and id>60 order by id limit 2', [v])).map(r => r.id)
+  const offer = async (m, kind, n) => { await a.craft(pool, m, null, kind); return (await a.sell(pool, m, kind, n, 20)).offer }, get = async (m, kind, n) => assert.ok((await a.buy(pool, p, await offer(m, kind, n))).ok)
+  const qty = async () => Number((await q('select coalesce(sum(qty),0) n from stack where owner_id=$1', [p]))[0].n), exp = async () => Number((await q('select exp from player where id=$1', [p]))[0].exp)
+  const no = async (give, code) => { const b = [await qty(), await exp(), await lv(2)]; assert.equal((await a.handIn(pool, p, 2, give)).code, code); assert.deepEqual([await qty(), await exp(), await lv(2)], b) }
+  assert.equal((await a.errandOf(pool, p)).code, 24); await q('insert into player_right values($1,1,$2,current_date,1)', [p, a.STARTER])
   for (let d = 0; d < 12; d++) {
-    await q("update errand set day=day-1 where player_id=$1", [p])
-    const f = (await all([a.errandOf(pool, p), a.errandOf(pool, p)])).map(v => v.profession); assert.equal(f[0], f[1]); seen.push(f[0])
-    assert.equal((await a.handIn(pool, p, 2)).code, 11)
-    const maker = (await q('select id from player where profession=$1 and id>60 limit 1', [f[0]]))[0].id
-    await a.craft(pool, maker, null, 1); await a.buy(pool, p, (await a.sell(pool, maker, 1, 2, 60)).offer)
-    assert.equal(ok(await all(Array.from({ length: 5 }, () => a.handIn(pool, p, 2)))), 1)
-    assert.equal((await a.errandOf(pool, p, true)).code, 23)
+    await late(); const f = (await all([a.errandOf(pool, p), a.errandOf(pool, p)])).map(v => v.profession); assert.equal(f[0], f[1]); const v = f[0]; seen.push(v)
+    const [m, m2] = await makers(v), other = v % 5 + 1
+    await no({ kind: 10 + v }, 11); await get(m, 10 + v, 1); await no({ kind: 10 + v }, 11) // belum punya, lalu baru satu
+    await get(m, 20 + v, 1); await no({ kind: 10 + v }, 11); await get((await makers(other))[0], 10 + other, 2); await no({ kind: 10 + other }, 26) // dua jenis berbeda, lalu profesi lain
+    await get(m2, 10 + v, 1); const e = await exp(), money = (await q('select sum(coins+held) n from player'))[0].n
+    assert.equal(ok(await all(Array.from({ length: 5 }, () => a.handIn(pool, p, 2, { kind: 10 + v })))), 1) // dua pembuat, satu jenis
+    assert.equal(await exp(), e + 100); assert.equal((await q('select sum(coins+held) n from player'))[0].n, money); assert.equal((await a.errandOf(pool, p, true)).code, 23)
+    await a.act(pool, { player: p, command: 90 }, async x => { await x.lock(p); for (const s of (await x.q('delete from stack where owner_id=$1 returning *', [p])).rows) x.move({ lot: s.lot_id, from: p, qty: s.qty, reason: 2 }) })
   }
   for (let i = 0; i < 12; i += 4) assert.deepEqual([...new Set(seen.slice(i, i + 4))].sort(), [1, 2, 3, 4, 5].filter(v => v !== me))
   assert.equal(await lv(2), 12)
-  assert.equal(Number((await q('select sum(m.qty) n from errand e join item_move m on m.action_id=e.claim_action_id and m.reason=6 where e.player_id=$1', [p]))[0].n), 24)
-  // ganti profesi hari ini: yang diganti tetap mendapat giliran nanti
-  await q("update errand set day=day-1 where player_id=$1", [p]); const s = [(await a.errandOf(pool, p)).profession]; s[1] = (await a.errandOf(pool, p, true)).profession; assert.notEqual(s[0], s[1])
-  const left = (await q('select remaining r from errand where player_id=$1 order by day desc limit 1', [p]))[0].r; assert.equal(left.length, 3); assert.ok(left.includes(s[0]))
+  // alat: satu unit baru cukup. Buatan sendiri, Toko dan yang sudah terpakai ditolak
+  const unit = async (kind, maker, source = 1, dur = 20) => (await q(`insert into unit(action_id,made_at,maker_id,owner_id,durability,kind_id,quality,maker_profession,source) values(1,now(),$1::int,$2,$3,$4,1,case when $1::int is null then null else 1 end,$5) returning id`, [maker, p, dur, kind, source]))[0].id
+  await late(); let v = (await a.errandOf(pool, p)).profession, [m] = await makers(v); const us = []
+  for (const [mk, src, dur] of [[p, 1, 20], [null, 2, 20], [m, 1, 19]]) { us.push(await unit(40 + v, mk, src, dur)); await no({ unit: us.at(-1) }, 11) }
+  us.push(await unit(40 + v, m)); assert.equal(ok(await all(Array.from({ length: 5 }, () => a.handIn(pool, p, 2, { unit: us[3] })))), 1)
+  await q('delete from item_move where unit_id=any($1)', [us]); await q('delete from unit where id=any($1)', [us])
+  // tahap lain hanya bila pasar tidak cukup menyediakan satu jenis pada tahap yang diminta
+  await late(); v = (await a.errandOf(pool, p)).profession; [m] = await makers(v); await get(m, 30 + v, 2)
+  const full = await offer(m, 10 + v, 2); await no({ kind: 30 + v }, 26); assert.equal((await a.errandOf(pool, p, true)).code, 25); await a.close(pool, full, 2)
+  const one = await offer(m, 10 + v, 1), two = await offer(m, 20 + v, 1); assert.equal((await a.errandOf(pool, p, true)).code, 25)
+  assert.ok((await a.handIn(pool, p, 2, { kind: 30 + v })).ok); await a.close(pool, one, 2); await a.close(pool, two, 2)
+  // ganti profesi hanya bila pasar kosong dari profesi itu. Yang diganti tetap mendapat giliran nanti
+  await late(); const s = [(await a.errandOf(pool, p)).profession]; s[1] = (await a.errandOf(pool, p, true)).profession; assert.notEqual(s[0], s[1])
+  const left = (await q('select remaining r from errand where player_id=$1 order by day desc limit 1', [p]))[0].r; assert.ok(left.includes(s[0]) && !left.includes(s[1]))
   assert.equal(Number((await q("select -sum(coins_delta) n from ledger where player_id=$1 and kind in (35,36,37)", [p]))[0].n), 75 + 20 * 25 + 100)
 }
 await done('titipan, bekal dan koleksi')
@@ -197,7 +233,7 @@ await q("delete from activity where received_at<'2026-07-01'")
 await done('akun aktif dan pembulatan')
 // 11. hak akses
 for (const [role, sql] of [['game_bot', 'update ledger set coins_delta=1'], ['game_admin', 'delete from ledger'], ['game_bot', 'delete from activity'], ['game_admin', 'delete from item_move'], ['game_site', 'select * from owner_pin'], ['game_bot', 'select * from owner_pin'],
-  ['game_site', 'insert into correction(coins,origin_action_id,case_id,player_id) values(1,1,1,1)'], ['game_site', "insert into sanction(starts_at,action_id,player_id,kind) values(now(),1,1,1)"], ['game_site', 'update switch set closed=true']]) {
+  ['game_site', 'insert into correction(coins,origin_action_id,case_id,player_id) values(1,1,1,1)'], ['game_site', "insert into sanction(starts_at,action_id,player_id,kind) values(now(),1,1,1)"], ['game_site', 'update switch set closed=true'], ['game_site', 'update week set quest_reserved=0']]) {
   const c = await pool.connect(); await c.query('set role ' + role); await assert.rejects(c.query(sql), /permission denied/, role + ' ' + sql); await c.query('reset role'); c.release()
 }
 for (const sql of ['update player set coins=-1 where id=1', "insert into ledger values(1,now(),5,0,5,0,1,99,77,1)", "insert into ledger values(1,now(),5,0,5,0,1,99,1,1)",

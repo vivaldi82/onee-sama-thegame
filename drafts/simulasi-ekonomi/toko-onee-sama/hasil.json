@@ -1,0 +1,1408 @@
+{
+  "beku": {
+    "pilihan": "90% ikut, minat setelah 50 0.9, harga dengan potongan 5%",
+    "x": {
+      "potongan": 5,
+      "tetap": 0,
+      "upah": 15,
+      "quest": 200,
+      "hadiah": 20,
+      "acuan": 1000,
+      "global": false,
+      "risiko": 3,
+      "paket": 5,
+      "pilihan": true,
+      "stok": 4,
+      "titip": 0.7,
+      "ongkos": 0,
+      "tangga": [],
+      "expHarian": 200,
+      "expTitipan": 100,
+      "termurah": false,
+      "jumlah": {
+        "Miner": 2,
+        "Jewelcraft": 2,
+        "Alchemy": 2
+      },
+      "minta": [
+        1,
+        1,
+        1
+      ],
+      "tarif": [
+        [
+          105,
+          10
+        ],
+        [
+          115,
+          15
+        ]
+      ],
+      "expAlat": 1.5,
+      "upahTetap": 100,
+      "tarifTetap": 5,
+      "minat50": 0.9,
+      "koleksi": {
+        "suka": 0.9,
+        "minat": 0.8,
+        "maks": 8,
+        "sisa": 300,
+        "harga": 25
+      },
+      "rumah": {
+        "suka": 0.9,
+        "minat": 0.9,
+        "sisa": 300,
+        "harga": [
+          75
+        ],
+        "harian": 1,
+        "exp": 50
+      },
+      "besar": {
+        "minat": 0.75,
+        "harga": [
+          100,
+          200,
+          400,
+          800,
+          1600,
+          3200,
+          6400
+        ],
+        "sisa": 300
+      }
+    },
+    "seeds": [
+      2054170940,
+      2049341999,
+      2064692841,
+      2092769514,
+      2108651293,
+      2136139841,
+      2116713145,
+      2146473980,
+      2118431833,
+      2130635242,
+      2109651229,
+      2115282241,
+      2058791207,
+      2100357873,
+      2058578713,
+      2081154619,
+      2062523182,
+      2094893933,
+      2128808485,
+      2082232534
+    ]
+  },
+  "pasar": 660,
+  "lulus": true,
+  "hasil": {
+    "acak": {
+      "pasar": 80,
+      "lama": 37,
+      "gabungan": 47,
+      "oq164": 14,
+      "oq166": 75,
+      "kas": true,
+      "level": true,
+      "lulus": true,
+      "gagal": {
+        "stabil": 33,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 15,
+        "kas": 2,
+        "koreksi": 66,
+        "goyang166": 1,
+        "naik166": 1,
+        "turun166": 0,
+        "panjang166": 4
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 7,
+          "gabungan": 7,
+          "oq164": 2,
+          "oq166": 18
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 4,
+          "gabungan": 6,
+          "oq164": 1,
+          "oq166": 17
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 15,
+          "gabungan": 19,
+          "oq164": 7,
+          "oq166": 20
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 11,
+          "gabungan": 15,
+          "oq164": 4,
+          "oq166": 20
+        }
+      ],
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 11,
+        "belum": 0
+      },
+      "profesi": {
+        "Miner": {
+          "akun": 1173,
+          "saldo": 332148,
+          "rc": 283.161125,
+          "rasio": 1.122101,
+          "neto": 35.36084,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Blacksmith": {
+          "akun": 1208,
+          "saldo": 332683,
+          "rc": 275.399834,
+          "rasio": 1.091345,
+          "neto": 34.073701,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Jewelcraft": {
+          "akun": 1209,
+          "saldo": 278373,
+          "rc": 230.25062,
+          "rasio": 0.912429,
+          "neto": 37.043779,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Alchemy": {
+          "akun": 1163,
+          "saldo": 292424,
+          "rc": 251.439381,
+          "rasio": 0.996395,
+          "neto": 39.655774,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Builder": {
+          "akun": 1247,
+          "saldo": 278466,
+          "rc": 223.308741,
+          "rasio": 0.88492,
+          "neto": 40.292294,
+          "terendah": 0,
+          "tertinggi": 0
+        }
+      },
+      "rc": 252.349,
+      "saldo60": 240.591625,
+      "saldo180": 252.93525,
+      "panjang": 1.053483,
+      "top10": 0.213591,
+      "builder": 0.970598,
+      "builderMin": 0.942737,
+      "selisih": 0.182535,
+      "keluarMasuk": {
+        "min": 0.941924,
+        "rata": 1.004458,
+        "maks": 1.079872
+      },
+      "perPekan": {
+        "bekal": 49.575272,
+        "koleksi": 47.139082,
+        "hiasan": 9.94328
+      },
+      "hariAkun": 969680,
+      "titipan": {
+        "hadir": 959856,
+        "coba": 625698,
+        "isi": 531236,
+        "mahal": 94450,
+        "kurang": 12,
+        "kosong": 0
+      },
+      "beliKoleksi": 261199,
+      "sha256": "bd7e055d75bc1234b40f96bc83f1b2233f76a881f36202e95f0006bb5471db6e"
+    },
+    "termurah": {
+      "pasar": 80,
+      "lama": 41,
+      "gabungan": 56,
+      "oq164": 12,
+      "oq166": 79,
+      "kas": true,
+      "level": true,
+      "lulus": true,
+      "gagal": {
+        "stabil": 24,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 18,
+        "kas": 1,
+        "koreksi": 68,
+        "goyang166": 1,
+        "naik166": 1,
+        "turun166": 0,
+        "panjang166": 0
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 9,
+          "gabungan": 11,
+          "oq164": 2,
+          "oq166": 20
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 8,
+          "gabungan": 10,
+          "oq164": 3,
+          "oq166": 19
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 11,
+          "gabungan": 18,
+          "oq164": 5,
+          "oq166": 20
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 13,
+          "gabungan": 17,
+          "oq164": 2,
+          "oq166": 20
+        }
+      ],
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 11,
+        "belum": 0
+      },
+      "profesi": {
+        "Miner": {
+          "akun": 1189,
+          "saldo": 325726,
+          "rc": 273.949537,
+          "rasio": 1.077248,
+          "neto": 35.03614,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Blacksmith": {
+          "akun": 1196,
+          "saldo": 337429,
+          "rc": 282.131271,
+          "rasio": 1.109421,
+          "neto": 34.687092,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Jewelcraft": {
+          "akun": 1212,
+          "saldo": 288396,
+          "rc": 237.950495,
+          "rasio": 0.935689,
+          "neto": 38.430725,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Alchemy": {
+          "akun": 1165,
+          "saldo": 294380,
+          "rc": 252.686695,
+          "rasio": 0.993636,
+          "neto": 38.757379,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Builder": {
+          "akun": 1238,
+          "saldo": 279899,
+          "rc": 226.089661,
+          "rasio": 0.889049,
+          "neto": 41.137952,
+          "terendah": 0,
+          "tertinggi": 0
+        }
+      },
+      "rc": 254.305,
+      "saldo60": 243.119,
+      "saldo180": 254.846625,
+      "panjang": 1.050564,
+      "top10": 0.206719,
+      "builder": 0.971078,
+      "builderMin": 0.949478,
+      "selisih": 0.188113,
+      "keluarMasuk": {
+        "min": 0.936356,
+        "rata": 1.005827,
+        "maks": 1.110388
+      },
+      "perPekan": {
+        "bekal": 50.958589,
+        "koleksi": 48.402927,
+        "hiasan": 9.875423
+      },
+      "hariAkun": 969680,
+      "titipan": {
+        "hadir": 959856,
+        "coba": 626119,
+        "isi": 525748,
+        "mahal": 100363,
+        "kurang": 8,
+        "kosong": 0
+      },
+      "beliKoleksi": 268202,
+      "sha256": "c8702d368ed0d34e67376accb3727a890867c6c0a86fe8c0555c38fb1db0d981"
+    },
+    "praktik": {
+      "pasar": 80,
+      "lama": 43,
+      "gabungan": 52,
+      "oq164": 14,
+      "oq166": 78,
+      "kas": true,
+      "level": true,
+      "lulus": true,
+      "gagal": {
+        "stabil": 28,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 12,
+        "kas": 2,
+        "koreksi": 66,
+        "goyang166": 1,
+        "naik166": 0,
+        "turun166": 1,
+        "panjang166": 1
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 10,
+          "gabungan": 11,
+          "oq164": 2,
+          "oq166": 20
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 6,
+          "gabungan": 8,
+          "oq164": 2,
+          "oq166": 18
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 16,
+          "gabungan": 19,
+          "oq164": 5,
+          "oq166": 20
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 11,
+          "gabungan": 14,
+          "oq164": 5,
+          "oq166": 20
+        }
+      ],
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 11,
+        "belum": 0
+      },
+      "profesi": {
+        "Miner": {
+          "akun": 1191,
+          "saldo": 312381,
+          "rc": 262.284635,
+          "rasio": 1.068256,
+          "neto": 34.490485,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Blacksmith": {
+          "akun": 1198,
+          "saldo": 321872,
+          "rc": 268.674457,
+          "rasio": 1.094281,
+          "neto": 33.818037,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Jewelcraft": {
+          "akun": 1203,
+          "saldo": 275902,
+          "rc": 229.344971,
+          "rasio": 0.934096,
+          "neto": 37.076227,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Alchemy": {
+          "akun": 1169,
+          "saldo": 296288,
+          "rc": 253.454234,
+          "rasio": 1.032291,
+          "neto": 38.919768,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Builder": {
+          "akun": 1239,
+          "saldo": 266713,
+          "rc": 215.26473,
+          "rasio": 0.876749,
+          "neto": 40.132292,
+          "terendah": 0,
+          "tertinggi": 0
+        }
+      },
+      "rc": 245.526,
+      "saldo60": 239.65575,
+      "saldo180": 246.278875,
+      "panjang": 1.02802,
+      "top10": 0.215755,
+      "builder": 0.970959,
+      "builderMin": 0.944264,
+      "selisih": 0.199168,
+      "keluarMasuk": {
+        "min": 0.944247,
+        "rata": 1.008452,
+        "maks": 1.132775
+      },
+      "perPekan": {
+        "bekal": 48.559035,
+        "koleksi": 46.208569,
+        "hiasan": 8.822189
+      },
+      "hariAkun": 969680,
+      "titipan": {
+        "hadir": 959856,
+        "coba": 625512,
+        "isi": 532824,
+        "mahal": 92674,
+        "kurang": 14,
+        "kosong": 0
+      },
+      "beliKoleksi": 256043,
+      "sha256": "2d2ea802d6195ff4a0547961ac06ab541bbd2d40dd2335778df07396d6249e1c"
+    },
+    "praktikMurah": {
+      "pasar": 80,
+      "lama": 49,
+      "gabungan": 59,
+      "oq164": 13,
+      "oq166": 79,
+      "kas": true,
+      "level": true,
+      "lulus": true,
+      "gagal": {
+        "stabil": 21,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 13,
+        "kas": 0,
+        "koreksi": 67,
+        "goyang166": 0,
+        "naik166": 0,
+        "turun166": 0,
+        "panjang166": 1
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 10,
+          "gabungan": 10,
+          "oq164": 1,
+          "oq166": 19
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 12,
+          "gabungan": 13,
+          "oq164": 1,
+          "oq166": 20
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 14,
+          "gabungan": 18,
+          "oq164": 5,
+          "oq166": 20
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 13,
+          "gabungan": 18,
+          "oq164": 6,
+          "oq166": 20
+        }
+      ],
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 11,
+        "belum": 0
+      },
+      "profesi": {
+        "Miner": {
+          "akun": 1190,
+          "saldo": 313364,
+          "rc": 263.331092,
+          "rasio": 1.058536,
+          "neto": 33.990855,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Blacksmith": {
+          "akun": 1194,
+          "saldo": 330432,
+          "rc": 276.743719,
+          "rasio": 1.112452,
+          "neto": 34.481447,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Jewelcraft": {
+          "akun": 1197,
+          "saldo": 281234,
+          "rc": 234.949039,
+          "rasio": 0.944446,
+          "neto": 38.036245,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Alchemy": {
+          "akun": 1159,
+          "saldo": 289799,
+          "rc": 250.042278,
+          "rasio": 1.005118,
+          "neto": 38.223949,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Builder": {
+          "akun": 1260,
+          "saldo": 277786,
+          "rc": 220.465079,
+          "rasio": 0.886223,
+          "neto": 40.922614,
+          "terendah": 0,
+          "tertinggi": 0
+        }
+      },
+      "rc": 248.769167,
+      "saldo60": 242.30925,
+      "saldo180": 249.927125,
+      "panjang": 1.031243,
+      "top10": 0.214601,
+      "builder": 0.971722,
+      "builderMin": 0.945854,
+      "selisih": 0.211231,
+      "keluarMasuk": {
+        "min": 0.940997,
+        "rata": 1.009292,
+        "maks": 1.075303
+      },
+      "perPekan": {
+        "bekal": 49.488646,
+        "koleksi": 46.99687,
+        "hiasan": 9.921624
+      },
+      "hariAkun": 969680,
+      "titipan": {
+        "hadir": 959856,
+        "coba": 625724,
+        "isi": 523648,
+        "mahal": 102068,
+        "kurang": 8,
+        "kosong": 0
+      },
+      "beliKoleksi": 260411,
+      "sha256": "74f7cf1e776339635a7b065b0749e0327092e66deed25b8c95d322e8cf318ffd"
+    },
+    "jarang": {
+      "pasar": 80,
+      "lama": 34,
+      "gabungan": 44,
+      "oq164": 7,
+      "oq166": 73,
+      "kas": true,
+      "level": true,
+      "gagal": {
+        "stabil": 32,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 4,
+        "putar": 0,
+        "mampu": 0,
+        "level": 16,
+        "kas": 0,
+        "koreksi": 71,
+        "goyang166": 3,
+        "naik166": 3,
+        "turun166": 0,
+        "panjang166": 0
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 8,
+          "gabungan": 10,
+          "oq164": 4,
+          "oq166": 19
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 6,
+          "gabungan": 8,
+          "oq164": 1,
+          "oq166": 19
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 11,
+          "gabungan": 15,
+          "oq164": 1,
+          "oq166": 16
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 9,
+          "gabungan": 11,
+          "oq164": 1,
+          "oq166": 19
+        }
+      ],
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 12,
+        "belum": 0
+      },
+      "profesi": {
+        "Miner": {
+          "akun": 1191,
+          "saldo": 338749,
+          "rc": 284.424013,
+          "rasio": 1.075831,
+          "neto": 34.163939,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Blacksmith": {
+          "akun": 1194,
+          "saldo": 364616,
+          "rc": 305.373534,
+          "rasio": 1.155073,
+          "neto": 33.426977,
+          "terendah": 4,
+          "tertinggi": 0
+        },
+        "Jewelcraft": {
+          "akun": 1216,
+          "saldo": 288370,
+          "rc": 237.146382,
+          "rasio": 0.897004,
+          "neto": 34.949105,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Alchemy": {
+          "akun": 1176,
+          "saldo": 295111,
+          "rc": 250.944728,
+          "rasio": 0.949196,
+          "neto": 38.686883,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Builder": {
+          "akun": 1223,
+          "saldo": 299410,
+          "rc": 244.816026,
+          "rasio": 0.926015,
+          "neto": 40.184669,
+          "terendah": 0,
+          "tertinggi": 4
+        }
+      },
+      "rc": 264.376,
+      "saldo60": 252.953,
+      "saldo180": 265.587125,
+      "panjang": 1.052415,
+      "top10": 0.214935,
+      "builder": 0.965882,
+      "builderMin": 0.932853,
+      "selisih": 0.206865,
+      "keluarMasuk": {
+        "min": 0.939763,
+        "rata": 1.004084,
+        "maks": 1.074103
+      },
+      "perPekan": {
+        "bekal": 57.890335,
+        "koleksi": 54.938897,
+        "hiasan": 11.096135
+      },
+      "hariAkun": 969680,
+      "titipan": {
+        "hadir": 959856,
+        "coba": 448410,
+        "isi": 374124,
+        "mahal": 74286,
+        "kurang": 0,
+        "kosong": 0
+      },
+      "beliKoleksi": 304418,
+      "sha256": "de75b5277751d52223a5b9ce2273bfed55d1a7cda2fb08570c9d5f73ed6481bf"
+    },
+    "ikut80": {
+      "pasar": 80,
+      "lama": 19,
+      "gabungan": 29,
+      "oq164": 6,
+      "oq166": 59,
+      "kas": true,
+      "level": true,
+      "gagal": {
+        "stabil": 46,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 6,
+        "putar": 0,
+        "mampu": 0,
+        "level": 23,
+        "kas": 2,
+        "koreksi": 73,
+        "goyang166": 4,
+        "naik166": 4,
+        "turun166": 0,
+        "panjang166": 13
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 1,
+          "gabungan": 1,
+          "oq164": 1,
+          "oq166": 17
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 5,
+          "gabungan": 7,
+          "oq164": 1,
+          "oq166": 13
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 5,
+          "gabungan": 10,
+          "oq164": 3,
+          "oq166": 13
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 8,
+          "gabungan": 11,
+          "oq164": 1,
+          "oq166": 16
+        }
+      ],
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 12,
+        "belum": 0
+      },
+      "profesi": {
+        "Miner": {
+          "akun": 1188,
+          "saldo": 366413,
+          "rc": 308.428451,
+          "rasio": 1.057186,
+          "neto": 34.005727,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Blacksmith": {
+          "akun": 1184,
+          "saldo": 406890,
+          "rc": 343.657095,
+          "rasio": 1.177937,
+          "neto": 33.519455,
+          "terendah": 6,
+          "tertinggi": 0
+        },
+        "Jewelcraft": {
+          "akun": 1230,
+          "saldo": 328819,
+          "rc": 267.33252,
+          "rasio": 0.916323,
+          "neto": 35.081598,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Alchemy": {
+          "akun": 1171,
+          "saldo": 320457,
+          "rc": 273.660974,
+          "rasio": 0.938015,
+          "neto": 38.652872,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Builder": {
+          "akun": 1227,
+          "saldo": 327890,
+          "rc": 267.229014,
+          "rasio": 0.915968,
+          "neto": 40.237115,
+          "terendah": 0,
+          "tertinggi": 6
+        }
+      },
+      "rc": 291.744833,
+      "saldo60": 264.71225,
+      "saldo180": 293.5035,
+      "panjang": 1.113126,
+      "top10": 0.247533,
+      "builder": 0.965001,
+      "builderMin": 0.934631,
+      "selisih": 0.212744,
+      "keluarMasuk": {
+        "min": 0.889922,
+        "rata": 0.999215,
+        "maks": 1.090003
+      },
+      "perPekan": {
+        "bekal": 35.885576,
+        "koleksi": 64.651535,
+        "hiasan": 24.060515
+      },
+      "hariAkun": 969680,
+      "titipan": {
+        "hadir": 959856,
+        "coba": 452457,
+        "isi": 368753,
+        "mahal": 83692,
+        "kurang": 12,
+        "kosong": 0
+      },
+      "beliKoleksi": 358236,
+      "sha256": "c133e4546039124df4230e5d54a7c0fa6c6114a1231b348560bd4a367c1a3c91"
+    },
+    "ikut70": {
+      "pasar": 80,
+      "lama": 13,
+      "gabungan": 21,
+      "oq164": 2,
+      "oq166": 51,
+      "kas": true,
+      "level": true,
+      "gagal": {
+        "stabil": 56,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 4,
+        "putar": 0,
+        "mampu": 0,
+        "level": 26,
+        "kas": 4,
+        "koreksi": 78,
+        "goyang166": 4,
+        "naik166": 4,
+        "turun166": 0,
+        "panjang166": 22
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 2,
+          "gabungan": 3,
+          "oq164": 0,
+          "oq166": 10
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 2,
+          "gabungan": 3,
+          "oq164": 1,
+          "oq166": 14
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 4,
+          "gabungan": 6,
+          "oq164": 1,
+          "oq166": 12
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 5,
+          "gabungan": 9,
+          "oq164": 0,
+          "oq166": 15
+        }
+      ],
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 12,
+        "belum": 0
+      },
+      "profesi": {
+        "Miner": {
+          "akun": 1201,
+          "saldo": 405283,
+          "rc": 337.454621,
+          "rasio": 1.076844,
+          "neto": 34.013294,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Blacksmith": {
+          "akun": 1174,
+          "saldo": 447071,
+          "rc": 380.810051,
+          "rasio": 1.215194,
+          "neto": 33.50718,
+          "terendah": 4,
+          "tertinggi": 0
+        },
+        "Jewelcraft": {
+          "akun": 1230,
+          "saldo": 343343,
+          "rc": 279.14065,
+          "rasio": 0.890759,
+          "neto": 35.047038,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Alchemy": {
+          "akun": 1178,
+          "saldo": 337779,
+          "rc": 286.739389,
+          "rasio": 0.915007,
+          "neto": 38.631624,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Builder": {
+          "akun": 1217,
+          "saldo": 346767,
+          "rc": 284.935908,
+          "rasio": 0.909252,
+          "neto": 40.237239,
+          "terendah": 0,
+          "tertinggi": 4
+        }
+      },
+      "rc": 313.373833,
+      "saldo60": 278.800625,
+      "saldo180": 315.8675,
+      "panjang": 1.135199,
+      "top10": 0.268325,
+      "builder": 0.964786,
+      "builderMin": 0.938462,
+      "selisih": 0.212098,
+      "keluarMasuk": {
+        "min": 0.907115,
+        "rata": 0.997744,
+        "maks": 1.111692
+      },
+      "perPekan": {
+        "bekal": 30.942992,
+        "koleksi": 55.81202,
+        "hiasan": 36.149245
+      },
+      "hariAkun": 969680,
+      "titipan": {
+        "hadir": 959856,
+        "coba": 452401,
+        "isi": 368754,
+        "mahal": 83635,
+        "kurang": 12,
+        "kosong": 0
+      },
+      "beliKoleksi": 309256,
+      "sha256": "1352b1a46429e8bb644a27c7b66aa35e6edf7329e8c349eddb65e45360e520a3"
+    },
+    "akun": {
+      "pasar": 80,
+      "lama": 29,
+      "gabungan": 37,
+      "oq164": 9,
+      "oq166": 73,
+      "kas": true,
+      "level": true,
+      "gagal": {
+        "stabil": 41,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 2,
+        "putar": 0,
+        "mampu": 0,
+        "level": 7,
+        "kas": 4,
+        "koreksi": 70,
+        "goyang166": 1,
+        "naik166": 1,
+        "turun166": 0,
+        "panjang166": 5
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 6,
+          "gabungan": 6,
+          "oq164": 1,
+          "oq166": 19
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 5,
+          "gabungan": 6,
+          "oq164": 0,
+          "oq166": 17
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 11,
+          "gabungan": 14,
+          "oq164": 3,
+          "oq166": 18
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 7,
+          "gabungan": 11,
+          "oq164": 5,
+          "oq166": 19
+        }
+      ],
+      "awal": {
+        "n": 2160,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 286,
+        "hari": 11,
+        "belum": 0
+      },
+      "profesi": {
+        "Miner": {
+          "akun": 1201,
+          "saldo": 301649,
+          "rc": 251.164863,
+          "rasio": 1.012648,
+          "neto": 38.254719,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Blacksmith": {
+          "akun": 1154,
+          "saldo": 353330,
+          "rc": 306.17851,
+          "rasio": 1.234452,
+          "neto": 36.037515,
+          "terendah": 2,
+          "tertinggi": 0
+        },
+        "Jewelcraft": {
+          "akun": 1234,
+          "saldo": 273516,
+          "rc": 221.649919,
+          "rasio": 0.893649,
+          "neto": 39.111962,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Alchemy": {
+          "akun": 1194,
+          "saldo": 287074,
+          "rc": 240.430486,
+          "rasio": 0.969369,
+          "neto": 42.449363,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Builder": {
+          "akun": 1217,
+          "saldo": 272598,
+          "rc": 223.991783,
+          "rasio": 0.903091,
+          "neto": 42.826599,
+          "terendah": 0,
+          "tertinggi": 2
+        }
+      },
+      "rc": 248.027833,
+      "saldo60": 234.08825,
+      "saldo180": 248.22625,
+      "panjang": 1.062371,
+      "top10": 0.240809,
+      "builder": 0.969625,
+      "builderMin": 0.943003,
+      "selisih": 0.190513,
+      "keluarMasuk": {
+        "min": 0.939417,
+        "rata": 1.005172,
+        "maks": 1.077408
+      },
+      "perPekan": {
+        "bekal": 57.245105,
+        "koleksi": 54.560095,
+        "hiasan": 14.005124
+      },
+      "hariAkun": 874280,
+      "titipan": {
+        "hadir": 865422,
+        "coba": 564047,
+        "isi": 478435,
+        "mahal": 85570,
+        "kurang": 42,
+        "kosong": 0
+      },
+      "beliKoleksi": 272576,
+      "utama": 415.930635,
+      "reguler": 268.865368,
+      "sha256": "2c85ca4e71fbab6e57073e23faea6e8b428f88309839f6b9c4930d5b99f58572"
+    },
+    "besar": {
+      "pasar": 20,
+      "lama": 14,
+      "gabungan": 19,
+      "oq164": 6,
+      "oq166": 20,
+      "kas": true,
+      "level": true,
+      "gagal": {
+        "stabil": 1,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 6,
+        "kas": 0,
+        "koreksi": 14,
+        "goyang166": 0,
+        "naik166": 0,
+        "turun166": 0,
+        "panjang166": 0
+      },
+      "kelompok": [
+        {
+          "size": 200,
+          "minat": 0.25,
+          "lama": 9,
+          "gabungan": 10,
+          "oq164": 3,
+          "oq166": 10
+        },
+        {
+          "size": 200,
+          "minat": 0.65,
+          "lama": 5,
+          "gabungan": 9,
+          "oq164": 3,
+          "oq166": 10
+        }
+      ],
+      "awal": {
+        "n": 600,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 200,
+        "hari": 12,
+        "belum": 0
+      },
+      "profesi": {
+        "Miner": {
+          "akun": 773,
+          "saldo": 208042,
+          "rc": 269.135834,
+          "rasio": 1.083117,
+          "neto": 36.294266,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Blacksmith": {
+          "akun": 784,
+          "saldo": 228201,
+          "rc": 291.072704,
+          "rasio": 1.1714,
+          "neto": 34.992943,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Jewelcraft": {
+          "akun": 838,
+          "saldo": 184749,
+          "rc": 220.4642,
+          "rasio": 0.887241,
+          "neto": 39.111744,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Alchemy": {
+          "akun": 791,
+          "saldo": 194373,
+          "rc": 245.730721,
+          "rasio": 0.988925,
+          "neto": 42.118109,
+          "terendah": 0,
+          "tertinggi": 0
+        },
+        "Builder": {
+          "akun": 814,
+          "saldo": 178566,
+          "rc": 219.36855,
+          "rasio": 0.882832,
+          "neto": 42.401041,
+          "terendah": 0,
+          "tertinggi": 0
+        }
+      },
+      "rc": 248.48275,
+      "saldo60": 235.46175,
+      "saldo180": 248.48275,
+      "panjang": 1.055434,
+      "top10": 0.224221,
+      "builder": 0.988458,
+      "builderMin": 0.984497,
+      "selisih": 0.204887,
+      "keluarMasuk": {
+        "min": 0.960209,
+        "rata": 1.002632,
+        "maks": 1.040824
+      },
+      "perPekan": {
+        "bekal": 48.817296,
+        "koleksi": 46.522019,
+        "hiasan": 10.099446
+      },
+      "hariAkun": 617420,
+      "titipan": {
+        "hadir": 611017,
+        "coba": 400149,
+        "isi": 330168,
+        "mahal": 69978,
+        "kurang": 3,
+        "kosong": 0
+      },
+      "beliKoleksi": 164135,
+      "sha256": "733ea66bc9b0d9b052d8fe07c66913099ec67bd945545e7d86e3b3af95841afb"
+    }
+  }
+}
