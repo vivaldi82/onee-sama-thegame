@@ -5,7 +5,7 @@
 - Dikerjakan oleh: Codex (GPT-6.3-Astra)
 - Reasoning effort: high
 - Skill: karpathy-guidelines, antislop
-- Status: Done (menunggu tinjauan Claude)
+- Status: Done
 
 ## Fase dan batas
 Fase aktif: Phase 6, rancangan data. RULEBOOK §3: sebelum Phase 6 selesai, jangan menjalankan migrasi terhadap data yang dipertahankan atau membangun dompet dan inventory. Skrip di sini hanya alat uji di `drafts/`.
@@ -89,3 +89,12 @@ Setelah setiap butir, seluruh `CHECKS` harus kosong.
 - Berkas berubah: TASK-081, `drafts/uji-kasus-ganda/uji.mjs`, `drafts/uji-kasus-ganda/hasil.json`. Claude menangani HANDOFF sesuai batasan brief.
 - Verifikasi: 16 varian × 50 percobaan. Seluruh 12 CHECKS kosong setelah masing-masing butir 2–8. Docker melaporkan nol kontainer dan nol volume `onee-uji-057`.
 - Hal yang belum selesai / risiko: Claude perlu meninjau usulan dan PO memutuskan cakupan banding. Angka waktu berlaku untuk beban dan setelan uji ini.
+
+## Tinjauan Claude (2027-01-01)
+
+Diterima. Ketiga kegagalan benar dan penyebabnya terlihat di `dugaan.mjs`.
+
+- Butir 3, 4, 6 dan risiko kedua pada butir 9 sudah diperbaiki. Butir 4 dan 6 cukup dengan satu baris `sanction` untuk tiap putusan, sehingga tabel tambahan tidak diperlukan.
+- `uji.mjs` sekarang memeriksa rancangan yang diperbaiki dan dapat memakai `DATABASE_URL`. Semua variannya lulus di mesin cloud. Skrip awal ada di commit `589b2ae`.
+- Koreksi: pemeriksaan sendiri pada putaran 1 memakan 7.526 ms menurut keluaran asli di laptop. Angka 7.994 ms pada tabel dan `hasil.json` berasal dari percobaan yang kehabisan memori. Kesimpulannya tidak berubah.
+- Pertanyaan tentang banding dicatat sebagai OQ-169.

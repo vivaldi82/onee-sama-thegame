@@ -46,6 +46,7 @@ export async function scan(pool, until, cfg) {
 
 // Satu kasus terbuka per penerima. Kasus tertutup hanya muncul lagi bila ada pemasok yang belum pernah dinilai pada golongan itu.
 export const record = (pool, rows, key) => act(pool, { command: 110, key }, async x => {
+  await x.q('select pg_advisory_xact_lock(4)') // satu pencatatan pada satu waktu, supaya bukti dari hari lain tidak terlewat
   let opened = 0, updated = 0
   for (const r of rows) {
     const ev = JSON.stringify(r.evidence)
@@ -56,8 +57,7 @@ export const record = (pool, rows, key) => act(pool, { command: 110, key }, asyn
     }
     const news = (await x.q(`select 1 from jsonb_object_keys($2::jsonb) k where not exists(select from case_file f join suspicion s on s.case_id=f.id where f.player_id=$1 and f.kind=4 and s.level>=$3 and s.evidence?k) limit 1`, [r.player, ev, r.level])).rowCount
     if (!news) continue
-    const id = (await x.q("insert into case_file(player_id,kind,body) values($1,4,'Dugaan akun ganda dari pemeriksaan harian') on conflict (player_id) where kind=4 and state=0 do nothing returning id", [r.player])).rows[0]?.id
-    if (!id) continue
+    const id = (await x.q("insert into case_file(player_id,kind,body) values($1,4,'Dugaan akun ganda dari pemeriksaan harian') returning id", [r.player])).rows[0].id
     await x.q('insert into suspicion values($1,$2,$3,$4)', [id, r.net, r.level, ev]); opened++
   }
   x.detail = { opened, updated }; return { opened, updated }
@@ -73,23 +73,24 @@ const main = async (pool, id) => (await pool.query('select player_id from case_f
 const open = async (x, id, seen) => {
   const f = (await x.q('select *,updated_at::text seen from case_file where id=$1 for update', [id])).rows[0]
   if (f.state) throw new Reject(13)
-  if (seen && f.seen !== seen) throw new Reject(30) // bukti berubah setelah Owner membukanya
+  if (seen !== undefined && f.seen !== seen) throw new Reject(30) // bukti berubah setelah Owner membukanya
 }
-export const dismiss = async (pool, owner, id, why, key) => act(pool, { player: owner, command: 81, ref: id, key }, async x => {
-  x.staff = true; await x.lock(owner); await open(x, id)
+export const dismiss = async (pool, owner, id, why, seen, key) => act(pool, { player: owner, command: 81, ref: id, key }, async x => {
+  x.staff = true; await x.lock(owner); await open(x, id, seen ?? null)
   await x.q('update case_file set state=2,decision=$2,decided_action_id=$3,updated_at=$4 where id=$1', [id, why, x.id, x.at])
 })
 export async function prove(pool, owner, id, suppliers, seen, key) {
   const m = await main(pool, id)
   return act(pool, { player: owner, command: 80, ref: id, key }, async x => {
-    x.staff = true; await x.lock(owner, m, ...suppliers); await open(x, id, seen)
+    x.staff = true; await x.lock(owner, m, ...suppliers); await open(x, id, seen ?? null)
     const n = (await x.q('select count(*) n from suspicion,unnest($2::text[]) k where case_id=$1 and evidence?k', [id, suppliers])).rows[0].n
     if (!suppliers.length || n !== suppliers.length) throw new Reject(32)
     const before = (await x.q('select count(*) n from sanction where player_id=$1 and kind in (2,3) and not annulled', [m])).rows[0].n
     const days = [1, 7, 30][Math.min(before, 2)]
     await x.q('update case_file set state=1,decision=$2,decided_action_id=$3,updated_at=$4 where id=$1', [id, 'terbukti', x.id, x.at])
     await x.q("insert into sanction(starts_at,ends_at,action_id,player_id,case_id,kind) values($1,$1::timestamptz+$2*interval '24 hours',$3,$4,$5,2)", [x.at, days, x.id, m, id])
-    await x.q('insert into sanction(starts_at,action_id,player_id,case_id,kind) select $1,$2,p,$3,3 from unnest($4::int[]) p where not exists(select from sanction s where s.player_id=p and s.kind=3 and s.lifted_at is null)', [x.at, x.id, id, suppliers])
+    // satu baris untuk tiap putusan, juga bila pemasoknya sudah diblokir oleh kasus lain
+    await x.q('insert into sanction(starts_at,action_id,player_id,case_id,kind) select $1,$2,p,$3,3 from unnest($4::int[]) p', [x.at, x.id, id, suppliers])
     for (const o of (await x.q('select * from offer where seller_id=any($1) and state=0 order by id for update', [suppliers])).rows) {
       for (const s of (await x.q('delete from stack where offer_id=$1 returning *', [o.id])).rows) await x.addStack(o.seller_id, s.lot_id, s.kind_id, s.qty, s.sold)
       await x.q('update unit set offer_id=null where offer_id=$1', [o.id]); await x.q('update offer set state=4,closed_action_id=$2 where id=$1', [o.id, x.id])
@@ -100,7 +101,7 @@ export async function prove(pool, owner, id, suppliers, seen, key) {
     return { days }
   })
 }
-// Banding. Satu kali untuk satu blokir permanen (GAME-822).
+// Banding. Satu kali untuk satu blokir permanen (GAME-822). Blokir dari putusan lain tetap berlaku.
 export const appeal = (pool, p, sanction, body, key) => act(pool, { player: p, command: 82, ref: sanction, key }, async x => {
   x.staff = true; await x.lock(p)
   const s = (await x.q('select * from sanction where id=$1 and player_id=$2 for update', [sanction, p])).rows[0]; if (!s) throw new Reject(33)

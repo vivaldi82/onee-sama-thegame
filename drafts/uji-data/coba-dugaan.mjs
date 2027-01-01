@@ -37,11 +37,12 @@ if (part(2)) {
   const id = (await cases())[0].id, list = await q(d.DEALS, [id, '12'])
   assert.equal(list.length, 3); assert.equal(Number((await q('select -sum(coins_delta+held_delta) s from ledger where player_id=12 and action_id=any($1)', [list.map(t => t.action_id)]))[0].s), e.paid)
   // ditutup: tetap tertutup untuk pemasok yang sama, muncul lagi bersama catatan lama bila ada pemasok baru
-  assert.ok((await d.dismiss(pool, owner, id, 'keluarga')).ok); assert.equal((await d.record(pool, await look())).opened, 0)
+  const seen = async p => (await q(d.LIST)).find(x => x.player_id === p).seen
+  assert.equal((await d.dismiss(pool, owner, id, 'keluarga')).code, 30); assert.ok((await d.dismiss(pool, owner, id, 'keluarga', await seen(11))).ok); assert.equal((await d.record(pool, await look())).opened, 0)
   for (let i = 0; i < 3; i++) await deal(11, 14, 50)
   assert.equal((await d.record(pool, await look())).opened, 1); const [l] = await q(d.LIST); assert.deepEqual([l.player_id, l.level, l.net, l.note], [11, 2, 450, 'keluarga'])
   const ev = (...k) => Object.fromEntries(k.map(s => [s, { value: 10, back: 0 }])), put = (player, level, net, ...k) => d.record(pool, [{ player, level, net, evidence: ev(...k) }])
-  assert.equal((await put(60, 1, 10, 61)).opened, 1); await d.dismiss(pool, owner, (await q(d.LIST)).find(x => x.player_id === 60).id, 'teman'); assert.equal((await put(60, 1, 10, 61)).opened, 0); assert.equal((await put(60, 2, 10, 61)).opened, 1)
+  assert.equal((await put(60, 1, 10, 61)).opened, 1); await d.dismiss(pool, owner, (await q(d.LIST)).find(x => x.player_id === 60).id, 'teman', await seen(60)); assert.equal((await put(60, 1, 10, 61)).opened, 0); assert.equal((await put(60, 2, 10, 61)).opened, 1)
   await put(70, 1, 9999, 71); await put(80, 2, 90, 81); assert.deepEqual((await q(d.LIST)).map(x => x.player_id), [11, 80, 60, 70])
   // terbukti: pemasok yang dipilih diblokir, akun utama satu pelanggaran, pemasok lain bebas
   await a.craft(pool, 12, null, 1); const off = (await a.sell(pool, 12, 1, 2, 30)).offer; assert.ok((await a.ask(pool, 12, 1, 1, 40)).ok)

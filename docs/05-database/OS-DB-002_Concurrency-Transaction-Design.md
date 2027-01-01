@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-DB-002 |
 | Title | Concurrency & Transaction Design |
-| Version | 0.9.4 |
+| Version | 0.9.5 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
@@ -121,16 +121,18 @@ Semua aksi memakai §1. Kolom Kunci hanya menyebut yang ditambahkan aksi itu. P 
 | Kunci atau lepas barang | P, `stack` atau `unit` | Status kunci pemain | Barang yang disisihkan ditolak CHECK |
 | Koreksi uang atau barang | P Owner dan pemain, `correction`, barang | Ledger 3 atau `item_move` 8 dan 9 | `applied_action_id`, indeks unik selisih |
 | Sanksi, pencabutan dan banding | P staf dan pemain, `case_file`, `sanction` | Status kasus dan sanksi. Bonus cerita yang ditahan cair setelah pembatasan terakhir berakhir | Pembatasan dibaca setelah P terkunci |
-| Catat hasil dugaan | `case_file` terbuka per penerima, `suspicion` | Kasus dibuat atau buktinya diperbarui. Akun tidak disentuh | `case_suspect`, `j:suspect:<hari>` |
-| Nyatakan akun ganda terbukti | P Owner, akun utama dan pemasok yang dipilih, lalu `case_file`, `sanction`, `offer`, `buy_request`, barang | Kasus diputus, akun utama ditangguhkan, tiap pemasok diblokir seperti baris di bawah | `case_file.state`, `sanction_case` |
+| Catat hasil dugaan | advisory 4, `case_file` terbuka per penerima, `suspicion` | Kasus dibuat atau buktinya diperbarui. Akun tidak disentuh | `case_suspect`, `j:suspect:<hari>` |
+| Nyatakan akun ganda terbukti | P Owner, akun utama dan pemasok yang dipilih, lalu `case_file`, `sanction`, `offer`, `buy_request`, barang | Kasus diputus, akun utama ditangguhkan, tiap pemasok mendapat satu blokir dari putusan ini seperti baris di bawah | `case_file.state`, `sanction_case` |
 | Blokir permanen | P Owner dan pemain, `offer`, `buy_request`, barang | Sanksi, semua penawaran dan permintaan ditutup, isinya kembali | `offer.state` |
 
 Penjelasan tambahan:
 
 - **Kemajuan permintaan Onee-sama** ditulis produksi tanpa mengunci `onee_quest` dan tanpa menilai tenggat. Bila permintaan ditutup pada saat yang sama, kemajuan dapat tertulis sesudahnya, tetapi tidak memberi apa pun. Hadiah hanya terbit lewat aksi "Penuhi permintaan Onee-sama", yang mengunci permintaan lalu memeriksa status, tenggat dan kuota. Mengunci permintaan pada setiap produksi akan membuat semua pembuat barang saling menunggu.
 - **Pekerjaan untuk satu permintaan.** Produksi memilih satu permintaan pekerjaan yang masih aktif dan belum dipenuhi pemain itu: pilihan pemain, atau yang tenggatnya paling dekat setelah ditambah jeda. Bila tenggatnya sama, ID terkecil dipakai. Pilihan yang sudah tidak berlaku ditolak sebelum bahan dan energi terpakai.
-- **Putusan atas dugaan.** Pengajuan Owner membawa waktu ubah kasus yang ia lihat. Bila pemeriksaan harian sudah memperbarui buktinya, putusan ditolak dan Owner membaca ulang. Akun yang dipilih harus ada di dalam bukti. Urutan sanksi akun utama dihitung setelah akunnya terkunci. Bila akun utama sudah punya tiga pelanggaran, pilihannya diserahkan kepada Owner (GAME-824).
-- **Banding atas blokir permanen** mengunci `sanction`, lalu memeriksa apakah blokir itu sudah pernah dibanding.
+- **Putusan atas dugaan.** Menutup kasus dan menyatakannya terbukti sama-sama membawa waktu ubah kasus yang Owner lihat. Bila pemeriksaan harian sudah memperbarui buktinya, keduanya ditolak dan Owner membaca ulang. Akun yang dipilih harus ada di dalam bukti. Urutan sanksi akun utama dihitung setelah akunnya terkunci. Bila akun utama sudah punya tiga pelanggaran, pilihannya diserahkan kepada Owner (GAME-824).
+- **Blokir dari beberapa putusan.** Setiap putusan menulis barisnya sendiri, juga bila pemasoknya sudah diblokir. Akun tetap diblokir selama satu baris masih berlaku. Dengan begitu hasilnya tidak bergantung pada urutan putusan dan banding.
+- **Banding atas blokir permanen** mengunci `sanction`, lalu memeriksa apakah blokir itu sudah pernah dibanding. Banding yang dikabulkan hanya membatalkan putusan yang dirujuk. Ini asumsi sampai OQ-169 dijawab.
+- **Pencatatan dugaan** berjalan satu per satu lewat advisory 4. Tanpa itu, pekerjaan untuk dua hari yang berjalan bersamaan dapat melewati bukti salah satunya.
 - **Titipan dan isi pasar.** Pergantian profesi dan penerimaan tahap lain bergantung pada penawaran pemain lain. Penawaran itu hanya dibaca, tidak dikunci. Penawaran yang muncul atau hilang pada saat yang sama dapat membuat hasilnya mengikuti keadaan sesaat sebelumnya, tanpa memengaruhi uang atau barang orang lain. Yang dihitung hanya barang yang memang dapat diserahkan: buatan profesi itu, bukan buatan penerima titipan, bukan barang Toko dan belum terpakai.
 - **Stok praktik.** Dua praktik atas dua unit berbeda dapat sama-sama membaca stok sebelum yang lain selesai. Karena itu praktik mengambil kunci advisory `(3, jenis × 4 + tingkat)` di urutan 8, setelah menutup penawarannya, lalu menghitung stok pada pernyataan berikutnya. Unitnya sendiri ditambahkan kembali ke hitungan. Penjual yang menarik barang tidak perlu kunci ini. Penarikannya terjadi sebelum atau sesudah hitungan itu.
 - **Produksi massal** memakai satu transaksi. Hitungan bengkel berjalan berurutan di memori, lalu ditulis sekali.
@@ -217,6 +219,10 @@ Setelah tinjauan, Claude mengulang uji layanan mati dan sinyal di bawah transaks
 Uji ADR-017 memasang 20 permintaan serentak pada pekan kosong sebanyak 20 kali dan tidak pernah melampaui anggaran. Saat permintaan pertama pekan itu macet 1,5 detik, aksi pemain terlama selesai dalam 16 ms. Keduanya dijalankan di mesin cloud.
 
 Uji CR-022 sampai CR-024 menjalankan pemeriksaan pada 1.000 akun dan 5,6 juta aksi sambil 20 pemain terus bertransaksi. p95 aksi pemain naik dari 24 menjadi 34 ms, jauh di bawah batas 1 detik NFR-001. Kasus, sanksi, banding, hitungan pekerjaan dan set koleksi lama juga diuji dengan kiriman serentak. Semuanya dijalankan di mesin cloud.
+
+[TASK-081](../ai/tasks/TASK-081-uji-kasus-akun-ganda.md#hasil-diisi-pelaksana) mengulang beban itu di laptop PO dengan PostgreSQL dibatasi 300 MB. p95 aksi pemain 45 ms saat diperiksa. Setelan awal dengan `shared_buffers` 128 MB kehabisan ruang, sedangkan `shared_buffers` 32 MB dan `max_parallel_maintenance_workers` 0 lulus dua kali. Karena itu kedua nilai terakhir menjadi usulan setelan. OS-ARC-001 §13 masih menulis 128 MB sebagai usulan dan disesuaikan saat angka itu diukur pada program sebenarnya.
+
+Uji yang sama menemukan tiga celah pada penutupan kasus, blokir dari dua putusan dan banding. Claude memperbaikinya dan mengulang semua urutannya di mesin cloud, masing-masing 50 kali, tanpa kegagalan. Perbaikan itu belum dijalankan di laptop.
 
 Belum terbukti pada skema ini:
 

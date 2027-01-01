@@ -465,7 +465,7 @@ create table suspicion (
   level smallint not null check (level in (1,2)), -- 1 perlu dilihat, 2 kuat dugaan. Tertinggi selama kasus terbuka
   evidence jsonb not null check (jsonb_typeof(evidence) = 'object' and evidence <> '{}') -- Satu isi per ID akun pemasok: jendela yang diperiksa dan seluruh hitungannya
 );
---@ sanction | Pembekuan, penangguhan dan blokir. Beberapa baris dapat berlaku bersamaan. | FR-115, FR-116, FR-117, FR-152, FR-158, FR-161
+--@ sanction | Pembekuan, penangguhan dan blokir. Beberapa baris dapat berlaku bersamaan, satu untuk tiap putusan. | FR-115, FR-116, FR-117, FR-152, FR-158, FR-161
 create table sanction (
   id integer generated always as identity primary key, -- ID sanksi
   starts_at timestamptz not null, -- Mulai berlaku

@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-DB-001 |
 | Title | Database Specification |
-| Version | 0.9.5 |
+| Version | 0.9.6 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
@@ -885,7 +885,7 @@ Dasar: FR-161
 
 #### sanction
 
-Pembekuan, penangguhan dan blokir. Beberapa baris dapat berlaku bersamaan.
+Pembekuan, penangguhan dan blokir. Beberapa baris dapat berlaku bersamaan, satu untuk tiap putusan.
 
 Dasar: FR-115, FR-116, FR-117, FR-152, FR-158, FR-161
 
@@ -1196,7 +1196,7 @@ Setiap indeks menambah pekerjaan pada setiap aksi, sehingga hanya kueri nyata ya
 | Saldo 100 akun tujuh hari lalu | `ledger_player` | 1,5 ms |
 | Uang 10% teratas pada jam yang sama tujuh hari lalu | `activity_time`, `ledger_player` | 72 ms |
 | Harga acuan dari penjualan terakhir | `trade_price` | 0,06 ms |
-| Dugaan akun ganda, 1.000 akun selama 28 hari | `trade_time`, `activity_player`, `offer_time` | 1,5 detik sendiri, paling lama 5,6 detik saat permainan ramai |
+| Dugaan akun ganda, 1.000 akun selama 28 hari | `trade_time`, `activity_player`, `offer_time` | Mesin cloud: 1,5 detik sendiri, paling lama 5,6 detik saat ramai. Laptop PO: 7,5 dan 16,2 detik |
 | Log satu akun tujuh hari | `activity_player` | 0,07 ms |
 | Jejak satu asal atau unit | `item_move_lot`, `item_move_unit` | 0,01 ms |
 | Uang masuk dan keluar 14 hari | `ledger_time` | 12 ms |

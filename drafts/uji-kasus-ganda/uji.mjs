@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { lab } from '../uji-transaksi/lab.mjs'
 import * as a from '../uji-data/alat.mjs'
 import * as d from '../uji-data/dugaan.mjs'
@@ -7,9 +7,9 @@ import * as d from '../uji-data/dugaan.mjs'
 const file = path => new URL(path, import.meta.url)
 const frozen = JSON.parse(readFileSync(file('../simulasi-ekonomi/deteksi-ulang/beku.json')))
 const cfg = { ...frozen.rule, days: frozen.days, backPercent: frozen.backPercent, c_job: [1, 2, 3], c_work: [1], c_own: [4, 5] }
-const output = file('./hasil.json')
-const load = existsSync(output) ? JSON.parse(readFileSync(output)).load : undefined
-const results = { load, checks: {}, trials: {} }
+// hasil.json memuat uji TASK-081 sebelum perbaikan. Skrip awalnya ada di commit 589b2ae
+const output = file('./hasil-ulang.json')
+const results = { checks: {}, trials: {} }
 const sum = xs => xs.reduce((n, v) => n + v, 0)
 const median = xs => xs.length ? xs.sort((a, b) => a - b)[Math.floor((xs.length - 1) / 2)] : null
 const group = (rows, key) => Map.groupBy(rows, key)
@@ -144,24 +144,6 @@ function instrument(pool, run) {
   }
 }
 
-function proposal(pool, seen) {
-  return instrument(pool, async (c, s, v) => {
-    const r = await c.query(s, v)
-    if (seen && s.includes('updated_at::text seen') && r.rows[0].seen !== seen) throw new a.Reject(30)
-    if (s.startsWith('insert into sanction(starts_at,action_id')) {
-      await c.query(`insert into proof081 select $1,$2,$3,p from unnest($4::int[]) p`, v)
-    }
-    if (s.startsWith('update sanction set annulled')) {
-      await c.query(`insert into sanction(starts_at,action_id,case_id,player_id,kind)
-        select p.at,p.action_id,p.case_id,p.player_id,3 from proof081 p
-        join sanction old on old.id=(select sanction_id from case_file where id=$1) and old.player_id=p.player_id
-        where not exists(select from sanction s where s.player_id=p.player_id and (s.case_id=p.case_id or (s.kind=3 and s.lifted_at is null)))
-        order by p.case_id limit 1`, [v[0]])
-    }
-    return r
-  })
-}
-
 async function compete(pool, first, second) {
   const held = Promise.withResolvers(), release = Promise.withResolvers(), waiting = Promise.withResolvers()
   const left = first(instrument(pool, async (c, s, v) => {
@@ -191,8 +173,7 @@ const report = (player, supplier) => [{ player, level: 1, net: 100, evidence: { 
 const must = r => { assert.ok(r.ok, JSON.stringify(r)); return r }
 async function scenarios(pool, q, check) {
   await a.seed(pool, 4000)
-  await q(`create table proof081(at timestamptz,action_id bigint,case_id int,player_id int,primary key(case_id,player_id));
-    insert into activity(received_at,player_id,channel,command,result,economy_version) select now(),id,2,1,0,1 from player;
+  await q(`insert into activity(received_at,player_id,channel,command,result,economy_version) select now(),id,2,1,0,1 from player;
     insert into ledger select id,received_at,1000,0,1000,0,player_id,1,20,null from activity where command=1;
     update player set coins=1000`)
   const one = async (...args) => (await q(...args))[0]
@@ -219,51 +200,51 @@ async function scenarios(pool, q, check) {
     console.log(name, tally)
   }
   const race = async (forward, left, right) => forward ? compete(pool, left, right) : (await compete(pool, right, left)).reverse()
-  for (const how of ['dismiss', 'prove', 'dismissFixed']) {
+  for (const how of ['dismiss', 'prove']) {
     await batch('3.' + how, async (m, s, n, owner, forward) => {
       const { id, seen } = await open(m, s)
       const [scan, decision] = await race(forward, db => d.record(db, report(m, n)), db =>
-        how === 'prove' ? d.prove(db, owner, id, [s], seen) : d.dismiss(how === 'dismiss' ? db : proposal(db, seen), owner, id, 'uji'))
+        how === 'prove' ? d.prove(db, owner, id, [s], seen) : d.dismiss(db, owner, id, 'uji', seen))
       assert.equal(forward ? scan.updated : scan.opened, 1)
       const rows = await q(`select state,evidence from case_file f join suspicion on case_id=f.id where player_id=$1 order by f.id`, [m])
       assert.ok(rows.at(-1).evidence[n])
       assert.equal(rows.length, forward ? 1 : 2)
       assert.equal((await sanctions(s)).length, Number(!forward && how === 'prove'))
-      if (forward && how === 'dismiss') {
-        assert.ok(decision.ok && rows[0].state === 2)
-        assert.equal((await d.record(pool, report(m, n))).opened, 0)
-        return 'closedUnseen'
-      }
       if (forward) assert.equal(decision.code, 30)
       else must(decision)
       assert.equal(rows.at(-1).state, 0)
       return forward ? 'staleRejected' : 'newCase'
     })
   }
+  await batch('9.twoDays', async (m, s, n, owner, forward) => {
+    const pair = await race(forward, db => d.record(db, report(m, s)), db => d.record(db, report(m, n)))
+    assert.equal(total(pair, r => r.opened), 1)
+    assert.equal(total(pair, r => r.updated), 1)
+    const rows = await q('select evidence from case_file f join suspicion on case_id=f.id where player_id=$1', [m])
+    assert.deepEqual(Object.keys(rows[0].evidence).sort(), [String(s), String(n)].sort())
+    return rows.length === 1 ? 'bothKept' : 'split'
+  })
   await check(3)
-  for (const mode of ['shared', 'reverse', 'sharedFixed']) {
+  for (const mode of ['shared', 'reverse']) {
     await batch('4.' + mode, async (m, s, n, owner, forward) => {
       const reverse = mode === 'reverse', other = reverse ? s : n, src = reverse ? m : s
       const x = await open(m, s), y = await open(other, src)
-      const apply = (c, p) => db => d.prove(mode === 'sharedFixed' ? proposal(db) : db, owner, c.id, [p], c.seen)
+      const apply = (c, p) => db => d.prove(db, owner, c.id, [p], c.seen)
       const pair = await race(forward, apply(x, s), apply(y, src))
       pair.forEach(must)
       const bans = (await sanctions(s)).filter(t => t.kind === 3 && !t.lifted_at)
-      assert.equal(bans.length, 1)
+      assert.equal(bans.length, reverse ? 1 : 2)
       for (const p of [m, other]) {
         const rows = await sanctions(p)
         assert.equal(rows.filter(t => t.kind === 2).length, 1)
         assert.equal(rows.filter(t => t.kind === 3).length, Number(reverse))
       }
-      const records = await one(`select count(distinct case_id) n from (
-        select case_id from sanction where player_id=$1 and kind=3 union all select case_id from proof081 where player_id=$1) z`, [s])
-      assert.equal(records.n, mode === 'sharedFixed' ? 2 : 1)
+      if (!reverse) assert.deepEqual(bans.map(t => t.case_id).sort((x, y) => x - y), [x.id, y.id])
       if (reverse) {
         assert.equal(pair[forward ? 0 : 1].days, 1)
         assert.equal(pair[forward ? 1 : 0].days, 7)
-        return 'bothRecorded'
       }
-      return records.n === 1 ? 'missingSupplierLink' : 'bothRecorded'
+      return 'bothRecorded'
     })
   }
   await check(4)
@@ -298,21 +279,20 @@ async function scenarios(pool, q, check) {
     })
   }
   await check(5)
-  for (const fix of [false, true]) {
-    await batch(fix ? '6.fixed' : '6.original', async (m, s, n, owner, forward) => {
+  {
+    await batch('6.appeal', async (m, s, n, owner, forward) => {
       const x = await open(m, s), y = await open(n, s)
-      const use = db => fix ? proposal(db) : db
-      must(await d.prove(use(pool), owner, x.id, [s], x.seen))
+      must(await d.prove(pool, owner, x.id, [s], x.seen))
       const old = (await sanctions(s))[0]
       const appeal = must(await d.appeal(pool, s, old.id, 'uji')).case
-      const pair = await race(forward, db => d.grant(use(db), owner, appeal), db => d.prove(use(db), owner, y.id, [s], y.seen))
+      const pair = await race(forward, db => d.grant(db, owner, appeal), db => d.prove(db, owner, y.id, [s], y.seen))
       pair.forEach(must)
       const rows = await sanctions(s)
       assert.ok(rows[0].annulled && rows[0].lifted_at)
       const active = rows.filter(t => !t.lifted_at)
-      assert.equal(active.length, Number(fix || forward))
-      if (active.length) assert.equal(active[0].case_id, y.id)
-      return active.length ? 'newBlock' : 'free'
+      assert.deepEqual(active.map(t => t.case_id), [y.id])
+      assert.equal((await a.work(pool, s)).code, 20)
+      return 'stillBlocked'
     })
   }
   await check(6)
@@ -378,8 +358,10 @@ async function scenarios(pool, q, check) {
   await check(8)
 }
 
-await lab(async ({ cfg }) => {
-  const pool = a.pools('postgres://postgres:' + cfg.password + '@127.0.0.1:' + cfg.port + '/postgres', 24)
+// DATABASE_URL: basis data kosong. Tanpa itu skrip memakai kontainer sementara
+const run = process.env.DATABASE_URL ? f => f({ url: process.env.DATABASE_URL }) : lab
+await run(async ({ cfg, url }) => {
+  const pool = a.pools(url ?? 'postgres://postgres:' + cfg.password + '@127.0.0.1:' + cfg.port + '/postgres', 24)
   const q = async (s, v) => (await pool.query(s, v)).rows
   const reset = async () => {
     await q('drop schema public cascade;create schema public')

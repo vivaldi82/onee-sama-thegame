@@ -75,11 +75,27 @@ Empat kesalahan ditemukan dan diperbaiki:
 | Putusan dikirim 10 kali, lima di antaranya dengan kunci berbeda | Satu pelanggaran bagi akun utama, satu blokir bagi tiap pemasok yang dipilih. Pemasok lain tetap dapat bermain |
 | Kasus berikutnya | Penangguhan 7 hari |
 | Blokir saat penawarannya sedang dibeli | Penawaran terjual atau ditutup, tidak pernah keduanya. Sisihan permintaan kembali |
+| Kasus ditutup setelah buktinya berubah | Ditolak, Owner membaca ulang |
 | Banding dikirim lima kali, lalu dikabulkan | Satu banding. Akun dapat bermain lagi, penawarannya tidak dipasang kembali, banding kedua ditolak |
 | 1.000 akun, 28 hari, 5,6 juta aksi, 112.000 jual beli | 1,5 detik tanpa pemain |
 | Pemeriksaan yang sama, enam kali berturut-turut, saat 20 pemain bertransaksi | Paling lama 5,6 detik. p95 aksi pemain 34 ms, dibanding 24 ms tanpa pemeriksaan. Terlama 128 ms |
 
 Data 1.000 akun dibuat acak dan hanya memuat tiga kelompok dugaan, sehingga angka itu mengukur kecepatan, bukan ketepatan deteksi.
+
+### Uji laptop dan perbaikannya
+
+Codex menjalankan [TASK-081](../../docs/ai/tasks/TASK-081-uji-kasus-akun-ganda.md#hasil-diisi-pelaksana) di laptop PO dengan PostgreSQL 300 MB. Pemeriksaan memakan 7,4 sampai 7,5 detik sendirian dan paling lama 16,2 detik bersama pemain. p95 aksi pemain 45 ms. Setelan memori awal gagal. Yang lulus: `shared_buffers` 32 MB dan `max_parallel_maintenance_workers` 0.
+
+Empat celah diperbaiki Claude. Celah keempat ditemukan Codex lewat pembacaan, tanpa uji:
+
+| Celah | Perbaikan | Uji ulang, 50 kali |
+|---|---|---|
+| Kasus dapat ditutup walau buktinya baru bertambah | Penutupan memeriksa waktu ubah kasus seperti putusan | 25 ditolak, 25 membuka kasus baru |
+| Putusan kedua tidak tercatat pada pemasok yang sudah diblokir | Satu baris blokir untuk tiap putusan | Kedua putusan tercatat |
+| Banding atas putusan pertama membebaskan akun walau putusan kedua berlaku | Sama seperti di atas | Akun tetap diblokir oleh putusan kedua pada kedua urutan |
+| Dua hari yang dicatat bersamaan dapat melewati satu bukti | Pencatatan berjalan satu per satu | Kedua bukti tersimpan dalam satu kasus |
+
+Codex mengusulkan tabel tambahan untuk celah kedua dan ketiga. Tabel `sanction` sudah dapat memuatnya, sehingga tidak ada tabel baru. Jalankan `DATABASE_URL=... node drafts/uji-kasus-ganda/uji.mjs`. Hasilnya di [`hasil-ulang.json`](../uji-kasus-ganda/hasil-ulang.json), sedangkan `hasil.json` memuat uji sebelum perbaikan.
 
 ## Ukuran dan kecepatan baca
 
@@ -95,7 +111,7 @@ Data: 100 akun, 200 percobaan sehari, 42 hari. Rinciannya ada di OS-DB-001 §3 d
 
 - Praktik, ujian, bengkel, penangguhan keempat dan hadiah barang dari permintaan Onee-sama.
 - Koreksi nilai setelah akun ganda terbukti. Cara koreksinya sama dengan yang sudah diuji.
-- Pemeriksaan akun ganda di laptop PO (TASK-081).
+- Perbaikan setelah TASK-081 di laptop PO. Ujinya baru dijalankan di mesin cloud.
 - Giliran titipan menurut jawaban OQ-167.
 - Cerita yang ditarik atau ditambahkan saat urutan berjalan.
 - Pencocokan malam yang memakai riwayat padat, dan ukuran pada pola main yang sebenarnya.
