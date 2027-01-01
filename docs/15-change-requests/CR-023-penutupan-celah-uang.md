@@ -16,10 +16,10 @@
 | Security Impact | Mempersempit ECO-104. Dua akun milik satu orang masih dapat menggeser acuan dengan sepuluh pembelian mahal, sehingga Owner melihat jumlah penjual dan pembelinya. |
 | Migration Required | Tidak ada. Belum ada implementasi. |
 | Player Communication | Syarat alat baru dan hitungan pekerjaan ditulis pada permintaan. Barang Toko diberi label di pasar. |
-| Decision | Proposed. Label jual ulang barang Toko sudah diputuskan PO pada 2027-01-01 09:33 UTC+9 |
-| Decision Date | — |
+| Decision | Approved oleh PO, bersama OQ-162 pilihan 30%. Label jual ulang barang Toko sudah diputuskan PO pada 2027-01-01 09:33 UTC+9 |
+| Decision Date | 2027-01-01, 17:30 UTC+9 |
 | Related ADR | — |
-| Implemented In | — |
+| Implemented In | GDD 1.12, Rule Index 1.11, SRS 1.9, RTM 1.9, OS-SRS-002 1.7, OS-MVP-001 1.5, OS-ECO-001 0.8.5, OS-ECO-002 0.7, OS-ECO-004 0.5. `docs/05-database/` dan `docs/09-ux/` menyusul. |
 
 ## Yang berubah
 
@@ -75,3 +75,4 @@ OQ-120 dijawab untuk GAME-554 oleh CR ini. Bagian GAME-580 menunggu pengujian se
 | Tanggal | Perubahan |
 |---|---|
 | 2027-01-01 | Draf diajukan |
+| 2027-01-01 | Disetujui PO dan diterapkan. GAME-155 juga ditautkan ke FR-077, dan bagian FR-088 tentang harga acuan disamakan |

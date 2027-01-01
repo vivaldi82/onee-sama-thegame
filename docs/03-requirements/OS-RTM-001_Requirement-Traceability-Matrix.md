@@ -2,26 +2,26 @@
 |---|---|
 | Document ID | OS-RTM-001 |
 | Title | Requirement Traceability Matrix |
-| Version | 1.8 |
+| Version | 1.9 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020, CR-021 dan CR-022 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022 dan CR-023 |
 | Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023 |
 | Supersedes | — |
 
 # Requirement Traceability Matrix
 
-[SRS 1.8](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.10](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan fungsi admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
+[SRS 1.9](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.11](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan fungsi admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
 
 ## Cakupan awal
 
-Dari 561 ID Rule Index 1.10, sebanyak 550 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Lingkup MVP ada di kolom Rilis.
+Dari 561 ID Rule Index 1.11, sebanyak 550 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Lingkup MVP ada di kolom Rilis.
 
-Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memuat 160 termasuk GAME-580, dan Bab 21–25 memuat 98. Matriks Bab 01–25 memuat 898 pasangan GAME dan FR. [Hasil TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) merinci pemeriksaan dua arah dan batas cakupan.
+Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memuat 160 termasuk GAME-580, dan Bab 21–25 memuat 98. Matriks Bab 01–25 memuat 899 pasangan GAME dan FR. [Hasil TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) merinci pemeriksaan dua arah dan batas cakupan.
 
 [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) mengubah GAME-580 dan GAME-821. FR-088 dan UC-004 memakai biaya resep satu barang gabungan pada tahap dan tingkat warisan GAME-290, disesuaikan dengan sisa daya tahan. Tanpa tahap, biaya acuannya nol (OQ-118). FR-117 dan UC-003 menguji blokir permanen penawar tertinggi sebelum tenggat. Tawarannya gugur, dananya bebas dan lelang berlanjut dari harga awal dengan tenggat yang sama. Tawaran berikutnya mengikuti syarat tawaran pertama GAME-542 (OQ-119).
 
@@ -38,6 +38,8 @@ Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memua
 [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengubah GAME-063 dan GAME-064 serta menambah GAME-706 sampai GAME-715. FR-020 menguji potongan tetap, FR-159 titipan harian dan FR-160 Toko Onee-sama.
 
 [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) menambah GAME-825 sampai GAME-831. FR-161 menguji daftar dugaan akun ganda, FR-116 dan FR-117 sanksinya, serta FR-118 bandingnya.
+
+[CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) memperketat enam aturan tanpa menambah ID. FR-085 menguji nilai tengah, FR-074 dan FR-087 permintaan Onee-sama, FR-077 label Toko dan FR-160 hiasan.
 
 Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) (Gate 3, 2026-12-31). Bila satu baris memuat beberapa FR dengan klasifikasi berbeda, urutannya mengikuti urutan FR. Pada MVP sebagian, periksa batas blok di §2 karena satu aturan dapat termasuk bagian yang ditunda. Penanda NFR dan SEC ada di SRS.
 
@@ -156,7 +158,7 @@ Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-pro
 | GAME-152 | FR-032 | MVP sebagian | Awal | — | — | — | — |
 | GAME-153 | FR-008, FR-033 | Awal | — | — | — | — | — |
 | GAME-154 | FR-033 | Post-MVP | Awal | — | — | — | — |
-| GAME-155 | FR-007, FR-024, FR-029, FR-032, FR-034 | Awal | — | — | — | — | — |
+| GAME-155 | FR-007, FR-024, FR-029, FR-032, FR-034, FR-077 | Awal | — | — | — | — | — |
 | GAME-156 | FR-031 | Post-MVP | Awal | — | — | — | — |
 | GAME-157 | FR-008, FR-034 | Awal | — | — | — | — | — |
 | GAME-158 | FR-007, FR-034 | Awal | — | — | — | — | — |

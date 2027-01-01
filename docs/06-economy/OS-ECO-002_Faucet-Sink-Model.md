@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-002 |
 | Title | Faucet & Sink Model |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -102,7 +102,7 @@ RC per pemain per pekan pada calon TASK-077, rata-rata 180 hari ([cara hitung](.
 
 Bila hanya 70% pemain berbelanja dan minatnya separuh setelah level 50, angkanya menjadi 84%, 91% dan 97%, atau 97%, 101% dan 105% tanpa modal pemain baru.
 
-**Uang masuk melebihi uang keluar pada ketiga profil bila modal pemain baru dihitung.** Playbook Phase 7 §P meminta mitigasi untuk keadaan ini. Selisihnya mengisi saldo yang mulai dari nol. Saldo rata-rata hari 180 hanya 1,03 sampai 1,05 kali hari 60 pada keempat skenario wajib TASK-077, dan 1,14 kali pada skenario belanja terlemah. Penahannya ialah Toko Onee-sama, yang bersifat sukarela. Karena itu OS-ECO-004 memantau perbandingan ini dan OS-ECO-001 §5 mengatur penyesuaiannya. PO menilai kecukupannya lewat OQ-162.
+**Uang masuk melebihi uang keluar pada ketiga profil bila modal pemain baru dihitung.** Playbook Phase 7 §P meminta mitigasi untuk keadaan ini. Selisihnya mengisi saldo yang mulai dari nol. Saldo rata-rata hari 180 hanya 1,03 sampai 1,05 kali hari 60 pada keempat skenario wajib TASK-077, dan 1,14 kali pada skenario belanja terlemah. Penahannya ialah Toko Onee-sama, yang bersifat sukarela. Karena itu OS-ECO-004 memantau perbandingan ini dan OS-ECO-001 §5 mengatur penyesuaiannya. Batas yang diterima PO ada di OQ-162. Kecukupannya dinilai PO di Gate 5.
 
 ## 5. Sumber tersembunyi
 
@@ -113,19 +113,20 @@ TASK-071 tidak menemukan jalur yang menghasilkan uang tanpa batas. Kolom Hasil m
 | ECO-101 | Akun tambahan hanya `work`, lalu membeli barang mahal milik akun utama | Sampai 360 per minggu per akun pada upah 15 | Upah kecil, potongan persentase ikut memotong pembelian mahal, temuan akun ganda menurut Bab 22 | Terbuka. Ditangani deteksi CR-022 |
 | ECO-102 | Akun baru mengambil modal awal lalu memindahkannya | 340 per akun, sekali | Modal kecil dan cair bertahap | Terbuka, sekali per akun. Ditangani deteksi CR-022 |
 | ECO-103 | Paket besar untuk memperkecil potongan tetap | Penyerap utama hampir hilang | Potongan persentase | Gugur. Hemat paling banyak 1 RC per penggabungan dua transaksi |
-| ECO-104 | Satu pembelian mahal menaikkan acuan hadiah permintaan Onee-sama | Hadiah minimum ikut naik | Nilai tengah 20 penjualan. Jumlah penjual dan pembeli ditampilkan kepada Owner | Terbuka sampai CR-023 disetujui |
+| ECO-104 | Satu pembelian mahal menaikkan acuan hadiah permintaan Onee-sama | Hadiah minimum ikut naik | Nilai tengah 20 penjualan. Jumlah penjual dan pembeli ditampilkan kepada Owner | Ditutup CR-023 |
 | ECO-105 | Akun tambahan menaikkan jumlah pemain aktif agar pekan bebas potongan | Potongan hilang satu pekan untuk semua | Gugur, karena potongan tetap setiap pekan (CR-021) | Gugur |
 | ECO-106 | Menunda penyelesaian penjualan sampai pekan bebas | Potongan berkurang | Gugur, karena potongan tetap setiap pekan (CR-021) | Gugur |
 | ECO-107 | Barang Toko atau barang cerita dijual kembali di atas harga beli | Untung tanpa kerja | `HARGA_SISTEM` di atas harga wajar dan jatah harian | Diterima. Tidak menghasilkan uang baru. PO mengizinkan jual ulang dengan label (2027-01-01 09:33) |
 | ECO-108 | Kit, bengkel dan perawatan digabung sehingga bahan bertambah tanpa biaya | Barang membanjir | Kit memberi bahan terikat, tambahan bengkel dihitung per 16 unit | Tertutup |
-| ECO-109 | Alat hampir habis diserahkan untuk permintaan Onee-sama | Hadiah penuh untuk sisa alat | Hanya alat yang belum terpakai | Terbuka sampai CR-023 disetujui |
-| ECO-110 | Satu pekerjaan dihitung pada dua permintaan Onee-sama | Dua hadiah untuk satu energi | Satu pekerjaan untuk satu permintaan | Terbuka sampai CR-023 disetujui |
+| ECO-109 | Alat hampir habis diserahkan untuk permintaan Onee-sama | Hadiah penuh untuk sisa alat | Hanya alat yang belum terpakai | Ditutup CR-023 |
+| ECO-110 | Satu pekerjaan dihitung pada dua permintaan Onee-sama | Dua hadiah untuk satu energi | Satu pekerjaan untuk satu permintaan | Ditutup CR-023 |
 | ECO-111 | Menahan stok agar titipan lebih murah diterima | Hemat sekitar 30 RC per hari, tanpa uang baru | Tidak ada, karena pencegahannya menahan pemain jujur | Diterima |
 
 ## 6. Change log
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.7 | 2027-01-01 | CR-023 dan OQ-162 diputuskan PO |
 | 0.6 | 2027-01-01 | Perbandingan per profil (§4.2) dan hasil TASK-071 |
 | 0.5.1 | 2027-01-01 | CR-021 disetujui PO |
 | 0.5 | 2027-01-01 | Arus menurut draf kedua CR-021. ECO-105 dan ECO-106 gugur pada potongan tetap |

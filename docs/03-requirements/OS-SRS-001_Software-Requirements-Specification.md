@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-SRS-001 |
 | Title | Software Requirements Specification |
-| Version | 1.8 |
+| Version | 1.9 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020, CR-021 dan CR-022 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022 dan CR-023 |
 | Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023 |
 | Supersedes | — |
 
 # Software Requirements Specification
@@ -28,7 +28,7 @@ Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan tujuh belas fungsi 
 
 ## 2. Ruang lingkup dan acuan
 
-SRS mengikuti GDD 1.11 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) menambah NFR-009 sampai NFR-011, [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md) memindahkan fungsi admin ke aplikasi Owner dan menambah SEC-010, SEC-011 serta NFR-012, dan [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md) mengubah FR-150. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah enam kriteria pada FR-045. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengubah FR-020 dan menambah FR-159 serta FR-160. [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) menambah FR-161 dan menyesuaikan FR-115 sampai FR-118 serta FR-158. Kalimat yang menunggu OQ-030 pada FR lain kini mengikuti GAME-830: akun berbeda dianggap pemain berbeda sampai Owner menyatakan pelanggaran terbukti. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
+SRS mengikuti GDD 1.12 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) menambah NFR-009 sampai NFR-011, [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md) memindahkan fungsi admin ke aplikasi Owner dan menambah SEC-010, SEC-011 serta NFR-012, dan [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md) mengubah FR-150. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah enam kriteria pada FR-045. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengubah FR-020 dan menambah FR-159 serta FR-160. [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) menambah FR-161 dan menyesuaikan FR-115 sampai FR-118 serta FR-158. Kalimat yang menunggu OQ-030 pada FR lain kini mengikuti GAME-830: akun berbeda dianggap pemain berbeda sampai Owner menyatakan pelanggaran terbukti. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) menyesuaikan FR-074, FR-077, FR-085, FR-087, FR-088 dan FR-160. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
 
 Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Baris Rilis pada tiap kebutuhan adalah penanda dari Gate 3. Untuk rilis pertama, blok yang berlaku mengikuti [OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) §2 dan [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) (OQ-021, OQ-034, OQ-051, OQ-054). FR-036 pada rilis pertama menguji alat yang keluar permanen saat daya tahannya habis, tanpa jatah perbaikan. OQ-022 diukur di FR-143. PO menetapkan `UNTUNG_MINIMAL` sebesar 5% untuk jual beli langsung (OQ-100). Pengujian parameter ekonomi tetap di Phase 7.
 
@@ -1204,6 +1204,7 @@ Sistem harus membedakan manfaat per pelaksanaan dari kemajuan per aksi. FR-033 m
 - GIVEN pekerjaan dasar massal pada tiap cabang selama musim WHEN aksi selesai THEN target harian dan event bertambah satu tanpa kenaikan target mingguan.
 - GIVEN aksi massal gagal WHEN pemain memeriksa sasaran THEN tidak ada kenaikan target, kesempatan atau undian baru.
 - GIVEN pekerjaan massal sudah menambah hitungan harian dan event WHEN pemain mengirim ulang permintaan setelah pergantian hari atau musim THEN tidak ada hitungan periode baru, kesempatan atau undian kedua, termasuk saat hadiah lama belum diambil.
+- GIVEN dua permintaan pekerjaan Onee-sama cocok dengan satu aksi WHEN aksi itu berhasil THEN hanya permintaan yang berakhir paling dulu bertambah satu. Bila pemain memilih permintaan lain sebelum bekerja, hanya pilihan itu yang bertambah. Pengiriman ulang tidak menambah keduanya.
 
 ### FR-075 · Kelayakan dan imbalan praktik
 
@@ -1241,15 +1242,16 @@ Sistem harus membuka satu tempat per sketsa dan membatasi poin pada koleksi pemi
 
 Sistem harus memisahkan pasokan Toko dari paket pemain dan membatasi penawaran aktif per akun. Uji di kedua kanal sesuai FR-009 (OQ-021) dengan syarat harga FR-020.
 
-- Sumber: GAME-521, GAME-522, GAME-523, GAME-525, GAME-526, GAME-532, GAME-537
+- Sumber: GAME-155, GAME-521, GAME-522, GAME-523, GAME-525, GAME-526, GAME-532, GAME-537
 - Prioritas usulan: Must
 - Rilis: MVP sebagian
-- Memuat USULAN: GAME-522
+- Memuat USULAN: GAME-155, GAME-522
 - GIVEN pasar tanpa penawaran WHEN pemain dari dua server melihat pasar THEN daftar penjualan pemain kosong dan tidak ada pendapatan penjual. Barang umum tetap tersedia di Toko saja.
 - GIVEN paket sah dari server lain WHEN pembeli melihat penawaran THEN ia melihat barang, jumlah, asal produksi, satu harga seluruh paket serta tingkat lanjutan dan mutu jika berlaku. Uji setiap tingkat dan barang tanpa kedua atribut.
 - GIVEN stok cukup untuk satu paket dan tersedia ruang bagi dua penawaran WHEN penjual memasang paket yang sama dari dua kanal serentak THEN hanya satu paket terlihat di pasar dan stok hanya disisihkan sekali tanpa pendapatan bagi penjual.
 - GIVEN tersisa satu tempat sebelum `BATAS_PENAWARAN` WHEN dua pemasangan berbeda bersaing lintas server THEN hanya satu paket aktif dan hanya stoknya yang disisihkan. Kirim ulang pemasangan yang berhasil tanpa menambah paket.
 - GIVEN batas tercapai WHEN satu penawaran berakhir dan penjual memasang paket lain THEN tempat yang bebas dapat dipakai kembali sekali.
+- GIVEN penjual menawarkan barang yang dibeli dari Toko WHEN pembeli melihat penawaran THEN label Toko tampil, termasuk setelah tumpukannya dipecah atau berpindah pemilik.
 
 ### FR-078 · Persetujuan dan akhir penjualan
 
@@ -1352,18 +1354,20 @@ Sistem harus mengikuti pilihan pemberitahuan tiap penerima secara terpisah.
 
 ### FR-085 · Batas bawah hadiah uang Onee-sama
 
-Sistem harus memeriksa hadiah uang per pemenuh pada saat pemasangan. Gunakan penjualan pasar dengan jumlah unit berbeda agar rata-rata per transaksi dapat dibedakan dari harga per unit.
+Sistem harus memeriksa hadiah uang per pemenuh pada saat pemasangan. Gunakan penjualan pasar dengan jumlah unit berbeda agar harga paket dapat dibedakan dari harga satuan.
 
 - Sumber: GAME-554
 - Prioritas usulan: Must
 - Rilis: MVP sebagian
 - Memuat USULAN: GAME-554
-- GIVEN tersedia sedikitnya `JUMLAH_ACUAN` penjualan sejenis WHEN pemilik memasang permintaan untuk sejumlah unit THEN batasnya sama dengan pembulatan ke atas dari total harga penjualan terakhir sebanyak acuan dikali unit wajib per pemenuh dibagi total unit terjual dalam sampel. Uji pecahan yang memberi hasil berbeda bila harga satuan dibulatkan dahulu.
+- GIVEN tersedia sedikitnya `JUMLAH_ACUAN` penjualan sejenis WHEN pemilik memasang permintaan untuk sejumlah unit THEN batasnya sama dengan pembulatan ke atas dari nilai tengah harga satuan penjualan terakhir sebanyak acuan dikali unit wajib per pemenuh. Uji sampel genap dengan dua harga tengah berbeda, paket berisi beberapa unit, dan pecahan yang memberi hasil berbeda bila harga satuan dibulatkan dahulu.
 - GIVEN pembelian paket biasa dan pembelian untuk praktik dengan harga sebelum dan sesudah potongan berbeda WHEN peninjau menghitung sampel THEN keduanya masuk dengan harga penuh sebelum potongan. Sisipkan pemenuhan permintaan pemain, lelang dan jual beli langsung yang lebih baru. Ketiganya tidak mengganti penjualan dalam sampel atau mengubah batas.
 - GIVEN sampel memuat penjualan lebih lama dan barang yang berbeda jenis, tahap, tingkat atau mutu WHEN pemilik menentukan mutu minimal THEN hanya penjualan terakhir yang cocok persis dengan atribut yang berlaku dan mutu minimal itu masuk hitungan, meski mutu lebih tinggi boleh diserahkan.
 - GIVEN penjualan yang cocok kurang satu dari acuan atau belum ada WHEN sistem memeriksa hadiah THEN batas sama dengan unit wajib dikali `HARGA_SISTEM` untuk barang Toko atau `HARGA_ACUAN` untuk barang lainnya.
 - GIVEN batas diketahui WHEN pemilik memasang hadiah tepat sebesar batas lalu menguji satu satuan di bawahnya secara terpisah THEN hanya yang pertama diterima. Penolakan tidak memakai anggaran.
 - GIVEN permintaan sah sudah aktif WHEN harga acuan naik sebelum penyerahan THEN hadiah semula tetap berlaku tanpa pengujian harga ulang.
+- GIVEN 20 penjualan dengan harga satuan 20 WHEN satu penjualan terbaru berharga satuan 200 THEN batas untuk satu unit tetap 20.
+- GIVEN penjualan acuan berasal dari beberapa pemain WHEN pembuat permintaan membuka pratinjau THEN jumlah penjual dan pembeli yang berbeda tampil.
 
 ### FR-086 · Kewenangan dan anggaran permintaan Onee-sama
 
@@ -1399,6 +1403,7 @@ Sistem harus membatasi pemenuhan per pemain dan menghentikannya pada kejadian pe
 - GIVEN permintaan dengan hadiah barang WHEN pemain menerima barang setara hasil dasar atau alat bermutu tinggi THEN catatan mingguan untuk jenis terkait bertambah tepat sebanyak barang terbit, termasuk setelah pengiriman ulang.
 - GIVEN permintaan menawarkan gelar atau kosmetik khusus WHEN pemenuhan sah selesai THEN penerima memperoleh hadiah tersebut dan barang khusus itu tidak tersedia untuk dibeli di tempat lain.
 - GIVEN pembuat memilih EXP profesi, kelulusan, bahan langka atau barang langka berefek sebagai hadiah WHEN ia mencoba memasang permintaan THEN tiap pilihan gagal menjadi hadiah dan tidak menerbitkan hak tersebut.
+- GIVEN alat yang sudah terpakai sekali WHEN pemain menyerahkannya untuk permintaan Onee-sama THEN ditolak tanpa memakai alat, kuota atau hadiah. Alat sejenis yang belum terpakai diterima.
 
 ### FR-088 · Persetujuan kedua pihak
 
@@ -1412,7 +1417,7 @@ Saat usulan berbayar dibuat, hitung C sebagai jumlah biaya produksi acuan seluru
 - Memuat USULAN: GAME-290, GAME-554, GAME-564
 - GIVEN resep menghasilkan beberapa unit WHEN penjual mengajukan sejumlah unit hasilnya THEN hitung setiap bahan yang habis pada tahap terendah yang sah untuk resep. Biaya per unit sama dengan total harga acuan bahan itu dibagi jumlah hasil resep. Uji pecahan yang mengubah batas bila dibulatkan per bahan atau per unit. Harga beli aktual, energi, keausan alat produksi dan mutu hasil tidak mengubah batas.
 - GIVEN perlengkapan atau struktur bekas yang masih layak WHEN sistem menghitung batas THEN biaya per unit sama dengan biaya barang utuh dikali sisa daya tahan dibagi daya tahan penuh. Bandingkan dengan barang utuh dan barang yang tersisa satu pemakaian.
-- GIVEN penjualan bahan yang cocok kurang satu dari `JUMLAH_ACUAN` WHEN usulan dibuat THEN sistem memakai `HARGA_SISTEM` untuk bahan Toko atau `HARGA_ACUAN` untuk bahan lainnya. Uji juga tanpa penjualan. Tepat saat sampel cukup, gunakan total harga sebelum potongan dibagi total unit menurut FR-085.
+- GIVEN penjualan bahan yang cocok kurang satu dari `JUMLAH_ACUAN` WHEN usulan dibuat THEN sistem memakai `HARGA_SISTEM` untuk bahan Toko atau `HARGA_ACUAN` untuk bahan lainnya. Uji juga tanpa penjualan. Tepat saat sampel cukup, gunakan nilai tengah harga satuan sebelum potongan menurut FR-085.
 - GIVEN biaya acuan positif WHEN penjual mengajukan harga tepat pada batas atau satu satuan di bawahnya THEN hanya harga pada batas lolos. Sistem menyebut harga terendah saat menolak, tanpa penyerahan, biaya atau pemakaian jatah transfer. Harga yang hanya menutup biaya produksi dan transfer juga ditolak. Gunakan contoh CR-009 sebagai data uji, dengan biaya acuan 100 dan biaya transfer 5. Harga 110 lolos, sedangkan 109 dan 105 ditolak.
 - GIVEN hasil pekerjaan dasar, temuan atau barang lain tanpa bahan WHEN harga sama dengan `BIAYA_TRANSFER` atau lebih tinggi satu satuan THEN biaya produksi acuan nol dan hanya harga kedua lolos. Pada penolakan, sistem menyebut batas sebesar biaya transfer ditambah satu satuan.
 - GIVEN harga tepat pada batas saat usulan dibuat WHEN harga acuan naik sebelum persetujuan atau sesudahnya sebelum pelunasan THEN usulan yang sama tetap dapat diselesaikan dengan harga semula tanpa pemeriksaan harga ulang. Usulan baru dengan harga itu ditolak bila di bawah batas baru.
@@ -2419,7 +2424,7 @@ Sistem harus menjual bekal belajar, benda koleksi dan hiasan profil tanpa undian
 - GIVEN benda sudah mencapai `TINGKAT_KOLEKSI` WHEN pemain membelinya THEN ditolak tanpa biaya.
 - GIVEN bulan berganti menurut WIB WHEN pemain membuka Toko dan profil THEN set baru dijual, sedangkan benda serta tingkat dari set lama tetap tampil di profil.
 - GIVEN pemain memiliki benda koleksi WHEN ia mencoba menjual, menyerahkan atau memakainya sebagai bahan THEN ditolak. Hasil kerja, EXP, energi, jeda dan harga sama dengan akun tanpa koleksi.
-- GIVEN hiasan profil pada beberapa tingkat harga WHEN pemain membeli satu yang belum dimiliki THEN hiasan dimiliki sekali dan total uang turun sebesar harganya. Saat pilihan Toko berganti, hiasan yang sudah dibeli tetap dapat dipakai.
+- GIVEN hiasan profil pada beberapa tingkat harga WHEN pemain membeli satu yang belum dimiliki THEN hiasan dimiliki sekali dan total uang turun sebesar harganya. Saat pilihan Toko berganti, hiasan yang sudah dibeli tetap dapat dipakai. Hiasan tidak dapat dijual atau diserahkan.
 
 ### FR-161 · Daftar dugaan akun ganda
 

@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-MVP-001 |
 | Title | MVP Scope Baseline |
-| Version | 1.4 |
+| Version | 1.5 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-015, CR-016, CR-017, CR-020, CR-021 dan CR-022 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-015, CR-016, CR-017, CR-020, CR-021, CR-022 dan CR-023 |
 | Approval Date | 2027-01-01 |
 | Related ADR | Tidak ada |
-| Related CR | CR-005 sampai CR-017, CR-020, CR-021, CR-022 |
+| Related CR | CR-005 sampai CR-017, CR-020, CR-021, CR-022, CR-023 |
 | Supersedes | Tidak ada |
 | Scope freeze | 2026-12-31 |
 
@@ -37,7 +37,7 @@
 
 ### Acuan dan keputusan
 
-[Charter 1.3](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.11](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.8](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.8](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
+[Charter 1.3](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.12](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.9](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.9](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
 
 | Keputusan | Isi yang masih berlaku |
 |---|---|
@@ -144,7 +144,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 | FR-071 | Penahanan EXP dan kelulusan serentak | MVP sebagian | Simpan kelebihan per profesi. B1 hanya 25 dan 50, B2–4 hanya kelulusan 25 hingga batas 50. Tunda B5–6 Legendary. FR-070. |
 | FR-072 | Kurva waktu dan EXP per energi | MVP sebagian | Uji kurva waktu dan EXP per energi. B1–2 sampai 50 dan tingkat 1, tanpa sasaran 75 dan 100. GAME-462–463. |
 | FR-073 | Hak dan biaya produksi massal | MVP sebagian | Intermediate dapat mengulang resep dasar dan lintas profesi. B1–2 hanya dua lisensi awal, tanpa massal lanjutan. B3–5 tetap menguji biaya dan penolakan. FR-057. |
-| FR-074 | Efek per resep dan sasaran per aksi massal | MVP sebagian | Hitung sekali per aksi. Tunda B1–2 untuk efek. B3–6 hanya target harian, permintaan Owner dan cerita, tanpa mingguan, musim atau pameran. FR-103 dan FR-087. |
+| FR-074 | Efek per resep dan sasaran per aksi massal | MVP sebagian | Hitung sekali per aksi. Tunda B1–2 untuk efek. B7 berlaku penuh (CR-023). B3–6 hanya target harian, permintaan Owner dan cerita, tanpa mingguan, musim atau pameran. FR-103 dan FR-087. |
 | FR-075 | Kelayakan dan imbalan praktik | MVP sebagian | B1 hanya dasar, lintas dan lanjutan 1, tanpa tingkat 2–3. Praktik tetap memerlukan penawaran satuan dan hitungan FR-002. |
 | FR-076 | Sketsa pribadi dan koleksi profil | Post-MVP | Sketsa dan galeri menambah tempat pajangan dan penarikan stok. Praktik sudah menguji permintaan sukarela. |
 
@@ -152,7 +152,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 
 | ID | Requirement | Klasifikasi | Alasan, dependensi dan batas blok |
 |---|---|---|---|
-| FR-077 | Paket dan batas penawaran global | MVP sebagian | Paket global dan batas penawaran tetap. B2 hanya sampai tingkat 1, tanpa tingkat 2–3. FR-028 dan FR-078. |
+| FR-077 | Paket dan batas penawaran global | MVP sebagian | Paket global dan batas penawaran tetap. B2 hanya sampai tingkat 1, tanpa tingkat 2–3. B6 label Toko berlaku penuh (CR-023). FR-028 dan FR-078. |
 | FR-078 | Persetujuan dan akhir penjualan | MVP sebagian | Pembelian, penarikan, kedaluwarsa dan pembekuan melindungi stok. B5 tanpa penjualan langsung. FR-018 dan FR-115. |
 | FR-079 | Jatah barang umum | MVP sebagian | Jatah Toko membantu memulai pasokan. B3 tanpa boss dan Mahakarya, tetap tolak barang bot untuk ujian serta permintaan Owner. GAME-538. |
 | FR-080 | Penawaran lelang dan dana tertahan | Post-MVP | Penawaran dan penahanan dana lelang ditunda PO. Sumber barang FR-032 B3 juga ditunda. |
@@ -160,9 +160,9 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 | FR-082 | Pemasangan dan pengembalian bayaran | MVP sebagian | Sisihkan dana hanya untuk permintaan barang sampai tingkat 1 (B1). B4 perlu kasus penarikan barang dan kedaluwarsa seperti FR-020 B8. Tunda jasa. Tunda B5. |
 | FR-083 | Pemenuhan permintaan pemain | MVP sebagian | Pemasok pertama yang memenuhi seluruh syarat menerima bayaran. B4 tanpa jasa, tunda B5 yang memerlukan perbaikan atau rumah. FR-082. |
 | FR-084 | Pemberitahuan transaksi | MVP | Penjual dan peminta perlu tahu hasil transaksi saat kembali. Ikuti pilihan pemberitahuan pada FR-078 dan FR-083. |
-| FR-085 | Batas bawah hadiah uang Onee-sama | MVP sebagian | Jaga batas hadiah Owner saat pemasangan. B2 tanpa contoh lelang dan jual beli langsung. Praktik tetap masuk sampel. GAME-554. |
+| FR-085 | Batas bawah hadiah uang Onee-sama | MVP sebagian | Jaga batas hadiah Owner saat pemasangan. B2 tanpa contoh lelang dan jual beli langsung. Praktik tetap masuk sampel. B7–8 berlaku penuh (CR-023). GAME-554. |
 | FR-086 | Kewenangan dan anggaran permintaan Onee-sama | MVP sebagian | Anggaran Owner, larangan mengedit dan persetujuan mencegah hadiah tak terkendali. Tunda B3,5–7 dan sisi pengelola B4. FR-006 dan OQ-007. |
-| FR-087 | Kuota dan akhir permintaan Onee-sama | MVP sebagian | Kuota dan tenggat membatasi hadiah. B1–2 hanya barang pemain dan kerja graf yang terbuka, B3 uji Owner tanpa staf tambahan. B6–8 pertahankan hadiah sah dan tolak hadiah terlarang menurut §3. FR-086. |
+| FR-087 | Kuota dan akhir permintaan Onee-sama | MVP sebagian | Kuota dan tenggat membatasi hadiah. B1–2 hanya barang pemain dan kerja graf yang terbuka, B3 uji Owner tanpa staf tambahan. B6–8 pertahankan hadiah sah dan tolak hadiah terlarang menurut §3. B9 menolak alat terpakai (CR-023). FR-086. |
 | FR-088 | Persetujuan kedua pihak | Post-MVP | Persetujuan bilateral dan harga minimum GAME-580 menambah jalur kedua di luar pasar. |
 | FR-089 | Batas harian dan asal barang | Post-MVP | Batas transfer harian dipakai perdagangan langsung dan hadiah ulang tahun. Asal barang tetap di FR-027. |
 | FR-090 | Hadiah dari beberapa pemberi | Post-MVP | Hadiah beberapa pemberi menunggu tanggal ulang tahun dan batas pengirim FR-015 dan FR-089. |
@@ -316,7 +316,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 | Bengkel | Peningkatan pribadi dan perawatan tetap tersedia lintas profesi tanpa rumah. Pisahkan hitungan per jenis, cabang, tahap dan tingkat. Hanya hasil biasa resep graf masuk hitungan. Pada bengkel maksimal, perawatan yang siap menunggu resep kelompok itu tanpa tambahan biasa. Bila setiap resep selalu memberi tambahan, paket tidak pernah terpakai. Uji T3 pada tiap kelompok di Phase 7 sebelum menetapkan parameter (GAME-345–349). |
 | Pekerjaan massal | Hanya Intermediate untuk resep dasar dan lintas. Jumlah pelaksanaan menentukan biaya, aus, EXP, undian mutu dan urutan bengkel. Satu aksi hanya memakai satu jeda dan satu kesempatan cerita serta menambah satu hitungan per target yang sesuai. Tolak seluruhnya bila tidak cukup. Jangan membuka produksi massal tingkat 1, ujian atau resep tambahan (GAME-344, 464–467). |
 | Permintaan Owner | Tafsir quest pemilik mengikuti GAME-552–557, 559–560. Minta barang buatan pemain yang bisa dibuat atau pekerjaan graf terbuka. Larang pemenuhan oleh Owner, barang Toko dan pemenuhan ganda. Periksa kuota, tenggat, pembatalan serta anggaran penuh saat pemasangan. Untuk barang, hitung batas bawah uang dari penjualan paket termasuk praktik sebelum potongan dan acuan pengganti saat sampel kurang. Tidak ada jatah pengelola. |
-| Hadiah Owner | Pertahankan uang, barang setara dasar, alat bermutu tinggi, gelar dan kosmetik khusus yang dapat diterima di profil sederhana. Catat hadiah barang per jenis per pekan. Jangan tawarkan gelar musim, hadiah pasangan, perabot, kelulusan, EXP profesi, bahan langka atau barang berefek. Hadiah tanpa pembuat tidak bisa menjadi bukti ujian. OQ-120 tetap untuk Phase 7. |
+| Hadiah Owner | Pertahankan uang, barang setara dasar, alat bermutu tinggi, gelar dan kosmetik khusus yang dapat diterima di profil sederhana. Catat hadiah barang per jenis per pekan. Jangan tawarkan gelar musim, hadiah pasangan, perabot, kelulusan, EXP profesi, bahan langka atau barang berefek. Hadiah tanpa pembuat tidak bisa menjadi bukti ujian. Batas hadiah uang memakai nilai tengah (OQ-120, CR-023). |
 
 **Pembekuan dan sanksi.** Terapkan lintas server dan kanal. Bila pembekuan berlaku lebih dahulu, hentikan perubahan nilai pemain untuk kedua pihak, termasuk penawaran lama, praktik, penggunaan kit dan bengkel. Bila pelunasan lebih dahulu, pertahankan hasil untuk pemeriksaan. Profil tetap terbaca. Keluhan dan banding memakai jalur tanpa moderator. Koreksi sah oleh Owner tetap mungkin tanpa membuka hak belanja. Jangan melepas pembatasan lain saat satu sanksi berakhir. Blokir permanen menarik penawaran dan permintaan terbuka. Tidak ada penawar lelang yang perlu diproses (GAME-804–808, 815, 818–822, 849).
 

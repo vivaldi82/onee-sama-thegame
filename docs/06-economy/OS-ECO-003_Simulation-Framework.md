@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-003 |
 | Title | Economy Simulation Framework |
-| Version | 0.9.3 |
+| Version | 0.9.4 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -71,7 +71,7 @@ Dinilai per pasar. Satu rancangan lulus bila sedikitnya 36 dari 40 pasar memenuh
 | Pembelian pertama pemain baru | Separuh pemain baru mampu membeli bahan resep lintas profesi pada hari ketiga |
 | Pemain baru yang masuk pada hari 90 | Mencapai level 25 paling lambat 1,5 kali waktu pemain hari pertama |
 
-Batas selain yang bertanda PO ialah usulan. PO memutuskannya setelah melihat hasil. Pemusatan uang hanya dilaporkan, karena tingkat ketimpangan yang diterima belum diputuskan (OQ-162).
+Batas selain yang bertanda PO ialah usulan. PO memutuskannya setelah melihat hasil. Pemusatan uang semula hanya dilaporkan. PO menetapkan batasnya pada 2027-01-01, setelah hasil TASK-077 terlihat: 10% pemain teratas memegang paling banyak 30% uang (OQ-162).
 
 ## 5. Hasil TASK-070 dan penyaringan
 
@@ -158,6 +158,7 @@ Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9.4 | 2027-01-01 | Batas pemusatan uang dari PO (OQ-162) |
 | 0.9.3 | 2027-01-01 | Hasil TASK-071 |
 | 0.9.2 | 2027-01-01 | Hasil TASK-077 |
 | 0.9.1 | 2027-01-01 | Draf kedua CR-021, keputusan PO atas OQ-166 dan TASK-077 |
