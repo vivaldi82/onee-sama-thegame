@@ -61,6 +61,9 @@ OS-ARC-001 §12 menyerahkan bentuk penyimpanan dua angka dashboard ke Phase 6. T
 | Waktu produksi dan profesi pembuat setiap unit | `lot` dan `unit`. Keduanya tidak berubah saat tumpukan dipecah, digabung atau berpindah pemilik |
 | Penyerahan pertama setiap unit | `item_move.first_sale` beserta waktunya |
 | Satu waktu hitung | Semua kueri satu tampilan dashboard berjalan dalam satu transaksi `REPEATABLE READ READ ONLY` |
+| Uang dan pemain aktif empat bulan sebelumnya (ECO-211) | `day_close` pada hari pembanding: `active_money` dan `active`. Saldo akun tidak aktif ialah `money` dikurangi `active_money`, sehingga kedua cara hitung dapat dipakai |
+
+Ringkasan `day_*` tidak pernah dihapus atau dipadatkan. `day_close` hanya memakai satu baris per hari.
 
 Transaksi biasa (`READ COMMITTED`) tidak cukup, karena setiap kueri melihat keadaan yang berbeda. Saat permainan ramai, cara itu menampilkan selisih uang semu pada 71 dari 72 pembacaan, sedangkan satu snapshot selalu cocok ([uji](../../drafts/uji-data/HASIL.md)). Transaksi ini tidak mengunci pemain dan tetap dibatasi 3 detik.
 
