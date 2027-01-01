@@ -60,7 +60,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
 
-### 2027-01-01 10:00 — Claude — Skema dicocokkan dengan CR-020
+### 2027-01-01 09:32 — Claude — Skema dicocokkan dengan CR-020
 - Instruksi PO: tidak ada yang baru. Thread dashboard meminta skema dicocokkan dengan OS-ARC-001 §12 setelah CR-020 disetujui PO.
 - Dikerjakan oleh Claude: memetakan tiga kebutuhan data, menguji angka 10% teratas dan pembacaan satu snapshot di PostgreSQL 16, serta memperbaiki keterangan usang tentang CR-018 dan SRS 1.4. Codex tidak dilibatkan karena perubahannya kecil dan tidak menambah tabel.
 - Berkas berubah: OS-DB-001 0.9.2, OS-DB-004 0.9.1, `drafts/uji-data/`, `docs/ai/HANDOFF.md`, di cabang `claude/phase6-data`.
