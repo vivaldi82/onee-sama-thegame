@@ -1,0 +1,34 @@
+{
+  "task": "TASK-080",
+  "seeds": [
+    1886140964,1958126257,1861759970,1941556149,1961316088,
+    1921854279,1912360406,1862527765,1942000296,1928637747,
+    2037624008,2045421605,1934855690,1875409981,2030555854,
+    1934277033,1827283702,1949571709,1917563188,2085430703,
+    1827549272,1868031653,1884493674,1952545449,1958179532,
+    2081787799,1956971846,1943874767,1874789454,1871040183,
+    1944500844,2077995039,1846801460,2007887131,1898738220,
+    2044263919,1855725240,2056650643,2011531278,1951441845,
+    2065440196,1975607191,1938508414,2034526319,2032372372,
+    1829645459,1913203838,1833107415,1800209766,1974256845
+  ],
+  "sizes": [50,100], "days": 28, "practice": 0.25,
+  "dummy": [1,2,4,8],
+  "modes": ["polos","wajar","samar30","samar50","samar70","rantai","bergilir","murah","meniru","balik12"],
+  "rule": {
+    "samples":10, "sellers":3, "factor":2, "seconds":15,
+    "minimum":80, "share":25, "income":5,
+    "energy":12, "work":85, "privateDays":4, "low":10
+  },
+  "methods": ["ringkas","dua","baru"],
+  "backPercent": 10,
+  "kelas": "Saringan dan tinjauan ringkas TASK-078. Baru kuat bila >=2 pemasok masing-masing hidup dan harga dan balik*100 <= nilai*10. Jeda hanya bukti. Kode 0 bersama, 1 tinjau, 2 kuat.",
+  "members": [3,4,5],
+  "forms": {
+    "1":["B","C","S","SC"], "2":["B","C","S","SC"], "3":["B"],
+    "4":["B","C","S","SC"], "5":["S"], "teman50":["B","C","S","SC"], "teman80":["B","C","S","SC"]
+  },
+  "asumsi": "B biasa, C cepat (85% 2–12 detik), S santai (work di luar pembukaan dan pesanan, koleksi empat hari), SC keduanya. Jeda sosial biasa 3–600 detik. Keluarga membeli dari satu anggota setiap pekan, pada 1 dan 4 ia juga membeli sekali dari tiap anggota lain. Harga dasar pada 1 dan 2, tiga kali pada 3–5. Semua anggota 3 berproduksi dan belanja pribadi. Teman lima orang menargetkan 50% atau 80% ke satu penjual. Uji pembanding 5 menambah hari belanja kelima.",
+  "balik12": "Seperti polos. Setelah membayar, tiap dummy menjual barang kepada akun utama. Pembayaran balik mengejar 12% kumulatif, di atas separuh harga dasar. Keuntungan per pekan = (selisih saldo + selisih belanja pilihan) / 4 terhadap kontrol tanpa transaksi terarah.",
+  "syarat": "Polos kuat >=90%, wajar kuat atau tinjau >=90%, per ukuran pasar dan jumlah dummy >=2. Umum, setiap bentuk keluarga 1–4 per jumlah anggota dan teman per bagian belanja dan bentuk <=1% kuat. 1 dan 4 memakai kelas tertinggi satu kelompok, lainnya penerima, minimum 100 per bentuk. 5 dan uji pembanding terpisah. Beban tinjauan per 1000 memakai semua akun dalam kelompok."
+}
