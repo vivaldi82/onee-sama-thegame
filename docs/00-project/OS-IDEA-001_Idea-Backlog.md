@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-IDEA-001 |
 | Title | Idea Backlog |
-| Version | 1.0 |
+| Version | 1.1 |
 | Status | Approved |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -34,6 +34,10 @@ Daftar ini menampung gagasan yang belum menjadi aturan. [OS-MVP-002](../01-produ
 | Pemberitahuan umum dari aktivitas situs | [OQ-021](OS-OQ-001_Open-Questions-Register.md) | Tentukan penerima dan data yang boleh diumumkan. Pemberitahuan penjual dan peminta sudah ada pada GAME-551. |
 | Notifikasi keluhan di web dan DM opsional untuk Owner | PO 24 Desember 18:59–19:03 | Pisahkan pemberitahuan dari jalur pengajuan dan persetujuan GAME-818. Nilai kebutuhan saat peran staf dibuka. |
 | Dinding aktivitas, pertemanan, papan peringkat, tema dan banner | Catatan 31 Desember, halaman yang menyusul | Tinjau kebutuhan komunitas serta batas publikasi data sebelum merumuskan perilaku baru. |
+| Press Your Luck: setelah pilihan berisiko berhasil, pemain pulang membawa bonus atau masuk lebih jauh, paling banyak tiga langkah | PO 31 Desember 21:10, [rancangan awal](../01-product/empat-mekanik-notes.md) bagian 1 | Rata-rata bonus tidak boleh naik. Dampaknya diuji di [TASK-062](../ai/tasks/TASK-062-simulasi-press-your-luck.md). Mengubah GAME-233 sampai GAME-236. |
+| Pick One of Three: memilih satu dari tiga quest harian | PO 31 Desember 21:10, [rancangan awal](../01-product/empat-mekanik-notes.md) bagian 2 | Selalu ada pilihan untuk pemain solo. Cegah akun ganda pada quest yang melibatkan pemain lain. Mengubah GAME-684. |
+| Race Your Ghost: membandingkan pekan ini dengan pekan terbaik sendiri | PO 31 Desember 21:10, [rancangan awal](../01-product/empat-mekanik-notes.md) bagian 3 | Tanpa hadiah ekonomi. Nilai tampilannya bersama profil dan beranda. |
+| So Close: menunjukkan seberapa dekat pemain saat kalah dari boss | PO 31 Desember 21:10, [rancangan awal](../01-product/empat-mekanik-notes.md) bagian 4 | Menunggu boss. Jaraknya harus berasal dari undian yang sebenarnya. Mengubah cara GAME-945 ditulis. |
 | Lapak dagang | PO 31 Desember 14:47 dan 15:20, [TASK-050](../ai/tasks/TASK-050-simulasi-lapak-dan-perlengkapan.md#hasil) | Ditolak untuk versi pertama. Buka hanya dengan bukti hambatan pasar sesuai OS-MVP-002. |
 
 Tombol per fitur, persetujuan server, kunci barang dan pencarian profil sudah keluar dari daftar ini karena menjadi FR-153 sampai FR-157 lewat [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md).
@@ -44,3 +48,7 @@ Tombol per fitur, persetujuan server, kunci barang dan pencarian profil sudah ke
 2. Saat peninjauan berkala, PO memilih untuk menyimpan, menolak dengan alasan atau meminta analisis. Periksa pilar, ketergantungan, risiko, biaya waktu dan dokumen yang terdampak. Selama di luar MVP, jangan merancang komponen atau mengimplementasikannya.
 3. Bila ide mengubah baseline, ajukan CR sesuai Playbook §7 dengan analisis dampak. Sertakan simulasi untuk perubahan ekonomi. Setelah pembekuan, setiap penambahan MVP memerlukan CR Major dan tinjauan jadwal.
 4. Sesudah PO menyetujui perubahan, tautkan keputusan, selaraskan sumber, SRS, kriteria penerimaan, RTM dan lingkup sesuai fase. Mulai pekerjaan hanya bila prasyarat fase, gate dan [Definition of Done bagian kesiapan](../01-product/OS-DOD-001_Definition-of-Done.md) terpenuhi.
+
+## Change Log
+
+- 1.1, 2026-12-31 (Minor): menambah empat ide atas permintaan PO. Tidak ada ide lama yang berubah.
