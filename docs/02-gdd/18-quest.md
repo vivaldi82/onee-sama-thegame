@@ -4,7 +4,7 @@
 
 ## Tujuan
 
-Quest pemula membiayai pembelian pertama. Quest harian memberi tujuan antarsesi dan ujian Onee-sama mengukur kemampuan memakai pasokan mitra.
+Quest pemula membiayai pembelian pertama. Quest harian memberi tujuan antarsesi dan ujian Onee-sama mengukur kemampuan memakai pasokan mitra. Titipan dan Toko Onee-sama memberi kegiatan pilihan yang membuat hasil kerja pemain lain terpakai dan uang keluar.
 
 ## Aturan inti
 
@@ -38,6 +38,30 @@ GAME-702 Hadiah hari pertama memuat satu alat sederhana sesuai profesi aktif: pe
 
 GAME-703 Alat sederhana setara hasil dasar bermutu terendah dan terikat pada penerimanya. Alat itu tidak dapat dijual, dihadiahkan, digabung atau dipakai untuk pekerjaan lanjutan (PO 2026-12-24. Larangan penggabungan: USULAN).
 
+### Titipan Onee-sama
+
+GAME-706 Setelah quest pemula selesai, Onee-sama menitipkan satu permintaan per hari. Titipan meminta barang graf buatan pemain lain dari satu profesi selain profesi aktif pemain: satu alat atau struktur, atau dua bahan sejenis dan setahap. Onee-sama juga menyebut tahap barang yang diminta hari itu. Profesi yang diminta bergilir, sehingga keempat profesi lain muncul sekali sebelum berulang (USULAN, CR-021).
+
+GAME-707 Pemain boleh menyerahkan jenis apa pun dari profesi dan tahap yang diminta. Bila pemain lain tidak menawarkan satu jenis barang pada tahap itu dalam jumlah cukup, tahap lain diterima. Kekurangan uang tidak membuka tahap lain. Barang Toko, barang terikat, buatan sendiri dan alat yang sudah terpakai ditolak. Sisa paket boleh disimpan untuk titipan berikutnya (USULAN, CR-021).
+
+GAME-708 Bila pasar tidak memiliki penawaran dari profesi yang diminta, pemain dapat berganti ke profesi lain pada giliran itu tanpa biaya (USULAN, CR-021).
+
+GAME-709 Saat diserahkan, barang keluar dari peredaran dan pemain menerima `EXP_TITIPAN` untuk pemain dan profesi aktif serta satu tingkat benda koleksi pilihannya dari set yang sedang berjalan. Semuanya terjadi bersama atau tidak sama sekali. Titipan tidak memberi uang (USULAN, CR-021).
+
+GAME-710 Titipan berganti pukul 00.00 WIB. Titipan yang terlewat tidak menumpuk dan tidak memberi hukuman. Dua penyerahan bersamaan hanya berlaku satu (USULAN, CR-021).
+
+### Toko Onee-sama
+
+GAME-711 Pemain dapat membeli satu bekal belajar per hari seharga `HARGA_BEKAL`. Bekal langsung memberi `EXP_BEKAL` kepada profesi aktif. Pada level 50 rilis pertama, EXP-nya disimpan seperti kelebihan EXP lain (USULAN, CR-021).
+
+GAME-712 Set koleksi berganti setiap bulan. Setiap benda memiliki tingkat yang naik satu setiap kali pemain memperolehnya, sampai `TINGKAT_KOLEKSI`. Benda dari set lama tetap dimiliki dan tetap tampil (USULAN, CR-021).
+
+GAME-713 Pemain memilih sendiri benda yang dibeli seharga `HARGA_KOLEKSI`, paling banyak `JATAH_KOLEKSI` per hari. Tidak ada undian (USULAN, CR-021).
+
+GAME-714 Benda koleksi terikat pada akun, tampil di profil dan hanya mengubah tampilan menurut GAME-061 (USULAN, CR-021).
+
+GAME-715 Toko menjual hiasan profil dalam beberapa tingkat harga, dari murah sampai sangat mahal, dengan pilihan yang berganti (USULAN, CR-021).
+
 ## Aturan tepi
 
 GAME-688 Saat hari atau minggu berganti menurut Bab 10, hitungan periode itu yang belum selesai tidak dibawa atau dibayar. Langkah pemula dan ujian tidak kedaluwarsa bersama quest harian (PO 2026-12-24, OQ-047).
@@ -70,7 +94,8 @@ GAME-696 Sistem menghitung satu pekerjaan sekali per target meskipun hasilnya be
 
 | Sumber daya | Source | Sink |
 |---|---|---|
-| Uang | Bagian hadiah pemula dan hadiah tujuh hari (GAME-701) | Pembelian memindahkan uang. Sink mengikuti Bab 02 |
+| Uang | Bagian hadiah pemula dan hadiah tujuh hari (GAME-701) | Pembelian memindahkan uang. Bekal, koleksi dan hiasan keluar dari ekonomi (GAME-711, GAME-713, GAME-715). Sink lain mengikuti Bab 02 |
+| Barang titipan | Produksi pemain lain | Keluar saat diserahkan (GAME-709) |
 | EXP dan barang langka | Penyelesaian quest yang memenuhi syarat | EXP mengikuti Bab 12. Bahan langka dapat habis di Bab 25 (USULAN) |
 | Bahan dan daya tahan | Pasokan pemain lain | Pekerjaan ujian Bab 07–09 |
 
@@ -89,6 +114,10 @@ Uji pemain bersaldo nol saat pasar kosong hingga pembelian pertama. Bandingkan h
 | `HASIL_LANGKA` | Unit per pemberian menurut sumber | Bab 20, kebutuhan Mahakarya |
 | `PELUANG_LANGKA` | Persen per pemberian dan sumber | Bab 04, laju barang langka berefek dari semua sumber |
 | `HADIAH_TUJUH_HARI` | Satuan mata uang terkecil dan unit per hari | Modal pembelian pertama tanpa membuat akun ganda menguntungkan, Phase 7 |
+| `EXP_TITIPAN` | EXP per titipan dan jalur | Alasan mengisi titipan tanpa mempercepat level 50 terlalu jauh, Phase 7 |
+| `HARGA_BEKAL`, `EXP_BEKAL` | Uang dan EXP profesi per bekal | Uang yang keluar per hari dibandingkan manfaatnya, Phase 7 |
+| `HARGA_KOLEKSI`, `JATAH_KOLEKSI` | Uang per tingkat dan pembelian per hari | Uang yang keluar per hari pada pemain yang rutin membeli, Phase 7 |
+| `TINGKAT_KOLEKSI` | Tingkat tertinggi per benda | Jumlah benda per set dan banyaknya tingkat yang dapat diperoleh sebulan, Phase 7 |
 
 ## OPEN QUESTION
 

@@ -6,20 +6,21 @@
 | Tanggal Diajukan | 2027-01-01 |
 | Pengaju | Claude, menurut pilihan PO atas OQ-163 |
 | Kelas | Major. Mengubah potongan pasar dan quest harian, serta menambah lingkup rilis pertama. |
-| Requested Change | Terapkan teks di bawah pada Bab 02, Bab 12 dan Bab 18. |
+| Requested Change | Terapkan teks di bawah pada Bab 02, Bab 12 dan Bab 18, serta rujukannya di Bab 14. |
 | Reason | TASK-070 gagal di 40 dari 40 pasar. Upah `work` menambah uang jauh lebih cepat daripada yang keluar, dan pasar tidak membutuhkan cukup barang. |
 | Affected Systems | Potongan pasar, pembukaan pekan, quest harian, Toko, profil dan penjualan semua profesi. |
-| Affected Documents | OS-GDD-001 sampai OS-GDD-003, Bab 02, 12 dan 18, OS-SRS-001 (FR-017, FR-020, FR-068, FR-103, FR-104 dan satu FR baru), OS-RTM-001, OS-SRS-002, OS-MVP-001, `docs/09-ux/`. |
+| Affected Documents | OS-GDD-001 sampai OS-GDD-003, Bab 02, 12 dan 18, OS-SRS-001 (FR-017, FR-020, FR-068, FR-103, FR-104 dan FR baru), OS-RTM-001, OS-SRS-002, OS-MVP-001, `docs/09-ux/`. |
 | Affected Requirements | GAME-059, GAME-063, GAME-064, GAME-444, GAME-445. Aturan baru: GAME-706 sampai GAME-715. |
-| Database Impact | Jenis ledger baru untuk bekal, koleksi dan hiasan (OS-DB-001 §4.2). Koleksi memerlukan tingkat per pemain dan benda. Titipan memerlukan satu catatan per pemain dan hari dengan profesi yang diminta, unit yang diserahkan dan klaimnya. Rancangan rinci mengikuti setelah CR disetujui. |
+| Database Impact | Jenis ledger baru untuk bekal, koleksi dan hiasan (OS-DB-001 §4.2). Koleksi memerlukan tingkat per pemain dan benda. Titipan memerlukan satu catatan per pemain dan hari dengan profesi yang diminta, unit yang diserahkan dan klaimnya. Rancangan rincinya mengikuti di Phase 6. |
 | Economy Impact | Lihat Hasil uji penuh. Uji terakhir ialah [TASK-077](../ai/tasks/TASK-077-uji-toko-onee-sama.md). |
 | Security Impact | Satu titipan per akun per hari, sekali bayar. Akun tambahan dapat memakai titipan untuk membeli barang akun utama, tetapi titipan tidak memberi uang. |
 | Migration Required | Tidak ada. Belum ada implementasi. |
 | Player Communication | Belum ada rilis. Harga, jatah dan pergantian set perlu terlihat di Toko. |
-| Decision | Proposed. Arah draf kedua dipilih PO pada 2027-01-01 10:51 dan 11:05 UTC+9. Teks di bawah belum disetujui. |
-| Decision Date | — |
+| Decision | Approved |
+| Decision Date | 2027-01-01 |
+| Decision Rationale | PO menyetujui pilihan "Setujui dan masukkan ke main" pada 14:26 UTC+9: "Ok Saya setuju A". PO juga meminta pendeteksian akun ganda didahulukan daripada simulasi pencegahan. |
 | Related ADR | ADR-010, ADR-011 |
-| Implemented In | — |
+| Implemented In | Dokumen pada 2027-01-01: OS-GDD-001 1.10 (Bab 02, 12, 14 dan 18), OS-GDD-002 1.9, OS-GDD-003 1.4, SRS dan RTM 1.7, OS-SRS-002 1.5, OS-MVP-001 1.3. Rujukan potongan pada GAME-522, GAME-524 dan GAME-550 ikut disesuaikan tanpa aturan baru. Menyusul di pekerjaannya masing-masing: OS-DB-001, OS-ARC-001 §8 dan ADR-010 (tarif pekan tidak dihitung lagi), serta `docs/09-ux/`. Belum ada implementasi. |
 
 PO menolak draf pertama pada 2027-01-01 10:35 karena upah dapat turun sementara potongan pasar naik. Draf kedua ini mengikuti pilihan PO sesudahnya: upah penuh, potongan tetap 5% dan belanja berguna (10:51, OQ-163), lalu EXP dan benda koleksi (11:05, OQ-165).
 
@@ -34,7 +35,7 @@ Angka 60 RC dihitung Claude dari 20 pasar berisi 100 pemain pada calon TASK-077,
 
 ## Perubahan teks
 
-Draf kedua, mengikuti pilihan PO 10:51 dan 11:05. Nilai parameter tetap kandidat Phase 7. Upah tidak berubah menurut keadaan ekonomi.
+Draf kedua, mengikuti pilihan PO 10:51 dan 11:05. Nilai parameter tetap kandidat Phase 7 setelah CR disetujui. Upah tidak berubah menurut keadaan ekonomi.
 
 ### Potongan dan belanja, Bab 02
 
@@ -130,5 +131,5 @@ Bila pemain memilih praktik demi keuntungan sendiri, saldo Blacksmith hanya 0,63
 - Rancangan bergantung pada belanja pemain. Bila hanya 80% yang berbelanja dan minat turun separuh setelah level 50, uang kembali menumpuk. Kebiasaan pemain nyata belum diketahui.
 - Pemain dalam model berhenti berbelanja saat uangnya tinggal 300 RC. Batas itu asumsi dan ikut menentukan hasil.
 - Koleksi memerlukan gambar baru setiap bulan. Model menganggap selalu ada benda yang dapat dinaikkan tingkatnya.
-- Akun utama yang dibantu akun tambahan menyimpan sekitar 1,5 kali saldo pembanding (416 dan 269 RC). [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md) mencari penyebab dan penutupnya. Temuannya dapat mengubah angka atau menambah aturan lewat CR berikutnya.
+- Akun utama yang dibantu akun tambahan menyimpan sekitar 1,5 kali saldo pembanding (416 dan 269 RC). [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md) memeriksa celah lain setelah [TASK-078](../ai/tasks/TASK-078-uji-deteksi-akun-ganda.md) menguji pendeteksiannya. Temuannya dapat mengubah angka atau menambah aturan lewat CR berikutnya.
 - Titipan dan Toko menambah fitur pada lingkup yang dibekukan di Gate 3, termasuk tampilannya di Discord dan situs.

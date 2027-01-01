@@ -2,26 +2,26 @@
 |---|---|
 | Document ID | OS-RTM-001 |
 | Title | Requirement Traceability Matrix |
-| Version | 1.6 |
+| Version | 1.7 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018 dan CR-020 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020 dan CR-021 |
 | Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021 |
 | Supersedes | — |
 
 # Requirement Traceability Matrix
 
-[SRS 1.6](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.8](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan fungsi admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
+[SRS 1.7](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.9](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan fungsi admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
 
 ## Cakupan awal
 
-Dari 544 ID Rule Index 1.8, sebanyak 533 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Lingkup MVP ada di kolom Rilis.
+Dari 554 ID Rule Index 1.9, sebanyak 543 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Lingkup MVP ada di kolom Rilis.
 
-Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memuat 150 termasuk GAME-580, dan Bab 21–25 memuat 91. Matriks Bab 01–25 memuat 869 pasangan GAME dan FR. [Hasil TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) merinci pemeriksaan dua arah dan batas cakupan.
+Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memuat 160 termasuk GAME-580, dan Bab 21–25 memuat 91. Matriks Bab 01–25 memuat 883 pasangan GAME dan FR. [Hasil TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) merinci pemeriksaan dua arah dan batas cakupan.
 
 [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) mengubah GAME-580 dan GAME-821. FR-088 dan UC-004 memakai biaya resep satu barang gabungan pada tahap dan tingkat warisan GAME-290, disesuaikan dengan sisa daya tahan. Tanpa tahap, biaya acuannya nol (OQ-118). FR-117 dan UC-003 menguji blokir permanen penawar tertinggi sebelum tenggat. Tawarannya gugur, dananya bebas dan lelang berlanjut dari harga awal dengan tenggat yang sama. Tawaran berikutnya mengikuti syarat tawaran pertama GAME-542 (OQ-119).
 
@@ -34,6 +34,8 @@ Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memua
 [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) menambah NFR-009 sampai NFR-011. [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md) memindahkan fungsi admin ke aplikasi Owner serta menambah SEC-010, SEC-011 dan NFR-012. [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md) menambah kriteria pada FR-150. Pasangan GAME dan FR tidak berubah.
 
 [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) mengubah GAME-232. FR-045 menguji urutan cerita per pemain. Pasangan GAME dan FR tidak berubah.
+
+[CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengubah GAME-063 dan GAME-064 serta menambah GAME-706 sampai GAME-715. FR-020 menguji potongan tetap, FR-159 titipan harian dan FR-160 Toko Onee-sama.
 
 Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) (Gate 3, 2026-12-31). Bila satu baris memuat beberapa FR dengan klasifikasi berbeda, urutannya mengikuti urutan FR. Pada MVP sebagian, periksa batas blok di §2 karena satu aturan dapat termasuk bagian yang ditunda. Penanda NFR dan SEC ada di SRS.
 
@@ -85,7 +87,7 @@ Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-pro
 | GAME-056 | FR-017 | MVP sebagian | Awal | — | — | — | — |
 | GAME-057 | FR-017 | MVP sebagian | Awal | — | — | — | — |
 | GAME-058 | FR-016 | MVP | Awal | — | — | — | — |
-| GAME-059 | FR-020, FR-021 | Awal | — | — | — | — | — |
+| GAME-059 | FR-020, FR-021, FR-160 | MVP sebagian, MVP sebagian, MVP | Awal | — | — | — | — |
 | GAME-060 | FR-021, FR-022 | Awal | — | — | — | — | — |
 | GAME-061 | FR-022 | MVP sebagian | Awal | — | — | — | — |
 | GAME-062 | FR-017 | MVP sebagian | Awal | — | — | — | — |
@@ -360,7 +362,7 @@ Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-pro
 | GAME-441 | FR-012 | MVP sebagian | Awal | — | — | — | — |
 | GAME-442 | FR-068, FR-076 | Awal | — | — | — | — | — |
 | GAME-443 | FR-008, FR-012, FR-043, FR-068 | Awal | — | — | — | — | — |
-| GAME-444 | FR-012, FR-068 | Awal | — | — | — | — | — |
+| GAME-444 | FR-012, FR-068, FR-159 | MVP sebagian, MVP sebagian, MVP | Awal | — | — | — | — |
 | GAME-445 | FR-068, FR-069, FR-075 | Awal | — | — | — | — | — |
 | GAME-446 | FR-052, FR-069 | Awal | — | — | — | — | — |
 | GAME-447 | FR-014, FR-069 | Awal | — | — | — | — | — |
@@ -552,6 +554,16 @@ Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-pro
 | GAME-703 | FR-032, FR-107 | Awal | — | — | — | — | — |
 | GAME-704 | FR-013, FR-106, FR-107 | Awal | — | — | — | — | — |
 | GAME-705 | FR-009, FR-068, FR-102, FR-104 | Awal | — | — | — | — | — |
+| GAME-706 | FR-159 | MVP | Awal | — | — | — | — |
+| GAME-707 | FR-159 | MVP | Awal | — | — | — | — |
+| GAME-708 | FR-159 | MVP | Awal | — | — | — | — |
+| GAME-709 | FR-068, FR-159 | MVP sebagian, MVP | Awal | — | — | — | — |
+| GAME-710 | FR-159 | MVP | Awal | — | — | — | — |
+| GAME-711 | FR-068, FR-160 | MVP sebagian, MVP | Awal | — | — | — | — |
+| GAME-712 | FR-160 | MVP | Awal | — | — | — | — |
+| GAME-713 | FR-160 | MVP | Awal | — | — | — | — |
+| GAME-714 | FR-160 | MVP | Awal | — | — | — | — |
+| GAME-715 | FR-160 | MVP | Awal | — | — | — | — |
 
 ## [Bab 19 · Achievement](../02-gdd/19-achievement.md)
 
@@ -776,6 +788,8 @@ OQ-005 dan OQ-007 menjadi sumber enam belas fungsi aplikasi Owner (CR-016), term
 | [UC-007](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-007--menghadapi-boss-bersama) | Menghadapi boss bersama | FR-070, FR-130, FR-131, FR-132, FR-133, FR-134, FR-135, FR-136 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti) |
 | [UC-008](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-008--membuat-mahakarya) | Membuat Mahakarya | FR-070, FR-137, FR-138, FR-139, FR-140, FR-141 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti) |
 | [UC-009](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-009--membeli-alat-untuk-praktik) | Membeli alat untuk praktik | FR-003, FR-004, FR-026, FR-075 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti), [SEC-008](OS-SRS-001_Software-Requirements-Specification.md#sec-008--persaingan-lintas-kanal) |
+| [UC-026](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-026--mengisi-titipan-onee-sama) | Mengisi titipan Onee-sama | FR-018, FR-068, FR-078, FR-159 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti), [SEC-008](OS-SRS-001_Software-Requirements-Specification.md#sec-008--persaingan-lintas-kanal) |
+| [UC-027](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-027--berbelanja-di-toko-onee-sama) | Berbelanja di Toko Onee-sama | FR-021, FR-022, FR-068, FR-160 | [SEC-006](OS-SRS-001_Software-Requirements-Specification.md#sec-006--keterlacakan-nilai), [SEC-007](OS-SRS-001_Software-Requirements-Specification.md#sec-007--kesatuan-perubahan-dan-bukti), [SEC-008](OS-SRS-001_Software-Requirements-Specification.md#sec-008--persaingan-lintas-kanal) |
 
 ## Alur panel
 

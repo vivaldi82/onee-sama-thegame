@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-001 |
 | Title | Economy Design Document |
-| Version | 0.8.2 |
+| Version | 0.8.3 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -27,7 +27,7 @@ Dokumen pendamping: [hitungan uang masuk dan keluar](OS-ECO-002_Faucet-Sink-Mode
 
 ## 2. Hal yang perlu diputuskan setelah simulasi
 
-TASK-070 menunjukkan bahwa potongan pasar saja tidak menahan uang, bahkan pada 40%. PO memilih titipan harian, upah dan potongan tetap, serta Toko Onee-sama yang menjual bekal belajar, benda koleksi dan hiasan (OQ-163, OQ-165, CR-021). Calon ini lulus TASK-077 menurut OQ-166, tetapi tidak menurut ketiga cara penilaian lama. Angka di §3 dibekukan paling cepat setelah TASK-071. Karena potongan tetap, temuan 2 di bawah tidak berlaku lagi.
+TASK-070 menunjukkan bahwa potongan pasar saja tidak menahan uang, bahkan pada 40%. PO memilih titipan harian, upah dan potongan tetap, serta Toko Onee-sama yang menjual bekal belajar, benda koleksi dan hiasan (OQ-163, OQ-165, CR-021). PO menyetujui CR-021 pada 2027-01-01 14:26. Calon ini lulus TASK-077 menurut OQ-166, tetapi tidak menurut ketiga cara penilaian lama. Angka di §3 dibekukan paling cepat setelah TASK-078 dan TASK-071. Karena potongan tetap, temuan 2 di bawah tidak berlaku lagi.
 
 Keempat temuan ini berasal dari pembacaan aturan dan hitungan Claude. TASK-070 dan TASK-071 mengujinya sebelum PO memilih.
 
@@ -129,6 +129,7 @@ Saldo tidak direset setelah permainan dibuka. Bila simulasi menunjukkan perlu di
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.8.3 | 2027-01-01 | CR-021 disetujui PO |
 | 0.8.2 | 2027-01-01 | Hasil TASK-077 |
 | 0.8.1 | 2027-01-01 | Upah dan potongan tetap, kandidat Toko Onee-sama (ECO-047 sampai ECO-049) |
 | 0.8 | 2027-01-01 | Pengali EXP praktik dengan alat. `TANGGA_BIAYA_PASAR` menjadi ECO-046 karena ECO-030 sudah milik `ENERGI_AKSI` |

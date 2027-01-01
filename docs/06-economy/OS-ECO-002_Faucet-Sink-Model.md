@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-002 |
 | Title | Faucet & Sink Model |
-| Version | 0.5 |
+| Version | 0.5.1 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -98,8 +98,8 @@ Sisanya menjadi saldo pemain. Titipan memindahkan sekitar 220 RC per pemain per 
 | ECO-102 | Akun baru mengambil modal awal lalu memindahkannya | 340 per akun, sekali | Modal kecil dan cair bertahap | TASK-070 |
 | ECO-103 | Paket besar untuk memperkecil potongan tetap | Penyerap utama hampir hilang | Potongan persentase | TASK-070 |
 | ECO-104 | Satu pembelian mahal menaikkan acuan hadiah permintaan Onee-sama | Hadiah minimum ikut naik | Nilai tengah, sedikitnya 3 penjual dan 3 pembeli | TASK-071 |
-| ECO-105 | Akun tambahan menaikkan jumlah pemain aktif agar pekan bebas potongan | Potongan hilang satu pekan untuk semua | Gugur bila CR-021 disahkan, karena potongan tetap setiap pekan | TASK-071 |
-| ECO-106 | Menunda penyelesaian penjualan sampai pekan bebas | Potongan berkurang | Gugur bila CR-021 disahkan, karena potongan tetap setiap pekan | TASK-071 |
+| ECO-105 | Akun tambahan menaikkan jumlah pemain aktif agar pekan bebas potongan | Potongan hilang satu pekan untuk semua | Gugur, karena potongan tetap setiap pekan (CR-021) | TASK-071 |
+| ECO-106 | Menunda penyelesaian penjualan sampai pekan bebas | Potongan berkurang | Gugur, karena potongan tetap setiap pekan (CR-021) | TASK-071 |
 | ECO-107 | Barang Toko atau barang cerita dijual kembali di atas harga beli | Untung tanpa kerja | `HARGA_SISTEM` di atas harga wajar dan jatah harian | TASK-071 |
 | ECO-108 | Kit, bengkel dan perawatan digabung sehingga bahan bertambah tanpa biaya | Barang membanjir | Kit memberi bahan terikat, tambahan bengkel dihitung per 16 unit | TASK-071 |
 
@@ -107,6 +107,7 @@ Sisanya menjadi saldo pemain. Titipan memindahkan sekitar 220 RC per pemain per 
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.5.1 | 2027-01-01 | CR-021 disetujui PO |
 | 0.5 | 2027-01-01 | Arus menurut draf kedua CR-021. ECO-105 dan ECO-106 gugur pada potongan tetap |
 | 0.4 | 2027-01-01 | Asumsi pemakaian energi dibantah TASK-070 |
 | 0.3 | 2026-12-31 | Draf awal, tiga profil dan delapan sumber tersembunyi |

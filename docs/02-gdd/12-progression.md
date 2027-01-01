@@ -14,9 +14,9 @@ GAME-442 Quest menjadi jalur progres utama. Aksi dasar, `work`, latihan, praktik
 
 GAME-443 `work` memberi EXP pemain dan profesi aktif. Latihan GAME-239 hanya menambah EXP profesi itu. Praktik hanya memberi EXP pemain. Pekerjaan dasar, lintas profesi pada graf dan pekerjaan lanjutan memberi EXP profesi aktif pelaksana (GAME-214, GAME-215, OQ-037, CR-002, USULAN, CR-005).
 
-GAME-444 Quest harian dan mingguan memberi EXP pemain dan EXP profesi aktif, agar quest tetap menjadi jalur kemajuan utama. Ujian memberi EXP profesi aktif. Quest pemula, achievement dan event memberi EXP pemain saja (USULAN, OQ-025, OQ-037, CR-003).
+GAME-444 Quest harian dan mingguan memberi EXP pemain dan EXP profesi aktif, agar quest tetap menjadi jalur kemajuan utama. Ujian memberi EXP profesi aktif. Quest pemula, achievement dan event memberi EXP pemain saja. Titipan GAME-706 memberi EXP pemain dan EXP profesi aktif (USULAN, OQ-025, OQ-037, CR-003, CR-021).
 
-GAME-445 Setiap sumber progres biasa memberi `EXP_SUMBER` pada jalur yang dituju, dibedakan per tahap barang untuk praktik dan terpisah untuk latihan. Bonus cerita mengikuti GAME-233 dan GAME-234. Level naik saat EXP kumulatif mencapai `AMBANG_EXP` berikutnya, dengan selisih ambang yang meningkat hingga `LEVEL_MAKSIMUM` tiap jalur (USULAN, CR-005).
+GAME-445 Setiap sumber progres biasa memberi `EXP_SUMBER` pada jalur yang dituju, dibedakan per tahap barang untuk praktik dan terpisah untuk latihan. EXP praktik dengan alat buatan Blacksmith lebih besar daripada barang lain pada tahap yang sama. Bonus cerita mengikuti GAME-233 dan GAME-234. Level naik saat EXP kumulatif mencapai `AMBANG_EXP` berikutnya, dengan selisih ambang yang meningkat hingga `LEVEL_MAKSIMUM` tiap jalur (USULAN, CR-005, CR-021).
 
 GAME-446 Saat level profesi mencapai `LEVEL_RESEP`, resep tersedia bila tahapnya juga terbuka. Level pemain tampil di profil sebagai gengsi dan hanya dipakai untuk mencocokkan lawan pencurian GAME-644 (PO 2026-12-24. Syarat `LEVEL_RESEP`: USULAN).
 

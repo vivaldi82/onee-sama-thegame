@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-SRS-002 |
 | Title | Use Case & User Story Catalogue |
-| Version | 1.4 |
+| Version | 1.5 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-016, CR-017 dan CR-020 |
+| Approved By | Vivaldi (Product Owner), CR-016, CR-017, CR-020 dan CR-021 |
 | Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-012, CR-013, CR-016, CR-017, CR-020 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-012, CR-013, CR-016, CR-017, CR-020, CR-021 |
 | Supersedes | — |
 
 # Katalog use case dan user story
@@ -25,7 +25,7 @@ Panel admin memiliki jatah sendiri untuk 5 aksi yang mengubah data per akun dala
 
 ## Alur pemain
 
-Acuan alur pemain adalah [GDD 1.8](../02-gdd/OS-GDD-001_Game-Design-Document.md). Status USULAN tetap mengikuti aturan asal. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) dan [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) berlaku pada alur terkait. Pada rilis pertama, UC-003 sampai UC-008, UC-011 dan UC-014 belum tersedia ([OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md)). Pemeriksaan pembuat memakai asal tercatat tanpa menyimpulkan independensi akun (OQ-030).
+Acuan alur pemain adalah [GDD 1.10](../02-gdd/OS-GDD-001_Game-Design-Document.md). Status USULAN tetap mengikuti aturan asal. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) dan [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) berlaku pada alur terkait. Pada rilis pertama, UC-003 sampai UC-008, UC-011 dan UC-014 belum tersedia ([OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md)). Pemeriksaan pembuat memakai asal tercatat tanpa menyimpulkan independensi akun (OQ-030).
 
 ### UC-001 · Menempa perlengkapan lanjutan
 
@@ -48,11 +48,11 @@ Sebagai pembeli, saya ingin memeriksa asal dan harga seluruh paket sebelum memba
 | Unsur | Rincian |
 |---|---|
 | Aktor | Penjual dan pembeli berbeda. |
-| Prasyarat | Stok bebas, tempat penawaran tersedia dan harga melebihi biaya pasar penuh. |
-| Alur utama | Penjual memasang paket. Sistem menyisihkan stok. Pembeli memeriksa isi, harga dan tarif, lalu membeli seluruh paket sebelum tenggat. |
+| Prasyarat | Stok bebas, tempat penawaran tersedia dan harga melebihi potongannya. |
+| Alur utama | Penjual memasang paket. Sistem menyisihkan stok. Pembeli memeriksa isi, harga dan potongan, lalu membeli seluruh paket sebelum tenggat. |
 | Alternatif | Penjual menarik paket yang belum laku atau membiarkannya kedaluwarsa. Stok kembali tanpa potongan. |
 | Kegagalan | Pembelian sendiri (OQ-088), perubahan isi atau saldo bebas yang kurang menggagalkan pembelian tanpa pelunasan. |
-| Hasil | Pembeli memperoleh paket utuh. Penjual menerima harga setelah potongan pekan penyelesaian dan pemberitahuan bila diaktifkan. |
+| Hasil | Pembeli memperoleh paket utuh. Penjual menerima harga setelah potongan dan pemberitahuan bila diaktifkan. |
 | FR terkait | FR-009, FR-018, FR-019, FR-020, FR-077, FR-078, FR-084 |
 
 ### UC-003 · Menawar barang langka
@@ -154,6 +154,34 @@ Sebagai pemain, saya ingin mengetahui akibat pengikatan alat sebelum memakainya 
 | Kegagalan | Jika harga, unit atau biaya hitungan berubah, praktik batal tanpa pelunasan, ikatan atau biaya kegiatan. |
 | Hasil | Penjual menerima hasil bersih. Alat tetap utuh di ruang belajar. Hitungan, energi, jeda dan EXP pemain mengikuti satu praktik tanpa EXP profesi. |
 | FR terkait | FR-003, FR-004, FR-026, FR-075 |
+
+### UC-026 · Mengisi titipan Onee-sama
+
+Sebagai pemain, saya ingin mengisi titipan hari ini agar memperoleh EXP dan menaikkan benda koleksi pilihan saya.
+
+| Unsur | Rincian |
+|---|---|
+| Aktor | Pemain dan pembuat barang yang berbeda. |
+| Prasyarat | Quest pemula selesai dan titipan hari ini belum diisi. |
+| Alur utama | Pemain membaca profesi, tahap dan jumlah yang diminta, membeli barangnya di pasar bila belum punya, memilih benda koleksi, lalu menyerahkan barang. |
+| Alternatif | Bila profesi yang diminta tidak memiliki penawaran, pemain berganti profesi tanpa biaya. Bila tahapnya tidak tersedia, pemain menyerahkan tahap lain. Titipan boleh dilewati. |
+| Kegagalan | Barang Toko, terikat, buatan sendiri atau alat terpakai ditolak dan tetap dimiliki. |
+| Hasil | Barang keluar dari peredaran. EXP dan satu tingkat koleksi diterima sekali, tanpa uang. |
+| FR terkait | FR-018, FR-068, FR-078, FR-159 |
+
+### UC-027 · Berbelanja di Toko Onee-sama
+
+Sebagai pemain, saya ingin memilih sendiri apa yang saya beli agar uang saya menjadi EXP atau tampilan profil.
+
+| Unsur | Rincian |
+|---|---|
+| Aktor | Pemain. |
+| Prasyarat | Saldo bebas cukup dan jatah hari itu masih ada. |
+| Alur utama | Pemain memilih bekal belajar, benda koleksi bulan ini atau hiasan profil, memeriksa harga dan sisa jatah, lalu membeli. |
+| Alternatif | Benda yang sudah dimiliki naik satu tingkat. |
+| Kegagalan | Jatah habis, tingkat sudah penuh, hiasan sudah dimiliki atau saldo kurang menggagalkan pembelian tanpa biaya. |
+| Hasil | Uang keluar dari ekonomi sekali. Bekal memberi EXP profesi aktif. Koleksi dan hiasan terikat pada akun dan hanya mengubah tampilan. |
+| FR terkait | FR-021, FR-022, FR-068, FR-160 |
 
 ## Fungsi web admin
 
