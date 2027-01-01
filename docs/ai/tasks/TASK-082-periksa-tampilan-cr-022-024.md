@@ -1,4 +1,4 @@
-# TASK-081: Memeriksa tampilan CR-022, CR-023 dan CR-024
+# TASK-082: Memeriksa tampilan CR-022, CR-023 dan CR-024
 
 - Dibuat oleh: Claude
 - Tanggal: 2027-01-01
@@ -39,7 +39,7 @@ Coba setiap alur dengan papan ketik pada 1440 × 900 dan 390 × 844.
 - Hal yang tidak ada di dokumen ditulis sebagai OPEN QUESTION.
 - Jangan membahas gambar Onee-sama.
 - Pakai Chrome yang sudah terpasang dengan profil sementara baru dan `--headless=new`, dilayani dari 127.0.0.1. Jangan memakai profil atau login PO. Hentikan hanya program yang dijalankan tugas ini. Jangan memasang dependensi.
-- Hasil disimpan di cabang `claude/task-081-periksa-tampilan`. Jangan melakukan push ke `main`.
+- Hasil disimpan di cabang `claude/task-082-periksa-tampilan`. Jangan melakukan push ke `main`.
 
 ## Output yang diharapkan
 Bagian Hasil pada berkas ini:
