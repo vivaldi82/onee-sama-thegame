@@ -69,7 +69,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Instruksi PO: tidak ada yang baru. Koordinator meminta tampilan menyusul ketiga CR yang sudah disetujui.
 - Dikerjakan oleh Claude: menambah halaman dugaan akun ganda dan permintaan Onee-sama pada sketsa Owner, memperbarui sketsa situs, menyesuaikan lima dokumen UX dan menulis TASK-082. Kedua sketsa lulus uji alur pada 1440 × 900 dan 390 × 844. Codex belum mengerjakan bagiannya.
 - Berkas berubah: `drafts/situs-pemain/`, `drafts/dashboard-owner/`, OS-UX-001 0.8, OS-UX-002 0.7, OS-UX-003 0.8, OS-UX-004 0.9, OS-UX-005 0.12, TASK-082, `docs/ai/HANDOFF.md`. Semuanya di cabang `claude/phase10-situs-pemain`.
-- Keputusan / OQ baru: tidak ada. Tafsir Claude: pilihan permintaan berlaku sampai diganti atau selesai, benda set lama yang belum dimiliki boleh dipilih, dan ECO-211 memakai saldo pemain aktif.
+- Keputusan / OQ baru: tidak ada. Tafsir Claude: pilihan permintaan berlaku sampai diganti atau selesai, dan benda set lama yang belum dimiliki boleh dipilih. Rumus ECO-211 mengikuti OS-ECO-004 0.9.1 di cabang `claude/phase7-ekonomi`.
 - Berikutnya: Codex mengerjakan TASK-082. PO menilai halaman baru.
 
 ### 2027-01-01 17:42 — Claude — Tiga ukuran ekonomi diterapkan, OQ-082 ditanyakan lagi

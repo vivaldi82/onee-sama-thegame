@@ -99,7 +99,7 @@ PO memilih "Tambahkan keduanya" pada 2026-12-31 17:59 untuk barang buatan yang l
 | Barang buatan yang laku, per profesi | Unit buatan periode ini yang sudah dibeli atau diserahkan untuk permintaan ÷ unit yang dibuat periode ini. Setiap unit dihitung sekali meski dijual ulang, sehingga hasilnya paling tinggi 100%. Stok lama dan barang sistem tidak ikut. Tanpa produksi, tampilkan "belum ada data" | Memperlihatkan seberapa banyak hasil kerja yang sampai ke pemain lain (RSK-019). Uang dan jumlah pemain tidak menunjukkannya | Asal unit harus tetap tercatat setelah tumpukan dipecah, digabung atau berpindah. Barang yang dibuat menjelang akhir periode punya lebih sedikit waktu untuk laku. Angka ini tidak menunjukkan stok yang tersisa |
 | Uang di 10% pemain teratas | Saldo 10% akun aktif terkaya ÷ saldo semua akun aktif, dengan jumlah akun dibulatkan ke atas. Himpunan akun aktif dibentuk ulang pada setiap periode | OQ-040 meminta konsentrasi uang diukur. Batas sehat paling banyak 30% ditetapkan PO (OQ-162, ECO-209) | Pada kurang dari 30 akun, kelompok ini hanya 1 sampai 3 orang |
 | Perputaran antarpemain | Nilai Rosa Coins dari pemain ke pemain ÷ nilai semua Rosa Coins yang berpindah, selama 7 hari permainan. Pasar, permintaan pemain dan jual langsung dihitung sebesar uang yang diterima. Pembaginya adalah pembilang ditambah uang masuk dan uang keluar. Uang yang disisihkan atau dikembalikan dan koreksi tidak ikut. Jumlah transaksi antarpemain tampil di sampingnya | Mengukur sasaran 10% di OS-CHT-001 (OQ-022) | Sasaran sedikitnya 10% sudah diputuskan PO. Syarat data cukup menunggu Phase 7. Jual langsung belum ada pada rilis pertama |
-| Uang per pemain aktif | Saldo pemain aktif dibagi jumlah pemain aktif, dibanding empat bulan sebelumnya (ECO-211) | Memperlihatkan apakah uang menumpuk pada pemain yang masih bermain. Batas sehat naik paling banyak 20% ditetapkan PO (OQ-162). Di atas itu, Owner memeriksa menurut OS-ECO-001 §5 | OS-ECO-004 belum merinci apakah saldo akun tidak aktif ikut dihitung. Rumus ini usulan Claude. Ringkasan harian pada rancangan data menyimpan keduanya, sehingga pilihan mana pun dapat dihitung. Saldo bebas, beku dan yang disisihkan dijumlahkan |
+| Uang per pemain aktif | Saldo pemain aktif dibagi jumlah pemain aktif, dibanding nilai yang sama 120 hari permainan sebelumnya (ECO-211) | Memperlihatkan apakah uang menumpuk pada pemain yang masih bermain. Batas sehat naik paling banyak 20% ditetapkan PO (OQ-162). Di atas itu, Owner memeriksa menurut OS-ECO-001 §5 | Saldo bebas, beku dan yang disisihkan dijumlahkan. Saldo akun tidak aktif tidak dihitung |
 
 Garis 60% pada sketsa memakai sasaran penjualan Builder dari simulasi. PO belum menetapkannya sebagai batas permainan. Garis itu hanya tampil pada baris Builder.
 
@@ -108,7 +108,7 @@ Garis 60% pada sketsa memakai sasaran penjualan Builder dari simulasi. PO belum 
 Ringkasan harian pada OS-ARC-001 §12 belum cukup untuk angka berikut:
 
 - saldo dan keanggotaan akun aktif pada jam pembanding, untuk uang di 10% pemain teratas;
-- jumlah saldo dan jumlah pemain aktif empat bulan sebelumnya, untuk uang per pemain aktif;
+- jumlah saldo dan jumlah pemain aktif 120 hari permainan sebelumnya, untuk uang per pemain aktif;
 - waktu produksi, profesi pembuat dan penyerahan pertama setiap unit, untuk barang yang laku;
 - satu waktu hitung yang sama untuk saldo, ledger, pekerjaan dan audit.
 
@@ -120,7 +120,7 @@ Ringkasan harian pada OS-ARC-001 §12 belum cukup untuk angka berikut:
 | Harga rata-rata | Rata-rata selalu tampil. Perubahannya dinilai bila jumlah pembelian minimum tercapai pada kedua periode, menunggu Phase 7. Syarat ini terpisah dari `JUMLAH_ACUAN` pada FR-085 |
 | Pendapatan dan barang laku per profesi | Jumlah pemain aktif minimum, menunggu Phase 7 |
 | Uang di 10% pemain teratas | Jumlah akun aktif minimum, menunggu Phase 7 |
-| Uang per pemain aktif | Enam bulan setelah pembukaan, yaitu dua bulan pembukaan ditambah empat bulan pembanding. Sebelum itu nilainya tampil tanpa penilaian |
+| Uang per pemain aktif | Hari ke-180, karena pembanding paling awal ialah hari ke-60. Sebelum itu nilainya tetap tampil dengan tulisan Belum cukup data |
 | Perputaran antarpemain | Jumlah transaksi minimum, menunggu Phase 7 |
 
 Profesi tanpa pemain aktif menampilkan "belum ada data", sedangkan pemain aktif tanpa penerimaan menghasilkan nol (FR-143).
