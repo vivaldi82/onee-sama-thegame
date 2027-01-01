@@ -217,6 +217,7 @@ Muat skill hanya bila jenis tugas cocok. Satu skill per kebutuhan; jangan memuat
 | Menulis atau menyunting dokumen, register, brief, teks dialog Onee-sama | + `antislop-copywriting` |
 | Kode (Phase 13+), termasuk komentar kode | + `antislop-code` |
 | UI web Next.js (Phase 13+) | + `antislop-ui`, `antislop-human`, `antislop-layoutmobile`, `frontend-design`, `react-best-practices`. Skill gaya visual (taste-*, brutalist, minimalist, soft, impeccable, stitch) baru dipakai setelah arah visual diputuskan PO, satu saja |
+| Gerakan dan animasi pada situs atau aplikasi Owner, termasuk sketsa | + `onee-sama-ui-motion` bila terpasang. Codex memakai OS-UX-004 §3 bagian Gerakan dan OS-UX-005 §5.1 |
 | Debugging, pengujian (Phase 13+) | Claude: `superpowers:systematic-debugging`, `superpowers:test-driven-development`. Codex: cukup skill wajib |
 
 Dilarang untuk proyek ini:

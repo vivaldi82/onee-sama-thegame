@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-004 |
 | Title | Web Admin UX Specification & Wireframes |
-| Version | 0.5 |
+| Version | 0.6 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -55,6 +55,33 @@ Menu berada di kiri (OQ-139). Kesembilan halaman selalu terlihat. Hak akses staf
 | Data pemain lain | Hanya isi profil publik yang dikirim ke peramban, termasuk saat alamat halaman dibuka langsung |
 | Papan ketik | Semua kontrol dapat dicapai dengan Tab, dengan garis fokus yang jelas |
 | Status | Selalu ditulis dengan kata, tidak hanya warna |
+
+### Gerakan
+
+Arahan PO (2027-01-01 10:22): "Ok saya melihat UI Animation yang kelihatannya bagus untuk kamu pelajari, [...] install ini sebagai skill dan terapkan di UI Website dan Admin panel kita". Rujukannya [React Bits](https://github.com/DavidHDev/react-bits). PO meminta versi Pro diabaikan (10:24). Sketsa memakai polanya dengan kode sendiri. Gerakan aplikasi Owner ada di OS-UX-005 bagian 5.1.
+
+| Saat | Gerakan | Pola asal |
+|---|---|---|
+| Pindah menu, tab atau pilihan | Latar merah anggur meluncur ke pilihan baru dan sedikit memipih di tengah jalan | PillNav, RubberSegment, GlideSelect |
+| Saklar ditekan | Bulatan memanjang saat bergeser | SquishSwitch |
+| Saldo berubah | Hanya digit yang berubah yang bergulir | Counter |
+| Tombol menunggu server | Tombol menyusut menjadi lingkaran dengan putaran, lalu hasilnya ditampilkan | SlideCommit, StatusMark |
+| Hadiah diambil | Kelopak mawar menyebar sekali dari tombol | ClickSpark |
+| Baris berkurang atau berpindah | Baris lain bergeser ke tempat barunya | AnimatedList |
+| Kabar singkat | Garis menunjukkan sisa waktu. Kabar berhenti menghitung saat disorot dan dapat digeser ke bawah | SwipeToast |
+| Kursor di atas kartu | Cahaya lembut mengikuti kursor | SpotlightCard |
+| Gambar barang pada rincian | Miring mengikuti kursor. Barang bermutu tinggi mendapat satu kilatan saat dibuka | TiltedCard, GlareHover |
+| Halaman sambutan dibuka | Judul muncul kata demi kata, satu kali | SplitText |
+
+1. Gerakan menjawab tindakan pemain atau menunjukkan perubahan keadaan. Tidak ada gerakan hiasan yang berulang terus. Putaran pada tombol berhenti saat server menjawab.
+2. Perubahan kecil berlangsung 0,12 sampai 0,34 detik. Kemunculan isi paling lama 0,65 detik. Kelopak hadiah dan kilatan barang boleh sampai 0,9 detik karena tidak menutupi isi. Kurvanya `cubic-bezier(.18,.78,.22,1)`.
+3. Angka dan tombol langsung bisa dibaca dan dipakai. Tidak ada angka yang dihitung naik dari nol.
+4. Utamakan gerak posisi, ukuran skala dan `opacity`, karena ringan untuk ponsel. Perubahan lebar hanya untuk tombol yang sedang menunggu, dan gerak latar hanya untuk kilatan barang.
+5. Pada mode gerak minimal semua gerakan mati dan hasil akhirnya langsung tampil. Arti keadaan tidak boleh bergantung pada gerakan.
+6. Latar WebGL atau kanvas, efek kursor, teks berjalan dan teks berkedip tidak dipakai karena berat atau mengganggu bacaan.
+7. React Bits berlisensi MIT dengan Commons Clause. Kodenya boleh dipakai di dalam situs dan aplikasi, tetapi komponennya tidak boleh dijual atau dibagikan ulang sebagai pustaka. Komponen yang memerlukan pustaka tambahan, misalnya `motion` atau `gsap`, perlu alasan tertulis dan persetujuan PO (RULEBOOK §5.12).
+
+Pola yang cocok tetapi belum dipakai: HoldButton untuk tindakan Owner yang tidak dapat dibatalkan, FuseButton untuk waktu membatalkan, Stepper untuk penyerahan tiga langkah dan ActivityRibbon untuk grafik panjang.
 
 ### Arah warna
 

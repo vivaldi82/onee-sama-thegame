@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-005 |
 | Title | Onee-sama Owner Dashboard |
-| Version | 0.8 |
+| Version | 0.9 |
 | Status | Working Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
@@ -31,7 +31,7 @@ Versi 0.7 menerapkan hasil pemeriksaan Codex pada [TASK-059](../ai/tasks/TASK-05
    - paling banyak tiga hal yang perlu diperiksa, masing-masing satu kalimat dan tombol Lihat;
    - empat kartu: uang beredar, uang masuk, uang keluar dan pemain aktif. Isinya angka, perubahan, gambar data kecil dan keadaan;
    - satu grafik uang masuk dan keluar per hari penuh.
-2. Kartu atau tombol Lihat membuka panel di kanan. Panel memuat batas sehat, arti, dampak, hal yang bisa diperiksa, rincian dan cara menghitung. Rumus tetap tertutup sampai dibuka. Rincian selanjutnya ada di halaman Ekonomi, dengan tab Uang, Profesi, Harga pasar dan Barang laku. Uang di 10% pemain teratas, perbandingan uang keluar dengan uang masuk dan perputaran antarpemain ada di tab Uang.
+2. Kartu atau tombol Lihat membuka pop up di tengah layar. Pop up memuat batas sehat, arti, dampak, hal yang bisa diperiksa, rincian dan cara menghitung. Rumus tetap tertutup sampai dibuka. Rincian selanjutnya ada di halaman Ekonomi, dengan tab Uang, Profesi, Harga pasar dan Barang laku. Uang di 10% pemain teratas, perbandingan uang keluar dengan uang masuk dan perputaran antarpemain ada di tab Uang.
 3. Kalimat dampak memakai "dapat". Hal yang berubah bersamaan ditulis "pada waktu yang sama", tanpa menyebutnya sebagai penyebab. Kata "karena" tidak dipakai untuk menjelaskan perubahan angka. Kalimat hanya menyebut hal yang dihitung layar. Dugaan tentang alasan pemain, kelangkaan atau barang menumpuk diganti dengan hal yang perlu diperiksa.
 4. Keadaan ditulis dengan kata: Perlu diperiksa, Dalam batas, Batas belum ada, atau Belum cukup data. Warna keadaan selalu disertai kata.
 5. Semua kalimat berasal dari Message Catalogue dan dipilih menurut aturan tetap. Layar tidak mengarang penjelasan baru.
@@ -39,10 +39,10 @@ Versi 0.7 menerapkan hasil pemeriksaan Codex pada [TASK-059](../ai/tasks/TASK-05
 
 | Keadaan | Yang tampil |
 |---|---|
-| Batas sudah ada | Garis batas sehat di panel. Jumlah masalah pada kalimat teratas hanya menghitung angka ekonomi di luar batas, sedangkan kasus pemain tidak dihitung. Uang masuk, uang keluar dan perbandingan keduanya berasal dari arus yang sama, sehingga paling banyak dihitung satu masalah. Masalah diurutkan menurut jarak dari batas dibagi lebar batas. Batas satu sisi memakai nilai batas itu sebagai pembagi (OQ-147) |
+| Batas sudah ada | Garis batas sehat di pop up. Jumlah masalah pada kalimat teratas hanya menghitung angka ekonomi di luar batas, sedangkan kasus pemain tidak dihitung. Uang masuk, uang keluar dan perbandingan keduanya berasal dari arus yang sama, sehingga paling banyak dihitung satu masalah. Masalah diurutkan menurut jarak dari batas dibagi lebar batas. Batas satu sisi memakai nilai batas itu sebagai pembagi (OQ-147) |
 | Batas belum ada | Naik atau turun tanpa penilaian. Perubahan diurutkan menurut persentase terbesar tanpa memandang arahnya. Arus uang diwakili uang masuk atau uang keluar, mana yang berubah lebih besar |
 | Data masih sedikit | Nilai dan tulisan Belum cukup data, tanpa perubahan dan tanpa peringatan ekonomi. Kasus pemain tetap tampil bila ada. Garis sasaran tidak tampil. Grafik di Ringkasan muncul setelah satu pekan penuh. Tab Uang tetap menampilkan batang untuk hari yang sudah ada |
-| Gagal memuat | Angka terakhir beserta waktu perhitungannya. Angka, grafik, pembanding dan isi panel berasal dari perhitungan yang sama |
+| Gagal memuat | Angka terakhir beserta waktu perhitungannya. Angka, grafik, pembanding dan isi pop up berasal dari perhitungan yang sama |
 
 Rincian per profesi dan angka yang belum cukup data tidak masuk urutan di Ringkasan.
 
@@ -61,7 +61,7 @@ Periode adalah 7 hari permainan terakhir termasuk hari ini, dimulai pukul 00.00 
 | Pendapatan rata-rata | Uang yang diterima dari pemain lain setelah potongan, ditambah hadiah uang permintaan Onee-sama, dibagi jumlah pemain aktif profesi itu. Penerimaan masuk ke profesi yang aktif saat uang diterima. Upah `work`, quest pemula, hadiah tujuh hari dan koreksi tidak ikut. Pengeluaran tidak dikurangkan | Ledger, FR-143, OQ-117 dan OQ-122 | Menunggu Phase 7. `TOLERANSI_PENDAPATAN` menilai pendapatan per energi, sehingga tidak dipakai di sini |
 | Harga rata-rata | Jumlah harga sebelum potongan dibagi jumlah unit, menurut jenis, tahap, tingkat dan mutu. Semua pembelian dalam periode ikut, termasuk untuk praktik | Pembelian penawaran pasar, OQ-123 | Menunggu Phase 7 |
 
-Kartu Uang beredar menampilkan pertumbuhan sejak awal periode. Kartu lain menampilkan perubahan terhadap pekan lalu. Panel menyebutkan dasar perbandingannya.
+Kartu Uang beredar menampilkan pertumbuhan sejak awal periode. Kartu lain menampilkan perubahan terhadap pekan lalu. Pop up menyebutkan dasar perbandingannya.
 
 Koreksi Owner bukan sumber atau pengeluaran permainan. Koreksi tampil terpisah agar perubahan uang tetap cocok:
 
@@ -136,7 +136,9 @@ Profesi tanpa pemain aktif menampilkan "belum ada data", sedangkan pemain aktif 
 
 ### 5.1 Gerakan
 
-Arahan PO (19:01): "Tetap perhatikan Animasinya agar saya tetap nyaman menggunakannya sebagaimana kamu mengurus web calc-it-out". Tempo dan kurva utama diambil dari kode web Calc It Out. Nilai panel dan grafik disesuaikan untuk aplikasi ini.
+Arahan PO (19:01): "Tetap perhatikan Animasinya agar saya tetap nyaman menggunakannya sebagaimana kamu mengurus web calc-it-out". Tempo dan kurva utama diambil dari kode web Calc It Out. Nilai pop up dan grafik disesuaikan untuk aplikasi ini. Luncuran menu, cahaya kartu dan garis pandu mengikuti pola React Bits dengan kode sendiri. Aturan pemilihan dan lisensinya ada di [OS-UX-004, Gerakan](OS-UX-004_Web-UX-and-Wireframes.md#gerakan).
+
+Panel kanan diganti pop up di tengah pada 2027-01-01 karena PO tidak menyukai rincian di sisi kanan pada situs (09:54). PO belum menilai perubahan ini di aplikasi Owner.
 
 | Saat | Gerakan | Lama |
 |---|---|---|
@@ -144,15 +146,18 @@ Arahan PO (19:01): "Tetap perhatikan Animasinya agar saya tetap nyaman menggunak
 | Aplikasi dibuka | Garis grafik muncul dari kiri ke kanan | 0,62 detik |
 | Pindah halaman atau tab | Isi muncul dan naik 10 px | 0,36 detik |
 | Tab Barang laku dibuka | Batang memanjang dari kiri | 0,45 detik |
-| Panel dibuka | Panel bergeser 32 px dari kanan, latar meredup | 0,29 dan 0,22 detik |
-| Panel ditutup | Panel dan latar memudar | 0,15 detik |
+| Pop up dibuka | Pop up membesar dari 96% di tengah layar, latar meredup | 0,29 dan 0,22 detik |
+| Pop up dibuka | Penanda batas bergeser ke tempatnya dan batang rincian memanjang | 0,5 dan 0,45 detik |
+| Pop up ditutup | Pop up dan latar memudar | 0,15 detik |
+| Pilihan menu atau tab berganti | Latar merah anggur meluncur ke pilihan baru | 0,34 detik |
 | Kursor di atas kartu atau tombol Lihat | Naik 2 px | 0,24 detik |
 | Tombol ditekan | Mengecil ke 96,5%, kartu ke 98,5% | 0,24 detik |
-| Kursor di atas grafik | Keterangan hari muncul | 0,18 detik |
+| Kursor di atas kartu | Cahaya lembut mengikuti kursor | 0,24 detik untuk muncul |
+| Kursor di atas grafik | Keterangan hari muncul dan garis pandu meluncur ke hari itu | 0,18 dan 0,2 detik |
 
 - Satu kurva untuk gerakan masuk, tekan dan geser: `cubic-bezier(.18,.78,.22,1)`.
 - Angka langsung terbaca saat aplikasi dibuka. Angka tidak dihitung naik dari nol.
-- Pembukaan hanya terjadi sekali. Membuka dan menutup panel tidak mengulang gerakan kartu atau grafik.
+- Pembukaan hanya terjadi sekali. Membuka dan menutup pop up tidak mengulang gerakan kartu atau grafik.
 - Tidak ada gerakan yang berulang terus.
 - Semua gerakan mati bila Windows diatur mengurangi animasi.
 
