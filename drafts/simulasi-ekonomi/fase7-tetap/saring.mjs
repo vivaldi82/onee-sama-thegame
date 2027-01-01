@@ -17,6 +17,8 @@ function hitung({nama,o,cara,benih,n}){
   const gagal=Object.entries(syarat).map(([k,f])=>[k,c(r=>!f(r.data))]).filter(([,v])=>v).map(v=>v.join(':')).join(' ')
   const hari=k=>median(rows.flatMap(r=>r.cohort[k]))
   return [nama,cara,[c(r=>Object.values(syarat).every(f=>f(r.data))),c(r=>syarat.stabil(r.data)&&sisa(r)),c(r=>r.tanpaPergi<=.1&&sisa(r))].join('/'),
+    // Usulan: goyangan 20% tanpa koreksi, tetapi kenaikan empat bulan paling banyak 20%.
+    'usulan '+c(r=>r.data.drift13<=.2&&r.data.long<=1.2&&sisa(r)),
     'uang180/60 '+m(r=>r.data.long).toFixed(2),'saldo '+m(r=>r.data.m60).toFixed(0)+'>'+m(r=>r.data.m180).toFixed(0),'top10 '+m(r=>r.snapshots[180].top).toFixed(2),
     jobs.map(j=>(d[j].saldo/d[j].akun/rata).toFixed(2)).join(' '),'hari '+hari('awal')+'/'+hari('baru'),'tk '+m(r=>r.tingkat).toFixed(1),'goyang rata2 '+m(r=>mean(r.koreksi.map(Math.abs))).toFixed(3)+' <=20%:'+c(r=>r.tanpaPergi<=.2),'fest/bonus '+m(r=>r.hari.festival).toFixed(0)+'/'+m(r=>r.hari.bonus).toFixed(0),'gagal '+gagal].join(' | ')
 }

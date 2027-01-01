@@ -448,6 +448,10 @@ export function simulate({size,minat,seed,x,alt=false,diagnosis}){
       const cost=x.rumah.pilih?x.rumah.harga.findLast(h=>h+x.rumah.sisa<=a.cash)??Infinity:x.rumah.harga[Math.min(a.tingkat,x.rumah.harga.length-1)]
       if(a.cash>=cost+x.rumah.sisa){book(a,'kosmetik',cost);a.tingkat++;if(x.rumah.exp)gain(a,x.rumah.exp)}
     }
+    // Koleksi: tiap hari hadir pemain boleh membeli beberapa kotak murah selama simpanannya cukup.
+    if(x.koleksi && a.suka<x.koleksi.suka){
+      for(let i=0;i<x.koleksi.maks && a.cash>=x.koleksi.harga+x.koleksi.sisa && rumah()<x.koleksi.minat;i++) book(a,'kosmetik',x.koleksi.harga)
+    }
     // Barang besar mingguan, juga dibeli pemain yang menolak barang harian.
     if(x.besar && !dow && rumah()<x.besar.minat){
       const cost=x.besar.harga.findLast(h=>h+x.besar.sisa<=a.cash)

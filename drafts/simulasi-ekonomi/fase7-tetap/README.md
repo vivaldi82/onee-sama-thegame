@@ -52,4 +52,25 @@ Sekitar 90% pemain dalam model berada di level 50 pada hari ke-180. Titipan dan 
 
 Kelemahan ini juga berlaku pada rancangan yang diuji TASK-072 sampai TASK-074. Uji itu menganggap minat tidak pernah turun. Hadiah titipan dan barang yang dijual perlu tetap diinginkan setelah level 50. Tambahan 50 EXP dari bekal hampir tidak mengubah hari mencapai level 25 (9 dan 11 hari).
 
+## EXP dan benda koleksi (pilihan PO, 11:05)
+
+Calon: upah penuh, potongan 5%, bekal harian 75 RC (50 EXP), benda koleksi 25 RC dibeli paling banyak delapan per hari, dan hiasan 100 sampai 6.400 RC yang kadang dibeli semua pemain. Pemain menyisakan 300 RC. Minat pada titipan dan bekal setelah level 50 dikalikan angka pada kolom kedua. Minat koleksi tidak berubah. 80 pasar dengan benih yang sama seperti tabel di atas. [koleksi.json](koleksi.json), [hasil](hasil-koleksi.txt).
+
+| Pemain yang membeli bekal dan koleksi | Minat setelah level 50 | Lama / gabungan / penuh | Ukuran usulan | Uang 180/60 | 10% teratas |
+|---|---:|---:|---:|---:|---:|
+| 100% | 0,9 | 52 / 65 / 13 | 80 | 1,03 | 19% |
+| 90% | 0,9 | 40 / 52 / 11 | 78 | 1,04 | 22% |
+| 90% | 0,5 | 19 / 34 / 5 | 79 | 1,09 | 23% |
+| 80% | 0,5 | 20 / 30 / 0 | 74 | 1,11 | 25% |
+| 70% | 0,5 | 17 / 28 / 2 | 63 | 1,12 | 26% |
+| CR-021 lama (upah turun) | 1 | 34 / 58 / 76 | 64 | 1,09 | 47% |
+| Tanpa belanja, potongan 15% | 1 | 0 / 0 / 0 | 0 | 2,26 | 42% |
+
+- **Menurut syarat yang berlaku (OQ-164), calon ini gagal.** Syarat lain di luar kestabilan empat pekan hampir selalu lulus.
+- Syarat penuh menghitung kembali uang pemain yang berhenti. Pada calon serupa, hasil rata-ratanya naik 4% sampai 9% tiap empat pekan meski uang per pemain hampir tetap, dan semua kegagalan kecuali satu terjadi ke arah naik. Pada CR-021 lama, upah yang turun menutup kenaikan itu.
+- Goyangan sisanya berasal dari pasar kecil. Pada 200 dan 400 pemain, calon lulus gabungan di 12 dari 12 pasar.
+- **Ukuran usulan** (OQ-166): uang per pemain berubah paling banyak 20% per empat pekan tanpa koreksi, dan hari 180 paling banyak 1,2 kali hari 60. Batas lama 10% dan 1,5 kali. Syarat lain tetap, dengan saldo profesi dan waktu level 25 dinilai gabungan. Usulan ini dibuat setelah hasil terlihat. Satu batas dilonggarkan dan satu diketatkan.
+- Lima cara memilih barang dan praktik memberi 76 sampai 80 pada 90% dan 0,9, serta 67 sampai 76 pada 80% dan 0,5. Batasnya 72.
+- Model masih menghitung harga jual seolah potongan 15%. Uji penuh perlu memakai 5%.
+
 [Hasil awal](hasil.txt).
