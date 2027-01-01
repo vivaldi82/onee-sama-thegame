@@ -5,7 +5,7 @@
 - Dikerjakan oleh: Codex (GPT-6.3-Astra)
 - Reasoning effort: medium
 - Skill: karpathy-guidelines, antislop
-- Status: Open
+- Status: Done
 
 ## Fase dan batas
 Fase aktif: Phase 6, rancangan data. RULEBOOK §3: sebelum Phase 6 selesai, jangan menjalankan migrasi terhadap data yang dipertahankan atau membangun dompet dan inventory. Skrip di sini hanya alat uji di `drafts/`.
@@ -44,15 +44,26 @@ Setelah butir 2, 3 dan 4, seluruh `CHECKS` harus kosong.
 - Bagian Hasil di berkas ini, paling banyak 30 baris
 
 ## Kriteria selesai
-- [ ] Setiap butir memiliki hasil: lulus, gagal beserta urutan kejadiannya, atau belum dikerjakan beserta alasannya
-- [ ] Setiap kegagalan disertai usulan perubahan terkecil yang diuji pada skenario yang sama
-- [ ] Kontainer dan volume uji sudah dibersihkan
+- [x] Setiap butir memiliki hasil: lulus, gagal beserta urutan kejadiannya, atau belum dikerjakan beserta alasannya
+- [x] Setiap kegagalan disertai usulan perubahan terkecil yang diuji pada skenario yang sama
+- [x] Kontainer dan volume uji sudah dibersihkan
 
 ---
 
 ## Hasil (diisi pelaksana)
-- Ringkasan:
-- Berkas berubah:
-- OPEN QUESTION:
-- Asumsi:
-- Hal yang belum selesai / risiko:
+- Codex menjalankan kedua skrip di laptop PO dengan PostgreSQL 16.14 di Docker. Claude menyiapkan perbaikan dan brief. Tinjauan Claude atas hasil ini masih menunggu.
+1. Lulus. `node drafts/uji-kasus-ganda/uji.mjs` tanpa `DATABASE_URL`, 14 varian × 50. Seluruh hitungan termasuk 198 kasus dan 239 pasangan sama dengan git. Berkas `hasil-ulang.json` dipulihkan dari salinan byte awal.
+2. Lulus. `node drafts/uji-pilihan/uji.mjs`, benih 83025, empat pemain termasuk satu tanpa pilihan. Pilihan, kemajuan dan tanda pemenuhan cocok setiap langkah (2.000/2.000). Dari 668 pekerjaan dan 333 percobaan pemenuhan, 108 pemenuhan berhasil.
+3. Lulus. Masing-masing 50 kali, setiap pekerjaan menambah tepat satu permintaan. Angka berikut dari putaran terakhir.
+   - Ganti pilihan dan bekerja. Permintaan baru bertambah 26 kali dan yang lama 24 kali.
+   - Dua pilihan. Pekerjaan berikutnya mengikuti pilihan akhir, 27 kali tenggat awal dan 23 kali tenggat akhir.
+   - Bekerja dan memenuhi. Saat kurang satu, 16 pemenuhan berhasil setelah bekerja dan 8 ditolak sebelum bekerja. Saat sudah cukup, 26 pekerjaan beralih dan pemenuhan berhasil.
+   - Memilih dan menutup. Pilihan diterima 34 kali dan ditolak 16 kali. Pekerjaan berikutnya selalu beralih. Pada dua skenario terakhir, 16 dari 50 transaksi pertama ditahan sebelum savepoint agar transaksi kedua selesai lebih dulu.
+4. Lulus. Dengan satu benda lama tingkat 19, penyerahan tanpa benda ditolak, stok tetap 4 dan EXP tetap 0. Saat semua penuh, satu kiriman maupun dua serentak menghasilkan satu klaim, stok akhir 2 dan tambahan 100 EXP uji. Tingkat semua benda tetap.
+5. Tinjauan baca saja menemukan dua risiko waktu pada purwarupa. Keduanya belum dibuktikan dengan eksekusi.
+   - `choose` dan `craft` tidak meminta kunci sinyal §1. Bila perpanjangan akibat jeda belum terlihat saat `JOBS` membaca tenggat lama yang sudah lewat, pilihan dapat ditolak atau pekerjaan beralih terlalu dini. Gunakan `signal: true` dan pemeriksaan sinyal §1 pada keduanya.
+   - Setelah `x.at` diambil, permintaan baru dapat terbit sebelum `JOBS` dibaca. Tanpa batas `opened_at <= x.at`, pilihan baru dapat diterima untuk waktu sebelum permintaan dibuka. Samakan batas awal dengan waktu penilaian tenggat.
+- Verifikasi: 12/12 `CHECKS` kosong setelah masing-masing butir 2, 3 dan 4. Percobaan awal kekurangan baris `week`. Setelah baris ditambahkan ke data uji, dua putaran lengkap lulus. Kontainer dan volume `onee-uji-057` tidak tersisa.
+- Berkas berubah: brief ini, [skrip](../../../drafts/uji-pilihan/uji.mjs) dan [angka hasil](../../../drafts/uji-pilihan/hasil.json). HANDOFF menjadi bagian Claude sesuai batasan brief.
+- OPEN QUESTION: tidak ada keputusan baru yang diperlukan untuk uji ini.
+- Asumsi dan batas: semua pekerjaan uji cocok. Tenggat lewat disimulasikan dengan memundurkan tenggat di PostgreSQL. Titipan memakai satu kolom EXP purwarupa. Dua jalur EXP dan pemberitahuan sebelum penyerahan tidak diuji.

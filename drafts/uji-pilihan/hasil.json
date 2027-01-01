@@ -1,0 +1,53 @@
+{
+  "seed": 83025,
+  "steps": {
+    "craft": 668,
+    "open": 366,
+    "choose": 310,
+    "fulfil": 333,
+    "close": 160,
+    "expire": 163
+  },
+  "races": {
+    "change": {
+      "early": 26,
+      "late": 24
+    },
+    "two": {
+      "late": 23,
+      "early": 27
+    },
+    "fulfil": {
+      "alreadyReady": 26,
+      "fulfilFirst": 8,
+      "craftFirst": 16
+    },
+    "close": {
+      "closed": 16,
+      "chosen": 34
+    }
+  },
+  "checks": {
+    "2": 12,
+    "3": 12,
+    "4": 12
+  },
+  "errands": {
+    "incomplete": {
+      "accepted": 0,
+      "stock": 4,
+      "exp": 0
+    },
+    "full": {
+      "accepted": 1,
+      "stock": 2,
+      "exp": 100
+    },
+    "concurrent": {
+      "accepted": 1,
+      "stock": 2,
+      "exp": 100
+    }
+  },
+  "fulfilled": 108
+}
