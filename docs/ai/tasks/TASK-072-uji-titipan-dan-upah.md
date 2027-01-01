@@ -5,7 +5,7 @@
 - Dikerjakan oleh: Codex (GPT-6.3-Astra)
 - Reasoning effort: high
 - Skill: karpathy-guidelines, antislop, antislop-copywriting untuk laporan
-- Status: Selesai oleh Codex, menunggu tinjauan Claude sebelum TASK-071
+- Status: Selesai dan ditinjau Claude. Belum lulus, dilanjutkan di TASK-073
 
 ## Fase dan batas
 Fase aktif: Phase 7 dalam jendela desain bersama. Dilarang menulis angka ekonomi di kode atau konfigurasi produk dan menjanjikan besaran reward. Skrip ini alat bantu.
@@ -80,3 +80,9 @@ Diterima sebagai hasil gagal: 10 dari 40 pasar, sasarannya 36. `periksa.mjs` dij
 - **Pengisian titipan menentukan hasil.** Pada pengisian 34% hanya 3 pasar lulus, pada 17% tidak ada. Rancangan ini bergantung pada kebiasaan pemain yang belum pernah diuji.
 - **Kandidat beku bukan angka yang disarankan untuk rilis.** Selisih 6/20 dan 5/20 saat penalaan terlalu kecil untuk membedakan ongkos dan tangga upah. Ongkos 10 RC jelas lebih buruk.
 - Langkah yang disarankan: seimbangkan nilai jual antarprofesi lebih dahulu, sebab alat dan struktur yang mahal menarik uang ke Blacksmith dan Builder, lalu uji ulang titipan. TASK-071 sebaiknya menunggu perbaikan itu. Penyebab ini dugaan Claude dan belum diuji terpisah.
+
+### Pemeriksaan kedua
+
+- `periksa.mjs` diulang dan identik untuk 460 pasar. Keempat perbaikan Codex pada model Claude benar.
+- Dugaan penyebab kini terbukti dalam model: titipan satu unit membayar satu kali produksi penuh kepada Blacksmith dan Builder, tetapi hanya sebagian kepada tiga profesi lain. Rinciannya ada di [penyaringan lanjutan](../../../drafts/simulasi-ekonomi/fase7-nilai/README.md).
+- Sebagian kegagalan syarat 10% memang bergantung pada cara ukur. Bila label profesi dikocok, sekitar 29 dari 80 pasar tetap gagal. Ketimpangan TASK-072 nyata karena 53 dari 80 pasar gagal.

@@ -5,7 +5,7 @@
 - Dikerjakan oleh: Codex (GPT-6.3-Astra)
 - Reasoning effort: xhigh (Playbook Phase 7 §I, deteksi sumber tersembunyi)
 - Skill: karpathy-guidelines, antislop, antislop-copywriting untuk laporan
-- Status: Open. Dijalankan setelah TASK-072 ditinjau Claude
+- Status: Open. Dijalankan setelah TASK-073 ditinjau Claude
 
 ## Fase dan batas
 Fase aktif: Phase 7 dalam jendela desain bersama. "Phase 7: Menulis angka ekonomi di kode atau konfigurasi, menjanjikan besaran reward" dilarang sebelum selesai.
@@ -20,7 +20,7 @@ Mencari jalur yang menghasilkan uang atau barang tanpa kerja sepadan, lalu memil
 - `docs/02-gdd/09-recipe.md` GAME-344 sampai GAME-349, `06-job.md` GAME-232 sampai GAME-238, `12-progression.md` GAME-468 sampai GAME-471
 - `drafts/simulasi-ekonomi/untung-minimal/simulasi.mjs`
 - `docs/15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md`
-- `drafts/simulasi-ekonomi/titipan/HASIL.md` (hasil TASK-072)
+- `drafts/simulasi-ekonomi/titipan-senilai/HASIL.md` (hasil TASK-073)
 
 ## Batasan
 - Hanya sistem rilis pertama. Jual beli langsung, lelang dan gambling tidak termasuk.

@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-001 |
 | Title | Economy Design Document |
-| Version | 0.5 |
+| Version | 0.6 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -58,9 +58,10 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-021 | `ANGGARAN_ONEE_SAMA` | 500 per minggu untuk 50 pemain aktif, pembanding 1.000 | A. Sekitar 10% uang baru mingguan |
 | ECO-022 | `JUMLAH_ACUAN` dan caranya | Nilai tengah 20 penjualan dari sedikitnya 3 penjual dan 3 pembeli. Pembanding rata-rata 20 | A. OQ-120. Penggantian rata-rata pada GAME-554 memerlukan CR |
 | ECO-023 | `HARGA_ACUAN` | Harga dasar biaya produksi | A |
-| ECO-025 | `TANGGA_UPAH` | 50% mulai 100% acuan, pembanding 75% lalu 50% mulai 130% | Batas bawah 50%: PO, OQ-163. Ambang: A, CR-021 |
-| ECO-026 | `ONGKOS_TITIPAN` | 5, pembanding 0 dan 10 | A, CR-021 |
+| ECO-025 | `TANGGA_UPAH` | 90%, 80%, 70%, 60%, 50% mulai 100%, 107%, 115%, 122%, 130% acuan | Batas bawah 50%: PO, OQ-163. Ambang: A, CR-021 |
+| ECO-026 | `ONGKOS_TITIPAN` | 0. Ongkos 10 lebih buruk pada TASK-072, ongkos 5 pada penyaringan | A, CR-021 |
 | ECO-027 | `EXP_TITIPAN` | 100, dan quest harian turun menjadi 200 | A, CR-021 |
+| ECO-028 | `JUMLAH_TITIPAN` | 1 alat atau struktur, atau 2 bahan | A, CR-021, TASK-073 |
 | ECO-024 | `SALDO_MAKSIMUM`, `KAPASITAS_STOK`, `BATAS_TUMPUKAN` | Tidak dipakai | PO (OQ-040, OQ-041). Ukur pemusatan uang dahulu |
 
 ### Kerja, alat dan Builder
@@ -123,6 +124,7 @@ Saldo tidak direset setelah permainan dibuka. Bila simulasi menunjukkan perlu di
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.6 | 2027-01-01 | Kandidat setelah TASK-072, `JUMLAH_TITIPAN` baru |
 | 0.5 | 2027-01-01 | Kandidat parameter CR-021 |
 | 0.4 | 2027-01-01 | Hasil TASK-070: potongan saja tidak cukup, OQ-163 dibuka |
 | 0.3 | 2026-12-31 | Draf awal: daftar angka kandidat, model harga dan prosedur penyesuaian |

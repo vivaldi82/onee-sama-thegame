@@ -21,7 +21,7 @@
 | Related ADR | ADR-010, ADR-011 |
 | Implemented In | — |
 
-Persetujuan teks diminta setelah TASK-072 selesai, supaya PO menilai aturan bersama hasil ujinya.
+TASK-072 meluluskan 10 dari 40 pasar. Setelah itu jumlah barang pada GAME-706 diubah. Persetujuan teks diminta setelah [TASK-073](../ai/tasks/TASK-073-uji-titipan-senilai.md), supaya PO menilai aturan bersama hasil ujinya.
 
 ## Perubahan teks
 
@@ -43,7 +43,7 @@ Karena persentasenya sama, Intermediate tetap menerima upah lebih besar daripada
 
 | Aturan | Usulan |
 |---|---|
-| GAME-706, baru | "Setelah quest pemula selesai, Onee-sama menitipkan satu permintaan per hari. Titipan meminta satu unit barang graf buatan pemain lain dari satu profesi selain profesi aktif pemain. Profesi yang diminta bergilir, sehingga keempat profesi lain muncul sekali sebelum berulang." |
+| GAME-706, baru | "Setelah quest pemula selesai, Onee-sama menitipkan satu permintaan per hari. Titipan meminta barang graf buatan pemain lain dari satu profesi selain profesi aktif pemain: satu alat atau struktur, atau dua bahan sejenis dan setahap. Profesi yang diminta bergilir, sehingga keempat profesi lain muncul sekali sebelum berulang." |
 | GAME-707, baru | "Pemain boleh menyerahkan tahap dan jenis apa pun dari profesi itu. Barang Toko, barang terikat, buatan sendiri dan alat yang sudah terpakai ditolak. Sisa paket boleh disimpan untuk titipan berikutnya." |
 | GAME-708, baru | "Bila pasar tidak memiliki penawaran dari profesi yang diminta, pemain dapat berganti ke profesi lain pada giliran itu tanpa biaya." |
 | GAME-709, baru | "Saat diserahkan, barang keluar dari peredaran, pemain membayar `ONGKOS_TITIPAN` yang keluar dari ekonomi, dan menerima `EXP_TITIPAN` untuk pemain dan profesi aktif. Ketiganya terjadi bersama atau tidak sama sekali. Titipan tidak memberi uang." |
@@ -66,9 +66,13 @@ Karena persentasenya sama, Intermediate tetap menerima upah lebih besar daripada
 
 Angka pada kartu terlalu baik. Undian dari seluruh pasar lebih sering mengambil alat Blacksmith yang mahal. Blacksmith memegang hampir separuh uang, sedangkan Jewelcraft 5% dan Alchemy 8%. Itu melanggar arah PO bahwa tidak ada profesi yang tidak berguna. Giliran profesi memperbaikinya, tetapi uang yang keluar berkurang, sehingga ongkos titipan ditambahkan.
 
+## Setelah TASK-072
+
+Uang hampir berhenti menumpuk (hari 180/60 menjadi 1,21), tetapi saldo Alchemy, Miner dan Jewelcraft jauh di bawah Blacksmith dan Builder. Penyebabnya satu unit alat setara satu kali produksi, sedangkan satu unit bahan hanya setengah atau sepertiganya. Dengan dua bahan, saldo per akun tiap profesi menjadi 0,91 sampai 1,20 kali rata-rata pada [hitungan ringan](../../drafts/simulasi-ekonomi/fase7-nilai/README.md). Bila hanya sepertiga hari hadir diisi titipan, uang masih berubah terlalu cepat.
+
 ## Risiko
 
-- Belum ada rancangan yang mencapai batas 90% pasar. TASK-072 menentukan apakah batas dengan upah terendah 50% cukup.
+- Belum ada rancangan yang mencapai batas 90% pasar. TASK-073 menentukan apakah titipan senilai dan upah terendah 50% cukup.
 - Bila hanya sedikit pemain mengisi titipan, uang kembali menumpuk.
 - Titipan menambah fitur pada lingkup yang dibekukan di Gate 3, termasuk tampilannya di Discord dan situs.
 - Pemain baru ikut menerima upah rendah saat pemain lama memiliki banyak uang. Quest pemula dan hadiah tujuh hari tidak ikut turun.
