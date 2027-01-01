@@ -1,0 +1,33 @@
+{
+  "task": "TASK-078",
+  "latihan": [14842,17805,12789,88829,98911,81477],
+  "seeds": [
+    1725913714, 1634070591, 1729340585, 1584301652, 1558074968,
+    1694017379, 1640591818, 1662750317, 1715521066, 1725851089,
+    1566919483, 1709583184, 1699928735, 1731681460, 1601234997,
+    1593672356, 1675512398, 1590877061, 1632395971, 1553980422
+  ],
+  "sizes": [50,100],
+  "days": 28,
+  "small": 10,
+  "dummy": [1,2,4,8],
+  "modes": ["polos","wajar","samar30","samar50","samar70","rantai","bergilir","murah","meniru"],
+  "economy": "../toko-onee-sama/beku.json#x",
+  "practice": 0.25,
+  "choice": "ringkas",
+  "rule": {
+    "samples": 10, "sellers": 3, "factor": 2, "seconds": 15,
+    "minimum": 80, "share": 25, "income": 5,
+    "energy": 12, "work": 85, "privateDays": 4, "low": 10
+  },
+  "saringan": "Median bawah per jenis, tahap dan mutu bila >=10 transaksi dari >=3 penjual. Harga <= separuh median mengalirkan selisih dari penjual ke pembeli, selain itu harga bruto dari pembeli ke penjual. Total keluar >=80 RC, arus setelah dikurangi arus balik >=25% total keluar, semua pemasok terpilih bersama >=5% arus masuk sasaran.",
+  "petunjuk": {
+    "H": ">=12 aksi energi, >=85% work dan titipan atau belanja bekal, koleksi atau hiasan paling banyak 4 hari berbeda.",
+    "P": ">=50% nilai hubungan pada harga setidaknya dua kali atau paling banyak separuh median.",
+    "J": ">=2 pembelian dalam 15 detik sejak penawaran dan mencakup sedikitnya separuh transaksi hubungan."
+  },
+  "kelas": ["0 tampak bermain bersama jika tidak ada pemasok H atau P yang lolos saringan", "1 perlu dilihat Owner jika ada H atau P tetapi belum kuat", "2 kuat dugaan bila >=2 pemasok masing-masing H dan (P atau J)"],
+  "syarat": "Pada setiap ukuran dan jumlah >=2 dummy, polos dan wajar masing-masing >=90% kelas 1 atau 2. Umum, keluarga dan teman secara terpisah <=1% kelas 2. Semua sasaran masuk penyebut.",
+  "manfaat": "Selisih saldo akhir ditambah selisih belanja pilihan terhadap kontrol tanpa belanja terarah, dibagi 4. Batas kecil <=10 RC per pekan.",
+  "asumsi": "Pasar baru tetap. Teman mendaftar bersama. Benih ganjil menguji kakak membeli pada harga 3 kali lipat dan pelaku meniru membeli koleksi dua hari per pekan. Benih genap menguji bantuan harga biasa dan koleksi sehari per pekan. Satu dummy rantai menjadi kontrol langsung."
+}
