@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-005 |
 | Title | Onee-sama Owner Dashboard |
-| Version | 0.10 |
+| Version | 0.11 |
 | Status | Working Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
@@ -54,7 +54,7 @@ Periode adalah 7 hari permainan terakhir termasuk hari ini, dimulai pukul 00.00 
 
 | Angka | Rumus | Sumber | Batas sehat |
 |---|---|---|---|
-| Uang beredar | M = jumlah saldo semua akun. Uang yang disisihkan dipisahkan dari saldo bebas dan beku sehingga setiap Rosa Coins dihitung sekali. Hadiah yang belum cair tidak ikut | Saldo dan sisihan, GAME-064 | Tidak dinilai sendiri. Lihat pertumbuhan pada §3 |
+| Uang beredar | M = jumlah saldo semua akun. Uang yang disisihkan dipisahkan dari saldo bebas dan beku sehingga setiap Rosa Coins dihitung sekali. Hadiah yang belum cair tidak ikut | Saldo dan sisihan, OS-ARC-001 §12 | Tidak dinilai sendiri. Lihat pertumbuhan pada §3 |
 | Uang masuk per hari | Jumlah upah `work`, quest pemula, hadiah tujuh hari dan hadiah permintaan Onee-sama, saat uangnya cair | Ledger, OS-GDD-003 | Menunggu Phase 7 |
 | Uang keluar per hari | Jumlah potongan pasar dan permintaan, pindah profesi, barang Toko, bekal belajar, benda koleksi serta hiasan profil, saat uangnya keluar. Pengembalian uang yang disisihkan tidak ikut | Ledger, OS-GDD-003 | Menunggu Phase 7 |
 | Pemain aktif per profesi | Banyaknya akun berbeda yang bekerja sedikitnya sekali saat profesi itu aktif | Riwayat pekerjaan, OQ-117 dan OQ-122 | Menunggu Phase 7. OQ-019 hanya menetapkan 2 pemain per profesi per server |
@@ -71,7 +71,7 @@ Bila kedua sisi berbeda, layar menampilkan "Catatan uang tidak cocok" di urutan 
 
 FR-149 menghitung pemakaian perintah untuk setiap pemain. Angka itu tetap di halaman Pemain. Jumlah pemakaian seluruh pemain belum diminta dan tidak ditambahkan.
 
-Potongan pasar memakai persentase yang sama setiap pekan (CR-021). Perubahan jumlahnya berasal dari nilai penjualan, bukan dari tarif, sehingga saran pemeriksaan tidak menyebut tarif. Titipan mengeluarkan barang dari permainan tanpa memindahkan uang Onee-sama, jadi tidak muncul pada uang masuk atau keluar.
+Potongan pasar memakai persentase yang sama setiap pekan (CR-021). Karena potongan dibulatkan ke atas pada setiap transaksi, perubahan jumlahnya berasal dari nilai penjualan serta jumlah dan pembagian transaksinya. Pada contoh 5%, dua paket seharga 10 dipotong 2, sedangkan satu paket seharga 20 dipotong 1. Saran pemeriksaan membandingkan hal itu dan tidak menyebut tarif. Layar memakai label "Potongan pasar dan permintaan pemain" karena keduanya digabung. Barang umum, bekal belajar, benda koleksi dan hiasan dari Toko tampil terpisah. Titipan mengeluarkan barang dari permainan tanpa memindahkan uang Onee-sama, jadi tidak muncul pada uang masuk atau keluar.
 
 ## 3. Tambahan dari CR-020
 

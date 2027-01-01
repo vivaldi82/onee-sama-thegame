@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-003 |
 | Title | Message & Error Copy Catalogue |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -161,7 +161,7 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | Kunci | Teks | Tombol | Sumber |
 |---|---|---|---|
 | `pasar.kosong` | Belum ada penawaran yang cocok. | Pasang permintaan | FR-077 |
-| `pasar.konfirmasi_beli` | Beli {barang} ×{jumlah} seharga {uang}? {rincian_barang} Paket ini dibeli utuh. Potongan pasar {tarif} ditanggung penjual. | Beli paket ini / Batal | FR-020, FR-078 |
+| `pasar.konfirmasi_beli` | Beli {barang} ×{jumlah} seharga {uang}? {rincian_barang} Paket ini dibeli utuh. Potongan pasar {tarif}, yaitu {potongan}, ditanggung penjual. Penjual menerima {bersih}. | Beli paket ini / Batal | FR-020, FR-078 |
 | `pasar.terbeli` | {barang} ×{jumlah} sudah masuk tas. | Lihat tas | FR-018 |
 | `pasar.konfirmasi_jual` | Jual {barang} ×{jumlah} seharga {uang}? Potongan pasarnya {tarif}, yaitu {potongan}. Jika laku, kamu menerima {bersih}. | Pasang penawaran / Batal | FR-020, FR-077 |
 | `pasar.terpasang` | Penawaranmu sudah tampil sampai {waktu}. Barangnya disisihkan sampai laku atau kamu tarik. | Lihat jualanku | FR-077 |
@@ -182,7 +182,7 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `barang.disatukan` | Tumpukan disatukan. Sekarang ada {barang} ×{jumlah}. | | FR-024 |
 | `barang.ruang_belajar` | {barang} sudah menjadi milik ruang belajarmu, jadi tidak bisa dipakai lagi. | Lihat ruang belajar | FR-026 |
 | `barang.kunci_dibuka` | Kunci {barang} dibuka. Ikatannya tidak berubah. | | FR-156 |
-| `minta.konfirmasi` | Minta {barang} ×{jumlah} dengan bayaran {uang}? {rincian_barang} Bayaran disisihkan sekarang dan kembali bila permintaan ditarik atau berakhir. Potongan pasar {tarif} ditanggung pemain yang menyerahkan barang. | Pasang permintaan / Batal | FR-020, FR-082 |
+| `minta.konfirmasi` | Minta {barang} ×{jumlah} dengan bayaran {uang}? {rincian_barang} Bayaran disisihkan sekarang dan kembali bila permintaan ditarik atau berakhir. Potongan pasar {tarif}, yaitu {potongan}, ditanggung pemain yang menyerahkan barang. Pemain itu menerima {bersih}. | Pasang permintaan / Batal | FR-020, FR-082 |
 | `minta.mutu_wajib` | Pilih mutu minimal untuk {barang}. | Pilih mutu | GAME-547 |
 | `minta.mutu_tidak_berlaku` | {barang} tidak memiliki mutu, jadi syarat itu tidak diperlukan. | Lanjut tanpa mutu | GAME-283, GAME-547 |
 | `minta.bayaran_rendah` | Bayaran harus lebih besar daripada potongannya. Paling sedikit {uang} untuk permintaan ini. | Ubah bayaran | FR-020, FR-082 |
@@ -214,8 +214,10 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `toko.koleksi_keterangan` | Set {set} tersedia sampai {waktu}. Pilih sendiri bendanya. Benda yang sama naik satu tingkat setiap kali dibeli, hanya tampil di profil dan tidak bisa dijual. | | FR-160 |
 | `toko.koleksi_konfirmasi` | Beli {n} tingkat {benda} seharga {uang}? Tingkatnya dari {tingkat_lama} menjadi {tingkat}. Sisa jatah hari ini {jatah}. | Beli koleksi / Batal | FR-160 |
 | `toko.koleksi_terbeli` | {benda} sekarang tingkat {tingkat}. Saldomu sekarang {saldo}. | Lihat profilku | FR-160 |
-| `toko.koleksi_jatah` | Jatah koleksimu hari ini sudah habis. Jatah baru dibuka {waktu}. Titipan hari ini masih bisa menambah satu tingkat. | Lihat titipan | FR-159, FR-160 |
+| `toko.koleksi_jatah` | Jatah koleksimu hari ini sudah habis. Jatah baru dibuka {waktu}. | | FR-160 |
+| `toko.koleksi_jatah_titipan` | Jatah koleksimu hari ini sudah habis. Jatah baru dibuka {waktu}. Titipan hari ini masih bisa menambah satu tingkat. | Lihat titipan | FR-159, FR-160 |
 | `toko.koleksi_penuh` | {benda} sudah di tingkat tertinggi. Tidak ada uang yang terpakai. | Pilih benda lain | FR-160 |
+| `toko.koleksi_lewat_tingkat` | {benda} tinggal {sisa} tingkat lagi sampai tingkat tertinggi. Tidak ada uang yang terpakai. | Ubah jumlah | FR-160 |
 | `toko.set_berganti` | Set {set} sudah berganti. Tidak ada uang yang terpakai. Benda yang kamu miliki tetap tampil di profil. | Lihat set baru | FR-160 |
 | `toko.hiasan_konfirmasi` | Beli {kosmetik} seharga {uang}? Hiasan ini hanya mengubah tampilan profilmu. | Beli hiasan / Batal | FR-022, FR-160 |
 | `toko.hiasan_terbeli` | {kosmetik} sekarang milikmu. Saldomu sekarang {saldo}. | Pasang di profil | FR-022, FR-160 |
@@ -224,7 +226,7 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `kabar.laku` | {barang} ×{jumlah} laku. {bersih} masuk ke saldomu. | Lihat jualanku / Matikan kabar | FR-084 |
 | `kabar.permintaan` | Permintaan {barang} ×{jumlah} sudah dipenuhi. | Lihat tas / Matikan kabar | FR-084 |
 
-`{rincian_barang}` memuat cabang, tahap dan asal. Barang yang dibeli dari Toko selalu memakai label "Barang Toko", juga setelah dijual lagi (OQ-151). Hasil lanjutan menambahkan tingkatnya, sedangkan alat dan struktur menambahkan mutu dan sisa pemakaian. `{tarif}` memuat persentase potongan pasar yang sama setiap pekan dan `{potongan}` memuat jumlahnya setelah dibulatkan ke atas. Barang laku dan permintaan terpenuhi tetap tampil di Beranda walaupun kabar DM dimatikan.
+`{rincian_barang}` memuat cabang, tahap dan asal. Barang yang dibeli dari Toko selalu memakai label "Barang Toko", juga setelah dijual lagi (OQ-151). Hasil lanjutan menambahkan tingkatnya, sedangkan alat dan struktur menambahkan mutu dan sisa pemakaian. `{tarif}` memuat persentase potongan pasar yang sama setiap pekan dan `{potongan}` memuat jumlahnya setelah dibulatkan ke atas untuk setiap paket. `{bersih}` adalah harga dikurangi potongan itu. Barang laku dan permintaan terpenuhi tetap tampil di Beranda walaupun kabar DM dimatikan.
 
 `pasar.tidak_selesai` dipakai bila hambatannya ada pada pihak lain. Pesannya tidak menyebut sebab itu.
 
@@ -246,9 +248,13 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `titipan.tanpa_penawaran` | Belum ada pemain yang menjual barang buatan {profesi}. Kamu boleh menggantinya tanpa biaya. | Ganti ke {profesi_lain} | FR-159 |
 | `titipan.ganti_ditolak` | Barang buatan {profesi} sudah dijual lagi di pasar, jadi titipannya tetap. | Cari di pasar | FR-159 |
 | `titipan.pilih_koleksi` | Kamu menyerahkan {barang} ×{jumlah}. Pilih satu benda yang naik satu tingkat. | Nama tiap benda | FR-159 |
-| `titipan.konfirmasi` | Serahkan {barang} ×{jumlah} untukku? {rincian_barang} {benda} naik menjadi tingkat {tingkat}. Barangnya tidak bisa diminta kembali. | Serahkan titipan / Batal | FR-159 |
+| `titipan.konfirmasi` | Serahkan {barang} ×{jumlah} untukku? {rincian_barang} Kamu menerima {exp} EXP, dan {profesi_aktif} juga menerima {exp} EXP. {benda} naik menjadi tingkat {tingkat}. Tidak ada Rosa Coins untuk titipan. Barangnya tidak bisa diminta kembali. | Serahkan titipan / Batal | FR-159 |
 | `titipan.diterima` | Tepat seperti yang kuminta. {exp} EXP masuk untukmu dan untuk {profesi_aktif}. {benda} sekarang tingkat {tingkat}. | | FR-159 |
 | `titipan.barang_tidak_sah` | {barang} ini {sebab}, jadi tidak bisa kuterima. Barangnya tetap milikmu. | Pilih barang lain | FR-159 |
+| `titipan.jumlah_kurang` | Aku memerlukan {jumlah} {barang} sejenis dan setahap. Yang cocok di tasmu baru {punya}. | Cari di pasar | FR-159 |
+| `titipan.campuran` | {jumlah} barang itu harus sejenis dan setahap. Semuanya tetap milikmu. | Pilih barang lain | FR-159 |
+| `titipan.tahap_salah` | Yang kuminta tahap {tahap}, sedangkan {barang} ini tahap {tahap_barang}. Barangnya tetap milikmu. | Cari di pasar | FR-159 |
+| `titipan.koleksi_penuh` | {benda} sudah di tingkat tertinggi. Barang titipanmu tetap di tas. | Pilih benda lain | FR-159, FR-160 |
 | `titipan.sudah_diisi` | Titipan hari ini sudah kuterima. Barang yang baru kamu pilih tetap di tasmu. Titipan baru datang {waktu}. | | FR-159 |
 | `titipan.hari_berganti` | Hari sudah berganti, dan titipannya ikut berganti. Barangmu tetap di tas. | Lihat titipan baru | FR-159 |
 | `profesi.konfirmasi_pindah` | Pindah ke {profesi} dengan biaya {uang}? Progres {profesi_lama} tetap tersimpan. Setelah itu, kamu baru bisa pindah lagi {waktu}. | Pindah ke {profesi} / Batal | FR-012, FR-040 |
@@ -263,15 +269,15 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `bengkel.sudah_siap` | {kelompok} sudah siap. Pakai manfaatnya dahulu. | | FR-055 |
 | `bengkel.dirawat` | Paket perawatan dipakai untuk {kelompok}. Pekerjaan berikutnya yang tidak mendapat tambahan biasa akan menghasilkan satu unit tambahan. | | FR-055 |
 | `bengkel.tambahan_rawat` | Perawatan {kelompok} memberi tambahan satu {barang}. Hitungan perawatannya mulai lagi dari nol. | | FR-055 |
-| `praktik.konfirmasi_habis` | Belajar dari {barang}? Kamu membayar {uang}, {hitungan} hitungan kerja dan {energi} energi. Barang ini habis. Potongan pasar {tarif} ditanggung penjual. | Mulai praktik / Batal | FR-003, FR-004 |
-| `praktik.konfirmasi_ikat` | Belajar dari {barang}? Kamu membayar {uang}, {hitungan} hitungan kerja dan {energi} energi. Alat ini terikat permanen di ruang belajarmu dan tidak bisa dipakai atau dijual lagi. Potongan pasar {tarif} ditanggung penjual. | Ikat dan mulai / Batal | FR-003, FR-026 |
+| `praktik.konfirmasi_habis` | Belajar dari {barang}? Kamu membayar {uang}, {hitungan} hitungan kerja dan {energi} energi. Barang ini habis. Potongan pasar {tarif}, yaitu {potongan}, ditanggung penjual. Penjual menerima {bersih}. | Mulai praktik / Batal | FR-003, FR-004 |
+| `praktik.konfirmasi_ikat` | Belajar dari {barang}? Kamu membayar {uang}, {hitungan} hitungan kerja dan {energi} energi. Alat ini terikat permanen di ruang belajarmu dan tidak bisa dipakai atau dijual lagi. Potongan pasar {tarif}, yaitu {potongan}, ditanggung penjual. Penjual menerima {bersih}. | Ikat dan mulai / Batal | FR-003, FR-026 |
 | `praktik.berhasil` | Kamu mempelajari {barang}. {exp} EXP pemain diterima. | | FR-075 |
 | `praktik.hitungan_kurang` | Praktik ini perlu {butuh} hitungan kerja. Kamu punya {punya}. | Kerja sekarang | FR-002, FR-075 |
 | `praktik.berubah` | {hal} berubah sebelum praktik dimulai. Tidak ada yang terpakai. | Lihat yang terbaru | FR-003 |
 | `praktik.belum_terbuka` | Praktik terbuka setelah quest pemulamu selesai. | Lihat langkahku | FR-026 |
 | `praktik.tidak_layak` | {barang} ini tidak bisa dipakai untuk praktik karena {sebab_praktik}. | Lihat barang lain | FR-026, FR-075 |
 
-`{sebab}` pada `titipan.barang_tidak_sah` berisi salah satu dari: berasal dari Toko, terikat pada akunmu, buatanmu sendiri, sudah pernah dipakai, atau bukan buatan {profesi}. Titipan yang dilewatkan tidak memiliki pesan, karena tidak ada hukuman (GAME-710). `{waktu}` pada titipan dan jatah selalu menyebut WIB.
+`{sebab}` pada `titipan.barang_tidak_sah` berisi salah satu dari: berasal dari Toko, terikat pada akunmu, buatanmu sendiri, sudah pernah dipakai, masih terkunci, atau bukan buatan {profesi}. `titipan.tahap_salah` hanya dipakai selama tahap yang diminta masih dijual dalam jumlah cukup, tanpa melihat saldo pemain. Titipan yang dilewatkan tidak memiliki pesan, karena tidak ada hukuman (GAME-710). `{waktu}` pada titipan dan jatah menyebut hari dan WIB, misalnya "besok pukul 00.00 WIB". `toko.koleksi_jatah_titipan` hanya dipakai bila titipan hari itu sudah terbuka bagi pemain dan belum diserahkan. Selain itu dipakai `toko.koleksi_jatah`. Pesan saat seluruh set penuh menunggu OQ-168.
 
 `{hal}` pada `praktik.berubah` berisi harga, barang atau biaya hitungan kerja. Perubahan stok yang tidak mengubah ketiganya tidak membatalkan praktik. `{sebab_praktik}` berisi salah satu dari: ini hasil profesimu sendiri, ini penawaranmu sendiri, dijual lebih dari satu unit, asalnya tidak sah, atau alatnya sudah tidak bisa dipakai.
 

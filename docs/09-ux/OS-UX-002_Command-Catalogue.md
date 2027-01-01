@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-002 |
 | Title | Command Catalogue |
-| Version | 0.5 |
+| Version | 0.6 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -126,8 +126,10 @@ Titipan tampil setelah quest pemula selesai. Alurnya ada di [OS-UX-001 bagian 8.
 | Opsi | `player` opsional |
 | Isi milik sendiri | Data publik, saldo, energi, hitungan kerja, jeda, semua cerita yang masih terbuka, bonus yang ditahan, EXP tertahan, pencapaian ujian tiap profesi dan ruang belajar |
 | Isi pemain lain | Level pemain, profesi aktif, level dan tingkat profesi, gelar, kosmetik dan benda koleksi |
-| Tombol | Bagikan profil publik, Jawab cerita |
+| Tombol | Bagikan profil publik, Jawab cerita, Atur hiasan |
 | Sumber | FR-001, FR-010, FR-012, FR-007, FR-022, FR-069, FR-071, FR-108, FR-109 |
+
+Atur hiasan membuka daftar semua hiasan milik pemain, termasuk yang sudah tidak dijual di Toko. Pemain memasang atau melepasnya di sana tanpa biaya (GAME-715). Tombol Pasang di profil dan Pakai di profil dari `/shop` membuka daftar yang sama dengan hiasan itu sudah terpilih.
 
 ### `/bag`
 
@@ -166,7 +168,7 @@ Penolakan: syarat barang tidak cocok, jumlah tidak lengkap, milik sendiri, kuota
 | Deskripsi | Beli barang umum, bekal, koleksi dan hiasan |
 | Opsi | `section`: barang, bekal, koleksi atau hiasan |
 | Isi | Harga, sisa jatah hari ini dan keterangan bahwa barang umum tidak berlaku untuk ujian, pekerjaan lanjutan, permintaan atau titipan Onee-sama. Koleksi menyebut set dan tanggal pergantiannya. Pembelian memakai satu konfirmasi |
-| Penolakan | Jatah habis, jumlah melebihi sisa jatah, saldo kurang, bekal hari ini sudah dipakai, benda sudah di tingkat tertinggi, hiasan sudah dimiliki (UC-027), akun, fitur mati, maintenance |
+| Penolakan | Jatah habis, jumlah melebihi sisa jatah atau tingkat tertinggi, saldo kurang, bekal hari ini sudah dipakai, benda sudah di tingkat tertinggi, hiasan sudah dimiliki (UC-027), akun, fitur mati, maintenance |
 | Sumber | FR-021, FR-022, FR-079, FR-160 |
 
 Tahap barang umum setara dasar. Daftar pastinya mengikuti konfigurasi Phase 7 dan tidak memuat alat atau struktur.

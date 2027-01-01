@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-001 |
 | Title | Discord UX Specification |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -114,7 +114,7 @@ Tombol Kerja lagi dan Buat lagi muncul setelah hasil sukses. Keduanya baru dapat
 | Beli, jual, pasang dan penuhi permintaan pemain | Satu langkah | Paket utuh, harga, tahap, tingkat lanjutan, mutu bila ada, potongan pasar dan pihak yang menanggungnya |
 | Penuhi permintaan Onee-sama | Satu langkah | Barang yang keluar dan hadiah utuh tanpa potongan |
 | Beli di Toko | Satu langkah | Jumlah, total harga dan sisa jatah |
-| Serahkan titipan | Satu langkah | Barang yang keluar, EXP dan benda koleksi yang dipilih. Tidak ada uang |
+| Serahkan titipan | Satu langkah | Jumlah, tahap, pembuat serta nomor seri bila ada. EXP untuk pemain dan profesi aktif, tingkat akhir benda yang dipilih dan keterangan tanpa Rosa Coins |
 | Beli bekal belajar | Satu langkah | Harga, EXP dan profesi penerimanya |
 | Beli benda koleksi | Satu langkah | Benda, tingkat sebelum dan sesudahnya, harga dan sisa jatah |
 | Beli hiasan profil | Satu langkah | Harga dan pratinjau. Hiasan hanya mengubah tampilan |
@@ -135,6 +135,7 @@ Perubahan berikut menentukan nasib persetujuan yang sudah tampil:
 | Praktik: biaya hitungan kerja berbeda | Sama dengan baris di atas |
 | Praktik: stok di pasar berubah, tetapi harga, unit dan biaya hitungannya tetap | Tetap berlaku (FR-003) |
 | Titipan: hari berganti atau titipan sudah diisi lewat kanal lain | Ditolak. Barang tetap dimiliki (FR-159) |
+| Koleksi: benda yang dipilih sudah di tingkat tertinggi | Ditolak tanpa biaya. Pada titipan, barang tetap dimiliki dan pemain memilih benda lain |
 | Saldo, energi, barang atau hak tidak lagi cukup | Ditolak dengan sebab yang sesuai |
 
 ## 7. Lima menit pertama
@@ -211,8 +212,8 @@ Setelah lulus, bot menampilkan tingkat Intermediate, EXP tertahan yang masuk dan
 Setelah quest pemula selesai, `/quest` dan Beranda menampilkan satu titipan per hari (FR-159, UC-026).
 
 1. Pemain membaca profesi pembuat, tahap, jumlah, hadiah dan waktu berakhirnya. Nama barang yang diterima ikut tertulis, misalnya dua Logam atau dua Kristal.
-2. Bila pemain memiliki barang yang sah, tombolnya Pilih barang. Bila belum, tombolnya Cari di pasar dengan jenis dan tahap yang sudah terisi.
-3. Pemain memilih barang, lalu satu benda koleksi yang naik satu tingkat.
+2. Bila pemain memiliki barang yang sah, tombolnya Pilih barang. Bila belum, tombolnya Cari di pasar dengan jenis dan tahap yang sudah terisi. Hasilnya disaring menurut jenis barang, bukan potongan namanya, dan hanya memuat buatan pemain lain. Bot juga menyebut sebab barang sejenis di tas belum dapat diserahkan.
+3. Pemain memilih barang, lalu satu benda koleksi yang naik satu tingkat. Benda di tingkat tertinggi tidak dapat dipilih. Hadiah saat seluruh set penuh menunggu OQ-168.
 4. Serahkan titipan menutup alur. Hasilnya menyebut EXP untuk pemain dan profesi, serta tingkat baru benda itu.
 
 Barang Toko, barang terikat, buatan sendiri dan alat yang sudah terpakai tidak masuk daftar pilihan. Bila tahap yang diminta tidak dijual dalam jumlah cukup, bot menyebut bahwa tahap lain diterima. Bila profesi itu tidak memiliki penawaran sama sekali, bot menawarkan pergantian profesi tanpa biaya. Keduanya tidak muncul hanya karena uang pemain kurang.
@@ -224,7 +225,7 @@ Titipan boleh dilewati. Bot tidak mengirim pengingat dan tidak menegur pemain ya
 `/shop` memuat empat bagian: barang umum, bekal belajar, koleksi dan hiasan (FR-079, FR-160, UC-027).
 
 - Bekal belajar menyebut EXP, profesi penerima dan jatah satu kali sehari. Pada level 50, bot menjelaskan bahwa EXP-nya disimpan.
-- Koleksi menampilkan set bulan ini, tanggal pergantian, tingkat yang dimiliki dan sisa jatah. Pemain memilih bendanya sendiri. Tidak ada kata atau animasi yang menyerupai undian.
+- Koleksi menampilkan set bulan ini, tanggal pergantian, tingkat yang dimiliki dan sisa jatah. Pemain memilih bendanya sendiri. Jumlah yang melewati tingkat tertinggi ditolak tanpa biaya. Tidak ada kata atau animasi yang menyerupai undian.
 - Hiasan menampilkan harga dan status sudah dimiliki. Pilihannya dapat berganti, sedangkan yang sudah dibeli tetap dimiliki.
 
 Setiap bagian menyebut bahwa koleksi dan hiasan hanya mengubah tampilan.

@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-004 |
 | Title | Web Admin UX Specification & Wireframes |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -165,7 +165,7 @@ Langkah yang hanya berjalan di Discord menyebut command yang harus dipakai.
 - Energi menampilkan jatah harian dan mingguan pada hari kerja. Pada akhir pekan hanya jatah mingguan yang tampil. Bila energi kurang, halaman menyebut jatah yang membatasi dan waktu terisinya menurut WIB.
 - Setiap hak hadiah harian tampil di baris sendiri dengan tanggal dan profesi penerima EXP. Pemain memilih urutan pengambilannya. Hak ini tidak hangus. Kemajuan target hari ini tampil terpisah dari hak yang sudah siap.
 - Hadiah tujuh hari menyebut batas pengambilannya, yaitu pergantian hari WIB. Tanggal, urutan dan profesi diperiksa lagi saat tombol ditekan. Setelah hadiah ketujuh, baris ini hilang.
-- Titipan hari ini tampil setelah quest pemula selesai (FR-159). Pop up-nya memuat profesi pembuat, tahap, hadiah dan waktu berakhir, lalu dua langkah: pilih barang dan pilih benda koleksi. Alur, barang yang ditolak dan pergantian profesi mengikuti [OS-UX-001 bagian 8.5](OS-UX-001_Discord-UX-Specification.md#85-titipan-harian). Cari di pasar membuka Pasar dengan jenis dan tahap yang sudah terisi. Setelah diserahkan, kartunya menyebut waktu titipan berikutnya. Titipan tidak masuk daftar langkah berikutnya karena kartunya sudah memiliki tombol dan boleh dilewati.
+- Titipan hari ini tampil setelah quest pemula selesai (FR-159). Pop up-nya memuat profesi pembuat, tahap, hadiah dan waktu berakhir, lalu dua langkah: pilih barang dan pilih benda koleksi. Alur, barang yang ditolak dan pergantian profesi mengikuti [OS-UX-001 bagian 8.5](OS-UX-001_Discord-UX-Specification.md#85-titipan-harian). Langkah terakhir mengulang tahap, pembuat, EXP, tingkat akhir benda dan keterangan tanpa Rosa Coins. Cari di pasar membuka Pasar dengan jenis dan tahap yang sudah terisi. Hasilnya disaring menurut jenis barang dan hanya memuat buatan pemain lain, sehingga Kristal tidak ikut menampilkan Kristal potong. Mengetik di kolom pencarian mengembalikan pencarian biasa. Setelah diserahkan, kartunya menyebut waktu titipan berikutnya. Titipan tidak masuk daftar langkah berikutnya karena kartunya sudah memiliki tombol dan boleh dilewati.
 - Baru selesai memuat barang laku dan permintaan yang terpenuhi. Isinya tetap ada walaupun kabar DM dimatikan, dan membukanya tidak mengirim DM lagi.
 
 Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (OQ-138). FR-106 belum menyebut kanalnya, sehingga penegasannya disiapkan lewat CR-019. Sebelum CR itu disahkan, baris ini hanya mengarahkan ke `/quest`. Sketsa menggambarkan keadaan setelah CR-019, yaitu dengan tombol Ambil di situs.
@@ -185,7 +185,7 @@ Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (O
 
 - Rincian, formulir dan persetujuan di semua halaman muncul sebagai pop up di tengah layar laptop (PO, 2027-01-01 09:54), bukan panel di sisi kanan. Pada ponsel, isinya naik dari bawah layar selebar layar. Pop up ditutup lewat tombol silang, Escape atau ketukan di luarnya.
 - Lihat paket membuka cabang, tahap, asal, potongan yang ditanggung penjual dan tombol Beli paket ini. Hasil lanjutan menyebut tingkatnya. Mutu hanya tampil pada alat dan struktur.
-- Potongan pasar, jumlahnya dan penanggungnya tampil sebelum pemain membeli, menjual, meminta atau menyerahkan. Persentasenya sama setiap pekan dan dibulatkan ke atas (GAME-063). Harga yang tidak lebih besar daripada potongannya ditolak (FR-020).
+- Potongan pasar, jumlahnya, penanggungnya dan uang bersihnya tampil sebelum pemain membeli, menjual, meminta atau menyerahkan. Persentasenya sama setiap pekan dan dibulatkan ke atas (GAME-063). Harga yang tidak lebih besar daripada potongannya ditolak (FR-020).
 - Alat dan struktur dibedakan lewat nomor seri, sisa pemakaian dan pembuat pada daftar, pilihan, konfirmasi dan Milikku. Barang yang bukan buatan pemain menyebut asalnya di tempat yang sama.
 - Barang umum dari Toko boleh dijual lagi di pasar (OQ-151). Label Barang Toko tampil pada kartu, daftar jualan dan tas, dan tetap ada setelah barangnya berpindah pemilik. Rincian paket menyebut bahwa barang itu tidak bisa dipakai untuk pekerjaan lanjutan, ujian, permintaan atau titipan Onee-sama.
 - Harga, jumlah dan bayaran hanya menerima angka bulat. Titik diterima sebagai pemisah ribuan yang letaknya benar, sehingga `1.500` sah dan `1.5` ditolak tanpa mengubah stok atau saldo.
@@ -227,7 +227,7 @@ Tiga bagian tampil terpisah: Barang umum, Koleksi dan Hiasan (FR-079, FR-160).
 | Bagian | Isi |
 |---|---|
 | Barang umum | Bekal belajar di paling atas dengan harga, EXP dan status sudah dipakai hari ini. Di bawahnya harga satuan barang umum, sisa jatah hari ini dan batas penggunaannya |
-| Koleksi | Nama set bulan ini, tanggal pergantian, sisa jatah hari ini dan semua benda beserta tingkat yang dimiliki. Pemain memilih bendanya sendiri. Rincian menyebut tingkat sesudah pembelian |
+| Koleksi | Nama set bulan ini, tanggal pergantian, sisa jatah hari ini dan semua benda beserta tingkat yang dimiliki. Pemain memilih bendanya sendiri. Rincian menyebut tingkat sesudah pembelian. Benda di tingkat tertinggi tidak punya tombol beli, dan jumlah yang melewatinya ditolak (GAME-712) |
 | Hiasan | Harga dan status sudah dimiliki. Hiasan yang sudah dimiliki tidak punya tombol beli (UC-027). Pilihan dapat berganti, sedangkan yang sudah dibeli tetap dimiliki |
 
 Hiasan adalah nama yang dilihat pemain untuk kosmetik. Setiap pembelian memakai satu konfirmasi berisi jumlah, total harga dan sisa jatah. Bila jumlahnya melebihi sisa jatah, tidak ada yang terbeli. Pratinjau pada profil sendiri membantu pemain sebelum membeli, tetapi masih USULAN dari catatan situs. Tidak ada edisi musiman. Set koleksi yang berganti setiap bulan mengikuti GAME-712.
