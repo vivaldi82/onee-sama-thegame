@@ -175,7 +175,7 @@ code{font:600 .95em/1 ui-monospace,Consolas,monospace;background:#352b2b;padding
  .sambut{padding:64px 48px 70px;min-height:430px}.sambut h1{font-size:54px}.sambut p{font-size:18px}.sambut .mawar{width:800px;right:-110px;bottom:-70px}
  .lima{gap:12px}.lima button{font-size:15px;padding:14px 4px}.lima .gb{width:64px;height:64px}.jalur{grid-template-columns:1fr 1fr;gap:40px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.btn,.kartu{translate:none!important;scale:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.btn,.kartu{translate:none!important;scale:none!important}.kartu::after,.besar::after{display:none}}
 </style>
 </head>
 <body>
@@ -375,9 +375,9 @@ const diam=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,E='cubic-be
 let pos={},layar='',saldoLalu=null;
 /* penanda menu dan tab meluncur dari pilihan lama ke pilihan baru */
 function luncur(){
- document.querySelectorAll('[data-menu],[role=tablist]').forEach((u,i)=>{
+ document.querySelectorAll('[data-menu],[role=tablist]').forEach(u=>{
   const a=u.querySelector('[aria-current],[aria-selected=true]');if(!a?.offsetWidth)return;
-  const k=u.ariaLabel||'menu'+i,w=a.offsetWidth,x=a.getBoundingClientRect().left-u.getBoundingClientRect().left+w/2,o=pos[k];pos[k]={v:a.dataset.v,x,w};
+  const k=u.ariaLabel||u.closest('nav').className,w=a.offsetWidth,x=a.getBoundingClientRect().left-u.getBoundingClientRect().left+w/2,o=pos[k];pos[k]={v:a.dataset.v,x,w};
   if(!o||o.v==a.dataset.v||diam())return;
   const d=o.x-x,p={duration:340,easing:E,pseudoElement:'::before'};
   a.animate({translate:[`${d}px 0`,'0 0']},p);a.animate({scale:[`${o.w/w} 1`,'1.22 .86','1 1'],offset:[0,.4,1]},p);
@@ -405,7 +405,7 @@ function tabur(b){
  if(diam()||!b)return;const r=b.getBoundingClientRect(),q=$('#app').getBoundingClientRect();
  for(let i=0;i<14;i++){const e=document.createElement('i'),s=(i/13-.5)*2,x=s*(70+Math.random()*50),y=-40-Math.random()*60;e.className='kelopak';
   e.style.cssText=`left:${r.left-q.left+r.width/2}px;top:${r.top-q.top+r.height/2}px;background:${['#D98A92','#B4485A','#F0C3BE','#8E3444'][i%4]}`;$('#app').append(e);
-  e.animate([{translate:'0 0',scale:.3,rotate:'0deg',easing:'cubic-bezier(.1,.7,.3,1)'},{offset:.35,translate:`${x*.8}px ${y}px`,scale:1,rotate:`${s*140}deg`,opacity:1,easing:'ease-in'},{translate:`${x*1.25}px ${y+130}px`,scale:.9,rotate:`${s*320}deg`,opacity:0}],{duration:850+Math.random()*250}).onfinish=()=>e.remove()}
+  e.animate([{translate:'0 0',scale:.3,rotate:'0deg',easing:'cubic-bezier(.1,.7,.3,1)'},{offset:.35,translate:`${x*.8}px ${y}px`,scale:1,rotate:`${s*140}deg`,opacity:1,easing:'ease-in'},{translate:`${x*1.25}px ${y+130}px`,scale:.9,rotate:`${s*320}deg`,opacity:0}],{duration:700+Math.random()*200}).onfinish=()=>e.remove()}
 }
 function gambar(){
  const l=[S.hal,K,S.lihat].join();if(l==layar){$('#gulir').classList.add('tetap');return susun(lukis)}
@@ -552,7 +552,7 @@ const Aksi={
 $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)Aksi[b.dataset.a](b.dataset.v,b)});
 $('#app').addEventListener('input',e=>{const i=e.target.id;if(i=='qt'){S.qt=e.target.value;susun(()=>$('#isitas').innerHTML=isitas())}else if(i=='qp'){S.qp=e.target.value;$('#hasil').innerHTML=hasil()}else if(i=='fu')umumTulis();else if(i=='q'||i=='ft'||i=='fm'){S[i]=e.target.value;susun(()=>$('#rak').innerHTML=rak())}else if(i=='fj'||i=='fh')tulis(!$('#mj'));else if(i=='mj'){const x=J[e.target.value][2];$('#lmm').hidden=x!=1;$('#lmt').hidden=x==2}});
 /* cahaya lembut mengikuti kursor di atas kartu, dan gambar barang di jendela rinciannya ikut miring */
-$('#app').addEventListener('pointermove',e=>{const k=e.pointerType=='mouse'&&e.target.closest('.kartu,.besar');if(!k)return;const r=k.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,a=(n,v)=>k.style.setProperty(n,v);a('--mx',x+'px');a('--my',y+'px');if(k.matches('.besar')&&!diam()){a('--ry',(x/r.width-.5)*26+'deg');a('--rx',(.5-y/r.height)*26+'deg')}});
+$('#app').addEventListener('pointermove',e=>{const k=e.pointerType=='mouse'&&!diam()&&e.target.closest('.kartu,.besar');if(!k)return;const r=k.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,a=(n,v)=>k.style.setProperty(n,v);a('--mx',x+'px');a('--my',y+'px');if(k.matches('.besar')){a('--ry',(x/r.width-.5)*26+'deg');a('--rx',(.5-y/r.height)*26+'deg')}});
 $('#app').addEventListener('pointerout',e=>{const k=e.target.closest('.besar');if(k&&!k.contains(e.relatedTarget)){k.style.removeProperty('--rx');k.style.removeProperty('--ry')}});
 {const e=$('#toast');let y0=null,d=0;
  e.onpointerenter=()=>sumbu?.pause();e.onpointerleave=()=>y0===null&&sumbu?.play();
@@ -568,7 +568,8 @@ document.addEventListener('keydown',e=>{
 $('#keadaan').addEventListener('change',e=>{tutup();ganti(e.target.value)});
 const uk=h=>{document.body.classList.toggle('hp',h);$('#u-hp').setAttribute('aria-pressed',h);$('#u-laptop').setAttribute('aria-pressed',!h)};
 $('#u-hp').onclick=()=>uk(true);$('#u-laptop').onclick=()=>uk(false);
-gambar();
+/* bingkai situs tampil dahulu, isinya menyusul pada tugas berikutnya supaya pembukaan tidak tersendat */
+requestAnimationFrame(()=>setTimeout(gambar));
 }
 </script>
 </body>

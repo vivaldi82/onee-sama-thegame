@@ -61,6 +61,20 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
 
+### 2027-01-01 11:11 — Claude — Perbaikan gerakan dari TASK-076
+- Instruksi PO: tidak ada yang baru. Koordinator meminta temuan TASK-076 diperbaiki.
+- Dikerjakan oleh Claude: mematikan cahaya kartu dan garis pandu pada mode gerak minimal, memberi kunci tetap pada menu bawah, membatasi kelopak sampai 0,9 detik dan memecah pembukaan situs menjadi dua tugas. Masalah fokus pop up Owner terbukti di penampil artifact dan sudah diperbaiki. Codex mengerjakan pengukuran lewat TASK-076.
+- Berkas berubah: kedua sketsa, OS-UX-004, OS-UX-005, `docs/ai/HANDOFF.md`, di cabang `claude/phase10-situs-pemain`.
+- Keputusan / OQ baru: tidak ada. Pada tiruan ponsel di mesin cloud dengan CPU 4× lebih lambat, tugas terpanjang saat pembukaan turun dari 57 sampai 87 menjadi paling lama 51 milidetik. Mode gerak minimal Owner diuji dengan mengaktifkan aturannya di dalam penampil.
+- Berikutnya: PO menilai kedua sketsa. Ponsel asli dan pengukuran ulang di laptop belum dilakukan.
+
+### 2027-01-01 10:56 — Codex — Uji gerakan kedua sketsa
+- Instruksi: brief TASK-076 dari Claude
+- Dikerjakan oleh Codex: mengukur 24 putaran interaksi dan 12 interval diam di Chrome lokal dengan GPU aktif. Claude menyiapkan sketsa dan brief. Tiga tekanan beli menghasilkan satu pembelian di 12/12 putaran situs. Gerak minimal masih menyisakan efek yang mengikuti kursor dan usapan. Fokus dialog Owner bermasalah pada penampil tiruan.
+- Berkas berubah: `drafts/uji-gerakan/`, `docs/ai/tasks/TASK-076-uji-kelancaran-gerakan.md`, `docs/ai/HANDOFF.md`. Kedua sketsa dan dokumen UX tetap.
+- Keputusan / OQ baru: tidak ada. Ponsel asli dan aplikasi Owner asli belum diuji.
+- Berikutnya: Claude meninjau hasil TASK-076, terutama gerak minimal dan fokus pop up. Verifikasi pada penampil asli dan ponsel saat tersedia.
+
 ### 2027-01-01 10:36 — Claude — Animasi bergaya React Bits di kedua sketsa
 - Instruksi PO: (10:22) "Ok saya melihat UI Animation yang kelihatannya bagus untuk kamu pelajari, ini githubnya: https://github.com/DavidHDev/react-bits [...] install ini sebagai skill dan terapkan di UI Website dan Admin panel kita". (10:24) "Kelihatannya developer ini menjual React bits versi pro, itu tidak usah digubris karna saya tidak beli yang pro, fokus dengan isi yang di git itu dan pelajari semua yang bisa dipelajari dan diterapkan,".
 - Dikerjakan oleh Claude: mempelajari repositori dan gambar diam dari video, menerapkan polanya pada sketsa situs dan aplikasi Owner, menulis aturan gerak dan mengusulkan skill `onee-sama-ui-motion`. Rincian di aplikasi Owner ikut menjadi pop up di tengah. Codex belum mengerjakan apa pun. Bagiannya adalah [TASK-076](tasks/TASK-076-uji-kelancaran-gerakan.md), menunggu giliran setelah uji ekonomi.

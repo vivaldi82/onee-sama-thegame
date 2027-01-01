@@ -159,7 +159,8 @@ Panel kanan diganti pop up di tengah pada 2027-01-01 karena PO tidak menyukai ri
 - Angka langsung terbaca saat aplikasi dibuka. Angka tidak dihitung naik dari nol.
 - Pembukaan hanya terjadi sekali. Membuka dan menutup pop up tidak mengulang gerakan kartu atau grafik.
 - Tidak ada gerakan yang berulang terus.
-- Semua gerakan mati bila Windows diatur mengurangi animasi.
+- Semua gerakan mati bila Windows diatur mengurangi animasi. Cahaya kartu dan garis pandu disembunyikan, sedangkan keterangan hari tetap muncul.
+- Saat pop up dibuka, fokus pindah ke tombol Tutup dan Tab berputar di dalam pop up. Setelah ditutup, fokus kembali ke kartu atau tombol yang membukanya.
 
 ## 6. Open Questions
 

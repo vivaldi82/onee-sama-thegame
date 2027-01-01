@@ -31,7 +31,7 @@ button:active{scale:.965}.kpi:active{scale:.985}
 .ukur>div:last-child{animation:geser .5s .08s var(--e) backwards}@keyframes geser{from{left:-3px}}
 .batang{transform-origin:left;animation:grow .45s .08s var(--e) backwards}
 .scrim.out,.drawer.out{opacity:0;pointer-events:none;transition:opacity .15s,scale .15s ease-in}.drawer.out{scale:.97}
-@media (prefers-reduced-motion:reduce){.app *,.app *::before,.app *::after{animation:none!important;transition:none!important}.app button{translate:none!important;scale:none!important}}
+@media (prefers-reduced-motion:reduce){.app *,.app *::before,.app *::after{animation:none!important;transition:none!important}.app button{translate:none!important;scale:none!important}.kpi::after,.pandu{display:none}}
 .day .tip{opacity:0;pointer-events:none}.day:hover .tip{opacity:1}
 button{cursor:pointer;font-family:inherit}
 button:hover{filter:brightness(1.12)}.see:hover,.kpi:hover{filter:brightness(1.06)}button:active{filter:brightness(.92)}
@@ -95,7 +95,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset
 <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
 <div class="{{ scrimC }}" onClick="{{ close }}" aria-hidden="true" style="position: fixed; inset: 0; background: rgba(0,0,0,.6)"></div>
 <div role="dialog" class="{{ drawerC }}" aria-modal="true" aria-label="{{ det.t }}" style="position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100% - 48px); border-radius: 22px; box-sizing: border-box; overflow-y: auto; padding: 20px 24px 24px; background: linear-gradient(170deg, #4A1F29, #241719 55%); border: 1px solid rgba(242,232,220,.16); box-shadow: 0 24px 60px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><h2 style="margin: 0; padding-top: 8px; font-family: 'Sitka Heading', 'Sitka Text', Georgia, serif; font-weight: 700; letter-spacing: -0.01em; font-size: 24px; line-height: 1.25">{{ det.t }}</h2><button type="button" autofocus="{{ yes }}" onClick="{{ close }}" style="min-height: 44px; padding: 8px 14px; border: 1px solid rgba(242,232,220,.4); border-radius: 12px; background: transparent; color: #F2E8DC; font-size: 15px">Tutup</button></div>
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><h2 style="margin: 0; padding-top: 8px; font-family: 'Sitka Heading', 'Sitka Text', Georgia, serif; font-weight: 700; letter-spacing: -0.01em; font-size: 24px; line-height: 1.25">{{ det.t }}</h2><button type="button" onClick="{{ close }}" style="min-height: 44px; padding: 8px 14px; border: 1px solid rgba(242,232,220,.4); border-radius: 12px; background: transparent; color: #F2E8DC; font-size: 15px">Tutup</button></div>
 <div class="dua"><div class="isi">
 <p style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px"><span style="font-size: 44px; font-weight: 700; line-height: 1.1">{{ det.v }}</span><span style="font-size: 16px">{{ det.d }}</span></p>
 <sc-if value="{{ det.g }}" hint-placeholder-val="{{ true }}"><div role="img" class="ukur" aria-label="{{ det.lim }}" style="flex: none; position: relative; height: 22px"><div style="position: absolute; left: 0; right: 0; top: 7px; height: 8px; border-radius: 4px; background: rgba(242,232,220,.18)"></div><div style="{{ det.band }}"></div><div style="{{ det.tick }}"></div></div></sc-if>
@@ -114,7 +114,12 @@ button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset
 class Component extends DCLogic {
 constructor(p){super(p);this.state={mode:0,page:0,tab:0,det:-1,out:false,intro:true};this.pos=new Map();this.root=e=>{this.el=e;};}
 componentDidMount(){this.luncur();}
-componentDidUpdate(){this.luncur();}
+componentDidUpdate(){this.luncur();const buka=this.state.det>=0&&!this.state.out,tadi=this.terbuka;this.terbuka=buka;
+if(buka&&!tadi){this.pemicu=document.activeElement;this.el.querySelector('.drawer button').focus();}
+else if(!buka&&tadi)(this.pemicu?.isConnected?this.pemicu:this.el.querySelector('.pil[aria-current=page]'))?.focus();}
+/* Tab berputar di dalam pop up selama pop up terbuka. */
+kurung(e){const f=[...this.el.querySelectorAll('.drawer button,.drawer summary')],a=document.activeElement,i=f.indexOf(a);
+if(i<0||(e.shiftKey?i===0:i===f.length-1)){e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus();}}
 /* Penanda menu dan tab meluncur ke pilihan baru. Pola dari React Bits, kode ditulis sendiri. */
 luncur(){if(!this.el)return;const diam=matchMedia('(prefers-reduced-motion: reduce)').matches;
 new Set([...this.el.querySelectorAll('.pil')].map(b=>b.parentNode)).forEach(u=>{const a=u.querySelector('.pil[aria-current=page],.pil[aria-pressed=true]');if(!a)return;
@@ -122,7 +127,7 @@ const k=u.parentNode.tagName==='NAV'?'menu':u.getAttribute('aria-label')||'keada
 if(!o||o.t===n.t||diam||!a.animate)return;const p={duration:340,easing:'cubic-bezier(.18,.78,.22,1)',pseudoElement:'::before'},tegak=k==='menu';
 a.animate({translate:[`${o.x-n.x}px ${o.y-n.y}px`,'0 0']},p);a.animate({scale:[`${o.w/n.w} 1`,tegak?'.97 1.25':'1.15 .88','1 1'],offset:[0,.4,1]},p);});}
 /* Cahaya kartu mengikuti kursor, garis pandu grafik mengikuti hari. */
-sinar(e){const k=e.target.closest('.kpi'),h=e.target.closest('.day');
+sinar(e){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const k=e.target.closest('.kpi'),h=e.target.closest('.day');
 if(k){const r=k.getBoundingClientRect();k.style.setProperty('--mx',e.clientX-r.left+'px');k.style.setProperty('--my',e.clientY-r.top+'px');}
 if(h){const g=h.parentNode.querySelector('.pandu');if(g){g.style.transform=`translateX(${h.dataset.x}px)`;g.classList.add('ada');}}}
 shut(){if(this.state.out)return;if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)return this.setState({det:-1});this.setState({out:true});setTimeout(()=>{if(this.state.out)this.setState({det:-1,out:false});},150);}
@@ -178,7 +183,7 @@ const sold=[['Miner',82,'123 dari 150 unit'],['Blacksmith',71,'27 dari 38 unit']
 const pill=(on,h)=>`min-height:${h}px;padding:6px 14px;border-radius:12px;border:1px solid ${on?'#B4566A':'rgba(242,232,220,.22)'};background:${on?'transparent':'rgba(30,20,22,.55)'};color:#F2E8DC;font-size:${h>40?15:14}px`;
 const s=i=>({on:mode===i,go:set({mode:i,det:-1}),st:pill(mode===i,44)}),t=i=>({on:tab===i,go:set({tab:i}),st:pill(tab===i,44)});
 const nav=i=>({go:set({page:i,det:-1,out:false,intro:false}),cur:page===i?'page':'false',st:`display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border:1px solid ${page===i?'rgba(255,240,225,.2)':'transparent'};border-radius:12px;text-align:left;font-size:15px;font-weight:${page===i?600:400};color:#F2E8DC;background:transparent`});
-return{home:page===0,eco:page===1,few,full:!few,yes:true,open:sel>=0,close:()=>this.shut(),key:e=>{if(e.key==='Escape'&&sel>=0)this.shut();},homeC:this.state.intro?'intro':'enter',scrimC:this.state.out?'scrim out':'scrim',drawerC:`drawer${parts.length?' lebar':''}${this.state.out?' out':''}`,root:this.root,sinar:e=>this.sinar(e),
+return{home:page===0,eco:page===1,few,full:!few,open:sel>=0,close:()=>this.shut(),key:e=>{if(sel<0)return;if(e.key==='Escape')this.shut();else if(e.key==='Tab')this.kurung(e);},homeC:this.state.intro?'intro':'enter',scrimC:this.state.out?'scrim out':'scrim',drawerC:`drawer${parts.length?' lebar':''}${this.state.out?' out':''}`,root:this.root,sinar:e=>this.sinar(e),
 headline:few?'Belum cukup data: permainan baru berjalan 3 hari':limits?'Ekonomi perlu diperiksa: 2 masalah':'Ekonomi belum bisa dinilai: batas sehat belum ada',
 stamp:mode===3?'Gagal memuat angka baru pukul 17.05. Ini angka pukul 16.40':few?'Dihitung pukul 16.40':'Dibanding pekan lalu sampai jam yang sama. Dihitung pukul 16.40',stampC:mode===3?'#F2BE63':'#C4B9AF',
 i0:iss(4,'Harga Pemurnian mineral naik 39%.'),i1:limits?iss(2,'Uang keluar di bawah batas sehat.'):iss(1,'Uang masuk naik 16,6%.'),i2:iss(5,'2 kasus menunggu keputusanmu.'),

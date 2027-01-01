@@ -77,9 +77,10 @@ Arahan PO (2027-01-01 10:22): "Ok saya melihat UI Animation yang kelihatannya ba
 2. Perubahan kecil berlangsung 0,12 sampai 0,34 detik. Kemunculan isi paling lama 0,65 detik. Kelopak hadiah dan kilatan barang boleh sampai 0,9 detik karena tidak menutupi isi. Kurvanya `cubic-bezier(.18,.78,.22,1)`.
 3. Angka dan tombol langsung bisa dibaca dan dipakai. Tidak ada angka yang dihitung naik dari nol.
 4. Utamakan gerak posisi, ukuran skala dan `opacity`, karena ringan untuk ponsel. Perubahan lebar hanya untuk tombol yang sedang menunggu, dan gerak latar hanya untuk kilatan barang.
-5. Pada mode gerak minimal semua gerakan mati dan hasil akhirnya langsung tampil. Arti keadaan tidak boleh bergantung pada gerakan.
+5. Pada mode gerak minimal semua gerakan mati, termasuk cahaya dan kemiringan yang mengikuti kursor, dan hasil akhirnya langsung tampil. Kabar yang diusap tetap mengikuti jari. Arti keadaan tidak boleh bergantung pada gerakan.
 6. Latar WebGL atau kanvas, efek kursor, teks berjalan dan teks berkedip tidak dipakai karena berat atau mengganggu bacaan.
-7. React Bits berlisensi MIT dengan Commons Clause. Kodenya boleh dipakai di dalam situs dan aplikasi, tetapi komponennya tidak boleh dijual atau dibagikan ulang sebagai pustaka. Komponen yang memerlukan pustaka tambahan, misalnya `motion` atau `gsap`, perlu alasan tertulis dan persetujuan PO (RULEBOOK §5.12).
+7. Kepala halaman dan menu tampil lebih dahulu, lalu isinya menyusul pada tugas berikutnya supaya pembukaan di ponsel tidak tersendat.
+8. React Bits berlisensi MIT dengan Commons Clause. Kodenya boleh dipakai di dalam situs dan aplikasi, tetapi komponennya tidak boleh dijual atau dibagikan ulang sebagai pustaka. Komponen yang memerlukan pustaka tambahan, misalnya `motion` atau `gsap`, perlu alasan tertulis dan persetujuan PO (RULEBOOK §5.12).
 
 Pola yang cocok tetapi belum dipakai: HoldButton untuk tindakan Owner yang tidak dapat dibatalkan, FuseButton untuk waktu membatalkan, Stepper untuk penyerahan tiga langkah dan ActivityRibbon untuk grafik panjang.
 
