@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-ECO-001 |
 | Title | Economy Design Document |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-010, ADR-011 |
-| Related CR | CR-005, CR-011, CR-012, CR-017 |
+| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021 |
 | Supersedes | — |
 
 # Economy Design Document
@@ -27,7 +27,7 @@ Dokumen pendamping: [hitungan uang masuk dan keluar](OS-ECO-002_Faucet-Sink-Mode
 
 ## 2. Hal yang perlu diputuskan setelah simulasi
 
-TASK-070 menunjukkan bahwa potongan pasar saja tidak menahan uang, bahkan pada 40%. Arah perbaikannya menunggu PO (OQ-163, OS-ECO-003 §5). Angka di §3 belum boleh dibekukan sebelum arah itu dipilih.
+TASK-070 menunjukkan bahwa potongan pasar saja tidak menahan uang, bahkan pada 40%. PO memilih titipan harian dan upah menyesuaikan (OQ-163, CR-021). Angka di §3 dibekukan paling cepat setelah TASK-072 dan TASK-071.
 
 Keempat temuan ini berasal dari pembacaan aturan dan hitungan Claude. TASK-070 dan TASK-071 mengujinya sebelum PO memilih.
 
@@ -58,6 +58,9 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-021 | `ANGGARAN_ONEE_SAMA` | 500 per minggu untuk 50 pemain aktif, pembanding 1.000 | A. Sekitar 10% uang baru mingguan |
 | ECO-022 | `JUMLAH_ACUAN` dan caranya | Nilai tengah 20 penjualan dari sedikitnya 3 penjual dan 3 pembeli. Pembanding rata-rata 20 | A. OQ-120. Penggantian rata-rata pada GAME-554 memerlukan CR |
 | ECO-023 | `HARGA_ACUAN` | Harga dasar biaya produksi | A |
+| ECO-025 | `TANGGA_UPAH` | 50% mulai 100% acuan, pembanding 75% lalu 50% mulai 130% | Batas bawah 50%: PO, OQ-163. Ambang: A, CR-021 |
+| ECO-026 | `ONGKOS_TITIPAN` | 5, pembanding 0 dan 10 | A, CR-021 |
+| ECO-027 | `EXP_TITIPAN` | 100, dan quest harian turun menjadi 200 | A, CR-021 |
 | ECO-024 | `SALDO_MAKSIMUM`, `KAPASITAS_STOK`, `BATAS_TUMPUKAN` | Tidak dipakai | PO (OQ-040, OQ-041). Ukur pemusatan uang dahulu |
 
 ### Kerja, alat dan Builder
@@ -120,5 +123,6 @@ Saldo tidak direset setelah permainan dibuka. Bila simulasi menunjukkan perlu di
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.5 | 2027-01-01 | Kandidat parameter CR-021 |
 | 0.4 | 2027-01-01 | Hasil TASK-070: potongan saja tidak cukup, OQ-163 dibuka |
 | 0.3 | 2026-12-31 | Draf awal: daftar angka kandidat, model harga dan prosedur penyesuaian |

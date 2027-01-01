@@ -9,7 +9,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Keadaan saat ini
 
 - Terakhir diperbarui: 2027-01-01 oleh Claude
-- **Phase 7 berjalan di cabang `claude/phase7-ekonomi`.** Draf 0.3 dan 0.4 ada di [`docs/06-economy/`](../06-economy/OS-ECO-001_Economy-Design-Document.md). Semua angkanya kandidat uji. [TASK-070](tasks/TASK-070-simulasi-ekonomi-rilis-pertama.md) selesai dengan 0 dari 40 pasar lulus. Uang terus menumpuk. PO memilih arah perbaikan lewat OQ-163 (OS-ECO-003 §5). [TASK-071](tasks/TASK-071-celah-uang-dan-harga-acuan.md) ditunda sampai arah itu dipilih. Kebutuhan data untuk Phase 6 ada di OS-ECO-004 §3.
+- **Phase 7 berjalan di cabang `claude/phase7-ekonomi`.** Draf 0.3 dan 0.4 ada di [`docs/06-economy/`](../06-economy/OS-ECO-001_Economy-Design-Document.md). Semua angkanya kandidat uji. [TASK-070](tasks/TASK-070-simulasi-ekonomi-rilis-pertama.md) selesai dengan 0 dari 40 pasar lulus. Uang terus menumpuk. PO memilih titipan harian dan upah menyesuaikan pada 2027-01-01 09:25 (OQ-163). Teksnya ada di [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md), berstatus Proposed. [TASK-072](tasks/TASK-072-uji-titipan-dan-upah.md) mengujinya lebih dahulu, lalu [TASK-071](tasks/TASK-071-celah-uang-dan-harga-acuan.md). Kebutuhan data untuk Phase 6 ada di OS-ECO-004 §3.
 - **Phase 6: rancangan data sudah di `main` sejak 2027-01-01 (PO, 09:25).** Enam dokumen berstatus Review 0.9 ada di [`docs/05-database/`](../05-database/OS-DB-001_Database-Specification.md): 47 tabel untuk 111 FR dan SEC rilis pertama. [Uji rancangan](../../drafts/uji-data/HASIL.md) lulus, dan riwayat padat memakai 8,7 byte per aksi. [TASK-065](tasks/TASK-065-uji-beban-pekan-dan-sinyal.md#hasil-diisi-pelaksana) (Codex) sudah ditinjau dan diterima Claude, sehingga uji beban yang disyaratkan Gate 4 sebelum Gate 5 sudah dijalankan. OS-DB-001 dan OS-DB-002 menjadi 0.9.1. Dokumen belum disahkan. Penyesuaian dari Phase 7 masuk sebelum Gate 6 ditutup.
 - **Gate 4: GO WITH CONDITIONS, 2026-12-31 23:28 (PO).** Phase 5 selesai dan sudah di `main`. OS-ARC-001 dan OS-ARC-002 Approved 1.0, ADR-001 sampai ADR-016 Accepted, CR-014 sampai CR-017 disetujui. Akibatnya SRS dan RTM 1.4 (158 FR, 12 NFR, 11 SEC), OS-SRS-002 1.3, OS-MVP-001 dan OS-MVP-002 1.1, Charter 1.2, RULEBOOK §1 dan §5. Kondisi beserta pemiliknya ada di [Gate Log](../00-project/OS-GATE-001_Gate-Log.md). [Laporan tinjauan](../04-architecture/phase5-exit-review.md). CR-016 dan CR-017 belum diterapkan pada `docs/09-ux/`, yang sedang dikerjakan di cabang `claude/phase10-perbaikan-ux`.
 - **Gate 3: GO WITH CONDITIONS, 2026-12-31 16:16 (PO).** Lingkup rilis pertama dibekukan. OS-MVP-001, OS-MVP-002, OS-DOD-001 dan OS-IDEA-001 Approved 1.0. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) disetujui: FR-158 dan UC-025 baru, SRS dan RTM 1.3 (158 FR), OS-SRS-002 1.2. Kondisi yang tersisa: OQ-003 sebelum gambling dikerjakan. OQ-012 dan OQ-022 sudah dijawab PO. Temuan di chat menyusul setelah rilis pertama. Penambahan fitur rilis pertama perlu CR Major.
@@ -58,6 +58,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2027-01-01 09:50 — Claude — CR-021: titipan harian dan upah menyesuaikan
+- Instruksi PO: (09:25) memilih "Titipan harian dan upah menyesuaikan" pada kartu "Pilih cara menahan uang agar tidak terus menumpuk".
+- Dikerjakan oleh Claude: memeriksa penyebab pemusatan uang, menulis CR-021 dan TASK-072, menyesuaikan TASK-071 serta mengambil `main`. Codex mendapat uji penuh TASK-072, belum dijalankan.
+- Berkas berubah: CR-021, TASK-071, TASK-072, OS-ECO-001 dan OS-ECO-003 0.5, OS-OQ-001, `drafts/simulasi-ekonomi/fase7-saring/`, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: OQ-163 diputuskan PO. Angka 12/20 pada kartu terlalu baik. Rancangan yang lebih adil baru lulus 7/20.
+- Berikutnya: Codex mengerjakan TASK-072. Claude meninjau, lalu PO menilai CR-021 bersama hasilnya.
 
 ### 2027-01-01 09:27 — Claude — Rancangan data masuk `main`
 - Instruksi PO: (09:25) memilih "Masukkan sekarang" pada kartu "Masukkan rancangan database ke main sekarang?".

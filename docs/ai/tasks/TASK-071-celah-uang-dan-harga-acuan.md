@@ -5,7 +5,7 @@
 - Dikerjakan oleh: Codex (GPT-6.3-Astra)
 - Reasoning effort: xhigh (Playbook Phase 7 §I, deteksi sumber tersembunyi)
 - Skill: karpathy-guidelines, antislop, antislop-copywriting untuk laporan
-- Status: Ditunda. Jangan dijalankan sebelum PO memutuskan OQ-163 dan Claude memperbarui brief ini
+- Status: Open. Dijalankan setelah TASK-072 ditinjau Claude
 
 ## Fase dan batas
 Fase aktif: Phase 7 dalam jendela desain bersama. "Phase 7: Menulis angka ekonomi di kode atau konfigurasi, menjanjikan besaran reward" dilarang sebelum selesai.
@@ -19,11 +19,13 @@ Mencari jalur yang menghasilkan uang atau barang tanpa kerja sepadan, lalu memil
 - `docs/02-gdd/02-currency.md`, `14-marketplace.md`, `18-quest.md` dan `22-anti-exploit.md`
 - `docs/02-gdd/09-recipe.md` GAME-344 sampai GAME-349, `06-job.md` GAME-232 sampai GAME-238, `12-progression.md` GAME-468 sampai GAME-471
 - `drafts/simulasi-ekonomi/untung-minimal/simulasi.mjs`
-- `drafts/simulasi-ekonomi/rilis-pertama/HASIL.md` (hasil TASK-070)
+- `docs/15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md`
+- `drafts/simulasi-ekonomi/titipan/HASIL.md` (hasil TASK-072)
 
 ## Batasan
 - Hanya sistem rilis pertama. Jual beli langsung, lelang dan gambling tidak termasuk.
 - Bagian 1, telaah: periksa ECO-101 sampai ECO-108 dan cari jalur lain, terutama gabungan dua sistem. Untuk tiap jalur tulis langkahnya, hasil per akun per minggu, penahan yang ada, dan perubahan terkecil yang menutupnya. Nyatakan juga jalur yang diperiksa dan terbukti aman.
+- Anggap CR-021 berlaku. Telaah juga jalur pada titipan dan upah menyesuaikan: akun tambahan yang membeli barang akun utama untuk titipan, barang yang diserahkan dua kali, penggelembungan jumlah pemain aktif agar upah tetap 100% (gabungkan dengan ECO-105), serta menahan atau memindahkan uang menjelang pembukaan pekan.
 - Bagian 2, uji kecil: bandingkan rata-rata 20 penjualan, nilai tengah 20 penjualan, dan nilai tengah dengan sedikitnya 3 penjual dan 3 pembeli. Uji satu, tiga dan sebelas pembelian seharga 10 kali lipat. Laporkan perubahan harga acuan dan biaya bagi pelakunya. Uji juga barang yang jarang terjual, dengan 3 dan 8 penjualan dalam riwayat.
 - Jangan menjalankan ulang simulasi pasar penuh.
 - Ini telaah perlindungan untuk permainan milik PO sendiri. Jangan mengubah GDD, SRS, OS-ECO atau register.
@@ -35,6 +37,7 @@ Mencari jalur yang menghasilkan uang atau barang tanpa kerja sepadan, lalu memil
 
 ## Kriteria selesai
 - [ ] ECO-101 sampai ECO-108 masing-masing dinyatakan tertutup, terbuka atau keliru, dengan alasan
+- [ ] Empat jalur CR-021 dinilai dengan cara yang sama
 - [ ] Setiap jalur baru merujuk ID aturan GDD
 - [ ] Uji harga acuan memberi hasil sama saat diulang
 - [ ] HANDOFF diperbarui

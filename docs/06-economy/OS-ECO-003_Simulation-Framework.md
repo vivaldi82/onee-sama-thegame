@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-003 |
 | Title | Economy Simulation Framework |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -86,12 +86,15 @@ TASK-070 meluluskan 0 dari 40 pasar. Claude mengulang validasinya dengan hasil i
 
 Perubahan ini usulan dan dibuat setelah hasil terlihat. Aturan sekarang tetap gagal di 20 dari 20 pasar dengan syarat baru.
 
-[Penyaringan ringan](../../drafts/simulasi-ekonomi/fase7-saring/README.md) membandingkan delapan calon pada 20 pasar dengan benih baru. Calon terkuat ialah titipan harian bersama upah mingguan yang menyesuaikan, dengan 12 pasar lulus semua dan saldo hari 180 sebesar 1,15 kali hari 60. Calon itu belum mencapai batas 90% pada §4 dan memusatkan 52% uang pada 10% pemain teratas. Uji penuh dijalankan setelah PO memilih (OQ-163).
+[Penyaringan ringan](../../drafts/simulasi-ekonomi/fase7-saring/README.md) membandingkan delapan calon pada 20 pasar dengan benih baru. Calon terkuat ialah titipan harian bersama upah mingguan yang menyesuaikan, dengan 12 pasar lulus semua dan saldo hari 180 sebesar 1,15 kali hari 60. Calon itu belum mencapai batas 90% pada §4 dan memusatkan 52% uang pada 10% pemain teratas. PO memilih arah itu pada 2027-01-01 09:25 (OQ-163).
+
+Pemeriksaan lanjutan menunjukkan angka 12 pasar terlalu baik. Undian barang lebih sering mengambil alat mahal, sehingga Blacksmith memegang 46% uang. Bila profesi yang diminta bergilir, uang lebih merata dan 7 dari 20 pasar lulus dengan ongkos titipan 5 RC. Rancangan itu ditulis di [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) dan diuji penuh di TASK-072.
 
 ## 6. Tugas
 
 1. [TASK-070](../ai/tasks/TASK-070-simulasi-ekonomi-rilis-pertama.md): simulasi rilis pertama selama 180 hari.
-2. [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md): celah uang dan harga acuan. Ditunda sampai PO memutuskan OQ-163.
+2. [TASK-072](../ai/tasks/TASK-072-uji-titipan-dan-upah.md): uji penuh CR-021.
+3. [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md): celah uang dan harga acuan. Dijalankan setelah TASK-072 ditinjau.
 
 Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk dan tidak meramalkan perilaku pemain. Semua angka diperiksa lagi pada masa uji pemain.
 
@@ -99,5 +102,6 @@ Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.5 | 2027-01-01 | Pilihan PO atas OQ-163, koreksi hasil penyaringan dan TASK-072 |
 | 0.4 | 2027-01-01 | Tinjauan TASK-070, usulan perbaikan syarat dan hasil penyaringan |
 | 0.3 | 2026-12-31 | Penyebab kegagalan syarat uang dan rencana uji Phase 7 |

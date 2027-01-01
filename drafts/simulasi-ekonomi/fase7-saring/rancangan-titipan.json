@@ -1,0 +1,9 @@
+{
+  "undian semua barang": {"stok": 4, "titip": 0.7, "tangga": [[100, 75], [130, 50]]},
+  "profesi bergilir": {"stok": 4, "titip": 0.7, "titipCara": "ganti", "titipPaket": true, "tangga": [[100, 75], [130, 50]]},
+  "bergilir, ongkos 5": {"stok": 4, "titip": 0.7, "titipCara": "ganti", "titipPaket": true, "ongkos": 5, "tangga": [[100, 75], [130, 50]]},
+  "bergilir, ongkos 10": {"stok": 4, "titip": 0.7, "titipCara": "ganti", "titipPaket": true, "ongkos": 10, "tangga": [[100, 75], [130, 50]]},
+  "ongkos 5, langsung 50": {"stok": 4, "titip": 0.7, "titipCara": "ganti", "titipPaket": true, "ongkos": 5, "tangga": [[100, 50]]},
+  "ongkos 10, langsung 50": {"stok": 4, "titip": 0.7, "titipCara": "ganti", "titipPaket": true, "ongkos": 10, "tangga": [[100, 50]]},
+  "ongkos 10, 40% hari": {"stok": 4, "titip": 0.4, "titipCara": "ganti", "titipPaket": true, "ongkos": 10, "tangga": [[100, 50]]}
+}

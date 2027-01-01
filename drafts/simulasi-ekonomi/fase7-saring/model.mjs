@@ -29,7 +29,7 @@ const plus=(obj,k,n=1)=>obj[k]=(obj[k]??0)+n
 
 export function simulate({size,minat,seed,x,alt=false}){
   // x.stok: pengali batas stok pasar. x.batas: jumlah `work` berupah per hari. x.sisa: persen upah sesudahnya.
-  // x.tangga: [[persen acuan uang, persen upah]], dinilai saat pekan dibuka. x.pemula: Beginner selalu menerima upah penuh. x.titip: peluang per hari membeli satu barang pemain lain yang habis dipakai. x.jajan: [peluang per hari, harga] belanja rutin.
+  // x.tangga: [[persen acuan uang, persen upah]], dinilai saat pekan dibuka. x.pemula: Beginner selalu menerima upah penuh. x.titip: peluang per hari membeli satu barang pemain lain yang habis dipakai. x.titipCara: 'satu' meminta satu profesi yang diundi, 'ganti' beralih ke profesi lain bila kosong, 'termurah' mengambil penawaran termurah. Tanpa isi, barangnya diundi. x.titipBahan: hanya barang habis pakai, tanpa alat dan struktur. x.titipPaket: paket boleh dibeli dan sisanya disimpan untuk titipan berikutnya. x.ongkos: uang yang keluar tiap titipan. x.titipMaks: harga tertinggi yang diterima. x.jajan: [peluang per hari, harga] belanja rutin.
   const cfg={...base,stokBahan:base.stokBahan*(x.stok??1),stokAlat:base.stokAlat*(x.stok??1)}
   const calendar=random(seed), practice=random(seed^0x71431), choice=random(seed^0x51a3)
   const pack=random(seed^0x58aa), turnover=random(seed^0x3929), draw=random(~seed), snack=random(seed^0x2b7e1)
@@ -39,6 +39,7 @@ export function simulate({size,minat,seed,x,alt=false}){
   const team=keyed(jobs,()=>({made:0,sold:0,tiers:[test(),test()],all:test(),tools:[0,0,0]}))
   const stats=cfg.profil.map(()=>({days:0,energy:0,...flow()}))
   const total=flow(), people=[], active=[], weekly=[], snapshots={}, missing={}, sales=[0,0,0,0,0]
+  const titipan={}
   const exam={attempts:0,blocked:0,stock:0,passed:0}
   const loss={input:0,fallback:0,work:0,workTotal:0,workFallback:0,practice:0}
   let day=0,fee=false,level=100,volume=0,net=0,dormant=0,replaced=0,carry=0
@@ -335,8 +336,22 @@ export function simulate({size,minat,seed,x,alt=false}){
     }
     if(x.jajan && snack()<x.jajan[0] && a.cash>=x.jajan[1]+cfg.kasMinimum) book(a,'jajan',x.jajan[1])
     if(x.titip && snack()<x.titip){
-      const goods=keys.filter(k=>stock[k]&&!k.startsWith('baru/')).flatMap(k=>market[k].find(o=>o.n===1&&o.job!==a.job&&o.seller!==a&&o.price+cfg.kasMinimum<=a.cash)??[])
-      if(goods.length) buy(a,goods[Math.floor(snack()*goods.length)])
+      const goods=keys.filter(k=>stock[k]&&!k.startsWith('baru/')).flatMap(k=>market[k].find(o=>(x.titipPaket||o.n===1)&&o.job!==a.job&&o.seller!==a&&o.price*o.n+cfg.kasMinimum+(x.ongkos??0)<=a.cash&&!(x.titipBahan&&supplier[k.split('/')[0]].jasa)&&!(x.titipMaks&&o.price>x.titipMaks))??[])
+      if(x.titipCara){
+        const murah=goods.slice().sort((p,q)=>p.price-q.price)
+        const mitra=jobs.filter(j=>j!==a.job)
+        for(let i=3;i>0;i--){const j=Math.floor(snack()*(i+1));[mitra[i],mitra[j]]=[mitra[j],mitra[i]]}
+        if(x.titipCara==='satu') mitra.length=1
+        a.simpanan??={}
+        const cukup=j=>(a.simpanan[j]>0&&a.cash>=(x.ongkos??0))||murah.some(o=>o.job===j)
+        const j=x.titipCara==='termurah'?murah[0]?.job:mitra.find(cukup)
+        if(j){
+          if(a.simpanan[j]>0) a.simpanan[j]--
+          else {const lot=murah.find(o=>o.job===j);buy(a,lot);plus(a.simpanan,j,lot.n-1)}
+          if(x.ongkos) book(a,'jajan',x.ongkos)
+          plus(titipan,j)
+        } else plus(titipan,'gagal')
+      } else if(goods.length) buy(a,goods[Math.floor(snack()*goods.length)])
     }
     if(choice()<cfg.minatToko){
       const items=Object.keys(a.spec.bahan)
@@ -443,6 +458,10 @@ export function simulate({size,minat,seed,x,alt=false}){
       sum(Object.values(market).flat().filter(o=>o.job===j).map(o=>o.n))+
       sum(people.filter(a=>a.quit).map(a=>a.retired?.[j]??0)))
   }
-  return evaluate({x,size,minat,seed,wages,weekly,snapshots,team,total,stats,net,dormant,people,active,
+  const hasil=evaluate({x,size,minat,seed,wages,weekly,snapshots,team,total,stats,net,dormant,people,active,
     replaced,missing,sales,exam,loss,alt})
+  const biasa=active.filter(a=>!a.alt),semua=sum(biasa.map(a=>a.cash))
+  hasil.kas=keyed(jobs,j=>sum(biasa.filter(a=>a.job===j).map(a=>a.cash))/semua)
+  hasil.titipan=titipan
+  return hasil
 }
