@@ -25,7 +25,7 @@ Panel admin memiliki jatah sendiri untuk 5 aksi yang mengubah data per akun dala
 
 ## Alur pemain
 
-Acuan alur pemain adalah [GDD 1.14](../02-gdd/OS-GDD-001_Game-Design-Document.md). Status USULAN tetap mengikuti aturan asal. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) dan [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) berlaku pada alur terkait. Pada rilis pertama, UC-003 sampai UC-008, UC-011 dan UC-014 belum tersedia ([OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md)). Pemeriksaan pembuat memakai asal tercatat tanpa menyimpulkan independensi akun (GAME-830).
+Acuan alur pemain adalah [GDD 1.15](../02-gdd/OS-GDD-001_Game-Design-Document.md). Status USULAN tetap mengikuti aturan asal. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) dan [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) berlaku pada alur terkait. Pada rilis pertama, UC-003 sampai UC-008, UC-011 dan UC-014 belum tersedia ([OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md)). Pemeriksaan pembuat memakai asal tercatat tanpa menyimpulkan independensi akun (GAME-830).
 
 ### UC-001 · Menempa perlengkapan lanjutan
 
