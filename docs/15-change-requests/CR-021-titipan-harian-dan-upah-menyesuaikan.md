@@ -23,6 +23,8 @@
 
 TASK-072 meluluskan 10 dari 40 pasar. Setelah itu jumlah barang pada GAME-706 diubah. TASK-073 menguji perubahan itu. Setelahnya tahap yang diminta dan potongan dua langkah ditambahkan. [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md) menguji rancangan itu dan memenuhi syarat OQ-164.
 
+Pada 2027-01-01 10:35 PO menolak upah yang turun bersama potongan pasar yang naik (GAME-063 dan GAME-066) dan meminta cara lain. Bagian itu akan diganti. Calon penggantinya ada di [fase7-tetap](../../drafts/simulasi-ekonomi/fase7-tetap/README.md).
+
 ## Perubahan teks
 
 Nilai parameter tetap kandidat Phase 7 dan dicatat di OS-ECO-001.
