@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-ARC-001 |
 | Title | Architecture Document |
-| Version | 1.0 |
-| Status | Approved |
+| Version | 1.1 |
+| Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), Gate 4 |
-| Approval Date | 2026-12-31 |
+| Last Updated | 2027-01-01 |
+| Approved By | Vivaldi (Product Owner), Gate 4 dan CR-020 |
+| Approval Date | 2027-01-01 |
 | Related ADR | ADR-001 sampai ADR-016 |
-| Related CR | CR-014, CR-015, CR-016, CR-017 |
+| Related CR | CR-014, CR-015, CR-016, CR-017, CR-018, CR-020 |
 | Supersedes | — |
 
 # Architecture Document
@@ -180,7 +180,7 @@ Satu pembayaran dihitung sekali meski ledger mencatat pembayar dan penerima. Pad
 
 ### Urutan cerita per pemain
 
-PO meminta peluang cerita 10% dan urutan acak yang tersimpan untuk setiap pemain (2026-12-31 20:51). Aturan permainannya ditulis di CR-018 pada cabang `claude/phase10-cerita` dan menunggu pengesahan PO. Rancangan datanya:
+PO meminta peluang cerita 10% dan urutan acak yang tersimpan untuk setiap pemain (2026-12-31 20:51). Aturan permainannya disetujui lewat [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md). Rancangan datanya:
 
 - Satu baris untuk tiap akun, profesi dan kelompok cerita (`work` atau cabang). Isinya nomor cerita yang tersisa dalam urutan acak dan nomor cerita terakhir. Baris baru dibuat saat cerita pertama muncul.
 - Saat cerita muncul, aksi mengambil nomor terdepan dalam transaksi yang sama. Kiriman ulang tidak memajukan urutan. Bila transaksi batal, urutannya tetap.
@@ -302,12 +302,14 @@ Pendapatan rata-rata per profesi (FR-143) dihitung dari ringkasan kedua. Akun ya
 
 Target produk 10% (OQ-022) dihitung dari ringkasan uang selama 7 hari permainan: nilai pemain ke pemain dibagi nilai semua perpindahan pada tabel golongan di §8. Dashboard juga menampilkan jumlah transaksinya, karena satu transaksi mahal dapat menaikkan persentase. Bila belum ada perpindahan, layar menulis "belum ada data".
 
-PO memilih menambah dua angka (2026-12-31 17:59). Keduanya masih usulan sampai CR Major setelah CR-016 disetujui. Rumusnya ada di OS-UX-005 §3:
+PO memilih menambah dua angka (2026-12-31 17:59). Keduanya disetujui lewat [CR-020](../15-change-requests/CR-020-dashboard-dan-ukuran-ekonomi.md), dan rumusnya ada di FR-143:
 
-| Angka usulan | Data yang diperlukan |
+| Angka | Data yang diperlukan |
 |---|---|
-| Barang buatan yang laku per profesi | Jumlah unit dibuat dan unit yang dibeli atau diserahkan untuk permintaan, per hari dan profesi pembuat. Rumus utama juga memerlukan hari pembuatan pada setiap tumpukan. Pilihan yang lebih ringan membagi unit terjual dengan unit dibuat pada periode yang sama, dan hasilnya dapat melebihi 100%. Pilihan menunggu hasil TASK-059 |
-| Uang di 10% pemain teratas | Saldo akun aktif saat dashboard dibuka. Untuk perubahan mingguan, satu nilai per hari disimpan berdasarkan saldo pada pergantian hari menurut ledger |
+| Barang buatan yang laku per profesi | Jumlah unit yang dibuat selama periode, dan berapa dari unit itu yang sudah dibeli atau diserahkan untuk permintaan pemain lain. Waktu produksi, profesi pembuat dan penyerahan pertama setiap unit harus tetap tercatat setelah tumpukan dipecah, digabung atau berpindah pemilik |
+| Uang di 10% pemain teratas | Saldo akun aktif saat dashboard dibuka, serta saldo dan keanggotaan akun aktif pada jam pembanding 7 hari sebelumnya |
+
+Saldo, ledger, pekerjaan dan audit dibaca dengan satu waktu hitung yang sama. Ketiga ringkasan harian di atas belum memuat data pada tabel ini. Bentuk penyimpanannya ditetapkan di Phase 6.
 
 - Rata-rata mingguan dihitung dari jumlah dan banyaknya data, bukan dari rata-rata harian.
 - Ledger tetap menjadi acuan. Pemeriksaan malam mencocokkan ringkasan hari terakhir dengan ledger. Ringkasan dapat dihapus dan dibuat ulang.

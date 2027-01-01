@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-SRS-002 |
 | Title | Use Case & User Story Catalogue |
-| Version | 1.3 |
+| Version | 1.4 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-016 dan CR-017 |
-| Approval Date | 2026-12-31 |
+| Last Updated | 2027-01-01 |
+| Approved By | Vivaldi (Product Owner), CR-016, CR-017 dan CR-020 |
+| Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-012, CR-013, CR-016, CR-017 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-012, CR-013, CR-016, CR-017, CR-020 |
 | Supersedes | — |
 
 # Katalog use case dan user story
@@ -168,7 +168,7 @@ Sebagai peninjau ekonomi, saya ingin membandingkan peredaran uang dengan kegiata
 | Aktor | Staf berwenang. |
 | Prasyarat | Peninjau sudah masuk ke aplikasi Owner dengan izin dashboard. |
 | Alur utama | Staf membuka dashboard, membaca jumlah uang beredar, lalu membandingkan uang masuk dan keluar per hari dengan harga rata-rata barang di pasar. |
-| Alternatif | Staf memeriksa tiap profesi selama 7 hari permainan terakhir. Akun aktif menjalankan sedikitnya satu pekerjaan. Pendapatan rata-rata ialah jumlah uang yang diterima dari pemain lain dan Onee-sama selama periode itu dibagi jumlah pemain aktif di profesi yang sama (OQ-109, OQ-117). Pekerjaan dan uang masuk ke profesi yang aktif saat kejadian, dan profesi tanpa pemain aktif menampilkan “belum ada data” (OQ-122). Harga rata-rata barang dihitung dari pembelian penawaran pasar dalam periode yang sama (OQ-123, FR-143). |
+| Alternatif | Staf memeriksa tiap profesi selama 7 hari permainan terakhir. Akun aktif menjalankan sedikitnya satu pekerjaan. Pendapatan rata-rata ialah jumlah uang yang diterima dari pemain lain dan Onee-sama selama periode itu dibagi jumlah pemain aktif di profesi yang sama (OQ-109, OQ-117). Pekerjaan dan uang masuk ke profesi yang aktif saat kejadian, dan profesi tanpa pemain aktif menampilkan “belum ada data” (OQ-122). Harga rata-rata barang dihitung dari pembelian penawaran pasar dalam periode yang sama (OQ-123, FR-143). Pembacaan lain pada dashboard: perputaran uang antarpemain, barang buatan yang laku per profesi dan uang di 10% pemain teratas, beserta arti dan perubahannya (CR-020). |
 | Kegagalan | Jika izin dicabut, permintaan berikutnya tidak mengungkap data panel. |
 | Hasil | Staf memperoleh indikator tanpa perubahan saldo atau stok pemain. |
 | FR terkait | FR-143 |

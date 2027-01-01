@@ -2,24 +2,24 @@
 |---|---|
 | Document ID | OS-RTM-001 |
 | Title | Requirement Traceability Matrix |
-| Version | 1.4 |
+| Version | 1.6 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
-| Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-016 dan CR-017 |
-| Approval Date | 2026-12-31 |
+| Last Updated | 2027-01-01 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018 dan CR-020 |
+| Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020 |
 | Supersedes | — |
 
 # Requirement Traceability Matrix
 
-[SRS 1.4](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.7](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan fungsi admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
+[SRS 1.6](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.8](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan fungsi admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
 
 ## Cakupan awal
 
-Dari 544 ID Rule Index 1.7, sebanyak 533 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Lingkup MVP ada di kolom Rilis.
+Dari 544 ID Rule Index 1.8, sebanyak 533 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Lingkup MVP ada di kolom Rilis.
 
 Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memuat 150 termasuk GAME-580, dan Bab 21–25 memuat 91. Matriks Bab 01–25 memuat 869 pasangan GAME dan FR. [Hasil TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) merinci pemeriksaan dua arah dan batas cakupan.
 
@@ -32,6 +32,8 @@ Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memua
 [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158 untuk halaman keluhan dan sanksi. Aturan GAME yang menjadi sumbernya tetap ditautkan ke FR-115 sampai FR-118 di Bab 21, dan fungsi panelnya di bagian Web admin.
 
 [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) menambah NFR-009 sampai NFR-011. [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md) memindahkan fungsi admin ke aplikasi Owner serta menambah SEC-010, SEC-011 dan NFR-012. [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md) menambah kriteria pada FR-150. Pasangan GAME dan FR tidak berubah.
+
+[CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) mengubah GAME-232. FR-045 menguji urutan cerita per pemain. Pasangan GAME dan FR tidak berubah.
 
 Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) (Gate 3, 2026-12-31). Bila satu baris memuat beberapa FR dengan klasifikasi berbeda, urutannya mengikuti urutan FR. Pada MVP sebagian, periksa batas blok di §2 karena satu aturan dapat termasuk bagian yang ditunda. Penanda NFR dan SEC ada di SRS.
 
@@ -708,11 +710,11 @@ Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-pro
 
 ## Web admin
 
-OQ-005 dan OQ-007 menjadi sumber enam belas fungsi aplikasi Owner (CR-016), termasuk empat tambahan dari CR-012 dan CR-013. Seluruh baris memiliki tautan awal. FR-006 juga berlaku pada setiap perubahan nilai atau hak akses. FR-115–121 menguji aturan moderasi terkait di GDD secara terpisah. Cakupan log mengikuti OQ-075. OQ-013 dan OQ-021 membahas situs pemain. OQ-109 sampai OQ-112 memperinci indikator, konfigurasi, maintenance dan pencarian. OQ-117 menetapkan periode 7 hari permainan untuk pemain aktif dan pendapatan rata-rata per profesi (FR-143, UC-010). OQ-122 menetapkan pengelompokan pendapatan per profesi dan OQ-123 menetapkan harga rata-rata barang di pasar. Lihat [pemetaan panel](#alur-panel) untuk SEC dan use case tiap fungsi.
+OQ-005 dan OQ-007 menjadi sumber enam belas fungsi aplikasi Owner (CR-016), termasuk empat tambahan dari CR-012 dan CR-013. Seluruh baris memiliki tautan awal. FR-006 juga berlaku pada setiap perubahan nilai atau hak akses. FR-115–121 menguji aturan moderasi terkait di GDD secara terpisah. Cakupan log mengikuti OQ-075. OQ-013 dan OQ-021 membahas situs pemain. OQ-109 sampai OQ-112 memperinci indikator, konfigurasi, maintenance dan pencarian. OQ-117 menetapkan periode 7 hari permainan untuk pemain aktif dan pendapatan rata-rata per profesi (FR-143, UC-010). OQ-122 menetapkan pengelompokan pendapatan per profesi dan OQ-123 menetapkan harga rata-rata barang di pasar. CR-020 menambah perputaran antarpemain, barang buatan yang laku dan uang di 10% pemain teratas. Lihat [pemetaan panel](#alur-panel) untuk SEC dan use case tiap fungsi.
 
 | Sumber dan fungsi | Requirement | Rilis | Status | Komponen | Entitas DB | Endpoint / Command | Test Case |
 |---|---|---|---|---|---|---|---|
-| OQ-005/OQ-007, OQ-109, OQ-117, OQ-122 dan OQ-123 · Dashboard dan panel kesehatan ekonomi | FR-143 | MVP sebagian | Awal | — | — | — | — |
+| OQ-005/OQ-007, OQ-022, OQ-040, OQ-109, OQ-117, OQ-122, OQ-123 dan CR-020 · Dashboard dan panel kesehatan ekonomi | FR-143 | MVP sebagian | Awal | — | — | — | — |
 | OQ-005/OQ-007, OQ-103, OQ-110 · Konfigurasi | FR-144 | MVP sebagian | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Koreksi saldo melalui entri ledger kompensasi | FR-145 | MVP | Awal | — | — | — | — |
 | OQ-005/OQ-007 · Edit inventory pemain | FR-146 | MVP | Awal | — | — | — | — |

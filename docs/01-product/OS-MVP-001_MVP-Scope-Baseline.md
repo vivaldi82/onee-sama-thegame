@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-MVP-001 |
 | Title | MVP Scope Baseline |
-| Version | 1.1 |
+| Version | 1.2 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-015, CR-016 dan CR-017 |
-| Approval Date | 2026-12-31 |
+| Last Updated | 2027-01-01 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-015, CR-016, CR-017 dan CR-020 |
+| Approval Date | 2027-01-01 |
 | Related ADR | Tidak ada |
-| Related CR | CR-005 sampai CR-013, CR-014, CR-015, CR-016, CR-017 |
+| Related CR | CR-005 sampai CR-017, CR-020 |
 | Supersedes | Tidak ada |
 | Scope freeze | 2026-12-31 |
 
@@ -24,7 +24,7 @@
 
 **Pelengkap yang disetujui PO (15:50).** Cerita kerja, hadiah tujuh hari, quest harian, pencapaian dan gelar ujian, praktik, produksi massal terbatas, peningkatan bengkel dan perawatan masuk. Temuan beserta potret, galeri, penggabungan mutu, jual beli langsung, hadiah ulang tahun, event, musim, latihan dan pameran menyusul. Temuan disesuaikan nanti menurut reaksi pemain, dan pemain santai yang bermain sendirian tidak boleh merasa tertinggal. Dari 158 FR, rilis pertama memakai 33 secara utuh dan 67 sebagian. Sebanyak 56 menyusul dan 2 menunggu kondisi lain.
 
-**Status pembekuan.** Perubahan aturan yang diperlukan sudah disahkan lewat CR-011, [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) dan CR-013. Tidak ada pertanyaan pemblokir Gate 3 yang tersisa. Dampak umur alat tanpa perbaikan pada ekonomi belum disimulasikan dan diuji di Phase 7. PO membekukan lingkup pada 2026-12-31 lewat Gate 3 ([Gate Log](../00-project/OS-GATE-001_Gate-Log.md)). Satu fitur masih berstatus kandidat, yaitu bonus di server PO (§6).
+**Status pembekuan.** Perubahan aturan yang diperlukan sudah disahkan lewat CR-011, [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) dan CR-013. Tidak ada pertanyaan pemblokir Gate 3 yang tersisa. Dampak umur alat tanpa perbaikan pada ekonomi belum disimulasikan dan diuji di Phase 7. PO membekukan lingkup pada 2026-12-31 lewat Gate 3 ([Gate Log](../00-project/OS-GATE-001_Gate-Log.md)). Tidak ada fitur kandidat yang tersisa. Bonus di server PO ditunda (OQ-012).
 
 **Ukuran keberhasilan saat ini** tetap nol bug terbuka pada akhir uji empat minggu, termasuk salah ketik. Usulan menilai sesudah uji ulang memerlukan perubahan Charter.
 
@@ -37,7 +37,7 @@
 
 ### Acuan dan keputusan
 
-[Charter 1.2](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.8](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.4](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.4](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
+[Charter 1.3](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.9](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.6](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.6](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
 
 | Keputusan | Isi yang masih berlaku |
 |---|---|
@@ -228,7 +228,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 
 | ID | Requirement | Klasifikasi | Alasan, dependensi dan batas blok |
 |---|---|---|---|
-| FR-143 | Dashboard dan kesehatan ekonomi | MVP sebagian | Panel Owner memantau ekonomi. B10 tanpa lelang dan jual beli langsung. Harga hanya dari pembelian penawaran. OQ-122/123. |
+| FR-143 | Dashboard dan kesehatan ekonomi | MVP sebagian | Panel Owner memantau ekonomi. B10 tanpa lelang dan jual beli langsung. Harga hanya dari pembelian penawaran. Termasuk perputaran antarpemain, barang buatan yang laku dan uang di 10% pemain teratas (CR-020), tanpa jual langsung. OQ-122/123. |
 | FR-144 | Konfigurasi yang diizinkan | MVP sebagian | Tampilkan pengaturan dan tolak perubahan angka. Tunda B2–3 dan contoh batas event B4 tanpa pengelola, tetap uji akses ilegal. OQ-110 dan FR-121. |
 | FR-145 | Koreksi saldo pemain | MVP | Koreksi uang hanya lewat kompensasi yang disetujui. FR-005, FR-006 dan FR-120. |
 | FR-146 | Koreksi persediaan pemain | MVP | Koreksi unit dan jumlah harus cocok dengan bukti. FR-006 dan FR-120. |
@@ -363,7 +363,7 @@ PO mempertahankan kesepuluh cabang (OQ-034, 2026-12-31). Kurangi tingkat produks
 
 ## 6. Fitur pelengkap
 
-PO menyetujui seluruh baris berikut pada 2026-12-31 15:50, kecuali baris Kandidat yang ditambahkan saat penilaian Gate 3. Keputusan lama tentang aturan tetap berlaku. Tanggal pembahasan fitur tidak otomatis menentukan tanggal rilisnya.
+PO menyetujui seluruh baris berikut pada 2026-12-31 15:50, kecuali baris bonus server PO yang diputuskan pada 20:05. Keputusan lama tentang aturan tetap berlaku. Tanggal pembahasan fitur tidak otomatis menentukan tanggal rilisnya.
 
 | Fitur | Keputusan | Alasan dan konsekuensi |
 |---|---|---|
@@ -380,7 +380,7 @@ PO menyetujui seluruh baris berikut pada 2026-12-31 15:50, kecuali baris Kandida
 | Ulang tahun dan jual beli langsung | Menyusul | Penawaran serta permintaan cukup untuk pengadaan. Pemain belum dapat memilih mitra transaksi privat atau memberi hadiah ulang tahun. Tunda data tanggal lahir, batas transfer dan uji margin jalur langsung bersama. |
 | Moderasi Onee-sama | Masuk untuk penanganan oleh Owner | Terapkan pemeriksaan bukti, keluhan, banding, pembekuan, penangguhan, blokir dan koreksi Bab 21–22. PO menanggung seluruh kasus. Tidak ada dasar untuk membuat Onee-sama menjatuhkan hukuman otomatis. |
 | Pengumuman bot tentang situs | Menyusul | FR-084 sudah memberi tahu pihak transaksi. Pengumuman umum menyusul (OQ-021). |
-| Bonus kecil di server PO (OQ-012) | Kandidat | Charter menjanjikannya, sedangkan bentuk, besaran dan pencegahan penyalahgunaannya belum diputuskan. PO memutuskan sebelum Gate 5 apakah bonus ini masuk rilis pertama. Fitur lain tidak bergantung padanya. |
+| Bonus kecil di server PO (OQ-012) | Menyusul | PO menunda bonus agar angkanya ditentukan dari data uji. Aksi di Discord tetap mencatat ID server. |
 
 ## 7. Technical Scope
 
@@ -392,7 +392,7 @@ PO menyetujui seluruh baris berikut pada 2026-12-31 15:50, kecuali baris Kandida
 | Aplikasi Owner untuk Windows, terpisah dari situs (CR-016) | Fungsi OQ-007 menurut CR-012, hanya untuk Owner: ringkasan ekonomi, data pemain, log aktivitas, statistik, ledger, pengaturan, maintenance, koreksi uang dan barang, keluhan, sanksi, pembekuan, quest Onee-sama, persetujuan server dan penghentian per fitur. | Panel staf di situs, halaman peran staf, moderator, pengelola event, status teknis bot dan penanganan permintaan data. |
 | Keamanan bot dan situs | Identitas, sesi, izin per tindakan di server, alasan dan konfirmasi, riwayat yang hanya bertambah, penelusuran transaksi serta batas permintaan mengikuti SEC-001–011. | Rincian kebijakan data menunggu OQ-009a, pembukaan publik menunggu OQ-009b. Penundaan menu permintaan data tidak meniadakan kewajiban data. |
 
-Selama pengujian, persetujuan server tidak memberi akses di luar kelompok penguji. Batas Phase 9, 14–15 dan 16–17 tetap berlaku. Batas komponen ini hanya untuk penilaian lingkup. Phase 5 merancang arsitektur untuk lingkup ini dan menyediakan ruang untuk kedua kemungkinan bonus server PO.
+Selama pengujian, persetujuan server tidak memberi akses di luar kelompok penguji. Batas Phase 9, 14–15 dan 16–17 tetap berlaku. Batas komponen ini hanya untuk penilaian lingkup. Arsitektur tetap mencatat server asal setiap aksi di Discord, sehingga bonus dapat ditambahkan nanti.
 
 ## 8. Bukti selama empat minggu
 
@@ -401,7 +401,7 @@ Selama pengujian, persetujuan server tidak memberi akses di luar kelompok penguj
 | Keberhasilan MVP, Charter dan OQ-015 | Untuk setiap fitur dan blok aktif, tautkan hasil uji dan temuan ke Defect Log. Rekap mingguan temuan baru, ditutup, dibuka kembali dan tersisa per tingkat, termasuk salah ketik. | Pada akhir minggu keempat hitung semua bug MVP terbuka. Syaratnya nol untuk seluruh fitur. Laporkan juga semua bug yang pernah muncul dan bagian yang belum diuji. Tanpa cakupan penuh, angka nol saja belum membuktikan keberhasilan. |
 | Komposisi uji, OQ-019 | Catat per server jumlah pemain aktif berbeda untuk tiap profesi setiap minggu. Sebagai usulan pengamatan pakai pekerjaan selama tujuh hari menurut FR-143 dan laporkan perpindahan secara terpisah. | Sasaran minimal dua per profesi dan sepuluh pemain aktif berbeda per server. Jangan memakai hitungan global atau menghitung seorang pemain dua kali untuk memenuhi jumlah orang. Tandai minggu yang kurang terwakili. |
 | Putaran profesi, usulan observasi | Rekap tiap jalur §4 dari pembuat, pembelian hingga pemakaian oleh mitra. Pisahkan dasar, lintas dan tingkat 1, transaksi praktik, kegagalan karena stok atau mutu, ujian 25 dan pemain yang tertahan di 50. | Tunjukkan jalur yang benar-benar berulang pada sesi berikutnya serta yang belum teramati. Periksa saldo, unit dan riwayat terhadap transaksi selesai. Catat ketidakcocokan sebagai bug. Tidak ada ambang baru untuk jumlah transaksi. |
-| Keberhasilan produk, OQ-015/022 | Catat jumlah dan nilai jual beli resource antarpemain di pasar, total transaksi dan transaksi sistem secara terpisah. Simpan hasil per minggu serta gabungan empat minggu. | Sasaran minimal 10% perputaran antarprofesi atau antarpemain. Definisi pembilang sementara, basis jumlah atau nilai, penyebut dan jendela resmi masih terbuka sampai sebelum G5. Jangan menyimpulkan lulus dari salah satu rasio pilihan sendiri. |
+| Keberhasilan produk, OQ-015/022 | Catat hasil FR-143 setiap pekan uji: nilai dan jumlah perpindahan antarpemain, nilai semua perpindahan dan persentasenya. | Bandingkan dengan sasaran minimal 10% pada setiap pekan. Laporkan keempat pekan apa adanya. |
 | Kelanjutan proyek, OQ-015 | Periksa tanggal fitur terakhir yang selesai utuh dan lolos uji di Change Log atau RTM. | Enam bulan berturut-turut tanpa progres berarti proyek dihentikan. Empat minggu sendiri tidak membuktikan itu. |
 
 **OQ-023 masih terbuka sebelum Test Strategy Phase 15.** Arah PO 23 Desember ialah mencatat bug biasa selama empat minggu dan memperbaikinya setelah periode itu. Tangani segera penggandaan atau kehilangan uang atau barang dan permainan yang tidak dapat dijalankan. Sesudah perbaikan, uji ulang dua minggu. Bug berat baru memulai lagi dua minggu setelah diperbaiki. Bug ringan cukup diperbaiki dan diverifikasi. Saran saya tetap menerbitkan hasil minggu keempat menurut Charter, lalu hasil uji ulang terpisah. Memindahkan penilaian resmi ke akhir uji ulang memerlukan CR.
