@@ -55,6 +55,11 @@
    "indeks": "ledger_player",
    "seq": "player"
   },
+  "uang 10% teratas tujuh hari lalu": {
+   "ms": 71.76,
+   "indeks": "activity_time ledger_player",
+   "seq": "player"
+  },
   "uang masuk dan keluar 14 hari": {
    "ms": 12.34,
    "indeks": "ledger_time",

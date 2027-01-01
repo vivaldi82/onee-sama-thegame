@@ -83,6 +83,7 @@ const Q = {
   'uang masuk dan keluar 14 hari': `select (at at time zone 'Asia/Jakarta')::date d,kind,sum(coins_delta+held_delta) from ledger where at>=now()-interval '14 days' group by 1,2`,
   'barang laku 7 hari': `select l.maker_profession,sum(m.qty) from item_move m join lot l on l.id=m.lot_id where m.first_sale and m.at>=now()-interval '7 days' and l.made_at>=now()-interval '7 days' group by 1`,
   'harga acuan 10 penjualan terakhir': `select sum(gross),sum(qty) from (select gross,qty from trade where kind_id=1 and tier=0 and quality=0 and via in (1,2) order by at desc limit 10) x`,
+  'uang 10% teratas tujuh hari lalu': a.TOP.replaceAll('$1', "(now()-interval '7 days')"),
   'halaman pasar': `select * from offer where state=0 and kind_id=1 and tier=0 order by id limit 20`,
   'isi tas satu akun': `select s.kind_id,l.tier,l.maker_id,s.bound,s.locked,sum(s.qty) from stack s join lot l on l.id=s.lot_id where s.owner_id=5 group by 1,2,3,4,5`,
   'riwayat uang satu akun': `select * from ledger where player_id=5 order by at desc,action_id desc,line desc limit 20`,

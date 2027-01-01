@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-DB-001 |
 | Title | Database Specification |
-| Version | 0.9.1 |
+| Version | 0.9.2 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016 |
-| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018 |
+| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-020 |
 | Supersedes | — |
 
 # Database Specification
@@ -49,6 +49,20 @@ Acuan bentuk data untuk PostgreSQL 16. DDL lengkapnya ada di [`skema.sql`](../..
 - Pekerjaan, energi dan target harian memakai waktu penerimaan pertama (FR-059).
 - TASK-059 mengusulkan waktu penerimaan untuk semua angka. Cara itu dapat menampilkan selisih uang palsu bila sebuah aksi diterima sebelum tengah malam dan selesai sesudahnya. Potongan pasar juga mengikuti waktu selesai (FR-020).
 - Aksi menahan kunci paling lama beberapa detik. Ringkasan hari dibuat lima menit setelah hari berganti.
+
+### Kebutuhan data CR-020
+
+OS-ARC-001 §12 menyerahkan bentuk penyimpanan dua angka dashboard ke Phase 6. Tabel yang ada sudah cukup.
+
+| Kebutuhan | Dipenuhi oleh |
+|---|---|
+| Saldo akun aktif pada jam pembanding | `balance_at` untuk uang bebas ditambah sisihan. Saldo akun yang dibekukan tetap di kolom yang sama |
+| Keanggotaan akun aktif pada jam pembanding | Pekerjaan berhasil di `activity` dalam 7 hari permainan sampai jam itu. Ringkasan harian tidak dipakai karena tidak menyimpan jam |
+| Waktu produksi dan profesi pembuat setiap unit | `lot` dan `unit`. Keduanya tidak berubah saat tumpukan dipecah, digabung atau berpindah pemilik |
+| Penyerahan pertama setiap unit | `item_move.first_sale` beserta waktunya |
+| Satu waktu hitung | Semua kueri satu tampilan dashboard berjalan dalam satu transaksi `REPEATABLE READ READ ONLY` |
+
+Transaksi biasa (`READ COMMITTED`) tidak cukup, karena setiap kueri melihat keadaan yang berbeda. Saat permainan ramai, cara itu menampilkan selisih uang semu pada 71 dari 72 pembacaan, sedangkan satu snapshot selalu cocok ([uji](../../drafts/uji-data/HASIL.md)). Transaksi ini tidak mengunci pemain dan tetap dibatasi 3 detik.
 
 ## 3. Ukuran
 
@@ -1054,13 +1068,13 @@ Dasar: FR-058, FR-143
 
 Keadaan saat hari berakhir.
 
-Dasar: FR-143
+Dasar: FR-143, CR-020
 
 | Kolom | Tipe | Kosong | Bawaan | Isi |
 |---|---|---|---|---|
 | `day` | date | Tidak |  | Hari WIB (kunci utama) |
 | `money` | bigint | Tidak |  | Jumlah saldo bebas dan sisihan semua akun |
-| `top_money` | bigint | Tidak |  | Saldo 10% akun aktif terkaya, dipakai bila CR dashboard disetujui |
+| `top_money` | bigint | Tidak |  | Saldo 10% akun aktif terkaya, jumlah akunnya dibulatkan ke atas (CR-020) |
 | `active_money` | bigint | Tidak |  | Saldo semua akun aktif |
 | `median` | bigint | Tidak |  | Saldo tengah akun aktif |
 | `p90` | bigint | Tidak |  | Saldo persentil 90 akun aktif |
@@ -1079,6 +1093,7 @@ Setiap indeks menambah pekerjaan pada setiap aksi, sehingga hanya kueri nyata ya
 | Isi tas satu akun | `stack_same`, `unit_owner` | 0,38 ms |
 | Riwayat uang satu akun | `ledger_player` | 0,02 ms |
 | Saldo 100 akun tujuh hari lalu | `ledger_player` | 1,5 ms |
+| Uang 10% teratas pada jam yang sama tujuh hari lalu | `activity_time`, `ledger_player` | 72 ms |
 | Harga acuan dari penjualan terakhir | `trade_price` | 0,06 ms |
 | Log satu akun tujuh hari | `activity_player` | 0,07 ms |
 | Jejak satu asal atau unit | `item_move_lot`, `item_move_unit` | 0,01 ms |

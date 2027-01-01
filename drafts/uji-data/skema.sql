@@ -610,11 +610,11 @@ create table day_energy (
   players integer not null, -- Akun berbeda
   primary key (day, command)
 );
---@ day_close | Keadaan saat hari berakhir. | FR-143
+--@ day_close | Keadaan saat hari berakhir. | FR-143, CR-020
 create table day_close (
   day date primary key, -- Hari WIB
   money bigint not null, -- Jumlah saldo bebas dan sisihan semua akun
-  top_money bigint not null, -- Saldo 10% akun aktif terkaya, dipakai bila CR dashboard disetujui
+  top_money bigint not null, -- Saldo 10% akun aktif terkaya, jumlah akunnya dibulatkan ke atas (CR-020)
   active_money bigint not null, -- Saldo semua akun aktif
   median bigint not null, -- Saldo tengah akun aktif
   p90 bigint not null, -- Saldo persentil 90 akun aktif

@@ -247,6 +247,12 @@ export const correct = (pool, cid, key) => act(pool, { command: 60, key }, async
   x.pay(k.player_id, 3, k.coins)
 })
 
+// Uang di 10% akun aktif teratas pada waktu t (FR-143). Aktif: pekerjaan berhasil dalam 7 hari permainan sampai t. Command 1 sampai 3 adalah pekerjaan pada data uji.
+export const TOP = `with a as (select distinct player_id p from activity where command in (1,2,3) and result=0 and received_at<=$1
+    and received_at>=(date_trunc('day',$1::timestamptz at time zone 'Asia/Jakarta')-interval '6 days') at time zone 'Asia/Jakarta'),
+  s as (select b.coins+b.held m,row_number() over (order by b.coins+b.held desc,p) r,count(*) over () n from a,balance_at(p,$1) b)
+  select count(*) active,count(*) filter (where r<=ceil(n/10.0)) top_n,coalesce(sum(m),0) money,coalesce(sum(m) filter (where r<=ceil(n/10.0)),0) top from s`
+
 export const CHECKS = {
   'saldo = saldo setelah pada baris ledger terakhir': `select p.id from player p left join lateral (select * from ledger where player_id=p.id order by at desc,action_id desc,line desc limit 1) l on true where (p.coins,p.held)<>(coalesce(l.coins_after,0),coalesce(l.held_after,0))`,
   'rantai ledger utuh': `select 1 from (select coins_after-coins_delta c,held_after-held_delta h,lag(coins_after,1,0::bigint) over w pc,lag(held_after,1,0::bigint) over w ph from ledger window w as (partition by player_id order by at,action_id,line)) x where (c,h)<>(pc,ph)`,

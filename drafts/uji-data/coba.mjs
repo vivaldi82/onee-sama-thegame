@@ -126,6 +126,15 @@ await done('jenis uang baru')
   const snap = (async () => { while (!stop) { await new Promise(r => setTimeout(r, 700)); const c = await pool.connect()
     await c.query('begin'); await c.query('select pg_advisory_xact_lock(1)')
     snaps.push({ t: (await c.query('select clock_timestamp()::text t')).rows[0].t, b: (await c.query('select id,coins,held from player order by id')).rows }); await c.query('commit'); c.release() } })()
+  // Dashboard dibuka selama beban: saldo, ledger dan pekerjaan dibaca dalam satu snapshot. Uang awal + arus harus sama dengan uang akhir.
+  let dash = 0, beda = 0; const from = (await q('select clock_timestamp() t'))[0].t
+  const SUMS = ['select sum(coins+held) v from player', 'select sum(b.coins+b.held) v from player p,balance_at(p.id,$1) b', 'select coalesce(sum(coins_delta+held_delta),0) v from ledger where at>$1']
+  const view = (async () => { while (!stop) { const c = await pool.connect()
+    for (const iso of ['repeatable read read only', 'read committed']) {
+      await c.query('begin isolation level ' + iso); const v = []
+      for (const s of SUMS) { v.push(Number((await c.query(s, s.includes('$1') ? [from] : [])).rows[0].v)); await c.query('select pg_sleep(0.02)') }
+      await c.query('commit'); if (iso[1] === 'e' && iso[2] === 'p') { assert.equal(v[1] + v[2], v[0]); dash++ } else if (v[1] + v[2] !== v[0]) beda++
+    } c.release() } })()
   const one = async () => { while (Date.now() - t0 < Number(process.env.DETIK ?? 20) * 1000) {
     const p = rnd(N), k = Math.random(), b = performance.now()
     try {
@@ -137,12 +146,26 @@ await done('jenis uang baru')
       lat.push(performance.now() - b); n++
     } catch (e) { err[e.code ?? e.message] = (err[e.code ?? e.message] ?? 0) + 1 }
   } }
-  await all(Array.from({ length: 20 }, one)); stop = true; await snap
+  await all(Array.from({ length: 20 }, one)); stop = true; await snap; await view
   lat.sort((x, y) => x - y)
   for (const s of snaps) assert.deepEqual(await q('select p.id,b.coins,b.held from player p,balance_at(p.id,$1) b order by p.id', [s.t]), s.b)
+  // Uang 10% teratas pada jam lampau dibanding salinan saat itu. Semua akun yang pernah bekerja masih aktif pada data ini.
+  for (const s of snaps) { const act = new Set((await q('select distinct player_id p from activity where command in (1,2,3) and result=0 and received_at<=$1', [s.t])).map(r => r.p))
+    const m = s.b.filter(r => act.has(r.id)).map(r => r.coins + r.held).sort((x, y) => y - x), [r] = await q(a.TOP, [s.t]), k = Math.ceil(m.length / 10)
+    assert.deepEqual([r.active, r.top_n, Number(r.money), Number(r.top)], [m.length, k, m.reduce((x, y) => x + y, 0), m.slice(0, k).reduce((x, y) => x + y, 0)]) }
+  console.log('dashboard: cocok', dash, 'kali dalam satu snapshot, selisih semu tanpa snapshot', beda, 'kali, 10% teratas', snaps.length, 'waktu')
   out['beban campuran'] = { aksi: n, perDetik: Math.round(n / (Date.now() - t0) * 1000), p95ms: +lat[Math.floor(lat.length * .95)].toFixed(1), galat: err, saldoDiujiBalik: snaps.length * N }
 }
 await done('beban campuran')
+// 10b. anggota aktif mengikuti 7 hari permainan, dan jumlah akun teratas dibulatkan ke atas
+for (const [n, k] of [[10, 1], [11, 2], [20, 2]]) {
+  const t = '2026-06-10 15:00+07', day = '2026-06-04 00:00+07'; await q("delete from activity where received_at<'2026-07-01'")
+  await q("insert into activity(received_at,player_id,channel,command,result,economy_version) select $1::timestamptz,i,2,1,0,1 from generate_series(1,$2::int) i", [day, n])
+  await q("insert into activity(received_at,player_id,channel,command,result,economy_version) values($1::timestamptz-interval '1 microsecond',50,2,1,0,1),($1::timestamptz+interval '1 day',51,2,1,10,1),($2::timestamptz+interval '1 second',52,2,1,0,1)", [day, t])
+  const [r] = await q(a.TOP, [t]); assert.deepEqual([r.active, r.top_n], [n, k])
+}
+await q("delete from activity where received_at<'2026-07-01'")
+await done('akun aktif dan pembulatan')
 // 11. hak akses
 for (const [role, sql] of [['game_bot', 'update ledger set coins_delta=1'], ['game_admin', 'delete from ledger'], ['game_bot', 'delete from activity'], ['game_admin', 'delete from item_move'], ['game_site', 'select * from owner_pin'], ['game_bot', 'select * from owner_pin'],
   ['game_site', 'insert into correction(coins,origin_action_id,case_id,player_id) values(1,1,1,1)'], ['game_site', "insert into sanction(starts_at,action_id,player_id,kind) values(now(),1,1,1)"], ['game_site', 'update switch set closed=true']]) {

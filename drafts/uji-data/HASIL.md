@@ -1,6 +1,6 @@
 # Uji rancangan data Phase 6
 
-Dijalankan Claude pada 2026-12-31 dan diulang 2027-01-01 setelah TASK-065, PostgreSQL 16.16 di mesin cloud. Semua harga, resep dan sebaran aksi adalah data uji. Kecepatannya bukan ukuran laptop PO.
+Dijalankan Claude pada 2026-12-31 dan diulang 2027-01-01 setelah TASK-065 dan CR-020, PostgreSQL 16.16 di mesin cloud. Semua harga, resep dan sebaran aksi adalah data uji. Kecepatannya bukan ukuran laptop PO.
 
 ## Isi folder
 
@@ -34,8 +34,11 @@ Dua belas pencocokan OS-DB-002 §7 diperiksa setelah setiap kelompok, dan semuan
 | Lima penawaran jatuh tempo selama bot mati | Tidak ditutup, tenggat mundur sepanjang jeda, lalu semuanya ditutup |
 | Tiga transaksi panjang terus memegang kunci sinyal selama 9 detik | Umur sinyal paling lama 2,5 detik dengan batas yang kembali 2 detik. Dengan 500 ms tetap, sinyal tidak pernah tersimpan |
 | Satu sumber dan satu pengeluaran baru | Cukup didaftarkan di `ledger_kind` |
-| 20 aksi serentak selama 10 detik | 10.106 percobaan, 1.003 per detik, p95 36,2 ms, tanpa galat |
-| Saldo pada waktu lampau | 1.400 dari 1.400 sama dengan salinan saat itu |
+| 20 aksi serentak selama 10 detik | 12.537 percobaan, 1.161 per detik, p95 28,8 ms, tanpa galat |
+| Saldo pada waktu lampau | 1.500 dari 1.500 sama dengan salinan saat itu |
+| Dashboard dibuka 72 kali selama beban: uang awal ditambah arus dibanding uang akhir | Selalu cocok dalam satu snapshot. Tanpa snapshot, 71 dari 72 menampilkan selisih semu |
+| Uang di 10% akun teratas pada 15 waktu lampau | Sama dengan salinan saat itu |
+| Akun aktif 10, 11 dan 20 orang | Akun teratas 1, 2 dan 2. Pekerjaan sesaat sebelum pekan, sesudah jam hitung atau yang ditolak tidak dihitung |
 | Peran basis data dan CHECK | Semua perintah terlarang ditolak |
 
 Empat kesalahan ditemukan dan diperbaiki:
@@ -52,9 +55,11 @@ Data: 100 akun, 200 percobaan sehari, 42 hari. Rinciannya ada di OS-DB-001 §3 d
 - Setelah dipadatkan, catatan aksi, uang dan barang memakai 8,7 byte per aksi. Batas NFR-008 adalah 40 byte.
 - Seluruh catatan satu hari dibuka kembali dan sama dengan asalnya.
 - Pemadatan satu hari memakan 0,8 detik.
+- Kueri uang 10% teratas ditambahkan setelah pengukuran pertama dan diukur pada data serupa: 72 ms.
 
 ## Belum diuji
 
 - Praktik, permintaan Onee-sama, ujian, bengkel dan blokir permanen.
+- Cerita yang ditarik atau ditambahkan saat urutan berjalan.
 - Pencocokan malam yang memakai riwayat padat, dan ukuran pada pola main yang sebenarnya.
 - Batas tunggu sinyal yang kembali 2 detik di laptop PO. Pembukaan pekan dan kunci sinyal sudah diuji di sana lewat TASK-065.
