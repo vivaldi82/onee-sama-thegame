@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-ECO-001 |
 | Title | Economy Design Document |
-| Version | 0.8.5 |
+| Version | 0.8.6 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-010, ADR-011 |
-| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021, CR-022, CR-023 |
+| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021, CR-022, CR-023, CR-024 |
 | Supersedes | — |
 
 # Economy Design Document
@@ -27,7 +27,7 @@ Dokumen pendamping: [hitungan uang masuk dan keluar](OS-ECO-002_Faucet-Sink-Mode
 
 ## 2. Hal yang perlu diputuskan setelah simulasi
 
-TASK-070 menunjukkan bahwa potongan pasar saja tidak menahan uang, bahkan pada 40%. PO memilih titipan harian, upah dan potongan tetap, serta Toko Onee-sama yang menjual bekal belajar, benda koleksi dan hiasan (OQ-163, OQ-165, CR-021). PO menyetujui CR-021 pada 2027-01-01 14:26. Calon ini lulus TASK-077 menurut OQ-166, tetapi tidak menurut ketiga cara penilaian lama. TASK-078, TASK-080 dan TASK-071 sudah selesai. PO menyetujui CR-022, CR-023 dan batas OQ-162 pada 2027-01-01. Angka di §3 dinilai PO bersama OQ-082, OQ-087, OQ-097 dan OQ-168. Karena potongan tetap, temuan 2 di bawah tidak berlaku lagi.
+TASK-070 menunjukkan bahwa potongan pasar saja tidak menahan uang, bahkan pada 40%. PO memilih titipan harian, upah dan potongan tetap, serta Toko Onee-sama yang menjual bekal belajar, benda koleksi dan hiasan (OQ-163, OQ-165, CR-021). PO menyetujui CR-021 pada 2027-01-01 14:26. Calon ini lulus TASK-077 menurut OQ-166, tetapi tidak menurut ketiga cara penilaian lama. TASK-078, TASK-080 dan TASK-071 sudah selesai. PO menyetujui CR-022, CR-023 dan batas OQ-162 pada 2027-01-01. PO memutuskan OQ-087, OQ-097 dan OQ-168 pada hari yang sama (CR-024). OQ-082 menunggu koreksi pembandingnya. Karena potongan tetap, temuan 2 di bawah tidak berlaku lagi.
 
 Keempat temuan ini berasal dari pembacaan aturan dan hitungan Claude. TASK-070 dan TASK-071 mengujinya sebelum PO memilih.
 
@@ -53,19 +53,19 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-016 | `AMBANG_BIAYA` | 115% | Tidak dipakai lagi. Draf kedua CR-021 memakai potongan dan upah tetap |
 | ECO-017 | `BIAYA_PINDAH` | 200, pembanding 400 | A. Sekitar satu sampai dua minggu upah |
 | ECO-018 | `HARGA_KOSMETIK` | 100, 200, 400, 800, 1.600, 3.200 dan 6.400, di samping 200, 500 dan 1.000 dari TASK-070 | A, CR-021 GAME-715, TASK-077 |
-| ECO-019 | `HARGA_SISTEM` | Dua kali harga dasar biaya produksi barang yang sama | A. Pembanding harga wajar menjawab OQ-097 bila disetujui |
+| ECO-019 | `HARGA_SISTEM` | Dua kali harga dasar biaya produksi barang yang sama | PO, OQ-097, CR-024 |
 | ECO-020 | `JATAH_BELI_SISTEM` | 3 unit per hari, pembanding 1 | A |
 | ECO-021 | `ANGGARAN_ONEE_SAMA` | 500 per minggu untuk 50 pemain aktif, pembanding 1.000 | A. Sekitar 10% uang baru mingguan |
 | ECO-022 | `JUMLAH_ACUAN` dan caranya | Nilai tengah harga satuan 20 penjualan terakhir | A. OQ-120, TASK-071, CR-023 |
 | ECO-023 | `HARGA_ACUAN` | Harga dasar biaya produksi | A |
 | ECO-025 | `TANGGA_UPAH` | 90%, 80%, 70%, 60%, 50% mulai 100%, 107%, 115%, 122%, 130% acuan | Tidak dipakai lagi. Draf kedua CR-021 memakai potongan dan upah tetap |
 | ECO-026 | `ONGKOS_TITIPAN` | 0. Ongkos 10 lebih buruk pada TASK-072, ongkos 5 pada penyaringan | A, CR-021 |
-| ECO-027 | `EXP_TITIPAN` | 100, dan quest harian turun menjadi 200 | A, CR-021 |
+| ECO-027 | `EXP_TITIPAN` | 100 | A, CR-021 |
 | ECO-028 | `JUMLAH_TITIPAN` | 1 alat atau struktur, atau 2 bahan | A, CR-021, TASK-073 |
 | ECO-029 | `TAHAP_TITIPAN` | Dasar, lintas dan lanjutan tingkat 1 dengan peluang sama | A, CR-021, TASK-074 |
 | ECO-047 | `HARGA_BEKAL` / `EXP_BEKAL` | 75 / 50 EXP profesi, satu per hari | A, CR-021, TASK-077 |
 | ECO-048 | `HARGA_KOLEKSI` / `JATAH_KOLEKSI` | 25 / 8 per hari | A, CR-021, TASK-077 |
-| ECO-049 | `TINGKAT_KOLEKSI` | 50, dengan 6 benda per set. Pemain terrajin memperoleh paling banyak 31 × (8 + 1) = 279 tingkat sebulan, sedangkan set memuat 300 | A, CR-021. Menjawab OQ-168 bila disetujui |
+| ECO-049 | `TINGKAT_KOLEKSI` | 50, dengan 6 benda per set. Pemain terrajin memperoleh paling banyak 31 × (8 + 1) = 279 tingkat sebulan, sedangkan set memuat 300 | PO, OQ-168, CR-024 |
 | ECO-046 | `TANGGA_BIAYA_PASAR` | 10% mulai 105% acuan, 15% mulai 115% | Tidak dipakai lagi. Draf kedua CR-021 memakai potongan dan upah tetap |
 | ECO-024 | `SALDO_MAKSIMUM`, `KAPASITAS_STOK`, `BATAS_TUMPUKAN` | Tidak dipakai | PO (OQ-040, OQ-041). Ukur pemusatan uang dahulu |
 
@@ -83,7 +83,7 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-037 | Kit kerja | 12 per resep, harga awal 20, `BAHAN_KIT` 2 | S |
 | ECO-038 | `PELUANG_TANPA_KIT` / `PELUANG_DENGAN_KIT` | 35% / 55% atau 80% menurut petunjuk | S |
 | ECO-039 | `BATAS_BENGKEL`, `INTERVAL_BENGKEL`, `AMBANG_RAWAT` | 1 tingkat, 16 unit, 27 unit | S |
-| ECO-040 | `PELUANG_KEJADIAN` | 10% | PO 2026-12-31, menunggu CR-018 masuk `main` |
+| ECO-040 | `PELUANG_KEJADIAN` | 10% | PO 2026-12-31, CR-018 |
 | ECO-041 | `BONUS_AMAN` / `BONUS_BERISIKO` | 1 / 3, pembanding 1 / 2 | A. Dengan peluang 35%, bonus 2 hanya bernilai rata-rata 0,7 sehingga pilihan aman selalu lebih baik. Bonus 3 bernilai 1,05, sesuai arah Bab 06 |
 | ECO-042 | `MASA_KEJADIAN` | 24 jam | A |
 | ECO-043 | `BATAS_PENAWARAN` / `MASA_PENAWARAN` | 20 / 72 jam | A. Batas 8 menurunkan penjualan Builder pada TASK-050 |
@@ -96,16 +96,16 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 |---|---|---|---|
 | ECO-050 | `AMBANG_EXP` profesi | 6,4 × level², dibulatkan ke bawah. Level 25 pada 4.000, level 50 pada 16.000 | Bentuk kuadrat dan 7 hari: PO, CR-003. Angka: A |
 | ECO-051 | `EXP_SUMBER` pekerjaan dan `work` | 100. Lintas profesi 120, lanjutan tingkat 1 150 | Perbandingan 1 : 1,2 : 1,5 dari S |
-| ECO-052 | `EXP_SUMBER` quest harian | 200 untuk profesi dan pemain. 100 sisanya pindah ke `EXP_TITIPAN` | A, CR-021. Lihat hitungan di bawah |
+| ECO-052 | `EXP_SUMBER` quest harian | 400 untuk profesi dan pemain. Sebelumnya 200 | A, CR-024. Lihat hitungan di bawah |
 | ECO-053 | `TARGET_HARIAN` | 2 pekerjaan graf | S |
 | ECO-054 | EXP pemain dari praktik | 100 dasar, 200 lintas profesi, 300 lanjutan tingkat 1. Alat buatan Blacksmith 1,5 kali | S dikali 10. Pengali alat: A, CR-021, TASK-075 |
 | ECO-055 | `KERJA_PRAKTIK`, `KERJA_SURPLUS`, `STOK_SURPLUS` | 2, 1, 2 | S |
 | ECO-056 | `BONUS_AWAL` | 500 EXP profesi | A. Setara satu hari bermain |
 | ECO-057 | `JENDELA_AKTIF` / `AMBANG_SEPI` | 7 hari / 5 pemain | A. 7 hari sama dengan definisi dashboard OQ-117. Lima ialah setengah rata-rata pada 50 pemain |
 | ECO-058 | `JEDA_PINDAH` | 7 hari, pembanding 5 | Arah beberapa hari: PO, OQ-002. Angka: A |
-| ECO-059 | `TOLERANSI_PENDAPATAN` | 30% dari upah rata-rata, pendapatan bersih per energi | S. Usulan jawaban OQ-082 |
+| ECO-059 | `TOLERANSI_PENDAPATAN` | 30% dari upah rata-rata, pendapatan bersih per energi | S untuk 30%. Pembandingnya menunggu PO, OQ-082 |
 
-Pemain reguler memakai sekitar 21 energi per minggu, sehingga memperoleh sekitar 2.100 EXP dari kerja dan 2.100 dari tujuh quest harian. Jumlah 4.200 mencapai level 25 dalam tujuh hari. Quest menyumbang separuhnya. Usulan jawaban OQ-087: quest disebut jalur utama bila menyumbang sedikitnya 40% EXP profesi pemain reguler sampai level 25. Pemain kasual dengan 14 energi mencapai level 25 dalam sekitar delapan hari.
+PO menetapkan quest sebagai jalur utama bila quest harian dan titipan memberi sedikitnya 40% EXP profesi pemain reguler sampai level 25 (OQ-087). Hitungan lama di dokumen ini menulis separuh, tetapi [simulasi](../../drafts/simulasi-ekonomi/quest-utama/README.md) dengan EXP quest harian 200 hanya memberi 30%. Dengan 400 porsinya 40,6% sampai 40,9%, dan level 25 tercapai dalam 7 hari seperti arahan PO pada CR-003. Marginnya tipis, sehingga diperiksa lagi pada uji pemain. Uji ini dijalankan Claude pada 640 pasar, separuhnya dengan benih baru.
 
 `WAKTU_GERBANG` tetap 7 hari dan level maksimum rilis pertama tetap 50. Level pemain hanya gengsi, sehingga memakai rumus yang sama. Parameter lain di GDD milik sistem yang menyusul.
 
@@ -129,6 +129,7 @@ Saldo tidak direset setelah permainan dibuka. Bila simulasi menunjukkan perlu di
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.8.6 | 2027-01-01 | CR-024. Kandidat EXP quest harian naik dari 200 menjadi 400 |
 | 0.8.5 | 2027-01-01 | CR-022, CR-023 dan OQ-162 diputuskan PO |
 | 0.8.4 | 2027-01-01 | Hasil TASK-071. Kandidat `JUMLAH_ACUAN`, `TINGKAT_KOLEKSI` dan `PELUANG_MUTU` |
 | 0.8.3 | 2027-01-01 | CR-021 disetujui PO |

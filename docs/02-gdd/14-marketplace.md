@@ -20,7 +20,7 @@ GAME-537 Toko menjual barang umum yang dipasok sistem, terpisah dari pasar. Pemb
 
 GAME-538 Barang umum dari sistem setara hasil dasar dan tidak memiliki pembuat pemain, sehingga gagal memenuhi masukan pekerjaan lanjutan, ujian, boss dan Mahakarya (USULAN, OQ-029, OQ-069).
 
-GAME-539 Sistem menjual barang umum pada `HARGA_SISTEM` yang lebih tinggi daripada harga wajar barang pemain, paling banyak `JATAH_BELI_SISTEM` unit per pemain per hari (USULAN, OQ-069).
+GAME-539 Sistem menjual barang umum pada `HARGA_SISTEM` yang lebih tinggi daripada harga wajar barang pemain, paling banyak `JATAH_BELI_SISTEM` unit per pemain per hari (USULAN, OQ-069). Harga wajar ialah harga dasar biaya produksi barang yang sama menurut Economy Design Document, dan `HARGA_SISTEM` dua kali harga itu (PO 2027-01-01, OQ-097, CR-024).
 
 GAME-540 Sistem tidak membeli barang dari pemain, kecuali lewat permintaan Onee-sama GAME-552 (USULAN, OQ-069).
 

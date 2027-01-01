@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-MVP-001 |
 | Title | MVP Scope Baseline |
-| Version | 1.5 |
+| Version | 1.6 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-015, CR-016, CR-017, CR-020, CR-021, CR-022 dan CR-023 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-015, CR-016, CR-017, CR-020, CR-021, CR-022, CR-023 dan CR-024 |
 | Approval Date | 2027-01-01 |
 | Related ADR | Tidak ada |
-| Related CR | CR-005 sampai CR-017, CR-020, CR-021, CR-022, CR-023 |
+| Related CR | CR-005 sampai CR-017, CR-020, CR-021, CR-022, CR-023, CR-024 |
 | Supersedes | Tidak ada |
 | Scope freeze | 2026-12-31 |
 
@@ -37,7 +37,7 @@
 
 ### Acuan dan keputusan
 
-[Charter 1.3](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.12](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.9](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.9](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
+[Charter 1.3](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.13](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.10](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.10](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
 
 | Keputusan | Isi yang masih berlaku |
 |---|---|
@@ -142,7 +142,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 | FR-069 | Level akun dan kemajuan awal | MVP sebagian | Pertahankan level akun dan pembukaan lintas profesi. B2–3 tanpa maksimum profesi 100, tunda B7 pencocokan pencurian. FR-071. |
 | FR-070 | Ujian lisensi dan tingkat produksi | MVP sebagian | Ujian 25 membuka Intermediate. B1,8 hanya gerbang itu, B6 tanpa gabungan, B9 tanpa Mahakarya. Tunda B2–5,7,10 dan seluruh bukti gerbang lain. Pembatasan GAME-685 mengikuti CR-012. |
 | FR-071 | Penahanan EXP dan kelulusan serentak | MVP sebagian | Simpan kelebihan per profesi. B1 hanya 25 dan 50, B2–4 hanya kelulusan 25 hingga batas 50. Tunda B5–6 Legendary. FR-070. |
-| FR-072 | Kurva waktu dan EXP per energi | MVP sebagian | Uji kurva waktu dan EXP per energi. B1–2 sampai 50 dan tingkat 1, tanpa sasaran 75 dan 100. GAME-462–463. |
+| FR-072 | Kurva waktu dan EXP per energi | MVP sebagian | Uji kurva waktu dan EXP per energi. B1–2 sampai 50 dan tingkat 1, tanpa sasaran 75 dan 100. B3 berlaku penuh (CR-024). GAME-442 dan GAME-462–463. |
 | FR-073 | Hak dan biaya produksi massal | MVP sebagian | Intermediate dapat mengulang resep dasar dan lintas profesi. B1–2 hanya dua lisensi awal, tanpa massal lanjutan. B3–5 tetap menguji biaya dan penolakan. FR-057. |
 | FR-074 | Efek per resep dan sasaran per aksi massal | MVP sebagian | Hitung sekali per aksi. Tunda B1–2 untuk efek. B7 berlaku penuh (CR-023). B3–6 hanya target harian, permintaan Owner dan cerita, tanpa mingguan, musim atau pameran. FR-103 dan FR-087. |
 | FR-075 | Kelayakan dan imbalan praktik | MVP sebagian | B1 hanya dasar, lintas dan lanjutan 1, tanpa tingkat 2–3. Praktik tetap memerlukan penawaran satuan dan hitungan FR-002. |
@@ -371,7 +371,7 @@ PO menyetujui seluruh baris berikut pada 2026-12-31 15:50, kecuali baris bonus s
 | Fitur | Keputusan | Alasan dan konsekuensi |
 |---|---|---|
 | Cerita kerja dan hadiah tujuh hari | Masuk | Pertahankan arah 23 Desember dan GAME-232–238, 699–704. Pemain perlu bekerja dan mengeklaim pada hari yang sama. Absen menunda urutan. Uji dampak pasokan awal dan akun ganda. |
-| Quest harian | Masuk | Saat pasar kosong pemain tetap dapat maju lewat pekerjaan dasar. EXP tidak meluluskan ujian. Tanpa mingguan, ukur apakah quest masih menjadi jalur utama (OQ-087). |
+| Quest harian | Masuk | Saat pasar kosong pemain tetap dapat maju lewat pekerjaan dasar. EXP tidak meluluskan ujian. Tanpa mingguan, quest harian dan titipan memberi sedikitnya 40% EXP profesi sampai level 25 (CR-024). |
 | Pencapaian dan gelar | Masuk sebagian | Catat kelulusan 25 per profesi, EXP akun satu kali serta gelar ujian dan hadiah Owner. Profil sederhana cukup untuk menampilkan satu gelar pilihan. Tidak ada pengakuan Mahakarya atau musim. |
 | Praktik | Masuk | Memberi pembeli alasan memakai stok mitra. Dalam [tinjauan TASK-050](../ai/tasks/TASK-050-simulasi-lapak-dan-perlengkapan.md#hasil), volume Builder bergantung pada minat praktik. Kenaikan volume tidak menjamin kenaikan omzet. Ukur minat setelah profesi mencapai batas. |
 | Peningkatan bengkel dan paket perawatan | Masuk bersama | Menambah kegunaan hasil Builder tanpa rumah. Uji dampak pasokan tambahan dan risiko paket yang terus menunggu di §3. |

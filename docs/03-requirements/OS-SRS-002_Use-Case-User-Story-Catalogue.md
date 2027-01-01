@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-SRS-002 |
 | Title | Use Case & User Story Catalogue |
-| Version | 1.7 |
+| Version | 1.8 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-016, CR-017, CR-020, CR-021, CR-022 dan CR-023 |
+| Approved By | Vivaldi (Product Owner), CR-016, CR-017, CR-020, CR-021, CR-022, CR-023 dan CR-024 |
 | Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-012, CR-013, CR-016, CR-017, CR-020, CR-021, CR-022, CR-023 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-012, CR-013, CR-016, CR-017, CR-020, CR-021, CR-022, CR-023, CR-024 |
 | Supersedes | — |
 
 # Katalog use case dan user story
@@ -25,7 +25,7 @@ Panel admin memiliki jatah sendiri untuk 5 aksi yang mengubah data per akun dala
 
 ## Alur pemain
 
-Acuan alur pemain adalah [GDD 1.12](../02-gdd/OS-GDD-001_Game-Design-Document.md). Status USULAN tetap mengikuti aturan asal. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) dan [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) berlaku pada alur terkait. Pada rilis pertama, UC-003 sampai UC-008, UC-011 dan UC-014 belum tersedia ([OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md)). Pemeriksaan pembuat memakai asal tercatat tanpa menyimpulkan independensi akun (GAME-830).
+Acuan alur pemain adalah [GDD 1.13](../02-gdd/OS-GDD-001_Game-Design-Document.md). Status USULAN tetap mengikuti aturan asal. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) dan [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) berlaku pada alur terkait. Pada rilis pertama, UC-003 sampai UC-008, UC-011 dan UC-014 belum tersedia ([OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md)). Pemeriksaan pembuat memakai asal tercatat tanpa menyimpulkan independensi akun (GAME-830).
 
 ### UC-001 · Menempa perlengkapan lanjutan
 

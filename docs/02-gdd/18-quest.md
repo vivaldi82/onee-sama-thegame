@@ -46,7 +46,7 @@ GAME-707 Pemain boleh menyerahkan jenis apa pun dari profesi dan tahap yang dimi
 
 GAME-708 Bila pasar tidak memiliki penawaran dari profesi yang diminta, pemain dapat berganti ke profesi lain pada giliran itu tanpa biaya (USULAN, CR-021).
 
-GAME-709 Saat diserahkan, barang keluar dari peredaran dan pemain menerima `EXP_TITIPAN` untuk pemain dan profesi aktif serta satu tingkat benda koleksi pilihannya dari set yang sedang berjalan. Semuanya terjadi bersama atau tidak sama sekali. Titipan tidak memberi uang (USULAN, CR-021).
+GAME-709 Saat diserahkan, barang keluar dari peredaran dan pemain menerima `EXP_TITIPAN` untuk pemain dan profesi aktif serta satu tingkat benda koleksi pilihannya dari set yang sedang berjalan. Semuanya terjadi bersama atau tidak sama sekali. Titipan tidak memberi uang (USULAN, CR-021). Bila semua benda set itu sudah mencapai `TINGKAT_KOLEKSI`, pemain memilih benda dari set lama yang belum penuh (PO 2027-01-01, OQ-168, CR-024).
 
 GAME-710 Titipan berganti pukul 00.00 WIB. Titipan yang terlewat tidak menumpuk dan tidak memberi hukuman. Dua penyerahan bersamaan hanya berlaku satu (USULAN, CR-021).
 
@@ -54,7 +54,7 @@ GAME-710 Titipan berganti pukul 00.00 WIB. Titipan yang terlewat tidak menumpuk 
 
 GAME-711 Pemain dapat membeli satu bekal belajar per hari seharga `HARGA_BEKAL`. Bekal langsung memberi `EXP_BEKAL` kepada profesi aktif. Pada level 50 rilis pertama, EXP-nya disimpan seperti kelebihan EXP lain (USULAN, CR-021).
 
-GAME-712 Set koleksi berganti setiap bulan. Setiap benda memiliki tingkat yang naik satu setiap kali pemain memperolehnya, sampai `TINGKAT_KOLEKSI`. Benda dari set lama tetap dimiliki dan tetap tampil (USULAN, CR-021).
+GAME-712 Set koleksi berganti setiap bulan. Setiap benda memiliki tingkat yang naik satu setiap kali pemain memperolehnya, sampai `TINGKAT_KOLEKSI`. Benda dari set lama tetap dimiliki dan tetap tampil (USULAN, CR-021). Satu set berisi enam benda (PO 2027-01-01, CR-024).
 
 GAME-713 Pemain memilih sendiri benda yang dibeli seharga `HARGA_KOLEKSI`, paling banyak `JATAH_KOLEKSI` per hari. Tidak ada undian (USULAN, CR-021).
 

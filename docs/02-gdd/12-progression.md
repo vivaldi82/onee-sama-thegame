@@ -10,7 +10,7 @@ Level pemain mencatat kemajuan akun. Tahap profesi menunjukkan pekerjaan yang su
 
 GAME-441 EXP pemain dan EXP tiap profesi terpisah. Saat pemain pindah, progres profesi lama tersimpan dan hanya profesi aktif yang dapat digunakan (GAME-016, OQ-002).
 
-GAME-442 Quest menjadi jalur progres utama. Aksi dasar, `work`, latihan, praktik, pekerjaan lanjutan, achievement dan event juga memberi EXP. Sketsa, galeri dan pameran hanya memberi poin koleksi (OQ-025, CR-002, USULAN, CR-005).
+GAME-442 Quest menjadi jalur progres utama. Aksi dasar, `work`, latihan, praktik, pekerjaan lanjutan, achievement dan event juga memberi EXP. Sketsa, galeri dan pameran hanya memberi poin koleksi (OQ-025, CR-002, USULAN, CR-005). Quest disebut jalur utama bila quest harian dan titipan memberi sedikitnya 40% EXP profesi pemain reguler sampai level 25 (PO 2027-01-01, OQ-087, CR-024).
 
 GAME-443 `work` memberi EXP pemain dan profesi aktif. Latihan GAME-239 hanya menambah EXP profesi itu. Praktik hanya memberi EXP pemain. Pekerjaan dasar, lintas profesi pada graf dan pekerjaan lanjutan memberi EXP profesi aktif pelaksana (GAME-214, GAME-215, OQ-037, CR-002, USULAN, CR-005).
 

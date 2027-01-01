@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-GDD-002 |
 | Title | Onee-sama Rule Index |
-| Version | 1.11 |
+| Version | 1.12 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-018, CR-021, CR-022 dan CR-023 |
+| Approved By | Vivaldi (Product Owner), CR-018, CR-021, CR-022, CR-023 dan CR-024 |
 | Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-018, CR-021, CR-022, CR-023 |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-018, CR-021, CR-022, CR-023, CR-024 |
 | Supersedes | OS-GDD-002 1.1 |
 
 # Rule Index
@@ -21,7 +21,7 @@ Status "USULAN" berarti seluruh atau sebagian aturan itu adalah rincian susunan 
 
 Jumlah: 561 aturan, 299 di antaranya memuat usulan.
 
-[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) mengubah kalimat setelah ringkasan. Lihat [GAME-153](04-item.md) untuk pengecualian EXP resep tambahan Builder dan [GAME-236](06-job.md) untuk syarat konsumsi kit. [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menambah penahanan bonus pada [GAME-235](06-job.md). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menambah kalimat setelah ringkasan pada GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menambah GAME-580 dan kalimat setelah ringkasan pada 26 aturan yang mencantumkannya sebagai rujukan. [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) menambah satu baris pada tabel biaya GAME-580 dan kalimat setelah ringkasan pada GAME-821. [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) mengubah kalimat setelah ringkasan pada GAME-236, GAME-237 dan GAME-250. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah kalimat setelah ringkasan pada GAME-232. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengganti GAME-063 dan GAME-064, menambah GAME-706 sampai GAME-715, serta mengubah kalimat setelah ringkasan pada GAME-444, GAME-445, GAME-522 dan GAME-550. [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) mengubah GAME-801, menambah kalimat setelah ringkasan pada GAME-805, GAME-814, GAME-819 dan GAME-822, serta menambah GAME-825 sampai GAME-831. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) mengubah kalimat setelah ringkasan pada GAME-155, GAME-466, GAME-522, GAME-553, GAME-554 dan GAME-715.
+[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) mengubah kalimat setelah ringkasan. Lihat [GAME-153](04-item.md) untuk pengecualian EXP resep tambahan Builder dan [GAME-236](06-job.md) untuk syarat konsumsi kit. [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menambah penahanan bonus pada [GAME-235](06-job.md). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menambah kalimat setelah ringkasan pada GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menambah GAME-580 dan kalimat setelah ringkasan pada 26 aturan yang mencantumkannya sebagai rujukan. [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) menambah satu baris pada tabel biaya GAME-580 dan kalimat setelah ringkasan pada GAME-821. [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) mengubah kalimat setelah ringkasan pada GAME-236, GAME-237 dan GAME-250. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah kalimat setelah ringkasan pada GAME-232. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengganti GAME-063 dan GAME-064, menambah GAME-706 sampai GAME-715, serta mengubah kalimat setelah ringkasan pada GAME-444, GAME-445, GAME-522 dan GAME-550. [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) mengubah GAME-801, menambah kalimat setelah ringkasan pada GAME-805, GAME-814, GAME-819 dan GAME-822, serta menambah GAME-825 sampai GAME-831. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) mengubah kalimat setelah ringkasan pada GAME-155, GAME-466, GAME-522, GAME-553, GAME-554 dan GAME-715. [CR-024](../15-change-requests/CR-024-ukuran-quest-toko-dan-koleksi.md) menambah kalimat setelah ringkasan pada GAME-442, GAME-539, GAME-709 dan GAME-712.
 
 ## Bab 01 · Player
 
@@ -342,7 +342,7 @@ Jumlah: 561 aturan, 299 di antaranya memuat usulan.
 | ID | Ringkasan | Status | Rujukan |
 |---|---|---|---|
 | GAME-441 | EXP pemain dan EXP tiap profesi terpisah. | Tanpa label | OQ-002 |
-| GAME-442 | Quest menjadi jalur progres utama. | USULAN | CR-002, CR-005, OQ-025 |
+| GAME-442 | Quest menjadi jalur progres utama. | USULAN | CR-002, CR-005, CR-024, OQ-025, OQ-087 |
 | GAME-443 | `work` memberi EXP pemain dan profesi aktif. | USULAN | CR-002, CR-005, OQ-037 |
 | GAME-444 | Quest harian dan mingguan memberi EXP pemain dan EXP profesi aktif, agar quest tetap menjadi jalur kemajuan utama. | USULAN | CR-003, CR-021, OQ-025, OQ-037 |
 | GAME-445 | Setiap sumber progres biasa memberi `EXP_SUMBER` pada jalur yang dituju, dibedakan per tahap barang untuk praktik dan terpisah untuk latihan. | USULAN | CR-005, CR-021 |
@@ -413,7 +413,7 @@ Jumlah: 561 aturan, 299 di antaranya memuat usulan.
 | GAME-536 | Memasang ulang atau menjual kembali barang tidak menerbitkan ulang hadiah produksi. | Tanpa label | — |
 | GAME-537 | Toko menjual barang umum yang dipasok sistem, terpisah dari pasar. | Tanpa label | — |
 | GAME-538 | Barang umum dari sistem setara hasil dasar dan tidak memiliki pembuat pemain, sehingga gagal memenuhi masukan pekerjaan lanjutan, ujian, boss dan Mahakarya. | USULAN | OQ-029, OQ-069 |
-| GAME-539 | Sistem menjual barang umum pada `HARGA_SISTEM` yang lebih tinggi daripada harga wajar barang pemain, paling banyak `JATAH_BELI_SISTEM` unit per pemain per hari. | USULAN | OQ-069 |
+| GAME-539 | Sistem menjual barang umum pada `HARGA_SISTEM` yang lebih tinggi daripada harga wajar barang pemain, paling banyak `JATAH_BELI_SISTEM` unit per pemain per hari. | USULAN | CR-024, OQ-069, OQ-097 |
 | GAME-540 | Sistem tidak membeli barang dari pemain, kecuali lewat permintaan Onee-sama GAME-552. | USULAN | OQ-069 |
 | GAME-541 | Lelang menerima barang langka berefek yang tidak soulbound, dan barang itu tidak dapat dipasang sebagai penawaran biasa. | Tanpa label | — |
 | GAME-542 | Penjual menetapkan harga awal, dan lelang terbuka bagi pemain semua server selama `DURASI_LELANG`. | USULAN | CR-009, OQ-048, OQ-089 |
@@ -539,10 +539,10 @@ Jumlah: 561 aturan, 299 di antaranya memuat usulan.
 | GAME-706 | Setelah quest pemula selesai, Onee-sama menitipkan satu permintaan per hari. | USULAN | CR-021 |
 | GAME-707 | Pemain boleh menyerahkan jenis apa pun dari profesi dan tahap yang diminta. | USULAN | CR-021 |
 | GAME-708 | Bila pasar tidak memiliki penawaran dari profesi yang diminta, pemain dapat berganti ke profesi lain pada giliran itu tanpa biaya. | USULAN | CR-021 |
-| GAME-709 | Saat diserahkan, barang keluar dari peredaran dan pemain menerima `EXP_TITIPAN` untuk pemain dan profesi aktif serta satu tingkat benda koleksi pilihannya dari set yang sedang berjalan. | USULAN | CR-021 |
+| GAME-709 | Saat diserahkan, barang keluar dari peredaran dan pemain menerima `EXP_TITIPAN` untuk pemain dan profesi aktif serta satu tingkat benda koleksi pilihannya dari set yang sedang berjalan. | USULAN | CR-021, CR-024, OQ-168 |
 | GAME-710 | Titipan berganti pukul 00.00 WIB. | USULAN | CR-021 |
 | GAME-711 | Pemain dapat membeli satu bekal belajar per hari seharga `HARGA_BEKAL`. | USULAN | CR-021 |
-| GAME-712 | Set koleksi berganti setiap bulan. | USULAN | CR-021 |
+| GAME-712 | Set koleksi berganti setiap bulan. | USULAN | CR-021, CR-024 |
 | GAME-713 | Pemain memilih sendiri benda yang dibeli seharga `HARGA_KOLEKSI`, paling banyak `JATAH_KOLEKSI` per hari. | USULAN | CR-021 |
 | GAME-714 | Benda koleksi terikat pada akun, tampil di profil dan hanya mengubah tampilan menurut GAME-061. | USULAN | CR-021 |
 | GAME-715 | Toko menjual hiasan profil dalam beberapa tingkat harga, dari murah sampai sangat mahal, dengan pilihan yang berganti. | USULAN | CR-021, CR-023 |
