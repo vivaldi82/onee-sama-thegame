@@ -1,0 +1,98 @@
+{
+  "pilihan": "90% ikut, minat setelah 50 0.9, harga dengan potongan 5%",
+  "x": {
+    "potongan": 5,
+    "tetap": 0,
+    "upah": 15,
+    "quest": 200,
+    "hadiah": 20,
+    "acuan": 1000,
+    "global": false,
+    "risiko": 3,
+    "paket": 5,
+    "pilihan": true,
+    "stok": 4,
+    "titip": 0.7,
+    "ongkos": 0,
+    "tangga": [],
+    "expHarian": 200,
+    "expTitipan": 100,
+    "termurah": false,
+    "jumlah": {
+      "Miner": 2,
+      "Jewelcraft": 2,
+      "Alchemy": 2
+    },
+    "minta": [
+      1,
+      1,
+      1
+    ],
+    "tarif": [
+      [
+        105,
+        10
+      ],
+      [
+        115,
+        15
+      ]
+    ],
+    "expAlat": 1.5,
+    "upahTetap": 100,
+    "tarifTetap": 5,
+    "minat50": 0.9,
+    "koleksi": {
+      "suka": 0.9,
+      "minat": 0.8,
+      "maks": 8,
+      "sisa": 300,
+      "harga": 25
+    },
+    "rumah": {
+      "suka": 0.9,
+      "minat": 0.9,
+      "sisa": 300,
+      "harga": [
+        75
+      ],
+      "harian": 1,
+      "exp": 50
+    },
+    "besar": {
+      "minat": 0.75,
+      "harga": [
+        100,
+        200,
+        400,
+        800,
+        1600,
+        3200,
+        6400
+      ],
+      "sisa": 300
+    }
+  },
+  "seeds": [
+    2054170940,
+    2049341999,
+    2064692841,
+    2092769514,
+    2108651293,
+    2136139841,
+    2116713145,
+    2146473980,
+    2118431833,
+    2130635242,
+    2109651229,
+    2115282241,
+    2058791207,
+    2100357873,
+    2058578713,
+    2081154619,
+    2062523182,
+    2094893933,
+    2128808485,
+    2082232534
+  ]
+}
