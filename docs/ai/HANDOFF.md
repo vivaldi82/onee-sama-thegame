@@ -65,7 +65,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 [Arsip Januari 2027](handoff-archive/2027-01.md) · [Arsip Desember 2026](handoff-archive/2026-12.md)
 
-### 2027-01-01 21:25 — Claude — Pilihan permintaan disimpan (CR-025)
+### 2027-01-01 21:12 — Claude — Pilihan permintaan disimpan (CR-025)
 - Instruksi PO: tidak ada yang baru. Koordinator meminta data mengikuti CR-025 yang disetujui PO (21:07), lalu mengusulkan Astra menguji keduanya di laptop.
 - Dikerjakan oleh Claude: menambah `player.quest_pick`, titipan saat semua koleksi penuh, mengujinya di mesin cloud dan menulis TASK-083. Codex mendapat TASK-083, belum dijalankan.
 - Berkas berubah: `docs/05-database/`, `drafts/uji-data/`, `drafts/uji-kasus-ganda/`, TASK-083, `docs/ai/HANDOFF.md`, di cabang `claude/phase6-data`.
