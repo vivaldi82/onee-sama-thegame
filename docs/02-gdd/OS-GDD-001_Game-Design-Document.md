@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-GDD-001 |
 | Title | Onee-sama Game Design Document |
-| Version | 1.13 |
+| Version | 1.14 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
@@ -21,7 +21,7 @@ Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosys
 
 [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) memperjelas syarat bahan terikat pada cerita `work` (GAME-236) dan pengecualian bonus EXP barang event pada resep tambahan Builder (GAME-153). [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menahan bonus cerita selama akun dibekukan atau ditangguhkan (GAME-235). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menuliskan enam keputusan dari penyusunan SRS (GAME-018, GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686). [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menuliskan keputusan kedua dari penyusunan SRS, termasuk aturan baru GAME-580 tentang harga terendah jual beli langsung. Versi bab lain tetap. [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) menetapkan biaya acuan barang hasil penggabungan pada GAME-580 dan nasib lelang saat penawar tertinggi diblokir permanen pada GAME-821. [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) memperluas pemakai kit cerita `work` ke kelima profesi (GAME-236, GAME-237 dan GAME-250).
 
-[CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) menambahkan bagian Pengecualian rilis pertama tanpa mengubah teks aturan di bab. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menetapkan peluang cerita 10% dan urutan cerita yang diacak per pemain (GAME-232). [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) menetapkan potongan pasar yang sama setiap pekan (GAME-063 dan GAME-064) serta menambah titipan harian dan Toko Onee-sama (GAME-706 sampai GAME-715). [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) melarang akun ganda yang memasok akun lain, menambah daftar dugaan bagi Owner dan menetapkan sanksinya (GAME-825 sampai GAME-831). Rujukan OQ-030 di bab lain dijawab GAME-830. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) menutup celah uang kecil pada permintaan Onee-sama dan Toko (GAME-155, GAME-466, GAME-522, GAME-553, GAME-554 dan GAME-715). [CR-024](../15-change-requests/CR-024-ukuran-quest-toko-dan-koleksi.md) menetapkan ukuran quest sebagai jalur utama, harga Toko dan pilihan saat koleksi penuh (GAME-442, GAME-539, GAME-709 dan GAME-712).
+[CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) menambahkan bagian Pengecualian rilis pertama tanpa mengubah teks aturan di bab. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menetapkan peluang cerita 10% dan urutan cerita yang diacak per pemain (GAME-232). [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) menetapkan potongan pasar yang sama setiap pekan (GAME-063 dan GAME-064) serta menambah titipan harian dan Toko Onee-sama (GAME-706 sampai GAME-715). [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) melarang akun ganda yang memasok akun lain, menambah daftar dugaan bagi Owner dan menetapkan sanksinya (GAME-825 sampai GAME-831). Rujukan OQ-030 di bab lain dijawab GAME-830. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) menutup celah uang kecil pada permintaan Onee-sama dan Toko (GAME-155, GAME-466, GAME-522, GAME-553, GAME-554 dan GAME-715). [CR-024](../15-change-requests/CR-024-ukuran-quest-toko-dan-koleksi.md) menetapkan ukuran quest sebagai jalur utama, harga Toko dan pilihan saat koleksi penuh (GAME-442, GAME-539, GAME-709 dan GAME-712). CR-024 juga memberi ukuran kesetaraan pendapatan antarprofesi (GAME-231).
 
 ## Aturan penulisan
 
@@ -40,7 +40,7 @@ Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosys
 | 03 Inventory | `03-inventory.md` | GAME-081 s.d. 120 | 1.1 |
 | 04 Item | `04-item.md` | GAME-121 s.d. 160 | 1.12 |
 | 05 Equipment | `05-equipment.md` | GAME-161 s.d. 200 | 1.4 |
-| 06 Job | `06-job.md` | GAME-201 s.d. 240 | 1.9 |
+| 06 Job | `06-job.md` | GAME-201 s.d. 240 | 1.14 |
 | 07 Gathering | `07-gathering.md` | GAME-241 s.d. 280 | 1.7 |
 | 08 Crafting | `08-crafting.md` | GAME-281 s.d. 320 | 1.0 |
 | 09 Recipe | `09-recipe.md` | GAME-321 s.d. 360 | 1.1 |

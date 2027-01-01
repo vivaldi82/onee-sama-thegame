@@ -15,7 +15,7 @@
 
 # Requirement Traceability Matrix
 
-[SRS 1.10](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.12](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan fungsi admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
+[SRS 1.11](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.13](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan fungsi admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
 
 ## Cakupan awal
 

@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-GDD-002 |
 | Title | Onee-sama Rule Index |
-| Version | 1.12 |
+| Version | 1.13 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
@@ -205,7 +205,7 @@ Jumlah: 561 aturan, 299 di antaranya memuat usulan.
 | GAME-228 | Pekerjaan lanjutan yang memakai perlengkapan atau struktur mensyaratkan alat bermutu sekurang-kurangnya `MUTU_ALAT_LANJUTAN`. | Tanpa label | CR-004 |
 | GAME-229 | Sebuah profesi dinilai sepi bila, sebelum pilihan itu dihitung, jumlah pemain berbeda yang profesi aktifnya profesi tersebut dan bekerja di dalamnya selama `JENDELA_AKTIF` di semua server berada di bawah `AMBANG_SEPI`. | Tanpa label | OQ-045 |
 | GAME-230 | Bonus penyeimbang berupa tambahan EXP profesi sebesar `BONUS_AWAL` pada pekerjaan dasar pertama, tanpa tambahan barang atau uang. | Tanpa label | OQ-045 |
-| GAME-231 | Setiap profesi memiliki kelebihan dan kekurangan sendiri. | USULAN | CR-005, OQ-052 |
+| GAME-231 | Setiap profesi memiliki kelebihan dan kekurangan sendiri. | USULAN | CR-005, CR-024, OQ-052, OQ-082 |
 | GAME-232 | Pekerjaan graf biasa dan `work` yang berhasil dapat memunculkan cerita pendek menurut `PELUANG_KEJADIAN`, dengan pilihan aman dan berisiko. | USULAN | CR-005, CR-018, OQ-140 |
 | GAME-233 | Hasil dan EXP pekerjaan sudah diterima sebelum cerita muncul dan tidak berkurang karena pilihan pemain. | USULAN | CR-005, CR-008, OQ-083 |
 | GAME-234 | Bonus cerita pekerjaan graf berupa bahan mentah, bahan olahan atau barang habis pakai setara hasil dasar tanpa pembuat pemain. | USULAN | CR-005, CR-008, OQ-083, RSK-002 |

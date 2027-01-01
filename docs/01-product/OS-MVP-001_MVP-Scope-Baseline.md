@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-MVP-001 |
 | Title | MVP Scope Baseline |
-| Version | 1.6 |
+| Version | 1.7 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -37,7 +37,7 @@
 
 ### Acuan dan keputusan
 
-[Charter 1.3](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.13](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.10](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.10](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
+[Charter 1.3](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.14](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.11](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.10](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
 
 | Keputusan | Isi yang masih berlaku |
 |---|---|
@@ -114,7 +114,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 | FR-041 | Penilaian profesi sepi dan pemakaian hak awal | MVP | Penyeimbang otomatis OQ-016 menilai profesi sebelum pilihan. FR-011 membatasi bonus awal. |
 | FR-042 | Pergantian cabang saat pasokan terputus | MVP | Kedua cabang menjaga jalur produksi dasar ketika stok kosong. FR-051 dan OQ-034. |
 | FR-043 | EXP pekerjaan dan bukti kemajuan | MVP sebagian | Bukti pekerjaan wajib. B2 tanpa hadiah mingguan dan B3 tanpa perdagangan langsung. Pembelian di pasar tetap gagal mengganti ujian FR-070. |
-| FR-044 | Perbandingan pendapatan profesi | MVP sebagian | Bandingkan pendapatan per energi. B1 tanpa jasa perbaikan dan perabot. GAME-231 perlu penyesuaian, ukuran menunggu OQ-082. |
+| FR-044 | Perbandingan pendapatan profesi | MVP sebagian | Bandingkan pendapatan per energi. B1 tanpa jasa perbaikan dan perabot. GAME-231 perlu penyesuaian. Selisih paling banyak 30% dari pendapatan rata-rata (OQ-082, CR-024). |
 | FR-045 | Pemicu cerita dan latihan | MVP sebagian | Pertahankan cerita pekerjaan biasa. B2 hanya ujian, produk tambahan dan praktik. Tunda B3–4 untuk pasangan dan latihan. FR-007 dan FR-046. |
 | FR-046 | Penyelesaian cerita pekerjaan graf | MVP | Bonus graf terpisah dari hasil kerja. Pilihan dan tenggat mengikuti GAME-232–235 serta FR-007. |
 | FR-047 | Hasil tambang dan pemakaian oleh konsumen | MVP sebagian | Kedua tambang memasok dua konsumen. B4 mengikuti CR-011. Hasil langsung `work` tetap sama. |

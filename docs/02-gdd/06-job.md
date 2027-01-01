@@ -26,7 +26,7 @@ GAME-206 Pekerjaan dasar dapat memulai atau memulihkan pasokan tanpa masukan bar
 
 GAME-207 Produksi lintas profesi memakai seluruh masukan pada baris sub-profesinya di [OS-LOOP-002](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md#masukan-hasil-dan-konsumen), termasuk bila pasokan berasal dari pekerjaan dasar.
 
-GAME-231 Setiap profesi memiliki kelebihan dan kekurangan sendiri. Miner cepat laku dengan harga satuan rendah. Blacksmith berharga jual tinggi dan mendapat bayaran perbaikan, tetapi pembelinya jarang kembali. Jewelcraft beruntung besar per barang dengan jeda kerja lebih panjang. Alchemy sering dibeli dengan untung tipis. Struktur Builder ditargetkan bernilai per barang tertinggi dengan kebutuhan bahan terbanyak. Bandingkan pula pendapatan seluruh produk tambahan Builder agar paket murah tidak menyamarkan ketimpangan. Selisih pendapatan per energi kelimanya tidak melebihi `TOLERANSI_PENDAPATAN` pada simulasi Phase 7 (PO 2026-12-23, OQ-052, USULAN, CR-005).
+GAME-231 Setiap profesi memiliki kelebihan dan kekurangan sendiri. Miner cepat laku dengan harga satuan rendah. Blacksmith berharga jual tinggi dan mendapat bayaran perbaikan, tetapi pembelinya jarang kembali. Jewelcraft beruntung besar per barang dengan jeda kerja lebih panjang. Alchemy sering dibeli dengan untung tipis. Struktur Builder ditargetkan bernilai per barang tertinggi dengan kebutuhan bahan terbanyak. Bandingkan pula pendapatan seluruh produk tambahan Builder agar paket murah tidak menyamarkan ketimpangan. Selisih pendapatan per energi kelimanya tidak melebihi `TOLERANSI_PENDAPATAN` pada simulasi Phase 7 (PO 2026-12-23, OQ-052, USULAN, CR-005). Batasnya: selisih pendapatan bersih per energi antara profesi tertinggi dan terendah paling banyak 30% dari pendapatan bersih rata-rata kelima profesi (PO 2027-01-01, OQ-082, CR-024).
 
 GAME-208 Pekerjaan lanjutan mensyaratkan setiap unit masukan wajib berasal dari produksi lintas profesi atau pekerjaan lanjutan pemasok yang sesuai dan dibuat oleh pemain selain pelaksana (OQ-029).
 
@@ -127,7 +127,7 @@ Bandingkan pemain menetap dengan pemain yang pindah setiap kali jeda berakhir, t
 | `PELUANG_TANPA_KIT` | Persen sukses tanpa kit | Bandingkan pilihan aman dan berisiko pada work dan pekerjaan graf |
 | `PELUANG_DENGAN_KIT` | Persen sukses per petunjuk | Uji laba pembeli terhadap harga dan risiko |
 | `BAHAN_KIT` | Unit dasar terikat per keberhasilan dengan kit | Uji penggantian penjualan pemasok tiap jenis bahan |
-| `TOLERANSI_PENDAPATAN` | Persen | Simulasi pendapatan per energi di Phase 7 |
+| `TOLERANSI_PENDAPATAN` | Persen dari pendapatan bersih rata-rata kelima profesi | 30% (PO 2027-01-01, OQ-082) |
 
 ## OPEN QUESTION
 
