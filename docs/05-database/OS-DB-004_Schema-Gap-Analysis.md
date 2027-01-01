@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-DB-004 |
 | Title | Schema Gap Analysis |
-| Version | 0.9.1 |
+| Version | 0.9.2 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016 |
-| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-020 |
+| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-020, CR-021 |
 | Supersedes | — |
 
 # Schema Gap Analysis
@@ -72,7 +72,7 @@ Dibuat oleh `node drafts/uji-data/buat-spesifikasi.mjs --tulis`. Skrip berhenti 
 | FR-017 | `ledger` |
 | FR-018 | `ledger`, `item_move`, `trade` |
 | FR-019 | `player` |
-| FR-020 | `ledger`, `offer`, `trade`, `buy_request`, `week` |
+| FR-020 | `ledger`, `offer`, `trade`, `buy_request` |
 | FR-021 | `ledger_kind`, `ledger`, `onee_quest` |
 | FR-022 | Aturan tampilan. Kosmetik tidak dibaca saat menghitung hasil |
 | FR-023 | `stack`, `unit`, `item_move` |
@@ -169,5 +169,7 @@ Dibuat oleh `node drafts/uji-data/buat-spesifikasi.mjs --tulis`. Skrip berhenti 
 
 <!-- /CAKUPAN -->
 Tabel `story_order` mengikuti CR-018 yang sudah disetujui. Cerita yang ditarik dilewati saat dibaca dari `remaining`. Cerita baru ikut pada pengacakan berikutnya. Kedua hal itu dikerjakan aplikasi dan belum diuji di purwarupa.
+
+CR-021 memakai `errand`, `collectible`, `player`, `player_right` dan `ledger_kind`. FR barunya dimasukkan ke daftar di atas setelah SRS diperbarui.
 
 Kebutuhan data CR-020 diperiksa di OS-DB-001 §2.

@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-DB-001 |
 | Title | Database Specification |
-| Version | 0.9.2 |
+| Version | 0.9.3 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016 |
-| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-020 |
+| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-020, CR-021 |
 | Supersedes | — |
 
 # Database Specification
@@ -64,6 +64,32 @@ OS-ARC-001 §12 menyerahkan bentuk penyimpanan dua angka dashboard ke Phase 6. T
 
 Transaksi biasa (`READ COMMITTED`) tidak cukup, karena setiap kueri melihat keadaan yang berbeda. Saat permainan ramai, cara itu menampilkan selisih uang semu pada 71 dari 72 pembacaan, sedangkan satu snapshot selalu cocok ([uji](../../drafts/uji-data/HASIL.md)). Transaksi ini tidak mengunci pemain dan tetap dibatasi 3 detik.
 
+### Titipan, bekal dan koleksi (CR-021)
+
+- `errand` menyimpan satu titipan per akun dan hari. Kolom `remaining` melanjutkan giliran profesi dari baris sebelumnya, sehingga hari yang terlewat tidak menghabiskan giliran. Barang yang diserahkan dibaca dari `item_move` dengan nomor aksi klaim.
+- `collectible` menyimpan tingkat tiap benda. Asal setiap kenaikan ada di `activity`: pembelian atau titipan, dengan `ref` nomor benda.
+- Jatah harian bekal dan koleksi berada di `player`, seperti jatah Toko. Hiasan profil memakai `player_right` jenis 7.
+- Potongan pasar kini persentase tetap, jadi `week` tidak lagi menyimpan jumlah uang dan tarif. Tabel itu hanya memuat anggaran permintaan Onee-sama.
+- Nomor benda dan set bulanan berada di konfigurasi, sehingga set baru tidak memerlukan migrasi.
+
+### Data untuk mengenali akun ganda
+
+PO meminta sistem membedakan akun farming dari keluarga atau teman yang bermain bersama (2027-01-01 14:29). Aturannya diuji di TASK-078 (Phase 7). Sebelum hasilnya ada, tidak ada tabel, indeks atau kueri deteksi yang ditetapkan di sini.
+
+| Yang perlu dilihat | Sudah tercatat di |
+|---|---|
+| Siapa membeli dari siapa, harga, jumlah dan waktunya | `trade` |
+| Jeda antara penawaran dipasang dan dibeli | `offer.opened_at` dan `trade.at`, disambung lewat `offer.closed_action_id` |
+| Jam bermain, urutan aksi, server, serta aksi baca dan penolakan | `activity` |
+| Barang yang dibeli dipakai, dijual lagi atau dibiarkan | `item_move`, `stack`, `unit` |
+| Kemajuan dan belanja untuk diri sendiri | `ledger`, `daily_quest`, `errand`, `collectible`, `player_right` |
+| Umur akun | `player.created_at`. Waktu pembuatan akun Discord terbaca dari `player_identity.discord_id` |
+
+- Semua aksi 35 hari terakhir dapat dikueri langsung. Jendela deteksi 28 hari muat di dalamnya, jadi umur pemadatan tidak boleh diturunkan di bawah itu. Pada data §3, membaca seluruh aksi 28 hari milik 100 akun memakan 65 ms dan seluruh jual belinya 3,5 ms.
+- `trade` dan `offer` tidak pernah dipadatkan, sehingga pola jual beli dapat dibaca sejak hari pertama.
+- Aksi, uang dan barang yang lebih tua dibuka dari `history_pack` tanpa kehilangan isi. Satu akun untuk satu hari memakan sekitar 8 ms, atau kira-kira 3 detik untuk setahun. Cukup untuk memeriksa satu kasus, tetapi terlalu lambat untuk menyisir semua akun.
+- Alamat IP, perangkat, isi obrolan dan siapa yang bersama di voice tidak dicatat. TASK-078 tidak membutuhkannya. Menambahkannya menyangkut data pribadi dan memerlukan keputusan PO.
+
 ## 3. Ukuran
 
 Diukur pada PostgreSQL 16.16 di mesin cloud dengan data buatan: 100 akun, 200 percobaan sehari dan 42 hari ([hasil](../../drafts/uji-data/HASIL.md)). Sebaran aksinya karangan untuk uji ukuran.
@@ -114,6 +140,9 @@ Golongan 1 menjadi pembilang ukuran 10% antarpemain (OQ-022). Golongan 1, 2 dan 
 | 32 | Barang Toko | 3 | Turun |
 | 33 | Kosmetik | 3 | Turun |
 | 34 | Pindah profesi | 3 | Turun |
+| 35 | Bekal belajar | 3 | Turun |
+| 36 | Benda koleksi | 3 | Turun |
+| 37 | Hiasan profil | 3 | Turun |
 
 Harga p dan potongan f juga tersimpan di `trade`. Pembeli membayar p dalam dua baris, sehingga potongan terpisah dari uang yang sampai ke penjual. Layar tetap menampilkan p sebagai harga dan f sebagai potongan penjual.
 
@@ -207,7 +236,7 @@ Dasar: FR-001, FR-013, FR-154
 
 Keadaan permainan satu akun, termasuk saldo. Baris ini adalah kunci utama semua aksi akun itu.
 
-Dasar: FR-001, FR-002, FR-011, FR-012, FR-019, FR-034, FR-040, FR-041, FR-058, FR-059, FR-060, FR-069, FR-079, FR-109
+Dasar: FR-001, FR-002, FR-011, FR-012, FR-019, FR-034, FR-040, FR-041, FR-058, FR-059, FR-060, FR-069, FR-079, FR-109, CR-021
 
 | Kolom | Tipe | Kosong | Bawaan | Isi |
 |---|---|---|---|---|
@@ -220,10 +249,13 @@ Dasar: FR-001, FR-002, FR-011, FR-012, FR-019, FR-034, FR-040, FR-041, FR-058, F
 | `energy_day` | date | Tidak | `'-infinity'` | Hari WIB untuk energy_day_used |
 | `energy_week` | date | Tidak | `'-infinity'` | Senin WIB untuk energy_week_used |
 | `shop_day` | date | Tidak | `'-infinity'` | Hari WIB untuk shop_used |
+| `study_day` | date | Tidak | `'-infinity'` | Hari WIB bekal belajar terakhir dibeli. Paling banyak satu per hari |
+| `collect_day` | date | Tidak | `'-infinity'` | Hari WIB untuk collect_used |
 | `last_job_day` | date | Tidak | `'-infinity'` | Hari pekerjaan graf atau work terakhir, syarat hadiah tujuh hari |
 | `energy_day_used` | integer | Tidak | `0` | Energi terpakai pada energy_day. CHECK `energy_day_used >= 0` |
 | `energy_week_used` | integer | Tidak | `0` | Energi terpakai pada energy_week. CHECK `energy_week_used >= 0` |
 | `shop_used` | integer | Tidak | `0` | Unit Toko terbeli pada shop_day. CHECK `shop_used >= 0` |
+| `collect_used` | integer | Tidak | `0` | Benda koleksi terbeli pada collect_day. CHECK `collect_used >= 0` |
 | `work_count` | integer | Tidak | `0` | Hitungan work untuk praktik. CHECK `work_count >= 0` |
 | `workshop_level` | smallint | Tidak | `0` | Tingkat bengkel pribadi. CHECK `workshop_level >= 0` |
 | `profession` | smallint | Ya |  | Profesi aktif. Kosong sebelum pilihan pertama. CHECK `profession between 1 and 5` |
@@ -303,6 +335,37 @@ Dasar: FR-103, FR-104
 
 - `primary key (player_id, day)`
 - `check (claim_action_id is null or profession is not null)`
+
+#### errand
+
+Titipan Onee-sama untuk satu akun pada satu hari. Baris dibuat saat pemain pertama kali melihat atau menyerahkannya hari itu. Barang yang diserahkan tercatat di item_move dengan nomor aksi klaim.
+
+Dasar: CR-021
+
+| Kolom | Tipe | Kosong | Bawaan | Isi |
+|---|---|---|---|---|
+| `player_id` | integer | Tidak |  | Akun (→ player) |
+| `day` | date | Tidak |  | Hari WIB |
+| `profession` | smallint | Tidak |  | Profesi pembuat barang yang diminta. CHECK `profession between 1 and 5` |
+| `stage` | smallint | Tidak |  | Tahap barang yang diminta, sama dengan item_kind.stage. CHECK `stage between 1 and 3` |
+| `remaining` | smallint[] | Tidak |  | Profesi yang belum mendapat giliran setelah hari ini. Baris berikutnya melanjutkan isi ini |
+| `claim_action_id` | bigint | Ya |  | Aksi penyerahan. Kosong bila belum diserahkan (unik) |
+
+- `primary key (player_id, day)`
+
+#### collectible
+
+Benda koleksi milik akun beserta tingkatnya. Benda dan set bulanannya didaftarkan di konfigurasi. Setiap kenaikan tercatat di activity dengan ref nomor benda.
+
+Dasar: CR-021
+
+| Kolom | Tipe | Kosong | Bawaan | Isi |
+|---|---|---|---|---|
+| `player_id` | integer | Tidak |  | Akun (→ player) |
+| `item` | smallint | Tidak |  | Nomor benda. Tidak dipakai ulang oleh set lain |
+| `level` | smallint | Tidak | `1` | Tingkat. Batas TINGKAT_KOLEKSI diperiksa aplikasi. CHECK `level > 0` |
+
+- `primary key (player_id, item)`
 
 #### workshop_group
 
@@ -576,7 +639,7 @@ Dasar: FR-018, FR-020, FR-083, FR-085, FR-143, SEC-006
 | `action_id` | bigint | Tidak |  | Nomor transaksi bersama (kunci utama) |
 | `at` | timestamptz | Tidak |  | Waktu selesai |
 | `gross` | bigint | Tidak |  | Harga sebelum potongan. CHECK `gross > 0` |
-| `fee` | bigint | Tidak |  | Potongan. CHECK `fee >= 0` |
+| `fee` | bigint | Tidak |  | Potongan. Persentase tetap dari gross, dibulatkan ke atas (CR-021). CHECK `fee >= 0` |
 | `seller_id` | integer | Tidak |  | Penerima uang (→ player) |
 | `buyer_id` | integer | Tidak |  | Pembayar (→ player) |
 | `qty` | integer | Tidak |  | Jumlah unit. CHECK `qty > 0` |
@@ -618,19 +681,17 @@ Dasar: FR-009, FR-020, FR-082, FR-083, FR-117
 
 #### week
 
-Satu baris per pekan permainan. Menetapkan tarif dan anggaran quest Onee-sama.
+Satu baris per pekan permainan. Menetapkan anggaran quest Onee-sama.
 
-Dasar: FR-020, FR-059, FR-086, FR-155
+Dasar: FR-059, FR-086, FR-155, CR-021
 
 | Kolom | Tipe | Kosong | Bawaan | Isi |
 |---|---|---|---|---|
 | `start` | date | Tidak |  | Senin WIB (kunci utama). CHECK `extract(isodow from start) = 1` |
 | `opened_at` | timestamptz | Tidak |  | Waktu pembukaan |
-| `money` | bigint | Tidak |  | Jumlah seluruh uang pemain saat pembukaan. CHECK `money >= 0` |
 | `quest_budget` | bigint | Tidak |  | ANGGARAN_ONEE_SAMA yang berlaku. CHECK `quest_budget >= 0` |
 | `quest_reserved` | bigint | Tidak | `0` | Hadiah uang yang sudah diperhitungkan |
 | `action_id` | bigint | Tidak |  | Aksi pembukaan |
-| `fee_free` | boolean | Tidak |  | Benar bila potongan pasar nol pekan ini |
 | `economy_version` | smallint | Tidak |  | Versi acuan yang dipakai (→ economy_version) |
 
 - `check (quest_reserved between 0 and quest_budget)`
@@ -1108,7 +1169,7 @@ Tidak dibuat:
 
 - indeks menurut server, karena akun tidak terikat server dan belum ada layar yang mencarinya;
 - indeks menurut command atau kode hasil pada `activity`. Pemeriksaan jarang ini memakai rentang waktu;
-- indeks pada `trade.seller_id` dan `trade.buyer_id`. Riwayat pemain dibaca dari `ledger`;
+- indeks pada `trade.seller_id` dan `trade.buyer_id`. Riwayat pemain dibaca dari `ledger`. Kebutuhan deteksi akun ganda diputuskan setelah TASK-078;
 - indeks papan peringkat, karena fiturnya menyusul setelah rilis pertama;
 - indeks pada isi `jsonb`.
 
@@ -1128,4 +1189,4 @@ Batas ini mengurangi akibat kebocoran akun situs, tetapi tidak menggantikan peme
 
 ## 8. Pertanyaan yang berhubungan
 
-Tidak ada OPEN QUESTION baru. OQ-009a menunggu Phase 9 dan sudah diberi ruang lewat `player_identity`. OQ-161 dari Phase 7 mengusulkan acuan uang per pemain aktif. Bila disetujui, `week` mendapat satu kolom jumlah pemain aktif tanpa mengubah tabel lain.
+Tidak ada OPEN QUESTION baru. OQ-009a menunggu Phase 9 dan sudah diberi ruang lewat `player_identity`. OQ-161 gugur lewat CR-021.

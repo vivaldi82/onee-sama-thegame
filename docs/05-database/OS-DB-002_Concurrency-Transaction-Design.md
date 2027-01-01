@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-DB-002 |
 | Title | Concurrency & Transaction Design |
-| Version | 0.9.1 |
+| Version | 0.9.2 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016 |
-| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018 |
+| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-021 |
 | Supersedes | — |
 
 # Concurrency & Transaction Design
@@ -108,6 +108,11 @@ Semua aksi memakai §1. Kolom Kunci hanya menyebut yang ditambahkan aksi itu. P 
 | Penuhi permintaan Onee-sama | sinyal, P, `onee_quest`, barang, `onee_quest_player`, `week_reward` | Barang keluar, hadiah terbit, kuota bertambah | CHECK kuota |
 | Batal atau kedaluwarsa permintaan Onee-sama | sinyal, P Owner bila dibatalkan, `onee_quest` | Status ditutup. Anggaran tidak kembali | `onee_quest.state` |
 | Beli di Toko | P | Ledger 32, jatah harian, barang terbit tanpa pembuat | Jatah diperiksa setelah P terkunci |
+| Beli bekal belajar | P | Ledger 35, EXP profesi aktif | `study_day` diperiksa setelah P terkunci |
+| Beli benda koleksi | P, `collectible` | Ledger 36, tingkat naik satu, jatah harian | `collect_used`. Benda yang sudah di tingkat tertinggi ditolak tanpa memotong uang |
+| Beli hiasan profil | P, `player_right` | Ledger 37, hak hiasan | `player_right` jenis 7 |
+| Lihat atau ganti titipan | P, `errand` | Baris hari ini dibuat atau profesinya diganti | Kunci utama akun dan hari |
+| Serahkan titipan | P, `errand`, `stack` atau `unit`, `collectible` | `item_move` 6, EXP, tingkat koleksi naik satu. Tanpa uang | `claim_action_id` |
 | Beli kosmetik | P, `player_right` | Ledger 33, hak kosmetik | `player_right` jenis 7 |
 | Pindah profesi | P | Ledger 34, profesi aktif, waktu pindah | `profession_since` |
 | Ujian | P, `stack` atau `unit`, `player_right` | Bahan habis, lisensi, pencapaian, gelar | `player_right` jenis 4 |
@@ -148,7 +153,9 @@ Penjelasan tambahan:
 
 ## 5. Pekan, maintenance dan tenggat
 
-**Pembukaan pekan** berjalan dalam transaksi sendiri: ambil advisory 1 secara eksklusif, periksa lagi `week` pada pernyataan berikutnya, jumlahkan `coins + held` pada pernyataan setelahnya, lalu simpan tarif dan anggaran. Aksi yang memegang gerbang bersama tidak boleh meminta gerbang eksklusif.
+**Pembukaan pekan** berjalan dalam transaksi sendiri: ambil advisory 1 secara eksklusif, periksa lagi `week` pada pernyataan berikutnya, lalu simpan anggaran. Sejak CR-021 saldo tidak lagi dijumlahkan dan tarif tidak disimpan. Aksi yang memegang gerbang bersama tidak boleh meminta gerbang eksklusif.
+
+Urutan ini mengikuti ADR-010. Kunci eksklusifnya dibuat supaya jumlah uang pembuka tepat, dan alasan itu kini hilang. ADR pengganti dapat memindahkan pembukaan pekan ke pemasangan permintaan Onee-sama, sehingga aksi pemain tidak pernah menunggu pergantian pekan. Sampai ADR itu disetujui, cara sekarang tetap dipakai.
 
 **Maintenance dan tombol fitur** mengambil advisory 1 secara eksklusif, mengubah `switch`, lalu membuka atau menutup baris `pause` dengan waktu setelah kunci didapat.
 
@@ -196,6 +203,7 @@ Setelah pemadatan, butir 1 dan 2 tetap dapat diperiksa dari baris yang tersisa. 
 
 [TASK-065](../ai/tasks/TASK-065-uji-beban-pekan-dan-sinyal.md#hasil-diisi-pelaksana) menjalankan pembukaan pekan dan kunci sinyal di bawah beban pada laptop PO, dengan 100 akun dan 20 aksi serentak:
 
+- Uji ini memakai skema sebelum CR-021 (`456540d`), ketika `week` masih menyimpan saldo.
 - Sepuluh pergantian pekan memberi satu baris `week` dengan saldo yang tepat, tanpa aksi hilang.
 - Sinyal bot tersimpan 90 dari 90 kali saat pembelian terus berjalan, dan tidak pernah ada jeda palsu.
 - Satu transaksi yang macet 3 detik saat pekan dibuka membuat pemain lain menunggu sampai 3,1 detik. Dua dari 300 aksi perlu dicoba ulang, dan keduanya berhasil.

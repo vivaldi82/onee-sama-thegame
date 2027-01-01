@@ -114,12 +114,41 @@ await q('delete from pause')
 await done('sinyal di bawah transaksi panjang')
 // 9d. jenis uang baru: sumber dan pengeluaran cukup didaftarkan, tanpa mengubah tabel
 {
-  await q("insert into ledger_kind values(24,'uji_sumber',2),(35,'uji_biaya',3)")
+  await q("insert into ledger_kind values(24,'uji_sumber',2),(49,'uji_biaya',3)")
   assert.ok((await a.act(pool, { player: 22, command: 90 }, async x => { await x.lock(22); x.pay(22, 24, 500) })).ok)
-  assert.ok((await a.act(pool, { player: 22, command: 91 }, async x => { await x.lock(22); x.pay(22, 35, -200) })).ok)
-  assert.deepEqual((await q("select flow,sum(coins_delta) s from ledger join ledger_kind k on k.id=kind where kind in (24,35) group by 1 order by 1")).map(r => [r.flow, Number(r.s)]), [[2, 500], [3, -200]])
+  assert.ok((await a.act(pool, { player: 22, command: 91 }, async x => { await x.lock(22); x.pay(22, 49, -200) })).ok)
+  assert.deepEqual((await q("select flow,sum(coins_delta) s from ledger join ledger_kind k on k.id=kind where kind in (24,49) group by 1 order by 1")).map(r => [r.flow, Number(r.s)]), [[2, 500], [3, -200]])
 }
 await done('jenis uang baru')
+// 9e. titipan, bekal, koleksi dan hiasan (CR-021)
+{
+  const p = 31, lv = async i => (await q('select level from collectible where player_id=$1 and item=$2', [p, i]))[0]?.level ?? 0
+  await a.act(pool, { player: p, command: 90 }, async x => { await x.lock(p); x.pay(p, 24, 5000) })
+  assert.equal(ok(await all(Array.from({ length: 10 }, () => a.study(pool, p)))), 1)
+  assert.equal(ok(await all(Array.from({ length: 20 }, () => a.collect(pool, p, 1)))), 8); assert.equal(await lv(1), 8)
+  assert.equal(ok(await all(Array.from({ length: 5 }, () => a.decorate(pool, p, 9)))), 1)
+  await q("update player set collect_day=collect_day-1 where id=$1", [p]); for (let i = 0; i < 8; i++) await a.collect(pool, p, 1)
+  await q("update player set collect_day=collect_day-1 where id=$1", [p]); const r = []; for (let i = 0; i < 6; i++) r.push(await a.collect(pool, p, 1))
+  assert.equal(ok(r), 4); assert.equal(await lv(1), 20); assert.equal((await q('select collect_used n from player where id=$1', [p]))[0].n, 4) // tingkat penuh tidak memotong uang atau jatah
+  const me = (await q('select profession from player where id=$1', [p]))[0].profession, seen = []
+  for (let d = 0; d < 12; d++) {
+    await q("update errand set day=day-1 where player_id=$1", [p])
+    const f = (await all([a.errandOf(pool, p), a.errandOf(pool, p)])).map(v => v.profession); assert.equal(f[0], f[1]); seen.push(f[0])
+    assert.equal((await a.handIn(pool, p, 2)).code, 11)
+    const maker = (await q('select id from player where profession=$1 and id>60 limit 1', [f[0]]))[0].id
+    await a.craft(pool, maker, null, 1); await a.buy(pool, p, (await a.sell(pool, maker, 1, 2, 60)).offer)
+    assert.equal(ok(await all(Array.from({ length: 5 }, () => a.handIn(pool, p, 2)))), 1)
+    assert.equal((await a.errandOf(pool, p, true)).code, 23)
+  }
+  for (let i = 0; i < 12; i += 4) assert.deepEqual([...new Set(seen.slice(i, i + 4))].sort(), [1, 2, 3, 4, 5].filter(v => v !== me))
+  assert.equal(await lv(2), 12)
+  assert.equal(Number((await q('select sum(m.qty) n from errand e join item_move m on m.action_id=e.claim_action_id and m.reason=6 where e.player_id=$1', [p]))[0].n), 24)
+  // ganti profesi hari ini: yang diganti tetap mendapat giliran nanti
+  await q("update errand set day=day-1 where player_id=$1", [p]); const s = [(await a.errandOf(pool, p)).profession]; s[1] = (await a.errandOf(pool, p, true)).profession; assert.notEqual(s[0], s[1])
+  const left = (await q('select remaining r from errand where player_id=$1 order by day desc limit 1', [p]))[0].r; assert.equal(left.length, 3); assert.ok(left.includes(s[0]))
+  assert.equal(Number((await q("select -sum(coins_delta) n from ledger where player_id=$1 and kind in (35,36,37)", [p]))[0].n), 75 + 20 * 25 + 100)
+}
+await done('titipan, bekal dan koleksi')
 // 10. beban campuran 20 serentak, saldo dicatat pada waktu acak untuk diuji balik
 {
   const snaps = [], t0 = Date.now(), lat = [], err = {}; let n = 0, stop = false

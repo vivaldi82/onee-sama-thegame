@@ -37,7 +37,7 @@ create table server (
 );
 
 --# Akun
---@ player | Keadaan permainan satu akun, termasuk saldo. Baris ini adalah kunci utama semua aksi akun itu. | FR-001, FR-002, FR-011, FR-012, FR-019, FR-034, FR-040, FR-041, FR-058, FR-059, FR-060, FR-069, FR-079, FR-109
+--@ player | Keadaan permainan satu akun, termasuk saldo. Baris ini adalah kunci utama semua aksi akun itu. | FR-001, FR-002, FR-011, FR-012, FR-019, FR-034, FR-040, FR-041, FR-058, FR-059, FR-060, FR-069, FR-079, FR-109, CR-021
 create table player (
   id integer generated always as identity primary key, -- ID internal
   coins bigint not null default 0 check (coins >= 0), -- Saldo bebas
@@ -48,10 +48,13 @@ create table player (
   energy_day date not null default '-infinity', -- Hari WIB untuk energy_day_used
   energy_week date not null default '-infinity', -- Senin WIB untuk energy_week_used
   shop_day date not null default '-infinity', -- Hari WIB untuk shop_used
+  study_day date not null default '-infinity', -- Hari WIB bekal belajar terakhir dibeli. Paling banyak satu per hari
+  collect_day date not null default '-infinity', -- Hari WIB untuk collect_used
   last_job_day date not null default '-infinity', -- Hari pekerjaan graf atau work terakhir, syarat hadiah tujuh hari
   energy_day_used integer not null default 0 check (energy_day_used >= 0), -- Energi terpakai pada energy_day
   energy_week_used integer not null default 0 check (energy_week_used >= 0), -- Energi terpakai pada energy_week
   shop_used integer not null default 0 check (shop_used >= 0), -- Unit Toko terbeli pada shop_day
+  collect_used integer not null default 0 check (collect_used >= 0), -- Benda koleksi terbeli pada collect_day
   work_count integer not null default 0 check (work_count >= 0), -- Hitungan work untuk praktik
   workshop_level smallint not null default 0 check (workshop_level >= 0), -- Tingkat bengkel pribadi
   profession smallint check (profession between 1 and 5), -- Profesi aktif. Kosong sebelum pilihan pertama
@@ -102,6 +105,23 @@ create table daily_quest (
   claim_action_id bigint, -- Aksi klaim. Kosong bila belum diambil
   primary key (player_id, day),
   check (claim_action_id is null or profession is not null)
+);
+--@ errand | Titipan Onee-sama untuk satu akun pada satu hari. Baris dibuat saat pemain pertama kali melihat atau menyerahkannya hari itu. Barang yang diserahkan tercatat di item_move dengan nomor aksi klaim. | CR-021
+create table errand (
+  player_id integer not null references player, -- Akun
+  day date not null, -- Hari WIB
+  profession smallint not null check (profession between 1 and 5), -- Profesi pembuat barang yang diminta
+  stage smallint not null check (stage between 1 and 3), -- Tahap barang yang diminta, sama dengan item_kind.stage
+  remaining smallint[] not null, -- Profesi yang belum mendapat giliran setelah hari ini. Baris berikutnya melanjutkan isi ini
+  claim_action_id bigint unique, -- Aksi penyerahan. Kosong bila belum diserahkan
+  primary key (player_id, day)
+);
+--@ collectible | Benda koleksi milik akun beserta tingkatnya. Benda dan set bulanannya didaftarkan di konfigurasi. Setiap kenaikan tercatat di activity dengan ref nomor benda. | CR-021
+create table collectible (
+  player_id integer not null references player, -- Akun
+  item smallint not null, -- Nomor benda. Tidak dipakai ulang oleh set lain
+  level smallint not null default 1 check (level > 0), -- Tingkat. Batas TINGKAT_KOLEKSI diperiksa aplikasi
+  primary key (player_id, item)
 );
 --@ workshop_group | Hitungan bengkel dan perawatan per kelompok hasil. | FR-034, FR-054, FR-055, FR-057
 create table workshop_group (
@@ -294,7 +314,7 @@ create table trade (
   action_id bigint primary key, -- Nomor transaksi bersama
   at timestamptz not null, -- Waktu selesai
   gross bigint not null check (gross > 0), -- Harga sebelum potongan
-  fee bigint not null check (fee >= 0), -- Potongan
+  fee bigint not null check (fee >= 0), -- Potongan. Persentase tetap dari gross, dibulatkan ke atas (CR-021)
   seller_id integer not null references player, -- Penerima uang
   buyer_id integer not null references player, -- Pembayar
   qty integer not null check (qty > 0), -- Jumlah unit
@@ -326,15 +346,13 @@ create table buy_request (
 create index buy_request_browse on buy_request (kind_id, id) where state = 0;
 create index buy_request_player on buy_request (player_id) where state = 0;
 create index buy_request_due on buy_request (due_at) where state = 0;
---@ week | Satu baris per pekan permainan. Menetapkan tarif dan anggaran quest Onee-sama. | FR-020, FR-059, FR-086, FR-155
+--@ week | Satu baris per pekan permainan. Menetapkan anggaran quest Onee-sama. | FR-059, FR-086, FR-155, CR-021
 create table week (
   start date primary key check (extract(isodow from start) = 1), -- Senin WIB
   opened_at timestamptz not null, -- Waktu pembukaan
-  money bigint not null check (money >= 0), -- Jumlah seluruh uang pemain saat pembukaan
   quest_budget bigint not null check (quest_budget >= 0), -- ANGGARAN_ONEE_SAMA yang berlaku
   quest_reserved bigint not null default 0, -- Hadiah uang yang sudah diperhitungkan
   action_id bigint not null, -- Aksi pembukaan
-  fee_free boolean not null, -- Benar bila potongan pasar nol pekan ini
   economy_version smallint not null references economy_version, -- Versi acuan yang dipakai
   check (quest_reserved between 0 and quest_budget)
 );
@@ -627,7 +645,8 @@ insert into ledger_kind values
  (1,'hold',0),(2,'release',0),(3,'correction',0),
  (10,'offer_pay',1),(11,'offer_income',1),(12,'request_pay',1),(13,'request_income',1),
  (20,'work_wage',2),(21,'newbie_step',2),(22,'seven_day',2),(23,'onee_reward',2),
- (30,'offer_fee',3),(31,'request_fee',3),(32,'shop_goods',3),(33,'cosmetic',3),(34,'profession_switch',3);
+ (30,'offer_fee',3),(31,'request_fee',3),(32,'shop_goods',3),(33,'cosmetic',3),(34,'profession_switch',3),
+ (35,'study',3),(36,'collectible',3),(37,'decoration',3);
 insert into switch (feature) values (0);
 insert into heartbeat (seen_at) values (now());
 
@@ -693,8 +712,8 @@ grant update (name, updated_at) on server to game_bot;
 grant execute on function pack_history to game_bot;
 grant select on all tables in schema public to game_site;
 revoke select on owner_session, owner_pin, correction, history_pack, outbox from game_site;
-grant insert on activity, ledger, item_move, trade, lot, unit, player_right, receipt, draft, outbox, week, offer, buy_request, stack,
+grant insert on activity, ledger, item_move, trade, lot, unit, player_right, errand, collectible, receipt, draft, outbox, week, offer, buy_request, stack,
   player, player_identity, player_profession, daily_quest, onee_quest_player, workshop_group, rate_limit, site_session, week_reward to game_site;
-grant update on player, player_identity, player_profession, daily_quest, onee_quest, onee_quest_player, workshop_group, rate_limit,
+grant update on player, player_identity, player_profession, daily_quest, errand, collectible, onee_quest, onee_quest_player, workshop_group, rate_limit,
   site_session, week_reward, week, offer, buy_request, stack, unit, receipt, draft, serial_counter, story to game_site;
 grant delete on stack, draft to game_site;

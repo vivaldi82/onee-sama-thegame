@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto'
 const pg = createRequire(new URL('../uji-transaksi/package.json', import.meta.url))('pg')
 pg.types.setTypeParser(20, Number)
 pg.types.setTypeParser(1184, s => s) // Date di JavaScript memotong mikrodetik, sehingga waktu dibawa sebagai teks
-export const GATE = 1, SIGNAL = 2, FEE = 7
+export const GATE = 1, SIGNAL = 2, fee5 = p => Math.ceil(p * 5 / 100)
 export const pools = (url, max) => { const p = new pg.Pool({ connectionString: url, max }); p.on('error', () => {}); return p }
 export class Reject extends Error { constructor(code) { super('tolak ' + code); this.code = code } }
 class NeedWeek extends Error {}
@@ -18,8 +18,7 @@ export async function openWeek(pool) {
     await c.query("begin; set local lock_timeout='2s'")
     await c.query('select pg_advisory_xact_lock($1)', [GATE])
     if (!(await c.query(`select 1 from week where start=${WEEK}`)).rowCount) {
-      const m = (await c.query('select coalesce(sum(coins+held),0) m from player')).rows[0].m
-      await c.query(`insert into week select ${WEEK},clock_timestamp(),$1,1000000,0,nextval('activity_id_seq'),false,1`, [Number(m)])
+      await c.query(`insert into week select ${WEEK},clock_timestamp(),1000000,0,nextval('activity_id_seq'),1`)
     }
     await c.query('commit')
   } catch (e) { await c.query('rollback'); throw e } finally { c.release() }
@@ -172,8 +171,8 @@ export async function buy(pool, p, o, key, draft) {
     if (seller === p) throw new Reject(14)
     await x.lock(p, seller)
     const r = await offerRow(x, o); if (r.late) throw new Reject(15)
-    const fee = x.week.fee_free ? 0 : FEE
-    x.pay(p, 10, -(r.price - fee)); if (fee) x.pay(p, 30, -fee); x.pay(seller, 11, r.price - fee)
+    const fee = fee5(r.price)
+    x.pay(p, 10, -(r.price - fee)); x.pay(p, 30, -fee); x.pay(seller, 11, r.price - fee)
     const st = (await x.q('delete from stack where offer_id=$1 returning *', [o])).rows
     for (const s of st) {
       await x.addStack(p, s.lot_id, s.kind_id, s.qty, true)
@@ -219,13 +218,14 @@ export async function supply(pool, p, req, key) {
     if (owner === p) throw new Reject(14)
     await x.lock(p, owner)
     const r = (await x.q('select *,is_due(1::smallint,opened_at,due_at,clock_timestamp()) late from buy_request where id=$1 for update', [req])).rows[0]; if (r.state) throw new Reject(13); if (r.late) throw new Reject(15)
-    x.pay(owner, 12, 0, -(r.pay - FEE)); x.pay(owner, 31, 0, -FEE); x.pay(p, 13, r.pay - FEE)
+    const fee = fee5(r.pay)
+    x.pay(owner, 12, 0, -(r.pay - fee)); x.pay(owner, 31, 0, -fee); x.pay(p, 13, r.pay - fee)
     for (const s of await x.take(p, r.kind_id, r.qty)) {
       await x.addStack(owner, s.lot_id, s.kind_id, s.qty, true)
       x.move({ lot: s.lot_id, from: p, to: owner, qty: s.qty, reason: 3, first: !s.sold })
     }
     await x.q('update buy_request set state=1,closed_action_id=$2 where id=$1', [req, x.id])
-    await x.q('insert into trade values($1,$2,$3,$4,$5,$6,$7,$8,0,0,3)', [x.id, x.at, r.pay, FEE, p, owner, r.qty, r.kind_id])
+    await x.q('insert into trade values($1,$2,$3,$4,$5,$6,$7,$8,0,0,3)', [x.id, x.at, r.pay, fee, p, owner, r.qty, r.kind_id])
   })
 }
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
@@ -245,6 +245,52 @@ export const correct = (pool, cid, key) => act(pool, { command: 60, key }, async
   const u = await x.q('update correction set applied_action_id=$2 where id=$1 and applied_action_id is null', [cid, x.id])
   if (!u.rowCount) throw new Reject(17)
   x.pay(k.player_id, 3, k.coins)
+})
+
+// Aturan CR-021. Harga, jatah dan batas tingkat di sini hanya data uji.
+const gain = async (x, p, item) => {
+  const r = await x.q('insert into collectible as c values($1,$2,1) on conflict(player_id,item) do update set level=c.level+1 where c.level<20', [p, item])
+  if (!r.rowCount) throw new Reject(18)
+}
+export const study = (pool, p, key) => act(pool, { player: p, command: 92, key }, async x => {
+  await x.lock(p)
+  if (!(await x.q(`update player set study_day=${TODAY},exp=exp+50 where id=$1 and study_day<${TODAY}`, [p])).rowCount) throw new Reject(19)
+  x.pay(p, 35, -75)
+})
+export const collect = (pool, p, item, key) => act(pool, { player: p, command: 93, ref: item, key }, async x => {
+  await x.lock(p)
+  if (!(await x.q(`update player set collect_used=case when collect_day=${TODAY} then collect_used else 0 end+1,collect_day=${TODAY} where id=$1 and (collect_day<${TODAY} or collect_used<8)`, [p])).rowCount) throw new Reject(21)
+  x.pay(p, 36, -25); await gain(x, p, item)
+})
+export const decorate = (pool, p, ref, key) => act(pool, { player: p, command: 94, ref, key }, async x => {
+  await x.lock(p); x.pay(p, 37, -100)
+  if (!(await x.q(`insert into player_right values($1,7,$2,${TODAY},$3) on conflict do nothing`, [p, ref, x.id])).rowCount) throw new Reject(22)
+})
+// Giliran profesi dilanjutkan dari baris terakhir. Profesi aktif dilewati. swap mengganti profesi hari ini tanpa biaya.
+export const errandOf = (pool, p, swap, key) => act(pool, { player: p, command: 95, key }, async x => {
+  const [me] = await x.lock(p), last = (await x.q(`select *,day=${TODAY} today from errand where player_id=$1 order by day desc limit 1`, [p])).rows[0]
+  if (last?.today && !swap) return { profession: last.profession }
+  if (last?.today && last.claim_action_id) throw new Reject(23)
+  let rest = (last?.remaining ?? []).filter(v => v !== me.profession)
+  if (!rest.length) rest = shuffle([1, 2, 3, 4, 5].filter(v => v !== me.profession && !(swap && v === last.profession)))
+  const now = rest.shift(); if (swap) rest.push(last.profession)
+  await x.q(`insert into errand(player_id,day,profession,stage,remaining) values($1,${TODAY},$2,1,$3) on conflict(player_id,day) do update set profession=excluded.profession,remaining=excluded.remaining`, [p, now, rest])
+  return { profession: now }
+})
+export const handIn = (pool, p, item, key) => act(pool, { player: p, command: 96, ref: item, key }, async x => {
+  await x.lock(p)
+  const e = (await x.q(`select * from errand where player_id=$1 and day=${TODAY}`, [p])).rows[0]
+  if (!e || e.claim_action_id) throw new Reject(23)
+  let need = 2
+  for (const s of (await x.q(`select s.* from stack s join lot l on l.id=s.lot_id join item_kind k on k.id=s.kind_id where s.owner_id=$1 and s.offer_id is null and not s.locked and s.bound=0
+    and l.source=1 and l.maker_id<>$1 and l.maker_profession=$2 and k.stage=$3 order by s.id for update of s`, [p, e.profession, e.stage])).rows) {
+    const n = Math.min(need, s.qty); if (!n) break; need -= n
+    if (n === s.qty) await x.q('delete from stack where id=$1', [s.id]); else await x.q('update stack set qty=qty-$2 where id=$1', [s.id, n])
+    x.move({ lot: s.lot_id, from: p, qty: n, reason: 6 })
+  }
+  if (need) throw new Reject(11)
+  await x.q(`update errand set claim_action_id=$2 where player_id=$1 and day=${TODAY}`, [p, x.id])
+  await x.q('update player set exp=exp+100 where id=$1', [p]); await gain(x, p, item)
 })
 
 // Uang di 10% akun aktif teratas pada waktu t (FR-143). Aktif: pekerjaan berhasil dalam 7 hari permainan sampai t. Command 1 sampai 3 adalah pekerjaan pada data uji.
