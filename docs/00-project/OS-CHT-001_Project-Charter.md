@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-CHT-001 |
 | Title | Onee-sama Project Charter |
-| Version | 1.2 |
+| Version | 1.3 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-20 |
-| Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-016 |
-| Approval Date | 2026-12-31 |
+| Last Updated | 2027-01-01 |
+| Approved By | Vivaldi (Product Owner), CR-016 dan CR-020 |
+| Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-012, CR-016 |
+| Related CR | CR-012, CR-016, CR-020 |
 | Supersedes | — |
 
 # Project Charter
@@ -28,7 +28,7 @@ Dasar rumusan ini adalah [jawaban PO](phase0-po-input.md) Q1 dan Q9. Menurut PO,
 
 ## Lingkup ekonomi dan produk
 
-**OQ-001 diputuskan PO pada 2026-12-20 (Q3).** Semua server Discord berbagi satu ekonomi agar pemain lintas server berpartisipasi dalam sirkulasi yang sama. PO menginginkan bonus kecil di server miliknya untuk menarik pemain ke sana. Nilai tambahan yang diperoleh di satu server dapat memengaruhi pemain di semua server. Bentuk, besaran, dan pencegahan penyalahgunaan bonus ditunda PO dan wajib diputuskan sebelum Gate 5 (OQ-012).
+**OQ-001 diputuskan PO pada 2026-12-20 (Q3).** Semua server Discord berbagi satu ekonomi agar pemain lintas server berpartisipasi dalam sirkulasi yang sama. PO menginginkan bonus kecil di server miliknya untuk menarik pemain ke sana. Nilai tambahan yang diperoleh di satu server dapat memengaruhi pemain di semua server. Bonus ini tidak masuk rilis pertama (OQ-012, PO 2026-12-31). Bentuk, besaran dan pencegahan penyalahgunaannya ditentukan nanti dari data uji, lewat CR Major dan simulasi.
 
 Fungsi admin masuk MVP sebatas OQ-005 dan OQ-007, dalam aplikasi Windows khusus Owner yang terpisah dari situs ([CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md)). Situs pemain juga masuk MVP (OQ-013, diputuskan PO 2026-12-20): pemain melihat profil sendiri, store, dan profil pemain lain. Panel staf di situs menyusul setelah rilis pertama. Lelang dan halamannya menyusul setelah rilis pertama. Pasar, papan permintaan, store, sebagian kosmetik dan klaim quest dapat dipakai di situs dan Discord (OQ-021, [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md)).
 
@@ -52,7 +52,7 @@ Diputuskan PO 2026-12-20 (OQ-015).
 | Tingkat | Kriteria | Cara ukur |
 |---|---|---|
 | MVP berhasil | Seluruh fitur dalam MVP Scope Baseline tanpa bug selama periode pengujian 4 minggu. Semua tingkat dihitung, dari critical sampai salah ketik. | Defect Log (Phase 15) pada akhir periode uji 4 minggu: nol bug terbuka pada fitur MVP. |
-| Produk berhasil | Minimal 10% transaksi ekonomi keseluruhan berupa perputaran antarprofesi atau antarpemain. | Telemetry ekonomi (Phase 7). Basis ukur (jumlah atau nilai, total pembanding, jendela waktu): OQ-022. |
+| Produk berhasil | Minimal 10% dari nilai Rosa Coins yang berpindah dalam 7 hari permainan berpindah dari pemain ke pemain. | Dashboard Owner (FR-143). Pembayaran di pasar, jual langsung dan permintaan pemain dihitung sebagai perpindahan antarpemain. Upah, hadiah dan belanja di Toko hanya masuk total. Jumlah transaksi ditampilkan sebagai pendamping (OQ-022). |
 | Proyek dihentikan | 6 bulan berturut-turut tanpa progres. Progres berarti satu fitur selesai utuh dan lolos uji; fitur setengah jadi tidak dihitung. | Tanggal fitur terakhir yang lolos uji, dicatat di Change Log (`docs/16-releases/`) atau RTM. |
 
 Catatan: kriteria MVP berhasil menuntut nol bug di semua tingkat. Bila satu bug ringan ditemukan di akhir periode, MVP belum dinyatakan berhasil sampai diperbaiki; apakah periode uji diulang penuh setelah perbaikan belum ditetapkan (**OPEN QUESTION OQ-023**, dibahas di Test Strategy Phase 15).

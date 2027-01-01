@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-SRS-001 |
 | Title | Software Requirements Specification |
-| Version | 1.5 |
+| Version | 1.6 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
-| Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017 dan CR-018 |
-| Approval Date | 2026-12-31 |
+| Last Updated | 2027-01-01 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018 dan CR-020 |
+| Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020 |
 | Supersedes | — |
 
 # Software Requirements Specification
@@ -30,7 +30,7 @@ Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan enam belas fungsi a
 
 SRS mengikuti GDD 1.9 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) menambah NFR-009 sampai NFR-011, [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md) memindahkan fungsi admin ke aplikasi Owner dan menambah SEC-010, SEC-011 serta NFR-012, dan [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md) mengubah FR-150. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah enam kriteria pada FR-045. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
 
-Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Baris Rilis pada tiap kebutuhan adalah penanda dari Gate 3. Untuk rilis pertama, blok yang berlaku mengikuti [OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) §2 dan [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) (OQ-021, OQ-034, OQ-051, OQ-054). FR-036 pada rilis pertama menguji alat yang keluar permanen saat daya tahannya habis, tanpa jatah perbaikan. OQ-022 jatuh tempo sebelum G5. PO menetapkan `UNTUNG_MINIMAL` sebesar 5% untuk jual beli langsung (OQ-100). Pengujian parameter ekonomi tetap di Phase 7.
+Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Baris Rilis pada tiap kebutuhan adalah penanda dari Gate 3. Untuk rilis pertama, blok yang berlaku mengikuti [OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) §2 dan [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) (OQ-021, OQ-034, OQ-051, OQ-054). FR-036 pada rilis pertama menguji alat yang keluar permanen saat daya tahannya habis, tanpa jatah perbaikan. OQ-022 diukur di FR-143. PO menetapkan `UNTUNG_MINIMAL` sebesar 5% untuk jual beli langsung (OQ-100). Pengujian parameter ekonomi tetap di Phase 7.
 
 ## 3. Definisi
 
@@ -331,7 +331,7 @@ Sistem harus mencairkan hadiah pemula otomatis per langkah dan membatasi setiap 
 
 ### FR-017 · Upah menurut energi dan lisensi
 
-Sistem harus menghitung upah `work` dari energi aktual dan tingkat profesi aktif. FR-002 dan FR-007 menguji hitungan dan cerita. Pisahkan bonus server yang masih menunggu OQ-012.
+Sistem harus menghitung upah `work` dari energi aktual dan tingkat profesi aktif. FR-002 dan FR-007 menguji hitungan dan cerita. Pisahkan bonus server, yang ditunda setelah rilis pertama (OQ-012).
 
 - Sumber: GAME-056, GAME-057, GAME-062, GAME-223, GAME-224, GAME-239, GAME-368, GAME-377, GAME-448
 - Prioritas usulan: Must
@@ -1066,7 +1066,7 @@ Sistem harus membedakan tambahan hasil dari pengembalian masukan yang benar-bena
 
 ### FR-066 · Batas manfaat spesialti
 
-Sistem harus membatasi tiap manfaat pada besaran yang dituju. FR-008 menguji dua bonus EXP pada atribut yang sama. Bentuk bonus server menunggu OQ-012. Potongan biaya tidak mengubah batas pemulihan mandiri FR-037.
+Sistem harus membatasi tiap manfaat pada besaran yang dituju. FR-008 menguji dua bonus EXP pada atribut yang sama. Bonus server ditunda setelah rilis pertama (OQ-012). Potongan biaya tidak mengubah batas pemulihan mandiri FR-037.
 
 - Sumber: GAME-404, GAME-405, GAME-406, GAME-413, GAME-416, GAME-915
 - Prioritas usulan: Must
@@ -2145,7 +2145,7 @@ Sistem harus mengganti seri masukan dengan satu karya bermutu lebih tinggi. FR-0
 
 Aplikasi Owner harus menampilkan indikator ekonomi pada dashboard. Menurut OQ-117, pemain aktif ialah akun yang menjalankan sedikitnya satu pekerjaan dalam 7 hari permainan terakhir. Untuk setiap profesi, bagi jumlah uang yang diterima dari pemain lain dan Onee-sama selama 7 hari itu dengan jumlah pemain aktif pada profesi tersebut. Definisi untuk panel ini tidak mengubah penilaian profesi sepi dengan `JENDELA_AKTIF` di FR-041.
 
-- Sumber: OQ-005/OQ-007, OQ-109, OQ-117, OQ-122 dan OQ-123
+- Sumber: OQ-005/OQ-007, OQ-022, OQ-040, OQ-109, OQ-117, OQ-122, OQ-123 dan CR-020
 - Prioritas usulan: Must
 - Rilis: MVP sebagian
 - GIVEN Owner masuk ke aplikasi Owner WHEN Owner membuka dashboard THEN panel kesehatan ekonomi tersedia tanpa mengubah nilai pemain.
@@ -2164,6 +2164,35 @@ Aplikasi Owner harus menampilkan indikator ekonomi pada dashboard. Menurut OQ-11
 
 - GIVEN pembelian penawaran pasar dengan jumlah unit dan harga per unit berbeda WHEN staf memeriksa 7 hari permainan yang sama THEN panel mengelompokkan semua pembelian itu menurut jenis, tahap, tingkat dan mutu. Untuk tiap kelompok, bagi jumlah harga sebelum potongan dengan jumlah unit yang dibeli. Ubah satu ciri barang tiap kali dan pastikan kelompoknya terpisah.
 - GIVEN pembelian penawaran tepat pada awal periode dan sesaat sebelumnya serta transaksi barang sejenis melalui permintaan, lelang dan jual beli langsung WHEN staf memeriksa harga rata-rata THEN hanya pembelian penawaran tepat pada awal periode yang masuk hitungan. Uji juga penawaran yang belum dibeli. Penawaran itu tidak menambah harga maupun jumlah unit.
+
+**Perputaran antarpemain (OQ-022)**
+
+- GIVEN pembayaran penawaran dan permintaan pemain, upah, hadiah, belanja Toko, biaya dan kosmetik selama 7 hari permainan terakhir WHEN Owner membuka dashboard THEN persentasenya sama dengan uang yang diterima pemain dari pemain lain dibagi jumlah uang itu, uang masuk dan uang keluar. Satu pembayaran dihitung sekali. Uji penjualan dengan potongan: bagian penjual masuk pembilang dan potongannya masuk uang keluar.
+- GIVEN uang sedang disisihkan, uang sisihan dikembalikan, hadiah barang gratis dan koreksi Owner WHEN Owner memeriksa persentase THEN tidak satu pun mengubah pembilang atau pembaginya.
+- GIVEN pembayaran antarpemain sudah selesai WHEN Owner memeriksa dashboard THEN jumlah transaksinya tampil di samping persentase. Bila tidak ada uang yang berpindah selama periode itu, dashboard menampilkan "belum ada data".
+- GIVEN pembelian dari Toko bot dan pembelian antarpemain WHEN Owner membuka riwayat uang akun terkait THEN keduanya tercatat dengan waktu, jumlah, jenis dan nomor transaksi.
+
+**Barang buatan yang laku**
+
+- GIVEN pemain membuat sejumlah unit selama periode dan sebagian dibeli atau diserahkan untuk permintaan pemain lain WHEN Owner memeriksa profesi pembuatnya THEN persentasenya sama dengan unit buatan periode itu yang sudah berpindah dibagi semua unit yang dibuat pada periode itu. Unit yang dijual ulang tetap dihitung sekali.
+- GIVEN stok yang dibuat sebelum periode, barang Toko dan hadiah sistem WHEN semuanya terjual atau dipakai THEN persentase profesi tidak berubah. Hasilnya tidak pernah melebihi 100%.
+- GIVEN unit dari beberapa produksi digabung, dipecah atau berpindah pemilik WHEN sebagian terjual THEN waktu produksi, profesi pembuat dan penyerahan pertamanya tetap dapat ditelusuri dan hasilnya sama dengan unit yang tidak pernah digabung.
+- GIVEN profesi tanpa produksi selama periode dan profesi yang berproduksi tanpa penjualan WHEN Owner membandingkannya THEN yang pertama menampilkan "belum ada data" dan yang kedua nol.
+
+**Uang di 10% pemain teratas**
+
+- GIVEN akun aktif menurut OQ-117 dengan saldo berbeda WHEN Owner memeriksa dashboard THEN hasilnya sama dengan jumlah saldo 10% akun aktif terkaya dibagi jumlah saldo semua akun aktif. Jumlah akun teratas dibulatkan ke atas. Saldo mencakup uang bebas, beku dan yang disisihkan. Uji 10, 11 dan 20 akun aktif.
+- GIVEN akun kaya yang tidak bekerja selama periode WHEN dashboard dihitung THEN akun itu tidak masuk kedua kelompok. Bila tidak ada akun aktif atau seluruh saldonya nol, dashboard menampilkan "belum ada data".
+- GIVEN Owner membuka angka ini WHEN rincian tampil THEN dashboard hanya menunjukkan jumlah kelompok dan jumlah akunnya, tanpa daftar nama.
+
+**Perubahan dan arti angka**
+
+- GIVEN hari terakhir belum selesai WHEN dashboard membandingkan dua pekan THEN periode pembanding digeser tepat 7 hari dan berhenti pada jam yang sama. Bila pembandingnya nol, dashboard menampilkan "belum ada pembanding".
+- GIVEN saldo awal dan akhir periode, uang masuk, uang keluar dan koreksi Owner WHEN dashboard memeriksanya THEN saldo akhir dikurangi saldo awal sama dengan uang masuk dikurangi uang keluar ditambah koreksi. Bila berbeda, dashboard menampilkan peringatan catatan uang di urutan pertama.
+- GIVEN Owner membuka satu angka WHEN rinciannya tampil THEN dashboard menunjukkan arti, kemungkinan dampak, hal yang dapat diperiksa, cara menghitung dan waktu perhitungan. Teksnya tidak menyebut dua hal yang berubah bersamaan sebagai sebab dan akibat.
+- GIVEN batas sehat suatu angka belum ditetapkan di Economy Design Document, atau datanya belum cukup WHEN dashboard dibuka THEN angka tampil tanpa penilaian. Setelah batasnya ada, dashboard memakai batas itu dan menuliskan keadaannya dengan kata.
+- GIVEN uang masuk dan keluar dari beberapa jenis transaksi WHEN Owner membuka rincian THEN jumlah menurut sumber dan tujuan sama dengan totalnya. Pertumbuhan uang dan perbandingan uang keluar dengan uang masuk memakai total yang sama.
+- GIVEN quest Onee-sama, maintenance, tombol fitur atau pengaturan berubah selama rentang grafik WHEN Owner membuka grafik THEN waktu perubahannya ditandai menurut audit.
 
 ### FR-144 · Konfigurasi yang diizinkan
 

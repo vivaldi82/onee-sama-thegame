@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-MVP-002 |
 | Title | Out of Scope Register |
-| Version | 1.1 |
+| Version | 1.2 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
-| Approved By | Vivaldi (Product Owner), CR-016 |
-| Approval Date | 2026-12-31 |
+| Last Updated | 2027-01-01 |
+| Approved By | Vivaldi (Product Owner), CR-016 dan CR-020 |
+| Approval Date | 2027-01-01 |
 | Related ADR | Tidak ada |
-| Related CR | CR-005 sampai CR-012, CR-016 |
+| Related CR | CR-005 sampai CR-012, CR-016, CR-020 |
 | Supersedes | Tidak ada |
 
 # Fitur di luar rilis pertama
@@ -34,6 +34,7 @@
 | Papan peringkat, musim, kosmetik musiman, tema dan banner | PO memilih profil dan Toko sederhana. Musim menambah sasaran dan imbalan yang belum bisa dipakai. | Setelah aturan musim dan paket event dapat diuji. Untuk tampilan tanpa aturan, ikuti jalur ide. |
 | Dinding aktivitas, pertemanan, pajangan barang langka | PO menunda interaksi sosial situs di luar profil sederhana. | Tinjau kebutuhan pemain, batas data profil dan sumber barang sebelum memasukkannya. |
 | Halaman hak akses staf (FR-147) | PO menunda halaman. Rilis pertama hanya memakai peran Owner (CR-012). | Pastikan keputusan peran, tindakan yang boleh dilakukan dan pengujian pencabutan sebelum ada staf operasional. |
+| Bonus di server PO (OQ-012) | PO menunggu data uji supaya bonusnya adil. | CR Major dengan simulasi dan pencegahan pindah server demi bonus (RSK-017). |
 
 ## Penundaan yang disetujui kemudian
 

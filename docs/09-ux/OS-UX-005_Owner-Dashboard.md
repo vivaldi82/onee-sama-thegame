@@ -6,10 +6,10 @@
 | Status | Working Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
+| Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-016 |
-| Related CR | CR-016. CR-020 menunggu PO |
+| Related CR | CR-016 dan CR-020 |
 | Supersedes | — |
 
 # Dashboard Owner
@@ -71,9 +71,9 @@ Bila kedua sisi berbeda, layar menampilkan "Catatan uang tidak cocok" di urutan 
 
 FR-149 menghitung pemakaian perintah untuk setiap pemain. Angka itu tetap di halaman Pemain. Jumlah pemakaian seluruh pemain belum diminta dan tidak ditambahkan.
 
-## 3. Tambahan yang memerlukan CR
+## 3. Tambahan dari CR-020
 
-FR-143 menampilkan nilai, tetapi tidak meminta perubahan, batas, arti atau tambahan di bawah. OS-SRS-001 sudah Approved, sehingga seluruh bagian ini diajukan dalam [CR-020](../15-change-requests/CR-020-dashboard-dan-ukuran-ekonomi.md). Rumus dan tulisannya baru berlaku setelah CR itu disetujui.
+PO menyetujui bagian ini lewat [CR-020](../15-change-requests/CR-020-dashboard-dan-ukuran-ekonomi.md) pada 2027-01-01. Kriteria ujinya ada di FR-143. Batas sehat dan syarat data cukup tetap menunggu Phase 7.
 
 ### Turunan dari data yang sama
 
@@ -90,9 +90,9 @@ Periode sebelumnya digeser tepat 7 hari dan berhenti pada jam yang sama. Pada pu
 
 ### Angka baru
 
-PO memilih "Tambahkan keduanya" pada 2026-12-31 17:59 untuk barang buatan yang laku dan uang di 10% pemain teratas. Keduanya masuk CR-020. Perputaran antarpemain menyusul setelah PO memutuskan OQ-022 pada 20:57. FR-143 belum memintanya, sehingga angka ini ikut CR-020.
+PO memilih "Tambahkan keduanya" pada 2026-12-31 17:59 untuk barang buatan yang laku dan uang di 10% pemain teratas. Perputaran antarpemain menyusul setelah PO memutuskan OQ-022 pada 20:57.
 
-| Angka | Rumus usulan | Mengapa berguna | Yang belum pasti |
+| Angka | Rumus | Mengapa berguna | Yang belum pasti |
 |---|---|---|---|
 | Barang buatan yang laku, per profesi | Unit buatan periode ini yang sudah dibeli atau diserahkan untuk permintaan ÷ unit yang dibuat periode ini. Setiap unit dihitung sekali meski dijual ulang, sehingga hasilnya paling tinggi 100%. Stok lama dan barang sistem tidak ikut. Tanpa produksi, tampilkan "belum ada data" | Memperlihatkan seberapa banyak hasil kerja yang sampai ke pemain lain (RSK-019). Uang dan jumlah pemain tidak menunjukkannya | Asal unit harus tetap tercatat setelah tumpukan dipecah, digabung atau berpindah. Barang yang dibuat menjelang akhir periode punya lebih sedikit waktu untuk laku. Angka ini tidak menunjukkan stok yang tersisa |
 | Uang di 10% pemain teratas | Saldo 10% akun aktif terkaya ÷ saldo semua akun aktif, dengan jumlah akun dibulatkan ke atas. Himpunan akun aktif dibentuk ulang pada setiap periode | OQ-040 meminta konsentrasi uang diukur | Pada kurang dari 30 akun, kelompok ini hanya 1 sampai 3 orang |
