@@ -46,11 +46,13 @@ Dua belas pencocokan OS-DB-002 §7 diperiksa setelah setiap kelompok, dan semuan
 | Quest pemula belum selesai | Tidak ada titipan |
 | Koleksi bulan ini penuh | Titipan dapat menaikkan benda set lama. Selama satu benda belum penuh, benda set lama ditolak dan barang titipan tidak hilang |
 | Satu pekerjaan, beberapa permintaan Onee-sama | Hanya permintaan yang berakhir paling dulu, atau pilihan pemain, yang bertambah. Lima kiriman yang sama menambah satu |
+| Pilihan permintaan (CR-025) | Bertahan pada beberapa pekerjaan. Setelah diganti, terpenuhi atau ditutup, pekerjaan berikutnya mengikuti urutan biasa. Permintaan barang dan yang berakhir tidak dapat dipilih |
+| Semua set koleksi penuh | Titipan memberi EXP tanpa mengubah koleksi. Ditolak selama satu benda belum penuh |
 | Satu tempat tersisa pada permintaan, delapan pemain | Satu berhasil |
 | Alat terpakai dan barang Toko pada permintaan Onee-sama | Ditolak tanpa efek. Alat baru diterima |
 | Label Toko | Bertahan setelah tumpukan dipecah dan dijual dua kali |
 | Nilai tengah harga | Sama dengan hitungan pecahan bulat pada 200 sampel acak. Satu penjualan 10 kali harga tidak menggeser batas |
-| 20 aksi serentak selama 8 detik | 11.338 percobaan, 1.315 per detik, p95 25,2 ms, tanpa galat |
+| 20 aksi serentak selama 8 detik | Tanpa galat. 1.315 percobaan per detik dengan p95 25,2 ms. Setelah CR-025, 1.091 per detik dengan p95 31,3 ms saat uji lain berjalan di mesin yang sama |
 | Saldo pada waktu lampau | 1.500 dari 1.500 sama dengan salinan saat itu |
 | Dashboard dibuka 72 kali selama beban: uang awal ditambah arus dibanding uang akhir | Selalu cocok dalam satu snapshot. Tanpa snapshot, 71 dari 72 menampilkan selisih semu |
 | Uang di 10% akun teratas pada 15 waktu lampau | Sama dengan salinan saat itu |
@@ -111,7 +113,7 @@ Data: 100 akun, 200 percobaan sehari, 42 hari. Rinciannya ada di OS-DB-001 §3 d
 
 - Praktik, ujian, bengkel, penangguhan keempat dan hadiah barang dari permintaan Onee-sama.
 - Koreksi nilai setelah akun ganda terbukti. Cara koreksinya sama dengan yang sudah diuji.
-- Perbaikan setelah TASK-081 di laptop PO. Ujinya baru dijalankan di mesin cloud.
+- Perbaikan setelah TASK-081 dan pilihan permintaan CR-025 di laptop PO (TASK-083). Ujinya baru dijalankan di mesin cloud.
 - Giliran titipan menurut jawaban OQ-167.
 - Cerita yang ditarik atau ditambahkan saat urutan berjalan.
 - Pencocokan malam yang memakai riwayat padat, dan ukuran pada pola main yang sebenarnya.

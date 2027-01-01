@@ -37,7 +37,7 @@ create table server (
 );
 
 --# Akun
---@ player | Keadaan permainan satu akun, termasuk saldo. Baris ini adalah kunci utama semua aksi akun itu. | FR-001, FR-002, FR-011, FR-012, FR-019, FR-034, FR-040, FR-041, FR-058, FR-059, FR-060, FR-069, FR-079, FR-109, FR-160, CR-021
+--@ player | Keadaan permainan satu akun, termasuk saldo. Baris ini adalah kunci utama semua aksi akun itu. | FR-001, FR-002, FR-011, FR-012, FR-019, FR-034, FR-040, FR-041, FR-058, FR-059, FR-060, FR-069, FR-074, FR-079, FR-109, FR-160, CR-021, CR-025
 create table player (
   id integer generated always as identity primary key, -- ID internal
   coins bigint not null default 0 check (coins >= 0), -- Saldo bebas
@@ -56,6 +56,7 @@ create table player (
   shop_used integer not null default 0 check (shop_used >= 0), -- Unit Toko terbeli pada shop_day
   collect_used integer not null default 0 check (collect_used >= 0), -- Benda koleksi terbeli pada collect_day
   work_count integer not null default 0 check (work_count >= 0), -- Hitungan work untuk praktik
+  quest_pick integer, -- Permintaan pekerjaan Onee-sama yang dipilih. Kosong sebelum pernah memilih. Pilihan yang sudah berakhir dibiarkan dan diabaikan
   workshop_level smallint not null default 0 check (workshop_level >= 0), -- Tingkat bengkel pribadi
   profession smallint check (profession between 1 and 5), -- Profesi aktif. Kosong sebelum pilihan pertama
   first_profession smallint check (first_profession between 1 and 5), -- Pilihan pertama, tidak pernah berubah
@@ -386,6 +387,7 @@ create table onee_quest (
   check ((reward_right is null) = (reward_ref is null))
 );
 create index onee_quest_due on onee_quest (due_at) where state = 0;
+alter table player add foreign key (quest_pick) references onee_quest;
 --@ onee_quest_player | Kemajuan dan pemenuhan satu akun. Kunci utamanya membatasi satu hadiah per akun. | FR-074, FR-087
 create table onee_quest_player (
   quest_id integer not null references onee_quest, -- Permintaan

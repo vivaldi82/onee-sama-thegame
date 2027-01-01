@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-DB-001 |
 | Title | Database Specification |
-| Version | 0.9.6 |
+| Version | 0.9.7 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016, ADR-017 |
-| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023, CR-024 |
+| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023, CR-024, CR-025 |
 | Supersedes | — |
 
 # Database Specification
@@ -103,15 +103,16 @@ Hasil pemeriksaan disimpan sebagai `case_file` jenis 4 dan satu baris `suspicion
 - Kasus yang sudah diputus tetap menyimpan pemasok dan golongannya. Kasus baru dibuat hanya bila ada pemasok yang belum pernah dinilai pada golongan itu. Catatan penutupan sebelumnya dibaca dari kasus lama.
 - Ambang tidak disimpan di basis data, log atau repositori. Pekerja membacanya dari konfigurasi layanan (GAME-831).
 
-### Kebutuhan data CR-023 dan CR-024
+### Kebutuhan data CR-023 sampai CR-025
 
 | Kebutuhan | Dipenuhi oleh |
 |---|---|
-| Satu pekerjaan untuk satu permintaan Onee-sama (GAME-553) | `onee_quest_player.progress` bertambah pada satu permintaan. Nomornya disimpan di `activity.ref` pada aksi produksi. Pilihan pemain ikut dikirim bersama perintah kerja, sehingga tidak disimpan terpisah |
+| Satu pekerjaan untuk satu permintaan Onee-sama (GAME-553) | `onee_quest_player.progress` bertambah pada satu permintaan. Nomornya disimpan di `activity.ref` pada aksi produksi |
+| Pilihan permintaan yang bertahan di situs dan Discord (GAME-553, CR-025) | `player.quest_pick`. Kolom ini ikut terbaca saat akun dikunci untuk bekerja, sehingga tidak menambah kueri. Setiap pilihan tercatat di `activity` |
 | Alat yang belum pernah terpakai (GAME-553) | `unit.used`. Riwayat aus tidak cukup karena dipadatkan setelah 35 hari, dan sisa daya tahan tidak cukup bila alat kelak dapat diperbaiki |
 | Nilai tengah penjualan terakhir (GAME-554) | `trade` lewat `trade_price`. Jumlah penjual dan pembeli yang berbeda dihitung dari penjualan yang sama |
 | Label Toko (GAME-522) | `lot.source` dan `unit.source` dari isi penawaran. Asal tidak berubah saat tumpukan dipecah atau berpindah pemilik |
-| Titipan menaikkan benda dari set lama (GAME-709) | `collectible` sudah menyimpan benda dari semua set. Pembagian set ada di konfigurasi |
+| Titipan menaikkan benda dari set lama (GAME-709) | `collectible` sudah menyimpan benda dari semua set. Pembagian set ada di konfigurasi. Bila semua set penuh, titipan hanya mengisi `errand.claim_action_id` dan EXP (CR-025) |
 
 ## 3. Ukuran
 
@@ -259,7 +260,7 @@ Dasar: FR-001, FR-013, FR-154
 
 Keadaan permainan satu akun, termasuk saldo. Baris ini adalah kunci utama semua aksi akun itu.
 
-Dasar: FR-001, FR-002, FR-011, FR-012, FR-019, FR-034, FR-040, FR-041, FR-058, FR-059, FR-060, FR-069, FR-079, FR-109, FR-160, CR-021
+Dasar: FR-001, FR-002, FR-011, FR-012, FR-019, FR-034, FR-040, FR-041, FR-058, FR-059, FR-060, FR-069, FR-074, FR-079, FR-109, FR-160, CR-021, CR-025
 
 | Kolom | Tipe | Kosong | Bawaan | Isi |
 |---|---|---|---|---|
@@ -280,6 +281,7 @@ Dasar: FR-001, FR-002, FR-011, FR-012, FR-019, FR-034, FR-040, FR-041, FR-058, F
 | `shop_used` | integer | Tidak | `0` | Unit Toko terbeli pada shop_day. CHECK `shop_used >= 0` |
 | `collect_used` | integer | Tidak | `0` | Benda koleksi terbeli pada collect_day. CHECK `collect_used >= 0` |
 | `work_count` | integer | Tidak | `0` | Hitungan work untuk praktik. CHECK `work_count >= 0` |
+| `quest_pick` | integer | Ya |  | Permintaan pekerjaan Onee-sama yang dipilih. Kosong sebelum pernah memilih. Pilihan yang sudah berakhir dibiarkan dan diabaikan |
 | `workshop_level` | smallint | Tidak | `0` | Tingkat bengkel pribadi. CHECK `workshop_level >= 0` |
 | `profession` | smallint | Ya |  | Profesi aktif. Kosong sebelum pilihan pertama. CHECK `profession between 1 and 5` |
 | `first_profession` | smallint | Ya |  | Pilihan pertama, tidak pernah berubah. CHECK `first_profession between 1 and 5` |
@@ -755,6 +757,7 @@ Dasar: FR-021, FR-086, FR-087, FR-155
 - `check ((reward_kind is null) = (reward_qty is null))`
 - `check ((reward_right is null) = (reward_ref is null))`
 - `create index onee_quest_due on onee_quest (due_at) where state = 0`
+- `alter table player add foreign key (quest_pick) references onee_quest`
 
 #### onee_quest_player
 

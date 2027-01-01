@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-DB-002 |
 | Title | Concurrency & Transaction Design |
-| Version | 0.9.5 |
+| Version | 0.9.6 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016, ADR-017 |
-| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-021, CR-022, CR-023, CR-024 |
+| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-021, CR-022, CR-023, CR-024, CR-025 |
 | Supersedes | — |
 
 # Concurrency & Transaction Design
@@ -93,6 +93,7 @@ Semua aksi memakai §1. Kolom Kunci hanya menyebut yang ditambahkan aksi itu. P 
 |---|---|---|---|
 | Pilih profesi pertama | P | Profesi, hak bonus menurut populasi, langkah pemula 1, ledger 21 | `player_right` jenis 1 |
 | `work` | P, `story_order` | Energi, jeda, hitungan kerja, EXP, ledger 20, cerita bila muncul | `receipt` |
+| Pilih permintaan pekerjaan Onee-sama | P | `player.quest_pick`. Permintaan barang, yang sudah selesai atau berakhir ditolak | Baris P |
 | Produksi satuan atau massal | P, `stack`, `unit`, `onee_quest_player`, `serial_counter` | Bahan habis, alat aus, barang terbit, bengkel, EXP, energi, quest harian, kemajuan permintaan Onee-sama, cerita | CHECK jumlah dan daya tahan |
 | Jawab cerita | P, `story`, `stack` atau `unit` | Kit habis bila dipakai, hasil undian, bonus, cerita ditutup | `story.state` |
 | Praktik | sinyal, P pembeli dan penjual, `offer`, `stack` atau `unit`, advisory praktik | Pembelian seperti di bawah, hitungan kerja, energi, jeda, EXP, barang habis atau terikat | Stok dihitung setelah kunci praktik |
@@ -111,7 +112,7 @@ Semua aksi memakai §1. Kolom Kunci hanya menyebut yang ditambahkan aksi itu. P 
 | Beli benda koleksi | P, `collectible` | Ledger 36, tingkat naik satu, jatah harian | `collect_used`. Benda yang sudah di tingkat tertinggi ditolak tanpa memotong uang |
 | Beli hiasan profil | P, `player_right` | Ledger 37, hak hiasan | `player_right` jenis 7 |
 | Lihat atau ganti titipan | sinyal, P, `errand` | Baris hari ini dibuat setelah quest pemula selesai. Profesinya diganti hanya bila pasar tidak punya penawaran dari profesi itu | Kunci utama akun dan hari |
-| Serahkan titipan | sinyal, P, `errand`, `stack` atau `unit`, `collectible` | `item_move` 6, EXP, tingkat koleksi naik satu. Tanpa uang | `claim_action_id` |
+| Serahkan titipan | sinyal, P, `errand`, `stack` atau `unit`, `collectible` | `item_move` 6, EXP, tingkat koleksi naik satu. Tanpa uang. Bila semua set penuh dan pemain sudah diberi tahu, hanya EXP | `claim_action_id` |
 | Beli kosmetik | P, `player_right` | Ledger 33, hak kosmetik | `player_right` jenis 7 |
 | Pindah profesi | P | Ledger 34, profesi aktif, waktu pindah | `profession_since` |
 | Ujian | P, `stack` atau `unit`, `player_right` | Bahan habis, lisensi, pencapaian, gelar | `player_right` jenis 4 |
@@ -128,7 +129,7 @@ Semua aksi memakai §1. Kolom Kunci hanya menyebut yang ditambahkan aksi itu. P 
 Penjelasan tambahan:
 
 - **Kemajuan permintaan Onee-sama** ditulis produksi tanpa mengunci `onee_quest` dan tanpa menilai tenggat. Bila permintaan ditutup pada saat yang sama, kemajuan dapat tertulis sesudahnya, tetapi tidak memberi apa pun. Hadiah hanya terbit lewat aksi "Penuhi permintaan Onee-sama", yang mengunci permintaan lalu memeriksa status, tenggat dan kuota. Mengunci permintaan pada setiap produksi akan membuat semua pembuat barang saling menunggu.
-- **Pekerjaan untuk satu permintaan.** Produksi memilih satu permintaan pekerjaan yang masih aktif dan belum dipenuhi pemain itu: pilihan pemain, atau yang tenggatnya paling dekat setelah ditambah jeda. Bila tenggatnya sama, ID terkecil dipakai. Pilihan yang sudah tidak berlaku ditolak sebelum bahan dan energi terpakai.
+- **Pekerjaan untuk satu permintaan.** Produksi memilih satu permintaan pekerjaan yang masih aktif dan belum dipenuhi pemain itu: pilihan pemain, atau yang tenggatnya paling dekat setelah ditambah jeda. Bila tenggatnya sama, ID terkecil dipakai. Pilihan disimpan di baris pemain dan berlaku sampai diganti, hitungan pekerjaannya cukup, atau permintaannya ditutup (CR-025). Sesudah itu pilihan diabaikan dan pekerjaan kembali mengikuti tenggat terdekat, tanpa menolak pekerjaannya (USULAN, FR-074). Kolomnya tidak perlu dikosongkan karena permintaan yang sudah berakhir tidak dibuka lagi.
 - **Putusan atas dugaan.** Menutup kasus dan menyatakannya terbukti sama-sama membawa waktu ubah kasus yang Owner lihat. Bila pemeriksaan harian sudah memperbarui buktinya, keduanya ditolak dan Owner membaca ulang. Akun yang dipilih harus ada di dalam bukti. Urutan sanksi akun utama dihitung setelah akunnya terkunci. Bila akun utama sudah punya tiga pelanggaran, pilihannya diserahkan kepada Owner (GAME-824).
 - **Blokir dari beberapa putusan.** Setiap putusan menulis barisnya sendiri, juga bila pemasoknya sudah diblokir. Akun tetap diblokir selama satu baris masih berlaku. Dengan begitu hasilnya tidak bergantung pada urutan putusan dan banding.
 - **Banding atas blokir permanen** mengunci `sanction`, lalu memeriksa apakah blokir itu sudah pernah dibanding. Banding yang dikabulkan hanya membatalkan putusan yang dirujuk. Putusan lain tetap berlaku (PO, OQ-169).
