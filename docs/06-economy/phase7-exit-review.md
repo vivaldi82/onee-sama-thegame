@@ -31,5 +31,5 @@ Belum siap dinilai. Jeda satu hari setelah revisi terakhir belum lewat.
 |---|---|---|
 | Jeda satu hari, lalu pembacaan ulang | Claude di sesi lain | Paling cepat 2027-01-02 |
 | Peluang mutu alat di dalam pasar | Codex, ditinjau Claude | Sebelum angka disahkan di Gate 6 |
-| Penyimpanan pilihan permintaan (CR-025) | Claude, Phase 6 | Sebelum Gate 6 |
+| Penyimpanan pilihan permintaan (CR-025) | Claude, Phase 6 | Selesai 2027-01-01, OS-DB-001 0.9.7 |
 | OQ-167, giliran titipan setelah absen atau pindah profesi | PO | Sebelum Gate 7 |
