@@ -61,7 +61,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
 
-### 2027-01-01 09:45 — Claude — CR-020 diterapkan dan draf Phase 10 masuk `main`
+### 2027-01-01 09:29 — Claude — CR-020 diterapkan dan draf Phase 10 masuk `main`
 - Instruksi PO: (09:26) memilih "Sahkan dan masukkan ke main" pada kartu "Sahkan CR-020 dan masukkan draf tampilan ke main?".
 - Dikerjakan oleh Claude: menggabungkan `main` terbaru ke cabang `claude/phase10-dashboard-owner`, menerapkan teks CR-020 dan memasukkannya ke `main`. Codex tidak dilibatkan karena bagian ini sinkronisasi dokumen dan git (RULEBOOK §10.1). Rumusnya sudah diperiksa Codex lewat TASK-059.
 - Berkas berubah: OS-CHT-001, OS-MVP-001, OS-MVP-002, OS-SRS-001, OS-RTM-001, OS-SRS-002, OS-ARC-001, OS-OQ-001, OS-UX-005, CR-020, `docs/ai/HANDOFF.md`. Ikut masuk: OS-UX-001 sampai OS-UX-006 serta penerapan CR-018.
