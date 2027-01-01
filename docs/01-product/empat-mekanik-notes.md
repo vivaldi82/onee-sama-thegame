@@ -41,11 +41,18 @@ Syaratnya satu: **peluang berhasil × pembesaran bonus tidak boleh lebih dari 1*
 
 | Langkah | Bonus dipegang | Peluang langkah ini | Kalimat peluang (OS-UX-006) |
 |---|---:|---:|---|
-| 1, pilihan berisiko biasa | 2 | `PELUANG_TANPA_KIT` atau `PELUANG_DENGAN_KIT` | Mengikuti nilainya |
-| 2 | 3 | 2/3 | lebih sering berhasil |
-| 3 | 5 | 3/5 | sama seringnya berhasil dan gagal |
+| 1, pilihan berisiko biasa | 3 | `PELUANG_TANPA_KIT` atau `PELUANG_DENGAN_KIT` | Mengikuti nilainya |
+| 2 | 4 | 3/4 | lebih sering berhasil |
+| 3 | 6 | 2/3 | lebih sering berhasil |
 
-Pada contoh ini, nilai harapan setelah langkah pertama tetap 2, baik pemain pulang, lanjut sekali maupun lanjut dua kali. Dari semua pemain yang lolos langkah pertama dan selalu lanjut, 40% mencapai puncak. Angka bonus dibulatkan ke bawah supaya syaratnya tidak terlewati.
+Pada contoh ini, nilai harapan setelah langkah pertama tetap 3, baik pemain pulang, lanjut sekali maupun lanjut dua kali. Dari semua pemain yang lolos langkah pertama dan selalu lanjut, separuhnya mencapai puncak. Bonus dibulatkan ke bawah supaya syaratnya tidak terlewati. Bonus awal perlu sedikitnya 3 satuan, karena bonus 1 satuan tetap 1 setelah dibulatkan dan lanjut hanya menambah risiko.
+
+Hasil uji Codex dan tinjauan Claude ([TASK-062](../ai/tasks/TASK-062-simulasi-press-your-luck.md), cabang `claude/task-062-press-your-luck`):
+
+- Langkah lanjutan aman untuk cerita `work` dan pekerjaan graf selama syarat di atas dipenuhi. Tangga yang melanggar (3, 6, 12) menaikkan EXP cerita 57% dan barang cerita 28%, walau sebagian besar pasar tetap lulus uji. Syaratnya perlu diperiksa langsung, bukan lewat kelulusan pasar.
+- Tangga 3, 4, 6 dengan peluang 3/4 dan 2/3 lulus di 75 sampai 78 dari 80 pasar per kelompok saat semua pemain selalu lanjut. Penjualan kit, Miner dan Builder berubah paling banyak 0,56%. Uji tambahan ini dijalankan saat tinjauan dan skripnya tidak disimpan.
+- Rancangan awal memakai 2, 3, 5 dengan peluang 2/3 dan 3/5. Tangga itu juga lulus, tetapi angka di atas menggantikannya karena separuh pemain yang selalu lanjut dapat mencapai puncak.
+- Angka kelulusan pasar perlu diulang. Uji ini memakai rancangan uang TASK-074, yang ditolak PO pada 2027-01-01. Syarat peluang × pembesaran tidak bergantung padanya.
 
 ### 1.3 Batas
 
@@ -54,7 +61,7 @@ Pada contoh ini, nilai harapan setelah langkah pertama tetap 2, baik pemain pula
 - Bonus yang sedang dipegang ditampilkan jumlahnya. Peluang langkah berikutnya tetap berupa kalimat (OQ-135).
 - Tidak menjawab sampai tenggat berarti **Pulang**. Tiap langkah memiliki `MASA_KEJADIAN` sendiri. Akun yang dibekukan mengikuti GAME-235: bonus yang dipegang ditahan, lalu cair sekali.
 - Satu tombol hanya berlaku untuk langkahnya. Klik ganda, kiriman ulang atau tombol lama tidak mengundi lagi.
-- Untuk cerita pekerjaan graf, **Masuk lebih jauh** ditolak sebelum undian bila bonus terbesarnya tidak muat di tas.
+- Untuk cerita pekerjaan graf, **Masuk lebih jauh** ditolak sebelum undian bila bonus terbesarnya tidak muat di tas. Ruang itu dicadangkan selama undian, termasuk saat dua cerita terbuka bersamaan.
 
 ### 1.4 Cara memulai
 
@@ -107,9 +114,9 @@ Menunggu boss. Aturan sekarang mengundi menang atau kalah dari peluang akhir (GA
 
 Caranya: undian yang sama dibaca sebagai ketahanan boss.
 
-1. Saat pertarungan dimulai, sistem mengundi ketahanan boss, 1 sampai 100, dan menyimpannya.
+1. Saat pertarungan dimulai, sistem mengundi ketahanan boss antara 0 dan 100 dengan presisi penuh, lalu menyimpannya.
 2. Mutu bekal, jawaban tiga babak dan bonus kalah beruntun membentuk kekuatan pemain, yaitu angka peluang menang yang sudah dirancang.
-3. Pemain menang bila kekuatannya sama dengan atau melebihi ketahanan boss. Kekuatan 70 menang pada 70 dari 100 kemungkinan, sama persis dengan peluang 70%. Hasil simulasi 40/70/90 tetap berlaku.
+3. Pemain menang bila kekuatannya sama dengan atau melebihi ketahanan boss. Kekuatan 70 menang dengan peluang 70%, dan kekuatan 54,5 dengan peluang 54,5%. Ketahanan tidak boleh dibulatkan, karena peluang 54,5% akan turun menjadi 54% (temuan TASK-062). Hasil simulasi 40/70/90 tetap berlaku.
 4. Saat kalah, panjang bar adalah kekuatan dibagi ketahanan.
 
 > Boss masih berdiri, tetapi hampir tumbang.
@@ -120,7 +127,7 @@ Caranya: undian yang sama dibaca sebagai ketahanan boss.
 >
 > **Siapkan bekal lagi**
 
-- Bar dibulatkan ke bawah, sehingga tidak pernah tampak penuh saat kalah.
+- Hanya tampilan bar yang dibulatkan, selalu ke bawah, sehingga tidak pernah tampak penuh saat kalah.
 - Kalimat "satu jawaban tepat lagi" hanya muncul bila selisihnya memang tidak melebihi nilai satu jawaban. Bila tidak, pesan menyebut hal yang paling membantu, misalnya mutu perlengkapan.
 - Ketahanan baru diperlihatkan setelah pertarungan selesai.
 - **Siapkan bekal lagi** membuka persiapan. Tombol itu tidak langsung memakai energi atau bekal.
@@ -142,8 +149,8 @@ Mekanik ini tidak dipakai pada cerita. Cerita hanya satu undian tanpa persiapan 
 ## Yang perlu diselesaikan sebelum menjadi CR
 
 - OPEN QUESTION: Apakah Press Your Luck kelak juga berlaku pada cerita pekerjaan graf?
-  Context: bonusnya barang, sehingga menyentuh pasar. Blocking: tidak. Options: hanya `work`, atau keduanya. Impact: bila keliru, bahan dari cerita menekan penjualan pemain. TASK-062 mengujinya.
+  Context: bonusnya barang, sehingga menyentuh pasar. Blocking: tidak. Options: hanya `work`, atau keduanya. Impact: bila keliru, bahan dari cerita menekan penjualan pemain. TASK-062 menilai keduanya aman. Saran Claude tetap mulai dari `work`.
 - OPEN QUESTION: Bagaimana mencegah akun sendiri menyelesaikan quest **Untuk orang lain**?
   Context: RSK-015. Blocking: ya, sebelum quest itu dibuat. Options: batasi hitungan dari pasangan yang sama, atau hitung hanya barang yang benar-benar dipakai. Impact: EXP harian mudah diperoleh tanpa bermain bersama.
 
-Pembagian kerja: Claude menulis rancangan ini. Codex menguji dampak ekonominya lewat [TASK-062](../ai/tasks/TASK-062-simulasi-press-your-luck.md), belum dijalankan.
+Pembagian kerja: Claude menulis rancangan ini. Codex menguji dampak ekonominya lewat [TASK-062](../ai/tasks/TASK-062-simulasi-press-your-luck.md), selesai 2027-01-01.

@@ -8,8 +8,8 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Keadaan saat ini
 
-- Terakhir diperbarui: 2026-12-31 oleh Claude
-- Rancangan awal empat mekanik setelah rilis pertama ada di [catatan](../01-product/empat-mekanik-notes.md), cabang `claude/empat-mekanik` (berbasis `claude/phase10-cerita`). Belum menjadi aturan dan GDD tidak berubah. [TASK-062](tasks/TASK-062-simulasi-press-your-luck.md) untuk Codex belum dijalankan.
+- Terakhir diperbarui: 2027-01-01 oleh Claude
+- Rancangan awal empat mekanik setelah rilis pertama ada di [catatan](../01-product/empat-mekanik-notes.md), cabang `claude/empat-mekanik` (berbasis `claude/phase10-cerita`). Belum menjadi aturan dan GDD tidak berubah. [TASK-062](tasks/TASK-062-simulasi-press-your-luck.md) selesai dan sudah ditinjau. Hasilnya di cabang `claude/task-062-press-your-luck` dan sudah masuk ke rancangan. PO belum menilai rancangannya.
 - Draf 45 cerita rilis pertama ada di [OS-UX-006](../09-ux/OS-UX-006_Story-Catalogue.md) 0.3, cabang `claude/phase10-cerita`. OQ-135 sampai OQ-138 dan OQ-140 diputuskan PO. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) disetujui PO dan diterapkan di cabang itu: GDD 1.9, Rule Index 1.8, SRS dan RTM 1.4 (805 blok). Belum ada di `main`. [TASK-060](tasks/TASK-060-periksa-cerita.md) untuk Codex belum dijalankan. Draf UX lain di `main` tidak diubah sampai TASK-058 selesai.
 - **Gate 3: GO WITH CONDITIONS, 2026-12-31 16:16 (PO).** Lingkup rilis pertama dibekukan. OS-MVP-001, OS-MVP-002, OS-DOD-001 dan OS-IDEA-001 Approved 1.0. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) disetujui: FR-158 dan UC-025 baru, SRS dan RTM 1.3 (158 FR), OS-SRS-002 1.2. Kondisi: OQ-012 dan OQ-022 sebelum Gate 5, OQ-003 sebelum gambling dikerjakan. Temuan di chat menyusul setelah rilis pertama. Penambahan fitur rilis pertama perlu CR Major.
 - Draf Phase 10 untuk rilis pertama ada di [`docs/09-ux/`](../09-ux/OS-UX-001_Discord-UX-Specification.md), versi 0.2 berstatus Draft. PO memutuskan OQ-129 sampai OQ-134 (16:35): nama command berbahasa Inggris, uang bernama Rosa Coins, kabar lewat DM, batas nada Onee-sama dan warna situs. Draf ini belum boleh menjadi dasar kode karena masukan Phase 8 dan 9 belum ada. OQ-135 sampai OQ-138 terbuka. [TASK-058](tasks/TASK-058-periksa-draf-ux.md) untuk Codex belum dijalankan. OQ-127 dan OQ-128 dipakai cabang `claude/phase5-arsitektur`.
@@ -54,6 +54,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2027-01-01 10:42 — Claude — Rancangan empat mekanik disesuaikan dengan TASK-062
+- Instruksi PO: tidak ada yang baru. Lanjutan dari arahan 2026-12-31 21:10.
+- Dikerjakan oleh Claude: mengubah contoh tangga bonus menjadi 3, 4, 6, mencatat syarat ruang tas dan mengubah undian boss ke presisi penuh. Codex menjalankan simulasi TASK-062 dan menemukan masalah pembulatan boss.
+- Berkas berubah: `docs/01-product/empat-mekanik-notes.md`, OS-IDEA-001, `docs/ai/HANDOFF.md`, di cabang `claude/empat-mekanik`.
+- Keputusan / OQ baru: tidak ada.
+- Berikutnya: PO menilai arah keempat mekanik, lalu Claude menulis CR. Uji pasar diulang setelah pengganti rancangan uang TASK-074 ada.
 
 ### 2026-12-31 21:20 — Claude — Rancangan awal empat mekanik
 - Instruksi PO: (21:10) "Ok mekanik press your luck ini jadikan acuan mekanik untuk di implementasikan juga, lalu pick one of three, race your ghost, dan so close kita adapt juga mekaniknya, yang sudah ada di rancangan kita biarkan saja itu sudah bagus, yang kurang cocok juga biarkan saja".
