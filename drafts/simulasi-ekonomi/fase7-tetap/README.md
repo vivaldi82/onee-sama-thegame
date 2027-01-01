@@ -19,4 +19,25 @@ Hitungan ringan Claude setelah PO menolak upah yang turun dan potongan yang naik
 - Yang tidak membantu: upah tetap 50% sampai 80% tanpa belanja baru, upah hanya untuk satu atau dua kerja per hari, festival belanja saat uang banyak, dan bonus upah saat uang sedikit.
 - Pilihan lain yang setara secara hitungan dengan CR-021: upah pokok 50% dan potongan 15% sejak awal, lalu bonus upah dan diskon potongan saat uang sedikit. Jumlah yang diterima pemain sama.
 
-[Hasil lengkap](hasil.txt).
+## Setelah PO memilih upah tetap dan belanja berguna (10:51)
+
+Belanja dibagi dua: barang harian 75 RC dan barang besar mingguan (200 sampai 6.400 RC, barang termahal yang mampu dibeli). Pemain selalu menyisakan 300 RC. Upah penuh, potongan 5%. Tabel memakai 80 pasar dengan benih yang tidak dipakai saat memilih harga. [harian.json](harian.json), [hasil](hasil-harian.txt).
+
+| Rancangan | Lama / gabungan / penuh | Uang hari 180/60 | Bagian 10% teratas |
+|---|---:|---:|---:|
+| Semua mau barang harian, tanpa barang besar | 58 / 65 / 20 | 1,03 | 20% |
+| 90% mau barang harian, tanpa barang besar | 5 / 7 / 0 | 1,35 | 44% |
+| 90% mau barang harian, semua kadang membeli barang besar | 39 / 46 / 9 | 1,05 | 23% |
+| 70%, sama | 21 / 25 / 7 | 1,08 | 28% |
+| 50%, sama | 9 / 12 / 2 | 1,12 | 29% |
+
+- **Belum ada yang lulus** (batas 72), menurut cara mana pun. Penumpukan jangka panjang sudah tertahan, tetapi uang per pemain masih bergoyang lebih dari 10% dalam empat pekan.
+- Pemain yang mau membeli barang harian mencobanya pada 90% hari hadir. Barang besar dicoba semua pemain dengan peluang 50% per pekan. Keduanya asumsi.
+- Barang besar membuat rancangan jauh lebih tahan terhadap pemain yang menolak barang harian.
+- Lima perilaku memilih barang dan praktik memberi 58 sampai 60 menurut syarat lama pada baris pertama, 65 sampai 73 gabungan dan 17 sampai 22 penuh.
+- Cara penuh (OQ-164) menambahkan kembali uang pemain yang berhenti. Sekitar 5% pemain diganti tiap empat pekan, sehingga pasar yang seimbang tetap terbaca tumbuh sekitar 5%. Pada rancangan ini angka tanpa koreksi lebih mendekati keadaan sebenarnya. Syarat tidak diubah. PO perlu memutuskan bila syaratnya akan diganti.
+- Pasar yang lebih besar lebih tenang. Pada saringan awal (barang 100 RC), syarat goyangan tanpa koreksi lolos di 16/16 pasar berisi 200 pemain dan 10/10 pasar berisi 400, tetapi hanya 7/20 pada 50 pemain.
+- Yang tidak membantu: harga yang naik tiap tingkat, potongan 10% dan dana hadiah mingguan.
+- Manfaat barang belum masuk model, termasuk tambahan EXP dan pengaruhnya pada sasaran 16 minggu.
+
+[Hasil awal](hasil.txt).

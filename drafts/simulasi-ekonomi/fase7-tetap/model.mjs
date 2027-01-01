@@ -441,10 +441,15 @@ export function simulate({size,minat,seed,x,alt=false,diagnosis}){
   function optional(a,dow){
     if(!x.pilihan || a.alt || !a.unlocked) return
     // Belanja sukarela yang harganya naik tiap tingkat. Pemain membeli hanya bila simpanannya cukup.
-    if(x.rumah && !dow && a.suka<x.rumah.suka && rumah()<(festival?x.festival.minat:x.rumah.minat)){
+    if(x.rumah && (x.rumah.harian || !dow) && a.suka<x.rumah.suka && rumah()<(festival?x.festival.minat:x.rumah.ragam?x.rumah.minat*(1-x.rumah.ragam*a.suka):x.rumah.minat)){
       // pilih: pemain mengambil barang termahal yang mampu dibeli dari katalog yang selalu berganti.
       const cost=x.rumah.pilih?x.rumah.harga.findLast(h=>h+x.rumah.sisa<=a.cash)??Infinity:x.rumah.harga[Math.min(a.tingkat,x.rumah.harga.length-1)]
       if(a.cash>=cost+x.rumah.sisa){book(a,'kosmetik',cost);a.tingkat++}
+    }
+    // Barang besar mingguan, juga dibeli pemain yang menolak barang harian.
+    if(x.besar && !dow && rumah()<x.besar.minat){
+      const cost=x.besar.harga.findLast(h=>h+x.besar.sisa<=a.cash)
+      if(cost) book(a,'kosmetik',cost)
     }
     if(!dow){
       const cost=cfg.kosmetik[a.cosmetic]
