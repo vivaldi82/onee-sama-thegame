@@ -1,0 +1,602 @@
+{
+  "akun": 100,
+  "pekerja": 20,
+  "checks": 12,
+  "pekan": [
+    {
+      "tahanDetik": 0,
+      "n": 300,
+      "p95ms": 74.098,
+      "maksMs": 78.806,
+      "detik": 0.506,
+      "aksiPerDetik": 592.898,
+      "hasil": {
+        "ok": 300
+      },
+      "55P03": 0,
+      "40P01": 0,
+      "lain": {
+        "n": 299,
+        "p95ms": 74.424,
+        "maksMs": 78.808
+      },
+      "tungguBersama": {
+        "n": 317,
+        "p95ms": 6.07,
+        "maksMs": 29.44
+      },
+      "tungguEksklusif": {
+        "n": 17,
+        "p95ms": 32.167,
+        "maksMs": 32.167
+      },
+      "baris": 1,
+      "sebelum": 100000000,
+      "ledger": 100000024,
+      "money": 100000024,
+      "sesudah": 100000300,
+      "checks": {},
+      "ok": true
+    },
+    {
+      "tahanDetik": 0,
+      "n": 300,
+      "p95ms": 35.215,
+      "maksMs": 56.592,
+      "detik": 0.419,
+      "aksiPerDetik": 716.304,
+      "hasil": {
+        "ok": 300
+      },
+      "55P03": 0,
+      "40P01": 0,
+      "lain": {
+        "n": 299,
+        "p95ms": 35.357,
+        "maksMs": 56.594
+      },
+      "tungguBersama": {
+        "n": 301,
+        "p95ms": 7.901,
+        "maksMs": 16.853
+      },
+      "tungguEksklusif": {
+        "n": 1,
+        "p95ms": 8.191,
+        "maksMs": 8.191
+      },
+      "baris": 1,
+      "sebelum": 100000300,
+      "ledger": 100000360,
+      "money": 100000360,
+      "sesudah": 100000600,
+      "checks": {},
+      "ok": true
+    },
+    {
+      "tahanDetik": 0,
+      "n": 300,
+      "p95ms": 31.389,
+      "maksMs": 51.577,
+      "detik": 0.389,
+      "aksiPerDetik": 770.239,
+      "hasil": {
+        "ok": 300
+      },
+      "55P03": 0,
+      "40P01": 0,
+      "lain": {
+        "n": 299,
+        "p95ms": 31.507,
+        "maksMs": 51.579
+      },
+      "tungguBersama": {
+        "n": 301,
+        "p95ms": 7.249,
+        "maksMs": 11.493
+      },
+      "tungguEksklusif": {
+        "n": 1,
+        "p95ms": 6.67,
+        "maksMs": 6.67
+      },
+      "baris": 1,
+      "sebelum": 100000600,
+      "ledger": 100000660,
+      "money": 100000660,
+      "sesudah": 100000900,
+      "checks": {},
+      "ok": true
+    },
+    {
+      "tahanDetik": 0,
+      "n": 300,
+      "p95ms": 31.739,
+      "maksMs": 48.962,
+      "detik": 0.384,
+      "aksiPerDetik": 781.3,
+      "hasil": {
+        "ok": 300
+      },
+      "55P03": 0,
+      "40P01": 0,
+      "lain": {
+        "n": 299,
+        "p95ms": 31.807,
+        "maksMs": 48.963
+      },
+      "tungguBersama": {
+        "n": 301,
+        "p95ms": 8.074,
+        "maksMs": 14.098
+      },
+      "tungguEksklusif": {
+        "n": 1,
+        "p95ms": 7.551,
+        "maksMs": 7.551
+      },
+      "baris": 1,
+      "sebelum": 100000900,
+      "ledger": 100000960,
+      "money": 100000960,
+      "sesudah": 100001200,
+      "checks": {},
+      "ok": true
+    },
+    {
+      "tahanDetik": 0,
+      "n": 300,
+      "p95ms": 32.019,
+      "maksMs": 44.425,
+      "detik": 0.385,
+      "aksiPerDetik": 778.602,
+      "hasil": {
+        "ok": 300
+      },
+      "55P03": 0,
+      "40P01": 0,
+      "lain": {
+        "n": 299,
+        "p95ms": 32.08,
+        "maksMs": 44.428
+      },
+      "tungguBersama": {
+        "n": 302,
+        "p95ms": 7.606,
+        "maksMs": 7.934
+      },
+      "tungguEksklusif": {
+        "n": 2,
+        "p95ms": 10.642,
+        "maksMs": 10.642
+      },
+      "baris": 1,
+      "sebelum": 100001200,
+      "ledger": 100001260,
+      "money": 100001260,
+      "sesudah": 100001500,
+      "checks": {},
+      "ok": true
+    },
+    {
+      "tahanDetik": 0,
+      "n": 300,
+      "p95ms": 34.808,
+      "maksMs": 49.065,
+      "detik": 0.383,
+      "aksiPerDetik": 782.73,
+      "hasil": {
+        "ok": 300
+      },
+      "55P03": 0,
+      "40P01": 0,
+      "lain": {
+        "n": 299,
+        "p95ms": 34.83,
+        "maksMs": 49.066
+      },
+      "tungguBersama": {
+        "n": 301,
+        "p95ms": 7.294,
+        "maksMs": 14.489
+      },
+      "tungguEksklusif": {
+        "n": 1,
+        "p95ms": 7.51,
+        "maksMs": 7.51
+      },
+      "baris": 1,
+      "sebelum": 100001500,
+      "ledger": 100001560,
+      "money": 100001560,
+      "sesudah": 100001800,
+      "checks": {},
+      "ok": true
+    },
+    {
+      "tahanDetik": 0,
+      "n": 300,
+      "p95ms": 31.501,
+      "maksMs": 48.461,
+      "detik": 0.375,
+      "aksiPerDetik": 799.378,
+      "hasil": {
+        "ok": 300
+      },
+      "55P03": 0,
+      "40P01": 0,
+      "lain": {
+        "n": 299,
+        "p95ms": 31.508,
+        "maksMs": 48.463
+      },
+      "tungguBersama": {
+        "n": 302,
+        "p95ms": 7.786,
+        "maksMs": 11.484
+      },
+      "tungguEksklusif": {
+        "n": 2,
+        "p95ms": 11.536,
+        "maksMs": 11.536
+      },
+      "baris": 1,
+      "sebelum": 100001800,
+      "ledger": 100001860,
+      "money": 100001860,
+      "sesudah": 100002100,
+      "checks": {},
+      "ok": true
+    },
+    {
+      "tahanDetik": 0,
+      "n": 300,
+      "p95ms": 31.864,
+      "maksMs": 47.584,
+      "detik": 0.371,
+      "aksiPerDetik": 808.563,
+      "hasil": {
+        "ok": 300
+      },
+      "55P03": 0,
+      "40P01": 0,
+      "lain": {
+        "n": 299,
+        "p95ms": 31.866,
+        "maksMs": 47.585
+      },
+      "tungguBersama": {
+        "n": 301,
+        "p95ms": 7.27,
+        "maksMs": 14.328
+      },
+      "tungguEksklusif": {
+        "n": 1,
+        "p95ms": 6.34,
+        "maksMs": 6.34
+      },
+      "baris": 1,
+      "sebelum": 100002100,
+      "ledger": 100002160,
+      "money": 100002160,
+      "sesudah": 100002400,
+      "checks": {},
+      "ok": true
+    },
+    {
+      "tahanDetik": 0,
+      "n": 300,
+      "p95ms": 32.296,
+      "maksMs": 45.117,
+      "detik": 0.372,
+      "aksiPerDetik": 806.297,
+      "hasil": {
+        "ok": 300
+      },
+      "55P03": 0,
+      "40P01": 0,
+      "lain": {
+        "n": 299,
+        "p95ms": 32.487,
+        "maksMs": 45.119
+      },
+      "tungguBersama": {
+        "n": 302,
+        "p95ms": 8.591,
+        "maksMs": 12.559
+      },
+      "tungguEksklusif": {
+        "n": 2,
+        "p95ms": 11.513,
+        "maksMs": 11.513
+      },
+      "baris": 1,
+      "sebelum": 100002400,
+      "ledger": 100002460,
+      "money": 100002460,
+      "sesudah": 100002700,
+      "checks": {},
+      "ok": true
+    },
+    {
+      "tahanDetik": 0,
+      "n": 300,
+      "p95ms": 30.649,
+      "maksMs": 46.269,
+      "detik": 0.369,
+      "aksiPerDetik": 812.999,
+      "hasil": {
+        "ok": 300
+      },
+      "55P03": 0,
+      "40P01": 0,
+      "lain": {
+        "n": 299,
+        "p95ms": 30.675,
+        "maksMs": 46.27
+      },
+      "tungguBersama": {
+        "n": 301,
+        "p95ms": 7.257,
+        "maksMs": 14.869
+      },
+      "tungguEksklusif": {
+        "n": 1,
+        "p95ms": 6.496,
+        "maksMs": 6.496
+      },
+      "baris": 1,
+      "sebelum": 100002700,
+      "ledger": 100002760,
+      "money": 100002760,
+      "sesudah": 100003000,
+      "checks": {},
+      "ok": true
+    },
+    {
+      "tahanDetik": 1.5,
+      "n": 300,
+      "p95ms": 1526.563,
+      "maksMs": 1540.157,
+      "detik": 1.869,
+      "aksiPerDetik": 160.502,
+      "hasil": {
+        "ok": 300
+      },
+      "55P03": 0,
+      "40P01": 0,
+      "lain": {
+        "n": 299,
+        "p95ms": 1526.595,
+        "maksMs": 1540.159
+      },
+      "tungguBersama": {
+        "n": 302,
+        "p95ms": 1502.94,
+        "maksMs": 1506.467
+      },
+      "tungguEksklusif": {
+        "n": 2,
+        "p95ms": 1504.706,
+        "maksMs": 1504.706
+      },
+      "baris": 1,
+      "sebelum": 100003000,
+      "ledger": 100003060,
+      "money": 100003060,
+      "sesudah": 100003300,
+      "checks": {},
+      "ok": true
+    },
+    {
+      "tahanDetik": 3,
+      "n": 300,
+      "p95ms": 3057.243,
+      "maksMs": 3072.304,
+      "detik": 3.472,
+      "aksiPerDetik": 86.406,
+      "hasil": {
+        "ok": 300
+      },
+      "55P03": 2,
+      "40P01": 0,
+      "lain": {
+        "n": 299,
+        "p95ms": 3057.417,
+        "maksMs": 3072.305
+      },
+      "tungguBersama": {
+        "n": 321,
+        "p95ms": 1996.437,
+        "maksMs": 2001.143
+      },
+      "tungguEksklusif": {
+        "n": 19,
+        "p95ms": 1022.809,
+        "maksMs": 1022.809
+      },
+      "baris": 1,
+      "sebelum": 100003300,
+      "ledger": 100003360,
+      "money": 100003360,
+      "sesudah": 100003600,
+      "checks": {},
+      "ok": true
+    }
+  ],
+  "pg": "16.14",
+  "tanpaPenjaga": {
+    "guard": false,
+    "n": 750,
+    "p95ms": 41.018,
+    "maksMs": 84.235,
+    "detik": 1.221,
+    "aksiPerDetik": 614.238,
+    "hasil": {
+      "16": 250,
+      "ok": 500
+    },
+    "55P03": 0,
+    "40P01": 0,
+    "durasiTotalDetik": 9.141,
+    "fase": [
+      {
+        "fase": "tanpa sinyal",
+        "n": 250,
+        "p95ms": 57.698,
+        "maksMs": 84.235,
+        "aksiPerDetik": 571.21
+      },
+      {
+        "fase": "bot kembali",
+        "n": 250,
+        "p95ms": 40.466,
+        "maksMs": 41.361,
+        "aksiPerDetik": 643.767
+      },
+      {
+        "fase": "sinyal melewati tenggat baru",
+        "n": 250,
+        "p95ms": 36.275,
+        "maksMs": 37.279,
+        "aksiPerDetik": 632.884
+      }
+    ],
+    "jeda": 1,
+    "detikJeda": 6.221984,
+    "selangTepat": true,
+    "aktifSetelahPulih": 250,
+    "terlaluAwal": 250,
+    "tanpaKonfirmasi": 250,
+    "selesai": 500,
+    "checks": {},
+    "ok": false
+  },
+  "denganPenjaga": {
+    "guard": true,
+    "n": 1000,
+    "p95ms": 41.578,
+    "maksMs": 45.303,
+    "detik": 1.709,
+    "aksiPerDetik": 585.234,
+    "hasil": {
+      "16": 500,
+      "ok": 500
+    },
+    "55P03": 0,
+    "40P01": 0,
+    "durasiTotalDetik": 9.492,
+    "fase": [
+      {
+        "fase": "tanpa sinyal",
+        "n": 250,
+        "p95ms": 43.981,
+        "maksMs": 45.303,
+        "aksiPerDetik": 541.597
+      },
+      {
+        "fase": "bot kembali",
+        "n": 250,
+        "p95ms": 42.962,
+        "maksMs": 43.879,
+        "aksiPerDetik": 581.028
+      },
+      {
+        "fase": "sinyal melewati tenggat baru",
+        "n": 500,
+        "p95ms": 38.6,
+        "maksMs": 41.918,
+        "aksiPerDetik": 612.108
+      }
+    ],
+    "jeda": 1,
+    "detikJeda": 6.220086,
+    "selangTepat": true,
+    "aktifSetelahPulih": 500,
+    "terlaluAwal": 0,
+    "tanpaKonfirmasi": 0,
+    "selesai": 500,
+    "checks": {},
+    "ok": true
+  },
+  "normal": {
+    "n": 46748,
+    "p95ms": 70.594,
+    "maksMs": 268.053,
+    "detik": 90.037,
+    "aksiPerDetik": 519.21,
+    "hasil": {
+      "ok": 46748
+    },
+    "55P03": 0,
+    "40P01": 0,
+    "tahan": 0,
+    "bot": {
+      "n": 90,
+      "p95ms": 55.413,
+      "maksMs": 65.391
+    },
+    "bot55P03": {
+      "n": 0
+    },
+    "umurMaksDetik": 1.055918,
+    "jeda": 0,
+    "sinyalPemain": {
+      "n": 46748,
+      "p95ms": 0.041,
+      "maksMs": 68.739
+    },
+    "diBelakangBot": {
+      "n": 1518,
+      "p95ms": 49.925,
+      "maksMs": 68.739
+    },
+    "diBelakangBot55P03": {
+      "n": 0
+    },
+    "checks": {},
+    "ok": true
+  },
+  "lambat": {
+    "n": 22006,
+    "p95ms": 67.229,
+    "maksMs": 2099.021,
+    "detik": 65.019,
+    "aksiPerDetik": 338.455,
+    "hasil": {
+      "ok": 22006
+    },
+    "55P03": 2,
+    "40P01": 0,
+    "tahan": 13,
+    "bot": {
+      "n": 25,
+      "p95ms": 50.591,
+      "maksMs": 57.017
+    },
+    "bot55P03": {
+      "n": 13,
+      "p95ms": 2000.974,
+      "maksMs": 2000.974
+    },
+    "umurMaksDetik": 4.049515,
+    "jeda": 0,
+    "sinyalPemain": {
+      "n": 22006,
+      "p95ms": 0.034,
+      "maksMs": 2000.599
+    },
+    "diBelakangBot": {
+      "n": 449,
+      "p95ms": 45.818,
+      "maksMs": 61.206
+    },
+    "diBelakangBot55P03": {
+      "n": 258,
+      "p95ms": 1998.296,
+      "maksMs": 2000.599
+    },
+    "checks": {},
+    "ok": true
+  }
+}
