@@ -1,0 +1,145 @@
+{
+  "load": {
+    "postgres": "16.14",
+    "memoryBytes": 314572800,
+    "swapPlusMemoryBytes": 314572800,
+    "bagian": "23",
+    "players": 1000,
+    "seconds": 30,
+    "clients": 20,
+    "days": 28,
+    "activity": 5600000,
+    "trades": 112000,
+    "initial": {
+      "vacuum": "53100",
+      "serialMaintenance16MiB": {
+        "oomKill": 1,
+        "aloneMs": 7994,
+        "baseline": {
+          "actions": 21647,
+          "p95Ms": 40.2,
+          "maxMs": 117
+        }
+      }
+    },
+    "sharedBuffersMiB": 32,
+    "maxParallelMaintenanceWorkers": 0,
+    "runs": [
+      {
+        "aloneMs": 7994,
+        "baseline": {
+          "actions": 21904,
+          "p95Ms": 39.4,
+          "maxMs": 130
+        },
+        "concurrent": {
+          "actions": 21254,
+          "p95Ms": 44.5,
+          "maxMs": 117,
+          "scans": 2,
+          "maxScanMs": 16153
+        },
+        "cases": 3,
+        "oomKill": 0
+      },
+      {
+        "aloneMs": 7390,
+        "baseline": {
+          "actions": 22115,
+          "p95Ms": 40.3,
+          "maxMs": 128
+        },
+        "concurrent": {
+          "actions": 20228,
+          "p95Ms": 45,
+          "maxMs": 115,
+          "scans": 2,
+          "maxScanMs": 15362
+        },
+        "cases": 3,
+        "oomKill": 0
+      }
+    ],
+    "historyMissingLedger": 112000,
+    "liveMismatches": 0,
+    "checksAfterHistoryLedgerAdded": 12
+  },
+  "checks": {
+    "2": 12,
+    "3": 12,
+    "4": 12,
+    "5": 12,
+    "6": 12,
+    "7": 12,
+    "8": 12
+  },
+  "trials": {
+    "3.dismiss": {
+      "closedUnseen": 25,
+      "newCase": 25
+    },
+    "3.prove": {
+      "staleRejected": 25,
+      "newCase": 25
+    },
+    "3.dismissFixed": {
+      "staleRejected": 25,
+      "newCase": 25
+    },
+    "4.shared": {
+      "missingSupplierLink": 50
+    },
+    "4.reverse": {
+      "bothRecorded": 50
+    },
+    "4.sharedFixed": {
+      "bothRecorded": 50
+    },
+    "5.buy": {
+      "blocked": 25,
+      "playedFirst": 25
+    },
+    "5.sell": {
+      "blocked": 25,
+      "playedFirst": 25
+    },
+    "5.ask": {
+      "blocked": 25,
+      "playedFirst": 25
+    },
+    "5.handIn": {
+      "blocked": 25,
+      "playedFirst": 25
+    },
+    "6.original": {
+      "newBlock": 25,
+      "free": 25
+    },
+    "6.fixed": {
+      "newBlock": 50
+    },
+    "7.cancel": {
+      "creditNoReward": 25,
+      "rejected": 25
+    },
+    "7.full": {
+      "creditNoReward": 25,
+      "rejected": 25
+    },
+    "7.expire": {
+      "creditNoReward": 25,
+      "rejected": 25
+    },
+    "8.collect": {
+      "oldGained": 25,
+      "rolledBack": 25
+    }
+  },
+  "evidence": {
+    "players": 240,
+    "trades": 601,
+    "cases": 198,
+    "overlap": 159,
+    "pairs": 239
+  }
+}
