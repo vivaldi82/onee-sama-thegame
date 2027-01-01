@@ -40,4 +40,16 @@ Belanja dibagi dua: barang harian 75 RC dan barang besar mingguan (200 sampai 6.
 - Yang tidak membantu: harga yang naik tiap tingkat, potongan 10% dan dana hadiah mingguan.
 - Manfaat barang belum masuk model, termasuk tambahan EXP dan pengaruhnya pada sasaran 16 minggu.
 
+## Setelah level 50
+
+Sekitar 90% pemain dalam model berada di level 50 pada hari ke-180. Titipan dan bekal belajar hanya memberi EXP, dan EXP di atas level 50 disimpan untuk rilis berikutnya (CR-012). Minat pada keduanya bisa turun. 80 pasar, 90% pemain mau bekal, bekal memberi 50 EXP profesi. [batas50.json](batas50.json), [hasil](hasil-batas50.txt).
+
+| Minat setelah level 50 | CR-021: lama / gabungan / penuh | Uang 180/60 | Belanja: lama / gabungan / penuh | Uang 180/60 |
+|---|---:|---:|---:|---:|
+| Tetap | 34 / 58 / 76 | 1,09 | 40 / 45 / 9 | 1,05 |
+| Separuh | 11 / 36 / 7 | 1,36 | 13 / 22 / 3 | 1,16 |
+| Hilang | 0 / 1 / 1 | 1,89 | 1 / 1 / 1 | 1,44 |
+
+Kelemahan ini juga berlaku pada rancangan yang diuji TASK-072 sampai TASK-074. Uji itu menganggap minat tidak pernah turun. Hadiah titipan dan barang yang dijual perlu tetap diinginkan setelah level 50. Tambahan 50 EXP dari bekal hampir tidak mengubah hari mencapai level 25 (9 dan 11 hari).
+
 [Hasil awal](hasil.txt).

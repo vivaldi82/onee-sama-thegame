@@ -1,0 +1,101 @@
+{
+ "CR-021, minat setelah level 50 1": {
+  "minat50": 1
+ },
+ "CR-021, minat setelah level 50 0.5": {
+  "minat50": 0.5
+ },
+ "CR-021, minat setelah level 50 0": {
+  "minat50": 0
+ },
+ "belanja, minat setelah level 50 1": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "expHarian": 200,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1,
+   "exp": 50,
+   "mentok": 0
+  },
+  "besar": {
+   "minat": 0.5,
+   "harga": [
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  },
+  "minat50": 1
+ },
+ "belanja, minat setelah level 50 0.5": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "expHarian": 200,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1,
+   "exp": 50,
+   "mentok": 0
+  },
+  "besar": {
+   "minat": 0.5,
+   "harga": [
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  },
+  "minat50": 0.5
+ },
+ "belanja, minat setelah level 50 0": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "expHarian": 200,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1,
+   "exp": 50,
+   "mentok": 0
+  },
+  "besar": {
+   "minat": 0.5,
+   "harga": [
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  },
+  "minat50": 0
+ }
+}

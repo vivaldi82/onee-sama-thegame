@@ -387,7 +387,7 @@ export function simulate({size,minat,seed,x,alt=false,diagnosis}){
     tahapUji.undi[tahap]++
     if(!a.turns || a.alt) return
     titipan.hadir++
-    if(snack()>=x.titip) return
+    if(snack()>=x.titip*minat50(a)) return
     titipan.coba++
     const budget=a.cash-x.ongkos
     for(let i=0;i<4;i++){
@@ -438,13 +438,15 @@ export function simulate({size,minat,seed,x,alt=false,diagnosis}){
     }
     titipan.kosong++
   }
+  // EXP di atas level 50 hanya disimpan untuk rilis berikutnya, sehingga minat pada titipan dan bekal bisa turun.
+  const minat50=a=>a.path.level>=50?x.minat50??1:1
   function optional(a,dow){
     if(!x.pilihan || a.alt || !a.unlocked) return
     // Belanja sukarela yang harganya naik tiap tingkat. Pemain membeli hanya bila simpanannya cukup.
-    if(x.rumah && (x.rumah.harian || !dow) && a.suka<x.rumah.suka && rumah()<(festival?x.festival.minat:x.rumah.ragam?x.rumah.minat*(1-x.rumah.ragam*a.suka):x.rumah.minat)){
+    if(x.rumah && (x.rumah.harian || !dow) && a.suka<x.rumah.suka && rumah()<(festival?x.festival.minat:x.rumah.ragam?x.rumah.minat*(1-x.rumah.ragam*a.suka):x.rumah.minat*minat50(a))){
       // pilih: pemain mengambil barang termahal yang mampu dibeli dari katalog yang selalu berganti.
       const cost=x.rumah.pilih?x.rumah.harga.findLast(h=>h+x.rumah.sisa<=a.cash)??Infinity:x.rumah.harga[Math.min(a.tingkat,x.rumah.harga.length-1)]
-      if(a.cash>=cost+x.rumah.sisa){book(a,'kosmetik',cost);a.tingkat++}
+      if(a.cash>=cost+x.rumah.sisa){book(a,'kosmetik',cost);a.tingkat++;if(x.rumah.exp)gain(a,x.rumah.exp)}
     }
     // Barang besar mingguan, juga dibeli pemain yang menolak barang harian.
     if(x.besar && !dow && rumah()<x.besar.minat){

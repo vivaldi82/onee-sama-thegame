@@ -1,0 +1,7 @@
+rancangan | perilaku | lulus lama/gabungan/penuh dari 80 | ... | saldo Miner Blacksmith Jewelcraft Alchemy Builder
+CR-021, minat setelah level 50 1 | acak | 34/58/76 | uang180/60 1.09 | saldo 896>967 | top10 0.47 | 1.07 1.17 1.00 0.87 0.90 | hari 9/11 | tk 0.0 | goyang rata2 0.034 <=20%:80 | fest/bonus 0/0 | gagal stabil:22 level:15 kas:30
+CR-021, minat setelah level 50 0.5 | acak | 11/36/7 | uang180/60 1.36 | saldo 939>1272 | top10 0.44 | 1.01 1.38 0.91 0.83 0.86 | hari 9/12 | tk 0.0 | goyang rata2 0.089 <=20%:80 | fest/bonus 0/0 | gagal stabil:38 panjang:13 selisih:2 level:29 kas:35
+CR-021, minat setelah level 50 0 | acak | 0/1/1 | uang180/60 1.89 | saldo 984>1862 | top10 0.40 | 0.91 1.48 0.89 0.84 0.87 | hari 9/13 | tk 0.0 | goyang rata2 0.186 <=20%:25 | fest/bonus 0/0 | gagal stabil:79 panjang:73 selisih:17 level:41 kas:36
+belanja, minat setelah level 50 1 | acak | 40/45/9 | uang180/60 1.05 | saldo 263>276 | top10 0.24 | 1.13 1.07 0.95 0.96 0.90 | hari 9/11 | tk 23.3 | goyang rata2 0.070 <=20%:72 | fest/bonus 0/0 | gagal stabil:35 level:13 kas:1
+belanja, minat setelah level 50 0.5 | acak | 13/22/3 | uang180/60 1.16 | saldo 322>373 | top10 0.26 | 1.11 1.22 0.90 0.87 0.89 | hari 9/12 | tk 21.9 | goyang rata2 0.083 <=20%:53 | fest/bonus 0/0 | gagal stabil:58 level:25 kas:4
+belanja, minat setelah level 50 0 | acak | 1/1/1 | uang180/60 1.44 | saldo 438>629 | top10 0.32 | 0.90 1.56 0.84 0.86 0.85 | hari 9/13 | tk 3.8 | goyang rata2 0.127 <=20%:10 | fest/bonus 0/0 | gagal stabil:79 panjang:32 selisih:14 level:34 kas:26

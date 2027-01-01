@@ -93,6 +93,7 @@ Bila pemain memilih praktik demi keuntungan sendiri, saldo Blacksmith hanya 0,63
 ## Risiko
 
 - Uang tetap stabil hanya bila pemain mencoba titipan pada sedikitnya 60% hari hadir. Pada 50% dan 55%, rancangan gagal. Kebiasaan pemain nyata belum diketahui.
+- Titipan hanya memberi EXP. Bila minat pemain turun separuh setelah level 50, rancangan lama ini lulus 11, 36 dan 7 dari 80 pasar (lama, gabungan, penuh) pada [hitungan ringan](../../drafts/simulasi-ekonomi/fase7-tetap/README.md). TASK-074 menganggap minat itu tetap.
 - Tambahan GAME-445 belum diuji Codex.
 - Akun utama yang dibantu akun tambahan menyimpan hampir dua kali saldo pembanding. TASK-071 memeriksanya.
 - Titipan menambah fitur pada lingkup yang dibekukan di Gate 3, termasuk tampilannya di Discord dan situs.
