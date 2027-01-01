@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-004 |
 | Title | Telemetry & Metrics Specification |
-| Version | 0.9 |
+| Version | 0.9.1 |
 | Status | Review |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -40,6 +40,10 @@ Semua batas berstatus usulan. Kolom Bermasalah memicu prosedur OS-ECO-001 §5 se
 - ECO-208 bagi Builder mengikuti arahan PO. Bagi empat profesi lain ini usulan.
 - ECO-209: batas sehat 30% ditetapkan PO (OQ-162). Batas 45% masih usulan.
 - ECO-211: batas 20% ditetapkan PO (OQ-162). Melewatinya berarti Owner memeriksa menurut OS-ECO-001 §5. OS-UX-005 perlu menambahkan angkanya.
+  - Rumus: jumlah saldo akun aktif dibagi jumlah akun aktif, dibanding nilai yang sama 120 hari permainan sebelumnya. Saldo mencakup uang bebas, beku dan yang disisihkan.
+  - Saldo akun tidak aktif tidak ikut, sama seperti pada ECO-209. Akun aktif mengikuti OQ-117 dan ditentukan ulang pada kedua tanggal.
+  - Nilai pembanding paling awal ialah hari ke-60, sehingga penilaian pertama jatuh pada hari ke-180.
+  - Simulasi yang menjadi dasar batas ini juga hanya menghitung saldo pemain yang masih bermain. Di sana pemain disebut tidak aktif setelah berhenti seterusnya, sedangkan di dashboard setelah 7 hari tanpa pekerjaan. Kembalinya pemain lama karena itu dapat menggeser angkanya. Uang seluruh akun tetap terlihat pada uang beredar dan ECO-201.
 - ECO-210 pada simulasi hampir selalu jauh di atas 10%, karena belanja pasar lebih besar daripada upah. Karena itu 30% dipakai sebagai peringatan awal.
 
 ## 2. Data minimum sebelum dinilai
@@ -90,6 +94,7 @@ Phase 6 perlu menjaga riwayat 35 hari tetap dapat dibaca tanpa membongkar arsip.
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9.1 | 2027-01-01 | Rumus ECO-211. Hanya saldo akun aktif yang dihitung |
 | 0.9 | 2027-01-01 | Siap ditinjau untuk Gate 5, tanpa perubahan batas |
 | 0.5 | 2027-01-01 | Batas ketimpangan dan pertumbuhan uang dari PO (OQ-162), ECO-211 |
 | 0.4 | 2027-01-01 | Kebutuhan data daftar dugaan akun ganda menurut CR-022 |
