@@ -644,7 +644,7 @@ create table day_close (
   day date primary key, -- Hari WIB
   money bigint not null, -- Jumlah saldo bebas dan sisihan semua akun
   top_money bigint not null, -- Saldo 10% akun aktif terkaya, jumlah akunnya dibulatkan ke atas (CR-020)
-  active_money bigint not null, -- Saldo semua akun aktif
+  active_money bigint not null, -- Saldo bebas dan sisihan semua akun aktif, termasuk akun yang dibekukan (ECO-211)
   median bigint not null, -- Saldo tengah akun aktif
   p90 bigint not null, -- Saldo persentil 90 akun aktif
   active integer not null, -- Akun aktif 7 hari

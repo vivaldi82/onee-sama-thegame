@@ -61,7 +61,7 @@ OS-ARC-001 §12 menyerahkan bentuk penyimpanan dua angka dashboard ke Phase 6. T
 | Waktu produksi dan profesi pembuat setiap unit | `lot` dan `unit`. Keduanya tidak berubah saat tumpukan dipecah, digabung atau berpindah pemilik |
 | Penyerahan pertama setiap unit | `item_move.first_sale` beserta waktunya |
 | Satu waktu hitung | Semua kueri satu tampilan dashboard berjalan dalam satu transaksi `REPEATABLE READ READ ONLY` |
-| Uang dan pemain aktif empat bulan sebelumnya (ECO-211) | `day_close` pada hari pembanding: `active_money` dan `active`. Saldo akun tidak aktif ialah `money` dikurangi `active_money`, sehingga kedua cara hitung dapat dipakai |
+| Uang dan pemain aktif 120 hari permainan sebelumnya (ECO-211) | `day_close` pada hari pembanding: `active_money` dibagi `active`. Daftar akunnya tidak diperlukan untuk angka ini. Bila perlu diperiksa, keanggotaannya dapat disusun lagi dari `day_player.worked` selama 7 hari sampai hari itu. Saldo akun tidak aktif ialah `money` dikurangi `active_money`, sehingga kedua cara hitung dapat dipakai |
 
 Ringkasan `day_*` tidak pernah dihapus atau dipadatkan. `day_close` hanya memakai satu baris per hari.
 
@@ -1176,7 +1176,7 @@ Dasar: FR-143, CR-020
 | `day` | date | Tidak |  | Hari WIB (kunci utama) |
 | `money` | bigint | Tidak |  | Jumlah saldo bebas dan sisihan semua akun |
 | `top_money` | bigint | Tidak |  | Saldo 10% akun aktif terkaya, jumlah akunnya dibulatkan ke atas (CR-020) |
-| `active_money` | bigint | Tidak |  | Saldo semua akun aktif |
+| `active_money` | bigint | Tidak |  | Saldo bebas dan sisihan semua akun aktif, termasuk akun yang dibekukan (ECO-211) |
 | `median` | bigint | Tidak |  | Saldo tengah akun aktif |
 | `p90` | bigint | Tidak |  | Saldo persentil 90 akun aktif |
 | `active` | integer | Tidak |  | Akun aktif 7 hari |
