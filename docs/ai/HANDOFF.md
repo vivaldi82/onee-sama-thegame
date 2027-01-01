@@ -9,7 +9,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Keadaan saat ini
 
 - Terakhir diperbarui: 2027-01-01 oleh Claude
-- **Phase 7 berjalan di cabang `claude/phase7-ekonomi`.** Draf ada di [`docs/06-economy/`](../06-economy/OS-ECO-001_Economy-Design-Document.md). Semua angkanya kandidat uji. [TASK-070](tasks/TASK-070-simulasi-ekonomi-rilis-pertama.md) selesai dengan 0 dari 40 pasar lulus. Uang terus menumpuk. PO memilih titipan harian dan upah menyesuaikan pada 2027-01-01 09:25 (OQ-163). Teksnya ada di [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md), berstatus Proposed. [TASK-072](tasks/TASK-072-uji-titipan-dan-upah.md) mengujinya dengan 10 dari 40 pasar lulus: uang hampir berhenti menumpuk, tetapi Blacksmith dan Builder terlalu untung. [TASK-073](tasks/TASK-073-uji-titipan-senilai.md) menguji perbaikannya (satu alat atau dua bahan): 35 dari 80 pasar menurut syarat lama dan 73 menurut syarat usulan, batas 72. PO memilih syarat usulan penuh pada 10:16 (OQ-164). Berikutnya [TASK-074](tasks/TASK-074-uji-tahap-diminta.md), lalu [TASK-071](tasks/TASK-071-celah-uang-dan-harga-acuan.md). Kebutuhan data untuk Phase 6 ada di OS-ECO-004 §3.
+- **Phase 7 berjalan di cabang `claude/phase7-ekonomi`.** Draf ada di [`docs/06-economy/`](../06-economy/OS-ECO-001_Economy-Design-Document.md). Semua angkanya kandidat uji. [TASK-070](tasks/TASK-070-simulasi-ekonomi-rilis-pertama.md) selesai dengan 0 dari 40 pasar lulus. Uang terus menumpuk. PO memilih titipan harian dan upah menyesuaikan pada 2027-01-01 09:25 (OQ-163). Teksnya ada di [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md), berstatus Proposed. [TASK-072](tasks/TASK-072-uji-titipan-dan-upah.md) mengujinya dengan 10 dari 40 pasar lulus: uang hampir berhenti menumpuk, tetapi Blacksmith dan Builder terlalu untung. [TASK-073](tasks/TASK-073-uji-titipan-senilai.md) menguji perbaikannya (satu alat atau dua bahan): 35 dari 80 pasar menurut syarat lama dan 73 menurut syarat usulan, batas 72. PO memilih syarat usulan penuh pada 10:16 (OQ-164). [TASK-074](tasks/TASK-074-uji-tahap-diminta.md) lulus menurut syarat itu: 75 dan 77 dari 80 pasar, sedangkan menurut syarat lama 36 dan 32. CR-021 menunggu pengesahan PO. Berikutnya [TASK-075](tasks/TASK-075-uji-praktik-alat.md) dan [TASK-071](tasks/TASK-071-celah-uang-dan-harga-acuan.md). Kebutuhan data untuk Phase 6 ada di OS-ECO-004 §3.
 - **CR-020 disetujui PO pada 2027-01-01 09:26 dan diterapkan. Draf Phase 10 masuk `main`.** [CR-020](../15-change-requests/CR-020-dashboard-dan-ukuran-ekonomi.md) menetapkan angka dashboard, ukuran target 10% (OQ-022) dan penundaan bonus server PO (OQ-012). Charter 1.3, OS-MVP-001 dan OS-MVP-002 1.2, SRS dan RTM 1.6 (158 FR, 869 blok kriteria termasuk NFR dan SEC), OS-SRS-002 1.4 dan OS-ARC-001 1.1. Draf UX di `docs/09-ux/` tetap belum boleh menjadi dasar kode.
 - Draf 45 cerita rilis pertama ada di [OS-UX-006](../09-ux/OS-UX-006_Story-Catalogue.md) 0.5. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) disetujui PO dan diterapkan: GDD 1.9, Rule Index 1.8, SRS dan RTM 1.5. [TASK-060](tasks/TASK-060-periksa-cerita.md#hasil-diisi-pelaksana) sudah dikerjakan Codex dan temuannya diterapkan Claude.
 - **Phase 6: rancangan data sudah di `main` sejak 2027-01-01 (PO, 09:25).** Enam dokumen berstatus Review 0.9 ada di [`docs/05-database/`](../05-database/OS-DB-001_Database-Specification.md): 47 tabel untuk 111 FR dan SEC rilis pertama. [Uji rancangan](../../drafts/uji-data/HASIL.md) lulus, dan riwayat padat memakai 8,7 byte per aksi. [TASK-065](tasks/TASK-065-uji-beban-pekan-dan-sinyal.md#hasil-diisi-pelaksana) (Codex) sudah ditinjau dan diterima Claude, sehingga uji beban yang disyaratkan Gate 4 sebelum Gate 5 sudah dijalankan. OS-DB-001 dan OS-DB-002 menjadi 0.9.1. Dokumen belum disahkan. Penyesuaian dari Phase 7 masuk sebelum Gate 6 ditutup.
@@ -60,6 +60,20 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2027-01-01 10:45 — Claude — Tinjauan TASK-074, CR-021 siap dinilai
+- Instruksi PO: tidak ada yang baru. Lanjutan dari "Oke lanjutkan simulasinya dengan Astra hingga hasilnya sesuai target" (09:56).
+- Dikerjakan oleh Claude: mengulang TASK-074, mencari sebab Blacksmith tertinggal saat praktik, menyaring perbaikannya, melengkapi CR-021, menyesuaikan TASK-071 dan menulis TASK-075. Codex mengerjakan TASK-074.
+- Berkas berubah: CR-021, OS-ECO-001 0.8, OS-ECO-003 0.9, TASK-071, TASK-075, `drafts/simulasi-ekonomi/fase7-praktik/`, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: tidak ada. `TANGGA_BIAYA_PASAR` menjadi ECO-046 karena nomor ECO-030 terpakai dua kali.
+- Berikutnya: PO menilai CR-021. Codex mengerjakan TASK-075 dan TASK-071.
+
+### 2027-01-01 — Codex — TASK-074, uji tahap titipan
+- Instruksi: brief TASK-074 dari Claude
+- Dikerjakan oleh Codex: memeriksa model Claude, memperbaiki undian harian, syarat tahap lain dan hitungan pekan berpotongan. Pengulangan 800 pasar uji dan 160 pembanding identik. Neraca uang, barang dan simpanan cocok.
+- Berkas berubah: [laporan dan simulasi](../../drafts/simulasi-ekonomi/titipan-tahap/HASIL.md), [TASK-074](tasks/TASK-074-uji-tahap-diminta.md#hasil-diisi-pelaksana).
+- Keputusan / OQ baru: tidak ada. Menurut OQ-164, acak lulus 75/80 dan termurah 77/80. Peluang mencoba terendah yang lulus di antara titik uji termurah 60%. Praktik demi keuntungan sendiri gagal pada saldo Blacksmith (0,73986).
+- Berikutnya: Claude meninjau TASK-074, lalu PO menilai CR-021.
 
 ### 2027-01-01 10:20 — Claude — Cara menilai simulasi ditetapkan
 - Instruksi PO: (10:16) memilih "Cara baru penuh" pada kartu "Pilih cara menilai apakah simulasi ekonomi sudah lulus".

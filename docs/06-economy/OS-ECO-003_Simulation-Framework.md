@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-003 |
 | Title | Economy Simulation Framework |
-| Version | 0.8 |
+| Version | 0.9 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -100,13 +100,27 @@ Penyaringan itu juga mengusulkan tiga perubahan syarat: saldo per akun dan waktu
 
 [TASK-073](../../drafts/simulasi-ekonomi/titipan-senilai/HASIL.md) meluluskan 35 dari 80 pasar menurut syarat lama, 51 bila bagian uang dan level 25 dinilai gabungan, dan 73 bila uang pemain yang berhenti juga dikembalikan ke hitungan kestabilan. Batasnya 72. PO memilih cara terakhir pada 2027-01-01 10:16 (OQ-164), sehingga cara itu menggantikan penilaian per pasar di §4 untuk tiga syarat tersebut. Angka menurut kedua cara lain tetap dilaporkan di setiap uji. Kelemahan terbesar ialah pembeli termurah (20 dari 80), yang ditangani oleh calon pada [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md).
 
+### Hasil TASK-074
+
+[TASK-074](../../drafts/simulasi-ekonomi/titipan-tahap/HASIL.md) memenuhi syarat OQ-164 pada kedua skenario wajib:
+
+| Pemain memilih barang | Syarat lama | Gabungan saja | Usulan penuh (menentukan) |
+|---|---:|---:|---:|
+| Acak | 36/80 | 56/80 | 75/80 |
+| Termurah | 32/80 | 55/80 | 77/80 |
+
+Batasnya 72. Menurut syarat lama, rancangan ini tidak lulus. Pengulangan dengan benih lain memberi hasil searah. Titipan perlu dicoba pada sedikitnya 60% hari hadir.
+
+Bila pemain memilih praktik demi keuntungan sendiri, saldo Blacksmith turun menjadi 0,63 sampai 0,74 kali rata-rata. [Hitungan ringan](../../drafts/simulasi-ekonomi/fase7-praktik/README.md) menunjukkan bahwa EXP praktik 1,5 kali untuk alat menaikkannya menjadi 1,12. TASK-075 memeriksanya.
+
 ## 6. Tugas
 
 1. [TASK-070](../ai/tasks/TASK-070-simulasi-ekonomi-rilis-pertama.md): simulasi rilis pertama selama 180 hari.
 2. [TASK-072](../ai/tasks/TASK-072-uji-titipan-dan-upah.md): uji penuh CR-021. Selesai, belum lulus.
 3. [TASK-073](../ai/tasks/TASK-073-uji-titipan-senilai.md): titipan yang nilainya setara antarprofesi. Selesai.
-4. [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md): titipan dengan tahap yang diminta.
-5. [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md): celah uang dan harga acuan. Dijalankan setelah TASK-074 ditinjau.
+4. [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md): titipan dengan tahap yang diminta. Selesai, lulus menurut OQ-164.
+5. [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md): celah uang dan harga acuan.
+6. [TASK-075](../ai/tasks/TASK-075-uji-praktik-alat.md): EXP praktik dengan alat.
 
 Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk dan tidak meramalkan perilaku pemain. Semua angka diperiksa lagi pada masa uji pemain.
 
@@ -114,6 +128,7 @@ Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9 | 2027-01-01 | Hasil TASK-074 dan TASK-075 |
 | 0.8 | 2027-01-01 | Keputusan PO atas OQ-164 |
 | 0.7 | 2027-01-01 | Hasil TASK-073, OQ-164 dan TASK-074 |
 | 0.6 | 2027-01-01 | Hasil TASK-072, penyebab ketimpangan dan TASK-073 |

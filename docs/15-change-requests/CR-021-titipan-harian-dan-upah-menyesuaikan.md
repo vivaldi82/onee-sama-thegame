@@ -6,13 +6,13 @@
 | Tanggal Diajukan | 2027-01-01 |
 | Pengaju | Claude, menurut pilihan PO atas OQ-163 |
 | Kelas | Major. Mengubah upah, potongan pasar dan quest harian, serta menambah lingkup rilis pertama. |
-| Requested Change | Terapkan teks di bawah pada Bab 02 dan Bab 18. |
+| Requested Change | Terapkan teks di bawah pada Bab 02, Bab 12 dan Bab 18. |
 | Reason | TASK-070 gagal di 40 dari 40 pasar. Upah `work` menambah uang jauh lebih cepat daripada yang keluar, dan pasar tidak membutuhkan cukup barang. |
 | Affected Systems | Upah `work`, potongan pasar, pembukaan pekan, quest harian dan penjualan semua profesi. |
 | Affected Documents | OS-GDD-001 sampai OS-GDD-003, Bab 02, 12 dan 18, OS-SRS-001 (FR-017, FR-020, FR-068, FR-103, FR-104 dan satu FR baru), OS-RTM-001, OS-SRS-002, OS-MVP-001, `docs/09-ux/`. |
-| Affected Requirements | GAME-056, GAME-057, GAME-059, GAME-063, GAME-064, GAME-444. Aturan baru: GAME-065, GAME-066, GAME-706 sampai GAME-710. |
+| Affected Requirements | GAME-056, GAME-057, GAME-059, GAME-063, GAME-064, GAME-444, GAME-445. Aturan baru: GAME-065, GAME-066, GAME-706 sampai GAME-710. |
 | Database Impact | Tabel `week` menyimpan jumlah pemain aktif dan tingkat upah. Satu jenis ledger baru untuk ongkos titipan (OS-DB-001 §4.2). Titipan memerlukan satu catatan per pemain dan hari dengan profesi yang diminta, unit yang diserahkan dan klaimnya. Rancangan rinci mengikuti setelah CR disetujui. |
-| Economy Impact | Lihat Hasil penyaringan. Uji penuh ada di [TASK-072](../ai/tasks/TASK-072-uji-titipan-dan-upah.md). |
+| Economy Impact | Lihat Hasil penyaringan. Uji penuh terakhir ada di [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md). |
 | Security Impact | Satu titipan per akun per hari, sekali bayar. Akun tambahan dapat memakai titipan untuk membeli barang akun utama, tetapi titipan tidak memberi uang. Jumlah pemain aktif dapat digelembungkan akun tambahan (ECO-105, TASK-071). |
 | Migration Required | Tidak ada. Belum ada implementasi. |
 | Player Communication | Belum ada rilis. Tingkat upah pekan berjalan perlu terlihat sebelum `work`. |
@@ -21,7 +21,7 @@
 | Related ADR | ADR-010, ADR-011 |
 | Implemented In | — |
 
-TASK-072 meluluskan 10 dari 40 pasar. Setelah itu jumlah barang pada GAME-706 diubah. TASK-073 menguji perubahan itu. Setelahnya tahap yang diminta dan potongan dua langkah ditambahkan. Persetujuan teks diminta setelah [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md), supaya PO menilai aturan bersama hasil ujinya.
+TASK-072 meluluskan 10 dari 40 pasar. Setelah itu jumlah barang pada GAME-706 diubah. TASK-073 menguji perubahan itu. Setelahnya tahap yang diminta dan potongan dua langkah ditambahkan. [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md) menguji rancangan itu dan memenuhi syarat OQ-164.
 
 ## Perubahan teks
 
@@ -44,11 +44,12 @@ Karena persentasenya sama, Intermediate tetap menerima upah lebih besar daripada
 | Aturan | Usulan |
 |---|---|
 | GAME-706, baru | "Setelah quest pemula selesai, Onee-sama menitipkan satu permintaan per hari. Titipan meminta barang graf buatan pemain lain dari satu profesi selain profesi aktif pemain: satu alat atau struktur, atau dua bahan sejenis dan setahap. Onee-sama juga menyebut tahap barang yang diminta hari itu. Profesi yang diminta bergilir, sehingga keempat profesi lain muncul sekali sebelum berulang." |
-| GAME-707, baru | "Pemain boleh menyerahkan jenis apa pun dari profesi dan tahap yang diminta. Bila tahap itu tidak ditawarkan dalam jumlah cukup, tahap lain diterima. Barang Toko, barang terikat, buatan sendiri dan alat yang sudah terpakai ditolak. Sisa paket boleh disimpan untuk titipan berikutnya." |
+| GAME-707, baru | "Pemain boleh menyerahkan jenis apa pun dari profesi dan tahap yang diminta. Bila pemain lain tidak menawarkan satu jenis barang pada tahap itu dalam jumlah cukup, tahap lain diterima. Kekurangan uang tidak membuka tahap lain. Barang Toko, barang terikat, buatan sendiri dan alat yang sudah terpakai ditolak. Sisa paket boleh disimpan untuk titipan berikutnya." |
 | GAME-708, baru | "Bila pasar tidak memiliki penawaran dari profesi yang diminta, pemain dapat berganti ke profesi lain pada giliran itu tanpa biaya." |
 | GAME-709, baru | "Saat diserahkan, barang keluar dari peredaran, pemain membayar `ONGKOS_TITIPAN` yang keluar dari ekonomi, dan menerima `EXP_TITIPAN` untuk pemain dan profesi aktif. Ketiganya terjadi bersama atau tidak sama sekali. Titipan tidak memberi uang." |
 | GAME-710, baru | "Titipan berganti pukul 00.00 WIB. Titipan yang terlewat tidak menumpuk dan tidak memberi hukuman. Dua penyerahan bersamaan hanya berlaku satu." |
 | GAME-059, tambahan | "ongkos titipan GAME-709" sebagai uang keluar |
+| GAME-445, tambahan (Bab 12) | "EXP praktik dengan alat buatan Blacksmith lebih besar daripada barang lain pada tahap yang sama." |
 | GAME-444, tambahan | "Titipan memberi EXP pemain dan EXP profesi aktif." |
 
 `EXP_TITIPAN` diambil dari EXP quest harian, sehingga jumlah EXP per hari tidak naik. Kandidatnya 200 untuk pekerjaan harian dan 100 untuk titipan.
@@ -74,9 +75,23 @@ Uang hampir berhenti menumpuk (hari 180/60 menjadi 1,21), tetapi saldo Alchemy, 
 
 [TASK-073](../../drafts/simulasi-ekonomi/titipan-senilai/HASIL.md) meratakan uang antarprofesi (0,94 sampai 1,15 kali rata-rata). Calon itu lulus 35 dari 80 pasar menurut syarat lama dan 73 menurut syarat yang diusulkan setelah hasil terlihat. Bila pemain selalu membeli barang termurah, hanya 20 yang lulus. [Hitungan ringan](../../drafts/simulasi-ekonomi/fase7-murah/README.md) menunjukkan bahwa menyebut tahap yang diminta menghilangkan kelemahan itu. PO memilih syarat yang diusulkan sebagai cara menilai (OQ-164).
 
+## Setelah TASK-074
+
+[TASK-074](../../drafts/simulasi-ekonomi/titipan-tahap/HASIL.md) menguji seluruh teks di atas kecuali tambahan GAME-445. Batas lulus 72 dari 80 pasar.
+
+| Pemain memilih barang | Syarat lama | Gabungan saja | Usulan penuh, pilihan PO (OQ-164) |
+|---|---:|---:|---:|
+| Acak | 36 | 56 | 75 |
+| Termurah | 32 | 55 | 77 |
+
+Rancangan ini tidak lulus menurut syarat lama. Saldo per akun tiap profesi sedikitnya 0,84 kali rata-rata pada kedua baris.
+
+Bila pemain memilih praktik demi keuntungan sendiri, saldo Blacksmith hanya 0,63 sampai 0,74 kali rata-rata, di bawah batas 0,75. Tambahan GAME-445 menaikkannya menjadi 1,12 pada [hitungan ringan](../../drafts/simulasi-ekonomi/fase7-praktik/README.md). [TASK-075](../ai/tasks/TASK-075-uji-praktik-alat.md) memeriksanya dengan benih baru.
+
 ## Risiko
 
-- Belum ada rancangan yang mencapai batas 90% pasar. TASK-074 menentukan apakah rancangan terakhir cukup.
-- Bila hanya sedikit pemain mengisi titipan, uang kembali menumpuk.
+- Uang tetap stabil hanya bila pemain mencoba titipan pada sedikitnya 60% hari hadir. Pada 50% dan 55%, rancangan gagal. Kebiasaan pemain nyata belum diketahui.
+- Tambahan GAME-445 belum diuji Codex.
+- Akun utama yang dibantu akun tambahan menyimpan hampir dua kali saldo pembanding. TASK-071 memeriksanya.
 - Titipan menambah fitur pada lingkup yang dibekukan di Gate 3, termasuk tampilannya di Discord dan situs.
 - Pemain baru ikut menerima upah rendah saat pemain lama memiliki banyak uang. Quest pemula dan hadiah tujuh hari tidak ikut turun.

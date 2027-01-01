@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-001 |
 | Title | Economy Design Document |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -63,7 +63,7 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-027 | `EXP_TITIPAN` | 100, dan quest harian turun menjadi 200 | A, CR-021 |
 | ECO-028 | `JUMLAH_TITIPAN` | 1 alat atau struktur, atau 2 bahan | A, CR-021, TASK-073 |
 | ECO-029 | `TAHAP_TITIPAN` | Dasar, lintas dan lanjutan tingkat 1 dengan peluang sama | A, CR-021, TASK-074 |
-| ECO-030 | `TANGGA_BIAYA_PASAR` | 10% mulai 105% acuan, 15% mulai 115% | A, CR-021, TASK-074 |
+| ECO-046 | `TANGGA_BIAYA_PASAR` | 10% mulai 105% acuan, 15% mulai 115% | A, CR-021, TASK-074 |
 | ECO-024 | `SALDO_MAKSIMUM`, `KAPASITAS_STOK`, `BATAS_TUMPUKAN` | Tidak dipakai | PO (OQ-040, OQ-041). Ukur pemusatan uang dahulu |
 
 ### Kerja, alat dan Builder
@@ -95,7 +95,7 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-051 | `EXP_SUMBER` pekerjaan dan `work` | 100. Lintas profesi 120, lanjutan tingkat 1 150 | Perbandingan 1 : 1,2 : 1,5 dari S |
 | ECO-052 | `EXP_SUMBER` quest harian | 300 untuk profesi dan pemain | A. Lihat hitungan di bawah |
 | ECO-053 | `TARGET_HARIAN` | 2 pekerjaan graf | S |
-| ECO-054 | EXP pemain dari praktik | 100 dasar, 200 lintas profesi, 300 lanjutan tingkat 1 | S dikali 10 |
+| ECO-054 | EXP pemain dari praktik | 100 dasar, 200 lintas profesi, 300 lanjutan tingkat 1. Alat buatan Blacksmith 1,5 kali | S dikali 10. Pengali alat: A, CR-021, TASK-075 |
 | ECO-055 | `KERJA_PRAKTIK`, `KERJA_SURPLUS`, `STOK_SURPLUS` | 2, 1, 2 | S |
 | ECO-056 | `BONUS_AWAL` | 500 EXP profesi | A. Setara satu hari bermain |
 | ECO-057 | `JENDELA_AKTIF` / `AMBANG_SEPI` | 7 hari / 5 pemain | A. 7 hari sama dengan definisi dashboard OQ-117. Lima ialah setengah rata-rata pada 50 pemain |
@@ -126,6 +126,7 @@ Saldo tidak direset setelah permainan dibuka. Bila simulasi menunjukkan perlu di
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.8 | 2027-01-01 | Pengali EXP praktik dengan alat. `TANGGA_BIAYA_PASAR` menjadi ECO-046 karena ECO-030 sudah milik `ENERGI_AKSI` |
 | 0.7 | 2027-01-01 | Kandidat `TAHAP_TITIPAN` dan `TANGGA_BIAYA_PASAR` |
 | 0.6 | 2027-01-01 | Kandidat setelah TASK-072, `JUMLAH_TITIPAN` baru |
 | 0.5 | 2027-01-01 | Kandidat parameter CR-021 |
