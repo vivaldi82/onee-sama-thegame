@@ -5,7 +5,7 @@
 - Dikerjakan oleh: Codex (GPT-6.3-Astra)
 - Reasoning effort: high
 - Skill: karpathy-guidelines, antislop, antislop-copywriting untuk laporan
-- Status: Menunggu PO memilih cara menilai. Jangan dijalankan sebelum baris "Syarat penentu" diisi
+- Status: Open
 
 ## Fase dan batas
 Fase aktif: Phase 7 dalam jendela desain bersama. Dilarang menulis angka ekonomi di kode atau konfigurasi produk dan menjanjikan besaran reward. Skrip ini alat bantu.
@@ -14,7 +14,7 @@ Fase aktif: Phase 7 dalam jendela desain bersama. Dilarang menulis angka ekonomi
 Menentukan apakah calon ini memenuhi syarat pada perilaku biasa dan pada pemain yang selalu membeli barang termurah. Satu validasi atas satu calon beku, tanpa penalaan.
 
 ## Syarat penentu
-- Pilihan PO: BELUM DIISI
+- Pilihan PO (2027-01-01 10:16 UTC+9, OQ-164): usulan penuh. Kedua syarat gabungan juga wajib terpenuhi.
 - Syarat dibekukan sebelum hasil dilihat. Laporkan ketiga penilaian berdampingan, apa pun pilihannya.
 
 ## Dokumen input

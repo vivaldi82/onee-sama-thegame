@@ -72,7 +72,7 @@ Uang hampir berhenti menumpuk (hari 180/60 menjadi 1,21), tetapi saldo Alchemy, 
 
 ## Setelah TASK-073
 
-[TASK-073](../../drafts/simulasi-ekonomi/titipan-senilai/HASIL.md) meratakan uang antarprofesi (0,94 sampai 1,15 kali rata-rata). Calon itu lulus 35 dari 80 pasar menurut syarat lama dan 73 menurut syarat yang diusulkan setelah hasil terlihat. Bila pemain selalu membeli barang termurah, hanya 20 yang lulus. [Hitungan ringan](../../drafts/simulasi-ekonomi/fase7-murah/README.md) menunjukkan bahwa menyebut tahap yang diminta menghilangkan kelemahan itu. Cara menilai kelulusan menunggu PO (OQ-164).
+[TASK-073](../../drafts/simulasi-ekonomi/titipan-senilai/HASIL.md) meratakan uang antarprofesi (0,94 sampai 1,15 kali rata-rata). Calon itu lulus 35 dari 80 pasar menurut syarat lama dan 73 menurut syarat yang diusulkan setelah hasil terlihat. Bila pemain selalu membeli barang termurah, hanya 20 yang lulus. [Hitungan ringan](../../drafts/simulasi-ekonomi/fase7-murah/README.md) menunjukkan bahwa menyebut tahap yang diminta menghilangkan kelemahan itu. PO memilih syarat yang diusulkan sebagai cara menilai (OQ-164).
 
 ## Risiko
 
