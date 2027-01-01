@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-005 |
 | Title | Onee-sama Owner Dashboard |
-| Version | 0.9 |
+| Version | 0.10 |
 | Status | Working Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-016 |
-| Related CR | CR-016 dan CR-020 |
+| Related CR | CR-016, CR-020 dan CR-021 |
 | Supersedes | — |
 
 # Dashboard Owner
@@ -56,7 +56,7 @@ Periode adalah 7 hari permainan terakhir termasuk hari ini, dimulai pukul 00.00 
 |---|---|---|---|
 | Uang beredar | M = jumlah saldo semua akun. Uang yang disisihkan dipisahkan dari saldo bebas dan beku sehingga setiap Rosa Coins dihitung sekali. Hadiah yang belum cair tidak ikut | Saldo dan sisihan, GAME-064 | Tidak dinilai sendiri. Lihat pertumbuhan pada §3 |
 | Uang masuk per hari | Jumlah upah `work`, quest pemula, hadiah tujuh hari dan hadiah permintaan Onee-sama, saat uangnya cair | Ledger, OS-GDD-003 | Menunggu Phase 7 |
-| Uang keluar per hari | Jumlah biaya pasar dan permintaan, pindah profesi, kosmetik serta barang Toko, saat dipotong. Pengembalian uang yang disisihkan tidak ikut | Ledger, OS-GDD-003 | Menunggu Phase 7 |
+| Uang keluar per hari | Jumlah potongan pasar dan permintaan, pindah profesi, barang Toko, bekal belajar, benda koleksi serta hiasan profil, saat uangnya keluar. Pengembalian uang yang disisihkan tidak ikut | Ledger, OS-GDD-003 | Menunggu Phase 7 |
 | Pemain aktif per profesi | Banyaknya akun berbeda yang bekerja sedikitnya sekali saat profesi itu aktif | Riwayat pekerjaan, OQ-117 dan OQ-122 | Menunggu Phase 7. OQ-019 hanya menetapkan 2 pemain per profesi per server |
 | Pendapatan rata-rata | Uang yang diterima dari pemain lain setelah potongan, ditambah hadiah uang permintaan Onee-sama, dibagi jumlah pemain aktif profesi itu. Penerimaan masuk ke profesi yang aktif saat uang diterima. Upah `work`, quest pemula, hadiah tujuh hari dan koreksi tidak ikut. Pengeluaran tidak dikurangkan | Ledger, FR-143, OQ-117 dan OQ-122 | Menunggu Phase 7. `TOLERANSI_PENDAPATAN` menilai pendapatan per energi, sehingga tidak dipakai di sini |
 | Harga rata-rata | Jumlah harga sebelum potongan dibagi jumlah unit, menurut jenis, tahap, tingkat dan mutu. Semua pembelian dalam periode ikut, termasuk untuk praktik | Pembelian penawaran pasar, OQ-123 | Menunggu Phase 7 |
@@ -70,6 +70,8 @@ Koreksi Owner bukan sumber atau pengeluaran permainan. Koreksi tampil terpisah a
 Bila kedua sisi berbeda, layar menampilkan "Catatan uang tidak cocok" di urutan pertama. Masalah ini tidak menunggu batas Phase 7. M awal dan M akhir dibaca dari saldo, bukan dihitung dari arus yang sedang diuji.
 
 FR-149 menghitung pemakaian perintah untuk setiap pemain. Angka itu tetap di halaman Pemain. Jumlah pemakaian seluruh pemain belum diminta dan tidak ditambahkan.
+
+Potongan pasar memakai persentase yang sama setiap pekan (CR-021). Perubahan jumlahnya berasal dari nilai penjualan, bukan dari tarif, sehingga saran pemeriksaan tidak menyebut tarif. Titipan mengeluarkan barang dari permainan tanpa memindahkan uang Onee-sama, jadi tidak muncul pada uang masuk atau keluar.
 
 ## 3. Tambahan dari CR-020
 

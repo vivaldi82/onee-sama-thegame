@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-002 |
 | Title | Command Catalogue |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
+| Last Updated | 2027-01-01 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | CR-016 dan CR-017. CR-019 belum ditulis |
+| Related CR | CR-016, CR-017 dan CR-021. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
 # Katalog command rilis pertama
@@ -35,11 +35,11 @@ Satu command dengan beberapa subcommand dihitung sebagai satu command global. Dr
 | `/work` | Bekerja untuk uang dan EXP | Harian | Ya | Ya | Umum |
 | `/craft` | Membuat barang | Harian | Ya | Ya | Umum |
 | `/market` | Membeli dan menjual paket | Harian | Tidak | Tidak | Pribadi |
-| `/quest` | Melihat target dan mengambil hadiah | Harian | Ya untuk mengambil hadiah hari pertama | Tidak | Pribadi |
+| `/quest` | Melihat target, mengisi titipan dan mengambil hadiah | Harian | Ya untuk mengambil hadiah hari pertama | Tidak | Pribadi |
 | `/profile` | Melihat perkembangan | Dasar | Tidak | Tidak | Pribadi |
 | `/bag` | Melihat dan mengatur barang | Dasar | Tidak | Tidak | Pribadi |
 | `/request` | Meminta barang atau memenuhi permintaan | Jual beli | Tidak | Tidak | Pribadi |
-| `/shop` | Membeli barang umum dan kosmetik | Jual beli | Tidak | Tidak | Pribadi |
+| `/shop` | Membeli barang umum, bekal belajar, koleksi dan hiasan | Jual beli | Tidak | Tidak | Pribadi |
 | `/profession` | Melihat dan berpindah profesi | Lanjutan | Tidak | Tidak | Pribadi |
 | `/exam` | Mengambil ujian level 25 | Lanjutan | Ya | Ya | Umum |
 | `/workshop` | Memasang peningkatan dan perawatan | Lanjutan | Tidak | Tidak | Pribadi |
@@ -94,10 +94,10 @@ Saran otomatis memuat enam pekerjaan graf untuk satu profesi, yaitu dua cabang p
 | Subcommand | Opsi | Isi |
 |---|---|---|
 | `browse` | `item`, `stage` opsional | Daftar penawaran dan tombol Beli paket ini. Hasil lanjutan menyebut tingkatnya |
-| `sell` | `item`, `amount`, `price` wajib | Pratinjau paket, potongan saat ini, aturan pekan penyelesaian dan uang bersih perkiraan |
+| `sell` | `item`, `amount`, `price` wajib | Pratinjau paket, potongan pasar dan uang bersih |
 | `mine` | Tidak ada | Penawaran aktif, masa tersisa dan tombol Tarik |
 
-Penolakan: saldo kurang, paket berubah atau habis, milik sendiri, barang terkunci atau terikat, stok bebas kurang, harga pecahan, harga tidak di atas biaya penuh, pekerjaan lanjutannya belum terbuka, batas penawaran, akun, fitur mati, maintenance. Sumber: FR-009, FR-018 sampai FR-020, FR-077, FR-078.
+Penolakan: saldo kurang, paket berubah atau habis, milik sendiri, barang terkunci atau terikat, stok bebas kurang, harga pecahan, harga tidak di atas potongannya, pekerjaan lanjutannya belum terbuka, batas penawaran, akun, fitur mati, maintenance. Sumber: FR-009, FR-018 sampai FR-020, FR-077, FR-078.
 
 Penawaran milik sendiri tetap dapat ditarik saat hanya fitur pasar yang dimatikan. Penarikan ditolak saat maintenance atau akun dibatasi. Barangnya tetap tersisih dengan aman.
 
@@ -107,14 +107,16 @@ Penawaran milik sendiri tetap dapat ditarik saat hanya fitur pasar yang dimatika
 |---|---|
 | Deskripsi | Lihat target hari ini dan ambil hadiahmu |
 | Opsi | Tidak ada |
-| Isi | Quest pemula, target harian, hadiah tujuh hari dan jumlah permintaan Onee-sama yang terbuka |
-| Tombol | Ambil hadiah harian tanggal n, Ambil hadiah hari ke-n, Lihat permintaan Onee-sama |
-| Penolakan | Target belum tercapai, belum bekerja hari ini, hari sudah berganti, sudah diambil, tujuh hadiah sudah selesai, akun, fitur mati, maintenance |
-| Sumber | FR-009, FR-102 sampai FR-104, FR-106, FR-107 |
+| Isi | Quest pemula, target harian, titipan hari ini, hadiah tujuh hari dan jumlah permintaan Onee-sama yang terbuka |
+| Tombol | Pilih barang titipan, Cari barang titipan di pasar, Ganti profesi titipan, Ambil hadiah harian tanggal n, Ambil hadiah hari ke-n, Lihat permintaan Onee-sama |
+| Penolakan | Target belum tercapai, belum bekerja hari ini, hari sudah berganti, sudah diambil, tujuh hadiah sudah selesai, titipan sudah diisi, barang titipan tidak sah, akun, fitur mati, maintenance |
+| Sumber | FR-009, FR-102 sampai FR-104, FR-106, FR-107, FR-159 |
 
 Hak hadiah harian tidak hangus, sehingga beberapa hak dapat siap bersamaan. Setiap hak tampil di baris sendiri dengan tanggal dan profesi yang akan menerima EXP. Pemain memilih mana yang diambil lebih dahulu. Kemajuan target hari ini tampil terpisah. Target harian hanya menghitung pekerjaan graf, bukan `/work`.
 
 Hadiah tujuh hari memerlukan satu pekerjaan graf atau `/work` pada tanggal WIB yang sama dengan klaimnya. Resep tambahan Builder tidak dihitung. Tanggal, urutan dan profesi diperiksa lagi saat klaim. Hadiah hari pertama menyebut barang untuk profesi yang sedang aktif sebelum pemain mengambilnya. Setelah hadiah ketujuh, bagian ini hilang.
+
+Titipan tampil setelah quest pemula selesai. Alurnya ada di [OS-UX-001 bagian 8.5](OS-UX-001_Discord-UX-Specification.md#85-titipan-harian). Titipan ditempatkan di `/quest` supaya jumlah command tidak bertambah. Penempatan ini usulan Claude.
 
 ### `/profile`
 
@@ -123,7 +125,7 @@ Hadiah tujuh hari memerlukan satu pekerjaan graf atau `/work` pada tanggal WIB y
 | Deskripsi | Lihat perkembangan pemain |
 | Opsi | `player` opsional |
 | Isi milik sendiri | Data publik, saldo, energi, hitungan kerja, jeda, semua cerita yang masih terbuka, bonus yang ditahan, EXP tertahan, pencapaian ujian tiap profesi dan ruang belajar |
-| Isi pemain lain | Level pemain, profesi aktif, level dan tingkat profesi, gelar dan kosmetik |
+| Isi pemain lain | Level pemain, profesi aktif, level dan tingkat profesi, gelar, kosmetik dan benda koleksi |
 | Tombol | Bagikan profil publik, Jawab cerita |
 | Sumber | FR-001, FR-010, FR-012, FR-007, FR-022, FR-069, FR-071, FR-108, FR-109 |
 
@@ -139,7 +141,7 @@ Hadiah tujuh hari memerlukan satu pekerjaan graf atau `/work` pada tanggal WIB y
 
 Tumpukan cocok bila jenis, cabang, tahap, tingkat, pembuat, asal, kegunaan dan ikatannya sama. Alat dan struktur tidak pernah menyatu, karena tiap unit punya kondisi dan riwayat sendiri. Penggabungan untuk menaikkan mutu (FR-031) belum masuk rilis pertama dan tidak memakai kata yang sama di layar.
 
-Penolakan: barang sedang ditawarkan, jumlah bukan angka bulat, melebihi stok bebas, tumpukan tidak cocok, barang sudah habis atau bukan milik pemain, alat berada di ruang belajar, maintenance. Kategori koleksi tidak ditampilkan karena temuan belum masuk rilis pertama. Sumber: FR-023 sampai FR-026, FR-032, FR-036, FR-156.
+Penolakan: barang sedang ditawarkan, jumlah bukan angka bulat, melebihi stok bebas, tumpukan tidak cocok, barang sudah habis atau bukan milik pemain, alat berada di ruang belajar, maintenance. Benda koleksi dari titipan dan Toko tampil di profil, bukan di tas, karena tidak dapat dipindahkan atau dipakai. Temuan belum masuk rilis pertama. Sumber: FR-023 sampai FR-026, FR-032, FR-036, FR-156.
 
 ### `/request`
 
@@ -155,17 +157,17 @@ Permintaan Onee-sama ada dua jenis. Permintaan barang mengambil barang sah buata
 
 Permintaan sendiri dapat ditarik saat hanya fitur ini yang dimatikan, dengan syarat yang sama seperti `/market`.
 
-Penolakan: syarat barang tidak cocok, jumlah tidak lengkap, milik sendiri, kuota habis, permintaan sudah ditutup, sudah pernah memenuhi permintaan Onee-sama itu, Owner atau staf ikut serta, mutu minimal belum diisi, pekerjaan lanjutannya belum terbuka, bayaran tidak di atas biaya penuh, batas permintaan, akun, fitur mati, maintenance. Sumber: FR-082, FR-083, FR-085 sampai FR-087.
+Penolakan: syarat barang tidak cocok, jumlah tidak lengkap, milik sendiri, kuota habis, permintaan sudah ditutup, sudah pernah memenuhi permintaan Onee-sama itu, Owner atau staf ikut serta, mutu minimal belum diisi, pekerjaan lanjutannya belum terbuka, bayaran tidak di atas potongannya, batas permintaan, akun, fitur mati, maintenance. Sumber: FR-082, FR-083, FR-085 sampai FR-087.
 
 ### `/shop`
 
 | Hal | Rancangan |
 |---|---|
-| Deskripsi | Beli barang umum dan kosmetik |
-| Opsi | `section`: barang atau kosmetik |
-| Isi | Harga, sisa jatah hari ini dan keterangan bahwa barang umum tidak berlaku untuk ujian, pekerjaan lanjutan atau permintaan Onee-sama. Pembelian memakai satu konfirmasi |
-| Penolakan | Jatah habis, jumlah melebihi sisa jatah, saldo kurang, kosmetik sudah dimiliki (OQ-145), akun, fitur mati, maintenance |
-| Sumber | FR-021, FR-022, FR-079 |
+| Deskripsi | Beli barang umum, bekal, koleksi dan hiasan |
+| Opsi | `section`: barang, bekal, koleksi atau hiasan |
+| Isi | Harga, sisa jatah hari ini dan keterangan bahwa barang umum tidak berlaku untuk ujian, pekerjaan lanjutan, permintaan atau titipan Onee-sama. Koleksi menyebut set dan tanggal pergantiannya. Pembelian memakai satu konfirmasi |
+| Penolakan | Jatah habis, jumlah melebihi sisa jatah, saldo kurang, bekal hari ini sudah dipakai, benda sudah di tingkat tertinggi, hiasan sudah dimiliki (UC-027), akun, fitur mati, maintenance |
+| Sumber | FR-021, FR-022, FR-079, FR-160 |
 
 Tahap barang umum setara dasar. Daftar pastinya mengikuti konfigurasi Phase 7 dan tidak memuat alat atau struktur.
 
@@ -206,7 +208,7 @@ Penolakan: barang tidak ada, bengkel sudah maksimal, bengkel belum maksimal untu
 |---|---|
 | Deskripsi | Belajar dari satu barang buatan profesi lain |
 | Opsi | `item` opsional |
-| Isi | Penawaran satuan yang sah, harga, hitungan, energi, potongan saat ini, aturan pekan penyelesaian, EXP pemain dan nasib barang |
+| Isi | Penawaran satuan yang sah, harga, hitungan, energi, potongan pasar, EXP pemain dan nasib barang |
 | Penolakan | Quest pemula belum selesai, barang tidak memenuhi syarat praktik, harga, unit atau biaya hitungan berubah, hitungan, energi atau saldo kurang, jeda, akun, fitur mati, maintenance |
 | Sumber | FR-003, FR-004, FR-026, FR-075 |
 
@@ -246,4 +248,4 @@ Sumber: FR-115, FR-116, FR-118. Saat maintenance, keduanya diterima dan ditindak
 | Bukti bahwa penundaan pribadi dan pesan umum terpisah berjalan | Uji coba di Discord sebelum OS-UX-001 disetujui |
 | Isi pilihan yang memakai angka ekonomi | Phase 7 |
 
-OQ-137 sudah diputuskan. OQ-144 sampai OQ-146 dicatat di [OS-UX-001 bagian 14](OS-UX-001_Discord-UX-Specification.md#14-keputusan-dan-pertanyaan-terbuka).
+OQ-137 sudah diputuskan. OQ-144 dan OQ-146 dicatat di [OS-UX-001 bagian 14](OS-UX-001_Discord-UX-Specification.md#14-keputusan-dan-pertanyaan-terbuka).

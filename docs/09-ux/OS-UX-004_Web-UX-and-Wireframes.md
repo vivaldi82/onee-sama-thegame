@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-004 |
 | Title | Web Admin UX Specification & Wireframes |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | Belum ada |
 | Related ADR | ADR-016 |
-| Related CR | CR-012, CR-013, CR-016 dan CR-017. CR-019 belum ditulis |
+| Related CR | CR-012, CR-013, CR-016, CR-017 dan CR-021. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
 # Rancangan situs dan aplikasi Owner
@@ -51,7 +51,7 @@ Menu berada di kiri (OQ-139). Kesembilan halaman selalu terlihat. Hak akses staf
 | Gagal | Menyebut data belum dimuat dan menyediakan Muat ulang. Data lama diberi waktu pembaruan |
 | Transaksi | Tombol terkunci setelah ditekan. Hasil ditampilkan setelah server menjawab |
 | Batas permintaan | Perubahan oleh pemain di situs berbagi jatah dengan command Discord. Perubahan di aplikasi Owner memakai jatah sendiri. Membaca halaman tidak memakai jatah. Pesan penolakan menyebut sisa tunggu (SEC-009) |
-| Sebelum setuju | Beli, pasang permintaan dan penuhi permintaan menampilkan potongan saat ini, pihak yang menanggung dan aturan pekan penyelesaian, sama seperti di Discord |
+| Sebelum setuju | Beli, pasang permintaan dan penuhi permintaan menampilkan potongan pasar dan pihak yang menanggungnya, sama seperti di Discord |
 | Data pemain lain | Hanya isi profil publik yang dikirim ke peramban, termasuk saat alamat halaman dibuka langsung |
 | Papan ketik | Semua kontrol dapat dicapai dengan Tab, dengan garis fokus yang jelas |
 | Status | Selalu ditulis dengan kata, tidak hanya warna |
@@ -103,7 +103,7 @@ Batas yang dipakai adalah 4,5:1 untuk teks biasa dan 3:1 untuk garis penanda. Sa
 
 ## 4. Halaman pemain
 
-[Sketsa interaktif](../../drafts/situs-pemain/situs-pemain.html) memperlihatkan halaman di bagian ini beserta keadaan khususnya: akhir pekan, pekan tanpa potongan, aksi ditolak, pasar atau papan ditutup, perawatan dan akun dibatasi. Angka dan nama di dalamnya hanya contoh. Bila sketsa berbeda dari dokumen ini, dokumen ini yang diikuti.
+[Sketsa interaktif](../../drafts/situs-pemain/situs-pemain.html) memperlihatkan halaman di bagian ini beserta keadaan khususnya: akhir pekan, barang titipan tidak dijual, aksi ditolak, pasar atau papan ditutup, perawatan dan akun dibatasi. Angka dan nama di dalamnya hanya contoh. Bila sketsa berbeda dari dokumen ini, dokumen ini yang diikuti.
 
 ### 4.1 Landing page
 
@@ -141,6 +141,10 @@ Batas yang dipakai adalah 4,5:1 untuk teks biasa dan 3:1 untuk garis penanda. Sa
 | Harian, tanggal ... untuk ... [Ambil]|
 | Hari ke-n, sampai ...         [Ambil]|
 +--------------------------------------+
+| Titipan hari ini                     |
+| 2 ... atau 2 ... buatan pemain lain  |
+|                       [Lihat titipan]|
++--------------------------------------+
 | Baru selesai                         |
 | Laku: barang ... uang bersih ...     |
 | Terpenuhi: permintaan ... waktu ...  |
@@ -161,6 +165,7 @@ Langkah yang hanya berjalan di Discord menyebut command yang harus dipakai.
 - Energi menampilkan jatah harian dan mingguan pada hari kerja. Pada akhir pekan hanya jatah mingguan yang tampil. Bila energi kurang, halaman menyebut jatah yang membatasi dan waktu terisinya menurut WIB.
 - Setiap hak hadiah harian tampil di baris sendiri dengan tanggal dan profesi penerima EXP. Pemain memilih urutan pengambilannya. Hak ini tidak hangus. Kemajuan target hari ini tampil terpisah dari hak yang sudah siap.
 - Hadiah tujuh hari menyebut batas pengambilannya, yaitu pergantian hari WIB. Tanggal, urutan dan profesi diperiksa lagi saat tombol ditekan. Setelah hadiah ketujuh, baris ini hilang.
+- Titipan hari ini tampil setelah quest pemula selesai (FR-159). Pop up-nya memuat profesi pembuat, tahap, hadiah dan waktu berakhir, lalu dua langkah: pilih barang dan pilih benda koleksi. Alur, barang yang ditolak dan pergantian profesi mengikuti [OS-UX-001 bagian 8.5](OS-UX-001_Discord-UX-Specification.md#85-titipan-harian). Cari di pasar membuka Pasar dengan jenis dan tahap yang sudah terisi. Setelah diserahkan, kartunya menyebut waktu titipan berikutnya. Titipan tidak masuk daftar langkah berikutnya karena kartunya sudah memiliki tombol dan boleh dilewati.
 - Baru selesai memuat barang laku dan permintaan yang terpenuhi. Isinya tetap ada walaupun kabar DM dimatikan, dan membukanya tidak mengirim DM lagi.
 
 Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (OQ-138). FR-106 belum menyebut kanalnya, sehingga penegasannya disiapkan lewat CR-019. Sebelum CR itu disahkan, baris ini hanya mengarahkan ke `/quest`. Sketsa menggambarkan keadaan setelah CR-019, yaitu dengan tombol Ambil di situs.
@@ -180,9 +185,9 @@ Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (O
 
 - Rincian, formulir dan persetujuan di semua halaman muncul sebagai pop up di tengah layar laptop (PO, 2027-01-01 09:54), bukan panel di sisi kanan. Pada ponsel, isinya naik dari bawah layar selebar layar. Pop up ditutup lewat tombol silang, Escape atau ketukan di luarnya.
 - Lihat paket membuka cabang, tahap, asal, potongan yang ditanggung penjual dan tombol Beli paket ini. Hasil lanjutan menyebut tingkatnya. Mutu hanya tampil pada alat dan struktur.
-- Potongan pekan ini, penanggungnya dan aturan bahwa pekan penyelesaian yang menentukan tampil sebelum pemain membeli, menjual, meminta atau menyerahkan. Batas harga terendah tetap memakai biaya pasar penuh pada pekan tanpa potongan (FR-020).
+- Potongan pasar, jumlahnya dan penanggungnya tampil sebelum pemain membeli, menjual, meminta atau menyerahkan. Persentasenya sama setiap pekan dan dibulatkan ke atas (GAME-063). Harga yang tidak lebih besar daripada potongannya ditolak (FR-020).
 - Alat dan struktur dibedakan lewat nomor seri, sisa pemakaian dan pembuat pada daftar, pilihan, konfirmasi dan Milikku. Barang yang bukan buatan pemain menyebut asalnya di tempat yang sama.
-- Barang umum dari Toko boleh dijual lagi di pasar (OQ-151). Label Barang Toko tampil pada kartu, daftar jualan dan tas, dan tetap ada setelah barangnya berpindah pemilik. Rincian paket menyebut bahwa barang itu tidak bisa dipakai untuk pekerjaan lanjutan, ujian atau permintaan Onee-sama.
+- Barang umum dari Toko boleh dijual lagi di pasar (OQ-151). Label Barang Toko tampil pada kartu, daftar jualan dan tas, dan tetap ada setelah barangnya berpindah pemilik. Rincian paket menyebut bahwa barang itu tidak bisa dipakai untuk pekerjaan lanjutan, ujian, permintaan atau titipan Onee-sama.
 - Harga, jumlah dan bayaran hanya menerima angka bulat. Titik diterima sebagai pemisah ribuan yang letaknya benar, sehingga `1.500` sah dan `1.5` ditolak tanpa mengubah stok atau saldo.
 - Penolakan setelah persetujuan menyebut sebab, akibat pada barang dan uang, serta langkah berikutnya. Isian formulir tetap ada bila penolakannya berupa batas permintaan (SEC-009).
 - Papan permintaan menempatkan permintaan Onee-sama paling atas dengan hadiah, sisa kuota dan tenggat.
@@ -197,7 +202,7 @@ Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (O
 
 ```
 +--------------------------------------+
-| [Bahan] [Alat] [Kosmetik] [Ruang belajar] |
+| [Bahan] [Alat] [Hiasan] [Ruang belajar] |
 | Cari ...                             |
 +--------------------------------------+
 | Nama x jumlah       Terkunci/Terikat |
@@ -217,7 +222,15 @@ Menghancurkan barang, saringan profesi pada pencarian pemain dan peringatan khus
 
 ### 4.5 Toko
 
-Dua bagian tampil terpisah: Barang umum dan Kosmetik. Barang umum menampilkan harga satuan, sisa jatah hari ini dan batas penggunaannya. Kosmetik menampilkan harga dan status sudah dimiliki. Kosmetik yang sudah dimiliki tidak punya tombol beli (OQ-145). Setiap pembelian memakai satu konfirmasi berisi jumlah, total harga dan sisa jatah. Bila jumlahnya melebihi sisa jatah, tidak ada yang terbeli. Pratinjau pada profil sendiri membantu pemain sebelum membeli, tetapi masih USULAN dari catatan situs. Tidak ada edisi musiman.
+Tiga bagian tampil terpisah: Barang umum, Koleksi dan Hiasan (FR-079, FR-160).
+
+| Bagian | Isi |
+|---|---|
+| Barang umum | Bekal belajar di paling atas dengan harga, EXP dan status sudah dipakai hari ini. Di bawahnya harga satuan barang umum, sisa jatah hari ini dan batas penggunaannya |
+| Koleksi | Nama set bulan ini, tanggal pergantian, sisa jatah hari ini dan semua benda beserta tingkat yang dimiliki. Pemain memilih bendanya sendiri. Rincian menyebut tingkat sesudah pembelian |
+| Hiasan | Harga dan status sudah dimiliki. Hiasan yang sudah dimiliki tidak punya tombol beli (UC-027). Pilihan dapat berganti, sedangkan yang sudah dibeli tetap dimiliki |
+
+Hiasan adalah nama yang dilihat pemain untuk kosmetik. Setiap pembelian memakai satu konfirmasi berisi jumlah, total harga dan sisa jatah. Bila jumlahnya melebihi sisa jatah, tidak ada yang terbeli. Pratinjau pada profil sendiri membantu pemain sebelum membeli, tetapi masih USULAN dari catatan situs. Tidak ada edisi musiman. Set koleksi yang berganti setiap bulan mengikuti GAME-712.
 
 ### 4.6 Profil dan pencarian
 
@@ -227,11 +240,13 @@ Dua bagian tampil terpisah: Barang umum dan Kosmetik. Barang umum menampilkan ha
 | Nama | gelar                         |
 | Level pemain | profesi aktif | tingkat|
 | Level tiap profesi                   |
+| Koleksi: benda dan tingkatnya        |
 | [Atur profil]  hanya milik sendiri   |
 +--------------------------------------+
 ```
 
 - Level pemain dan level profesi memakai label terpisah.
+- Koleksi tampil di profil sendiri dan profil pemain lain (GAME-714), termasuk benda dari set lama. Benda yang belum dimiliki tidak ditampilkan di sini.
 - Profil sendiri memuat pencapaian ujian tiap profesi, EXP yang tertahan dan jalan ke ruang belajar. Bila level profesi berhenti di 50, sisa EXP yang disimpan tetap terlihat.
 - Profil sendiri menambahkan pilihan gelar, kosmetik, bahasa dan pemberitahuan. Gelar dan kosmetik dapat dilepas lewat pilihan Tanpa gelar dan Tanpa kosmetik. Saldo tampil di Beranda dan kepala halaman, tidak pada profil publik.
 - Pencarian memuat satu kolom nama dan menampilkan semua yang cocok. Setiap hasil membuka profil publik orang itu. Hasil memuat nama, foto dan profesi aktif supaya dua nama yang sama dapat dibedakan.
