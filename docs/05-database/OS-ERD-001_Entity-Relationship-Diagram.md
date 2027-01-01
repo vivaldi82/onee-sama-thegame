@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-ERD-001 |
 | Title | Entity Relationship Diagram |
-| Version | 0.9.2 |
+| Version | 0.9.3 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016, ADR-017 |
-| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-021 |
+| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-021, CR-022, CR-023, CR-024 |
 | Supersedes | — |
 
 # Entity Relationship Diagram
@@ -151,6 +151,7 @@ erDiagram
 ```mermaid
 erDiagram
   player ||--o{ case_file : "bersangkutan"
+  case_file ||--o| suspicion : "bukti dugaan"
   case_file |o--o{ sanction : "dasar"
   sanction |o--o{ case_file : "dibanding"
   player ||--o{ sanction : "dikenai"

@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-001 |
 | Title | Discord UX Specification |
-| Version | 0.9 |
+| Version | 0.10 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -236,9 +236,9 @@ Setiap bagian menyebut bahwa koleksi dan hiasan hanya mengubah tampilan.
 
 ### 8.7 Keluhan dan banding
 
-`/report complaint` membuka formulir berisi jenis masalah dan cerita pemain. `/report appeal` tersedia bagi akun yang sedang ditangguhkan dan akun yang diblokir permanen. Banding atas blokir permanen hanya dapat diajukan satu kali untuk keputusan yang sama (GAME-822, CR-022). Formulirnya menyebut batas itu sebelum dikirim. Keduanya tetap dapat dipakai saat akun dibekukan. Product Owner memutuskan keduanya juga diterima saat maintenance dan ditindak setelahnya (OQ-137, FR-150). Saat maintenance, jawabannya menyebut bahwa kasus baru ditindak setelah perawatan selesai. Bila bot mati sepenuhnya, keduanya tidak dapat dikirim. Jawaban menyatakan bahwa Owner akan meninjau, tanpa menjanjikan hasil atau lama tunggu.
+`/report complaint` membuka formulir berisi jenis masalah dan cerita pemain. `/report appeal` tersedia bagi akun yang sedang ditangguhkan dan akun yang diblokir permanen. Banding atas blokir permanen hanya dapat diajukan satu kali untuk keputusan yang sama (GAME-822, CR-022). Formulirnya menyebut batas itu sebelum dikirim. Bila akun diblokir oleh lebih dari satu keputusan, pemain memilih keputusan yang diajukan banding. Daftarnya memuat waktu, sebab dan keadaan tiap keputusan: masih berlaku, bandingnya ditinjau, bandingnya ditolak atau sudah dibatalkan (OQ-169). Keduanya tetap dapat dipakai saat akun dibekukan. Product Owner memutuskan keduanya juga diterima saat maintenance dan ditindak setelahnya (OQ-137, FR-150). Saat maintenance, jawabannya menyebut bahwa kasus baru ditindak setelah perawatan selesai. Bila bot mati sepenuhnya, keduanya tidak dapat dikirim. Jawaban menyatakan bahwa Owner akan meninjau, tanpa menjanjikan hasil atau lama tunggu.
 
-Banding atas blokir permanen yang dikabulkan membuka akun dengan saldo dan barang yang tersisa. Pesannya menyebut bahwa penawaran yang sudah ditarik tidak dipasang lagi.
+Banding atas blokir permanen yang dikabulkan hanya membatalkan keputusan yang diajukan banding. Akun terbuka dengan saldo dan barang yang tersisa bila tidak ada keputusan blokir lain yang berlaku. Bila masih ada, akun tetap diblokir dan pesannya menyebut keputusan itu beserta cara mengajukan bandingnya (PO 2027-01-01, OQ-169). Pesannya menyebut bahwa penawaran yang sudah ditarik tidak dipasang lagi.
 
 Pemain tidak menerima kabar saat akunnya masuk daftar dugaan akun ganda. Bila pelanggaran terbukti, pesan sanksi menyebut pelanggarannya tanpa cara deteksi atau ambangnya (GAME-828, GAME-831).
 
@@ -256,7 +256,7 @@ Bila satu pembatasan berakhir, pesannya menyebut pembatasan itu dan yang masih b
 | Layanan sempat terputus lebih lama dari `BATAS_SINYAL` | Tenggat pasar, permintaan dan cerita yang tampil sudah digeser selama gangguan. Jeda, sanksi berwaktu dan pergantian hari tetap memakai waktu semula (FR-150) |
 | Satu fitur dimatikan | Nama fitur dan sisa tenggat yang dihentikan. Penawaran dan permintaan dapat ditarik oleh akun tanpa pembatasan, selama maintenance tidak aktif. Bila keduanya aktif, tenggat berjalan lagi setelah kedua penghentian berakhir |
 | Akun dibekukan atau ditangguhkan | Profil dan keluhan tetap tersedia. Tindakan yang mengubah nilai berhenti, termasuk menarik penawaran |
-| Akun diblokir permanen | Profil dan keluhan tetap tersedia, dan banding dapat diajukan satu kali. Tindakan yang mengubah nilai tertutup. Penawaran dan permintaannya sudah ditarik |
+| Akun diblokir permanen | Profil dan keluhan tetap tersedia, dan banding dapat diajukan satu kali untuk tiap keputusan. Tindakan yang mengubah nilai tertutup. Penawaran dan permintaannya sudah ditarik |
 | Bot ditambahkan ke server yang belum disetujui | Alasan bila bot dapat menulis, lalu bot keluar |
 
 Semua command dan tombol yang menjalankan aksi menampilkan keadaan sedang diproses lebih dahulu (bagian 3). Batas lamanya diuji lewat NFR-001 dan NFR-002.

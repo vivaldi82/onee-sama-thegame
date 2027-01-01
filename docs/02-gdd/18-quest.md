@@ -46,7 +46,7 @@ GAME-707 Pemain boleh menyerahkan jenis apa pun dari profesi dan tahap yang dimi
 
 GAME-708 Bila pasar tidak memiliki penawaran dari profesi yang diminta, pemain dapat berganti ke profesi lain pada giliran itu tanpa biaya (USULAN, CR-021).
 
-GAME-709 Saat diserahkan, barang keluar dari peredaran dan pemain menerima `EXP_TITIPAN` untuk pemain dan profesi aktif serta satu tingkat benda koleksi pilihannya dari set yang sedang berjalan. Semuanya terjadi bersama atau tidak sama sekali. Titipan tidak memberi uang (USULAN, CR-021). Bila semua benda set itu sudah mencapai `TINGKAT_KOLEKSI`, pemain memilih benda dari set lama yang belum penuh (PO 2027-01-01, OQ-168, CR-024).
+GAME-709 Saat diserahkan, barang keluar dari peredaran dan pemain menerima `EXP_TITIPAN` untuk pemain dan profesi aktif serta satu tingkat benda koleksi pilihannya dari set yang sedang berjalan. Semuanya terjadi bersama atau tidak sama sekali. Titipan tidak memberi uang (USULAN, CR-021). Bila semua benda set itu sudah mencapai `TINGKAT_KOLEKSI`, pemain memilih benda dari set lama yang belum penuh (PO 2027-01-01, OQ-168, CR-024). Setelah set bulan ini penuh, pemain juga boleh memilih benda set lama yang belum dimilikinya, dan benda itu mulai pada tingkat 1 (PO 2027-01-01, OQ-172, CR-025). Bila semua benda dari semua set sudah penuh, titipan tetap memberi `EXP_TITIPAN` tanpa kenaikan koleksi, dan pemain diberi tahu sebelum menyerahkan barang (PO 2027-01-01, OQ-170, CR-025).
 
 GAME-710 Titipan berganti pukul 00.00 WIB. Titipan yang terlewat tidak menumpuk dan tidak memberi hukuman. Dua penyerahan bersamaan hanya berlaku satu (USULAN, CR-021).
 

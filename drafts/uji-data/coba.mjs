@@ -169,7 +169,7 @@ await done('jenis uang baru')
   for (let i = 0; i < 12; i += 4) assert.deepEqual([...new Set(seen.slice(i, i + 4))].sort(), [1, 2, 3, 4, 5].filter(v => v !== me))
   assert.equal(await lv(2), 12)
   // alat: satu unit baru cukup. Buatan sendiri, Toko dan yang sudah terpakai ditolak
-  const unit = async (kind, maker, source = 1, dur = 20) => (await q(`insert into unit(action_id,made_at,maker_id,owner_id,durability,kind_id,quality,maker_profession,source) values(1,now(),$1::int,$2,$3,$4,1,case when $1::int is null then null else 1 end,$5) returning id`, [maker, p, dur, kind, source]))[0].id
+  const unit = async (kind, maker, source = 1, dur = 20) => (await q(`insert into unit(action_id,made_at,maker_id,owner_id,durability,kind_id,quality,maker_profession,source,used) values(1,now(),$1::int,$2,$3,$4,1,case when $1::int is null then null else 1 end,$5,$3<20) returning id`, [maker, p, dur, kind, source]))[0].id
   await late(); let v = (await a.errandOf(pool, p)).profession, [m] = await makers(v); const us = []
   for (const [mk, src, dur] of [[p, 1, 20], [null, 2, 20], [m, 1, 19]]) { us.push(await unit(40 + v, mk, src, dur)); await no({ unit: us.at(-1) }, 11) }
   us.push(await unit(40 + v, m)); assert.equal(ok(await all(Array.from({ length: 5 }, () => a.handIn(pool, p, 2, { unit: us[3] })))), 1)
@@ -183,8 +183,54 @@ await done('jenis uang baru')
   await late(); const s = [(await a.errandOf(pool, p)).profession]; s[1] = (await a.errandOf(pool, p, true)).profession; assert.notEqual(s[0], s[1])
   const left = (await q('select remaining r from errand where player_id=$1 order by day desc limit 1', [p]))[0].r; assert.ok(left.includes(s[0]) && !left.includes(s[1]))
   assert.equal(Number((await q("select -sum(coins_delta) n from ledger where player_id=$1 and kind in (35,36,37)", [p]))[0].n), 75 + 20 * 25 + 100)
+  // koleksi bulan ini penuh: set lama terbuka pada titipan, tidak di Toko. Selama satu benda belum penuh, set lama ditolak tanpa kehilangan barang
+  const fill = n => q('insert into collectible select $1,i,$3 from unnest($2::int[]) i on conflict(player_id,item) do update set level=excluded.level', [p, a.SET, n])
+  await fill(20); await q('update collectible set level=19 where player_id=$1 and item=4', [p]); await late(); v = (await a.errandOf(pool, p)).profession; [m] = await makers(v); await get(m, 10 + v, 2)
+  assert.equal((await a.handIn(pool, p, 101, { kind: 10 + v })).code, 34); assert.ok((await a.handIn(pool, p, 4, { kind: 10 + v })).ok); assert.equal(await lv(4), 20)
+  await late(); v = (await a.errandOf(pool, p)).profession; [m] = await makers(v); await get(m, 10 + v, 2); assert.equal((await a.handIn(pool, p, 4, { kind: 10 + v })).code, 34)
+  assert.equal(ok(await all(Array.from({ length: 5 }, () => a.handIn(pool, p, 101, { kind: 10 + v })))), 1); assert.equal(await lv(101), 1); assert.equal((await a.collect(pool, p, 101)).code, 34)
+  await late(); v = (await a.errandOf(pool, p)).profession; [m] = await makers(v); await get(m, 10 + v, 2); await q('update collectible set level=20 where player_id=$1 and item=101', [p])
+  assert.equal((await a.handIn(pool, p, 101, { kind: 10 + v })).code, 18); assert.ok((await a.handIn(pool, p, 102, { kind: 10 + v })).ok)
 }
 await done('titipan, bekal dan koleksi')
+// 9b. CR-023: satu pekerjaan untuk satu permintaan, alat belum terpakai, nilai tengah dan label Toko
+{
+  const p = 60, wk = (await q("select start::text s from week limit 1"))[0].s
+  const quest = async (hours, goal, kind = null, quota = 5) => (await q("insert into onee_quest(opened_at,due_at,reward_coins,action_id,week_start,goal_qty,quota,goal_kind) values(now(),now()+$1*interval '1 hour',7,1,$2,$3,$4,$5) returning id", [hours, wk, goal, quota, kind]))[0].id
+  const prog = async (...ids) => Promise.all(ids.map(async i => (await q('select progress n from onee_quest_player where quest_id=$1 and player_id=$2', [i, p]))[0]?.n ?? 0))
+  await q("update onee_quest set state=3,closed_action_id=1 where state=0")
+  const late = await quest(9, 3), soon = await quest(2, 2), goods = await quest(1, 1, 1), gone = await quest(1, 9); await q("update onee_quest set opened_at=now()-interval '3 hours',due_at=now()-interval '1 second' where id=$1", [gone])
+  const r = await all(Array.from({ length: 5 }, () => a.craft(pool, p, null, 1, 's:job1'))); assert.equal(ok(r), 1); assert.deepEqual(await prog(late, soon, goods, gone), [0, 1, 0, 0])
+  assert.equal((await q("select ref from activity where player_id=$1 and command=2 and result=0 order by id desc limit 1", [p]))[0].ref, soon)
+  await a.craft(pool, p, null, 1, undefined, late); assert.deepEqual(await prog(late, soon), [1, 1]); assert.equal((await a.craft(pool, p, null, 1, undefined, goods)).code, 28)
+  assert.equal((await a.fulfil(pool, p, soon)).code, 11); await a.craft(pool, p, null, 1); await a.craft(pool, p, null, 1); assert.deepEqual(await prog(late, soon), [2, 2])
+  const coins = async () => (await q('select coins c from player where id=$1', [p]))[0].c, c0 = await coins()
+  assert.equal(ok(await all(Array.from({ length: 5 }, () => a.fulfil(pool, p, soon)))), 1); assert.equal(await coins(), c0 + 7); assert.equal((await a.fulfil(pool, p, gone)).code, 15)
+  // satu tempat tersisa diperebutkan delapan pemain
+  const last = await quest(5, 1, null, 1); for (let i = 61; i < 69; i++) await a.craft(pool, i, null, 1, undefined, last)
+  assert.equal(ok(await all(Array.from({ length: 8 }, (_, i) => a.fulfil(pool, 61 + i, last)))), 1)
+  // alat terpakai ditolak tanpa efek, alat baru diterima
+  const tool = await quest(5, 1, 4), { unit: old } = await a.forge(pool, p, 4); await q('update unit set locked=true where owner_id=$1 and id<>$2', [p, old]); await a.craft(pool, p, null, 1); await q('update unit set locked=false where owner_id=$1', [p])
+  const { unit: fresh } = await a.forge(pool, p, 4); assert.equal((await q('select used from unit where id=$1', [old]))[0].used, true)
+  assert.equal((await a.fulfil(pool, p, tool, { unit: old })).code, 11); assert.equal((await q('select filled from onee_quest where id=$1', [tool]))[0].filled, 0); assert.ok((await a.fulfil(pool, p, tool, { unit: fresh })).ok)
+  // barang Toko: label bertahan setelah dipecah dan dijual dua kali, dan tidak diterima sebagai barang buatan pemain
+  const shop = await a.act(pool, { player: p, command: 91 }, async x => { await x.lock(p); const l = (await x.q('insert into lot(action_id,made_at,qty,kind_id,source) values($1,$2,5,3,2) returning id', [x.id, x.at])).rows[0].id
+    await x.addStack(p, l, 3, 5); x.move({ lot: l, to: p, qty: 5, reason: 1 }); return { l } }); assert.ok(shop.ok)
+  const pot = await quest(5, 1, 3); assert.equal((await a.fulfil(pool, p, pot)).code, 11)
+  const label = async o => (await q(`select shop from (${a.SHOP}) z where id=$1`, [o]))[0].shop
+  const o1 = (await a.sell(pool, p, 3, 3, 30)).offer; assert.ok(await label(o1)); await a.work(pool, 70); assert.ok((await a.buy(pool, 70, o1)).ok)
+  const o2 = (await a.sell(pool, 70, 3, 1, 12)).offer; assert.ok(await label(o2)); const o3 = (await a.sell(pool, p, 1, 1, 12)).offer; assert.ok(!(await label(o3))); await a.close(pool, o2, 2); await a.close(pool, o3, 2)
+  // nilai tengah: dihitung ulang dengan pecahan bulat di JavaScript
+  const ref = async (need, n = 20) => (await q(a.REF, [3, 2, 1, n, need]))[0], add = (i, g, n, via = 1) => q("insert into trade values(1000000000+$1::int,now()+$1::int*interval '1 second',$2,1,$3,$4,$5,3,2,1,$6)", [i, g, 1 + i % 4, 10 + i % 7, n, via])
+  for (let i = 0; i < 20; i++) await add(i, 20, 1)
+  await add(20, 200, 1); await add(21, 9999, 1, 3); let v = await ref(1); assert.deepEqual([v.n, v.price, v.sellers, v.buyers], [20, 20, 4, 7])
+  await q('delete from trade where action_id>=1e9'); for (let i = 0; i < 20; i++) await add(i, 20, 3); assert.equal((await ref(3)).price, 20); assert.equal((await ref(1)).price, 7)
+  for (let t = 0; t < 200; t++) { await q('delete from trade where action_id>=1e9'); const n = 2 + rnd(12), s = Array.from({ length: n }, () => [2 + rnd(90), rnd(9)]), need = rnd(9)
+    await q(`insert into trade select 1000000000+i,now()+i*interval '1 second',g,1,1,2,n,3,2,1,1 from unnest($1::int[],$2::int[]) with ordinality z(g,n,i)`, [s.map(z => z[0]), s.map(z => z[1])])
+    const o = s.sort((x, y) => x[0] * y[1] - y[0] * x[1]), [g1, q1] = o[(n + 1 >> 1) - 1], [g2, q2] = o[(n + 2 >> 1) - 1]; assert.equal((await ref(need)).price, Math.ceil((g1 * q2 + g2 * q1) * need / (2 * q1 * q2))) }
+  await q('delete from trade where action_id>=1e9')
+}
+await done('aturan CR-023')
 // 10. beban campuran 20 serentak, saldo dicatat pada waktu acak untuk diuji balik
 {
   const snaps = [], t0 = Date.now(), lat = [], err = {}; let n = 0, stop = false
@@ -233,7 +279,7 @@ await q("delete from activity where received_at<'2026-07-01'")
 await done('akun aktif dan pembulatan')
 // 11. hak akses
 for (const [role, sql] of [['game_bot', 'update ledger set coins_delta=1'], ['game_admin', 'delete from ledger'], ['game_bot', 'delete from activity'], ['game_admin', 'delete from item_move'], ['game_site', 'select * from owner_pin'], ['game_bot', 'select * from owner_pin'],
-  ['game_site', 'insert into correction(coins,origin_action_id,case_id,player_id) values(1,1,1,1)'], ['game_site', "insert into sanction(starts_at,action_id,player_id,kind) values(now(),1,1,1)"], ['game_site', 'update switch set closed=true'], ['game_site', 'update week set quest_reserved=0']]) {
+  ['game_site', 'insert into correction(coins,origin_action_id,case_id,player_id) values(1,1,1,1)'], ['game_site', "insert into sanction(starts_at,action_id,player_id,kind) values(now(),1,1,1)"], ['game_site', 'update switch set closed=true'], ['game_site', 'update week set quest_reserved=0'], ['game_site', 'select * from suspicion'], ['game_site', 'select * from case_file']]) {
   const c = await pool.connect(); await c.query('set role ' + role); await assert.rejects(c.query(sql), /permission denied/, role + ' ' + sql); await c.query('reset role'); c.release()
 }
 for (const sql of ['update player set coins=-1 where id=1', "insert into ledger values(1,now(),5,0,5,0,1,99,77,1)", "insert into ledger values(1,now(),5,0,5,0,1,99,1,1)",

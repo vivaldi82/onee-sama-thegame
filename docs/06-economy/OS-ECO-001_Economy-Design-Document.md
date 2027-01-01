@@ -2,8 +2,8 @@
 |---|---|
 | Document ID | OS-ECO-001 |
 | Title | Economy Design Document |
-| Version | 0.8.6 |
-| Status | Draft |
+| Version | 0.9 |
+| Status | Review |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
@@ -27,7 +27,7 @@ Dokumen pendamping: [hitungan uang masuk dan keluar](OS-ECO-002_Faucet-Sink-Mode
 
 ## 2. Hal yang perlu diputuskan setelah simulasi
 
-TASK-070 menunjukkan bahwa potongan pasar saja tidak menahan uang, bahkan pada 40%. PO memilih titipan harian, upah dan potongan tetap, serta Toko Onee-sama yang menjual bekal belajar, benda koleksi dan hiasan (OQ-163, OQ-165, CR-021). PO menyetujui CR-021 pada 2027-01-01 14:26. Calon ini lulus TASK-077 menurut OQ-166, tetapi tidak menurut ketiga cara penilaian lama. TASK-078, TASK-080 dan TASK-071 sudah selesai. PO menyetujui CR-022, CR-023 dan batas OQ-162 pada 2027-01-01. PO memutuskan OQ-087, OQ-097 dan OQ-168 pada hari yang sama (CR-024). OQ-082 menunggu koreksi pembandingnya. Karena potongan tetap, temuan 2 di bawah tidak berlaku lagi.
+TASK-070 menunjukkan bahwa potongan pasar saja tidak menahan uang, bahkan pada 40%. PO memilih titipan harian, upah dan potongan tetap, serta Toko Onee-sama yang menjual bekal belajar, benda koleksi dan hiasan (OQ-163, OQ-165, CR-021). PO menyetujui CR-021 pada 2027-01-01 14:26. Calon ini lulus TASK-077 menurut OQ-166, tetapi tidak menurut ketiga cara penilaian lama. TASK-078, TASK-080 dan TASK-071 sudah selesai. PO menyetujui CR-022, CR-023 dan batas OQ-162 pada 2027-01-01. PO memutuskan OQ-087, OQ-097 dan OQ-168 pada hari yang sama (CR-024). OQ-082 diputuskan pada pukul 21:01. Karena potongan tetap, temuan 2 di bawah tidak berlaku lagi.
 
 Keempat temuan ini berasal dari pembacaan aturan dan hitungan Claude. TASK-070 dan TASK-071 mengujinya sebelum PO memilih.
 
@@ -103,7 +103,7 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-056 | `BONUS_AWAL` | 500 EXP profesi | A. Setara satu hari bermain |
 | ECO-057 | `JENDELA_AKTIF` / `AMBANG_SEPI` | 7 hari / 5 pemain | A. 7 hari sama dengan definisi dashboard OQ-117. Lima ialah setengah rata-rata pada 50 pemain |
 | ECO-058 | `JEDA_PINDAH` | 7 hari, pembanding 5 | Arah beberapa hari: PO, OQ-002. Angka: A |
-| ECO-059 | `TOLERANSI_PENDAPATAN` | 30% dari upah rata-rata, pendapatan bersih per energi | S untuk 30%. Pembandingnya menunggu PO, OQ-082 |
+| ECO-059 | `TOLERANSI_PENDAPATAN` | 30% dari pendapatan bersih rata-rata kelima profesi, per energi | PO, OQ-082. Ukuran diusulkan setelah hasil uji pertama terlihat |
 
 PO menetapkan quest sebagai jalur utama bila quest harian dan titipan memberi sedikitnya 40% EXP profesi pemain reguler sampai level 25 (OQ-087). Hitungan lama di dokumen ini menulis separuh, tetapi [simulasi](../../drafts/simulasi-ekonomi/quest-utama/README.md) dengan EXP quest harian 200 hanya memberi 30%. Dengan 400 porsinya 40,6% sampai 40,9%, dan level 25 tercapai dalam 7 hari seperti arahan PO pada CR-003. Marginnya tipis, sehingga diperiksa lagi pada uji pemain. Uji ini dijalankan Claude pada 640 pasar, separuhnya dengan benih baru.
 
@@ -129,6 +129,7 @@ Saldo tidak direset setelah permainan dibuka. Bila simulasi menunjukkan perlu di
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9 | 2027-01-01 | Siap ditinjau untuk Gate 5. Pembanding `TOLERANSI_PENDAPATAN` diputuskan PO (OQ-082) |
 | 0.8.6 | 2027-01-01 | CR-024. Kandidat EXP quest harian naik dari 200 menjadi 400 |
 | 0.8.5 | 2027-01-01 | CR-022, CR-023 dan OQ-162 diputuskan PO |
 | 0.8.4 | 2027-01-01 | Hasil TASK-071. Kandidat `JUMLAH_ACUAN`, `TINGKAT_KOLEKSI` dan `PELUANG_MUTU` |

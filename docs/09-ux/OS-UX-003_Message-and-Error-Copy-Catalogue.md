@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-003 |
 | Title | Message & Error Copy Catalogue |
-| Version | 0.9 |
+| Version | 0.10 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -299,17 +299,20 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `akun.ditangguhkan_berat` | Kecurangan ini ceroboh dan merugikan semua orang yang bermain jujur. Akunmu ditangguhkan sampai {waktu} karena {pelanggaran}. Kamu boleh mengajukan banding. | C | FR-116, FR-118 |
 | `akun.menunggu_owner` | Pelanggaranmu terbukti: {pelanggaran}. Akunmu tetap dibekukan sampai ada putusan akhir. | A tegas | FR-116 |
 | `akun.penangguhan_berakhir` | Penangguhanmu sudah berakhir. {status_akses} | A | FR-116, FR-152 |
-| `akun.diblokir` | Aku sudah cukup melihat. Akunmu diblokir permanen karena {pelanggaran}. Kamu boleh mengajukan banding satu kali. | C | FR-116, FR-117, FR-118 |
+| `akun.diblokir` | Aku sudah cukup melihat. Akunmu diblokir permanen karena {pelanggaran}. Kamu boleh mengajukan banding satu kali atas keputusan ini. | C | FR-116, FR-117, FR-118 |
 | `akun.keluhan_diterima` | Ceritamu sudah kuterima dan akan ditinjau. Belum ada keputusan sampai peninjauan selesai. | A | FR-118 |
 | `akun.keluhan_diterima_maintenance` | Ceritamu sudah kuterima. Permainan sedang dirawat, jadi peninjauannya menunggu sampai perawatan selesai. | A | FR-150 |
 | `akun.banding_diterima` | Bandingmu sudah kuterima dan akan ditinjau. Penangguhannya tetap berlaku sampai ada keputusan atau masanya berakhir. | A | FR-118 |
 | `akun.banding_diterima_maintenance` | Bandingmu sudah kuterima. Keputusannya menunggu sampai perawatan selesai, dan masa penangguhanmu tetap berjalan. | A | FR-150 |
-| `akun.banding_blokir_konfirmasi` | Banding atas blokir ini hanya bisa dikirim satu kali. Pastikan ceritamu sudah lengkap. | A | FR-118 |
+| `akun.diblokir_lagi` | Ada keputusan blokir baru atas akunmu karena {pelanggaran}. Keputusan sebelumnya tetap tercatat sendiri. Kamu boleh mengajukan banding satu kali atas keputusan baru ini. | C | FR-116, FR-118, OQ-169 |
+| `akun.banding_blokir_pilih` | Akunmu diblokir oleh {n} keputusan. Tiap keputusan punya bandingnya sendiri. Pilih yang ingin kamu ajukan banding. {daftar_keputusan} | A | FR-118, OQ-169 |
+| `akun.banding_blokir_konfirmasi` | Banding atas keputusan {waktu_keputusan} hanya bisa dikirim satu kali. Pastikan ceritamu sudah lengkap. | A | FR-118 |
 | `akun.banding_blokir_diterima` | Bandingmu sudah kuterima dan akan ditinjau. Akunmu tetap diblokir sampai ada keputusan. | A | FR-118 |
 | `akun.banding_blokir_maintenance` | Bandingmu sudah kuterima. Permainan sedang dirawat, jadi keputusannya menunggu sampai perawatan selesai. Akunmu tetap diblokir. | A | FR-118, FR-150 |
 | `akun.banding_blokir_dikabulkan` | Bandingmu diterima. Blokirnya dicabut dan pelanggaran ini tidak lagi dihitung. Uang dan barang yang tersisa tetap milikmu. Penawaran yang sudah ditarik tidak dipasang lagi. {status_akses} | A | FR-118, FR-161 |
+| `akun.banding_blokir_dikabulkan_sisa` | Bandingmu diterima dan keputusan {waktu_keputusan} dibatalkan. Akunmu tetap diblokir karena keputusan lain masih berlaku. {daftar_keputusan} | A | FR-118, OQ-169 |
 | `akun.banding_blokir_ditolak` | Bandingmu ditolak. Akunmu tetap diblokir. Alasannya: {alasan}. Kamu tidak bisa mengajukan banding lagi atas keputusan ini. | A tegas | FR-118 |
-| `akun.banding_blokir_sudah` | Kamu sudah pernah mengajukan banding atas blokir ini. Banding hanya bisa diajukan satu kali. {status_banding} | A | FR-118 |
+| `akun.banding_blokir_sudah` | Kamu sudah pernah mengajukan banding atas keputusan {waktu_keputusan}. Tiap keputusan hanya bisa diajukan banding satu kali. {status_banding} | A | FR-118 |
 | `akun.keluhan_dikabulkan` | Keluhanmu diterima. {penggantian} sudah masuk. | A | FR-158 |
 | `akun.keluhan_menunggu_koreksi` | Keluhanmu diterima. Penggantiannya sedang diproses, dan aku akan mengabarimu lagi. | A | FR-158 |
 | `akun.keluhan_ditolak` | Keluhanmu sudah ditinjau, tetapi penggantian tidak diberikan. Alasannya: {alasan}. | A | FR-158 |
@@ -321,6 +324,8 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `server.belum_disetujui` | Server ini belum disetujui untuk masa uji, jadi aku pamit. Pemilik server dapat menghubungi pengelola permainan. | A | FR-154 |
 | `server.bukan_pemilik` | Hanya pemilik server yang dapat mengundangku selama masa uji. Aku pamit dahulu. | A | FR-154 |
 | `server.izin_dicabut` | Izin server ini telah berakhir. Akun, uang dan barang pemain tetap aman. | A | FR-154 |
+
+`{daftar_keputusan}` memuat satu baris untuk tiap keputusan blokir yang masih berlaku: waktu, sebab, lalu "belum diajukan banding", "banding sedang ditinjau" atau "banding ditolak". `akun.banding_blokir_pilih` hanya dipakai bila lebih dari satu keputusan berlaku dan sedikitnya satu belum diajukan banding. `akun.banding_blokir_dikabulkan` hanya dipakai bila tidak ada keputusan blokir lain yang berlaku. Selain itu dipakai `akun.banding_blokir_dikabulkan_sisa` (OQ-169).
 
 `{status_akses}` berisi "Akunmu bisa dipakai lagi." bila tidak ada pembatasan lain. Bila masih ada, isinya "{pembatasan} masih berlaku sampai {waktu}." Pembekuan pemeriksaan tidak punya tanggal, sehingga isinya "Akunmu masih diperiksa."
 

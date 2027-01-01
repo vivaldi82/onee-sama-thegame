@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-002 |
 | Title | Command Catalogue |
-| Version | 0.8 |
+| Version | 0.9 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -232,7 +232,7 @@ Penolakan: barang tidak ada, bengkel sudah maksimal, bengkel belum maksimal untu
 | Subcommand | Isi | Tersedia bagi |
 |---|---|---|
 | `complaint` | Formulir jenis masalah dan cerita | Semua pemain, termasuk yang dibekukan |
-| `appeal` | Sanksi yang sedang berlaku dan formulir alasan. Pada blokir permanen, formulir menyebut bahwa banding hanya dapat diajukan satu kali | Pemain yang ditangguhkan dan pemain yang diblokir permanen. Banding atas penangguhan tetap ditinjau setelah masanya berakhir |
+| `appeal` | Sanksi yang sedang berlaku dan formulir alasan. Pada blokir permanen, formulir menyebut bahwa banding hanya dapat diajukan satu kali untuk tiap keputusan. Bila ada beberapa keputusan, pemain memilih salah satunya lebih dahulu (OQ-169) | Pemain yang ditangguhkan dan pemain yang diblokir permanen. Banding atas penangguhan tetap ditinjau setelah masanya berakhir |
 
 Penolakan: tidak ada sanksi yang dapat diajukan banding, banding atas blokir permanen yang sama sudah pernah diputuskan atau masih ditinjau (GAME-822). Sumber: FR-115 sampai FR-118. Saat maintenance, keduanya diterima dan ditindak setelah maintenance selesai (OQ-137, FR-150). Bot membalas dengan `akun.keluhan_diterima_maintenance` untuk keluhan, `akun.banding_diterima_maintenance` untuk banding atas penangguhan dan `akun.banding_blokir_maintenance` untuk banding atas blokir permanen. Banding kedua atas blokir yang sama dijawab dengan `akun.banding_blokir_sudah`.
 

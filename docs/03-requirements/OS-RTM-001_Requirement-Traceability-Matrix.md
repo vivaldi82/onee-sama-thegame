@@ -2,20 +2,20 @@
 |---|---|
 | Document ID | OS-RTM-001 |
 | Title | Requirement Traceability Matrix |
-| Version | 1.10 |
+| Version | 1.11 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023 dan CR-024 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023, CR-024 dan CR-025 |
 | Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023, CR-024 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023, CR-024, CR-025 |
 | Supersedes | — |
 
 # Requirement Traceability Matrix
 
-[SRS 1.10](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.12](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan fungsi admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
+[SRS 1.12](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.14](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan fungsi admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
 
 ## Cakupan awal
 
@@ -41,7 +41,7 @@ Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memua
 
 [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) memperketat enam aturan tanpa menambah ID. FR-085 menguji nilai tengah, FR-074 dan FR-087 permintaan Onee-sama, FR-077 label Toko dan FR-160 hiasan.
 
-[CR-024](../15-change-requests/CR-024-ukuran-quest-toko-dan-koleksi.md) memberi ukuran pada empat aturan tanpa menambah ID. FR-072 menguji porsi quest, FR-079 harga Toko dan FR-159 koleksi penuh.
+[CR-024](../15-change-requests/CR-024-ukuran-quest-toko-dan-koleksi.md) memberi ukuran pada empat aturan tanpa menambah ID. FR-072 menguji porsi quest, FR-079 harga Toko dan FR-159 koleksi penuh. [CR-025](../15-change-requests/CR-025-pilihan-permintaan-dan-koleksi-penuh.md) menambah kriteria pada FR-074 dan FR-159 tanpa menambah ID.
 
 Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) (Gate 3, 2026-12-31). Bila satu baris memuat beberapa FR dengan klasifikasi berbeda, urutannya mengikuti urutan FR. Pada MVP sebagian, periksa batas blok di §2 karena satu aturan dapat termasuk bagian yang ditunda. Penanda NFR dan SEC ada di SRS.
 

@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-004 |
 | Title | Web Admin UX Specification & Wireframes |
-| Version | 0.10 |
+| Version | 0.11 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -167,7 +167,7 @@ Langkah yang hanya berjalan di Discord menyebut command yang harus dipakai.
 - Hadiah tujuh hari menyebut batas pengambilannya, yaitu pergantian hari WIB. Tanggal, urutan dan profesi diperiksa lagi saat tombol ditekan. Setelah hadiah ketujuh, baris ini hilang.
 - Titipan hari ini tampil setelah quest pemula selesai (FR-159). Pop up-nya memuat profesi pembuat, tahap, hadiah dan waktu berakhir, lalu dua langkah: pilih barang dan pilih benda koleksi. Alur, barang yang ditolak dan pergantian profesi mengikuti [OS-UX-001 bagian 8.5](OS-UX-001_Discord-UX-Specification.md#85-titipan-harian). Langkah terakhir mengulang tahap, pembuat, EXP, tingkat akhir benda dan keterangan tanpa Rosa Coins. Cari di pasar membuka Pasar dengan jenis dan tahap yang sudah terisi. Hasilnya disaring menurut jenis barang dan hanya memuat buatan pemain lain, sehingga Kristal tidak ikut menampilkan Kristal potong. Mengetik di kolom pencarian mengembalikan pencarian biasa. Setelah diserahkan, kartunya menyebut waktu titipan berikutnya. Titipan tidak masuk daftar langkah berikutnya karena kartunya sudah memiliki tombol dan boleh dilewati.
 - Pilihan benda pada titipan berisi set bulan ini. Setelah keenam bendanya penuh, pilihan itu berganti menjadi benda dari set lama dengan judul nama setnya, termasuk benda yang belum dimiliki (usulan sementara, OQ-172). Bila semua set penuh, langkah ini diganti keterangan bahwa titipan hanya memberi EXP (usulan sementara, OQ-170). Benda yang sudah di tingkat tertinggi tampil tanpa dapat dipilih (GAME-709, CR-024).
-- Akun yang diblokir permanen melihat sebab blokir dan cara mengajukan satu banding lewat `/report appeal`. Setelah banding masuk, keterangannya berganti menjadi sedang ditinjau. Setelah banding ditolak, keterangannya menyebut keputusan itu. Tawaran mengajukan banding tidak tampil lagi pada kedua keadaan. Tombol yang mengubah nilai tidak tampil (GAME-822).
+- Akun yang diblokir permanen melihat sebab blokir dan cara mengajukan satu banding lewat `/report appeal`. Setelah banding masuk, keterangannya berganti menjadi sedang ditinjau. Setelah banding ditolak, keterangannya menyebut keputusan itu. Tawaran mengajukan banding tidak tampil lagi pada kedua keadaan. Bila ada lebih dari satu keputusan blokir, situs menampilkan daftarnya: waktu, keadaan dan apakah banding masih dapat diajukan. Keputusan yang dibatalkan tetap terlihat sebagai sudah dibatalkan, dan akun tetap diblokir selama satu keputusan masih berlaku (PO 2027-01-01, OQ-169). Tombol yang mengubah nilai tidak tampil (GAME-822).
 - Baru selesai memuat barang laku dan permintaan yang terpenuhi. Isinya tetap ada walaupun kabar DM dimatikan, dan membukanya tidak mengirim DM lagi.
 
 Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (OQ-138). FR-106 belum menyebut kanalnya, sehingga penegasannya disiapkan lewat CR-019. Sebelum CR itu disahkan, baris ini hanya mengarahkan ke `/quest`. Sketsa menggambarkan keadaan setelah CR-019, yaitu dengan tombol Ambil di situs.
@@ -336,7 +336,7 @@ Kedua koreksi mengikuti bagian 6.1. Bila uang atau barang sudah berpindah ke pem
 | Jenis | Tindakan | Yang tampil sebelum konfirmasi |
 |---|---|---|
 | Keluhan | Tolak, atau terima lalu lanjut ke koreksi yang tertaut | Selisih terbukti dan akibatnya. Putusan kasus dan hasil koreksi tampil sebagai dua status terpisah |
-| Banding | Kabulkan atau tolak, juga setelah masa penangguhan berakhir | Sanksi, sisa masa bila ada, urutan setelah putusan dan pembatasan lain yang tetap berlaku. Pada blokir permanen, layar menyebut bahwa ini satu-satunya banding, saldo dan barang yang tersisa, serta penawaran yang tidak dipasang lagi (GAME-822). Bila dikabulkan, pelanggaran keluar dari hitungan dan catatannya tetap ada |
+| Banding | Kabulkan atau tolak, juga setelah masa penangguhan berakhir | Sanksi, sisa masa bila ada, urutan setelah putusan dan pembatasan lain yang tetap berlaku. Pada blokir permanen, layar menyebut bahwa ini satu-satunya banding atas keputusan itu, keputusan blokir lain yang masih berlaku, saldo dan barang yang tersisa, serta penawaran yang tidak dipasang lagi (GAME-822). Bila dikabulkan, pelanggaran keluar dari hitungan dan catatannya tetap ada. Bila keputusan blokir lain masih berlaku, konfirmasi dan hasilnya menyebut bahwa akun tetap diblokir (OQ-169) |
 | Pelanggaran | Nyatakan tidak terbukti, tangguhkan, atau blokir permanen bila memenuhi syarat | Urutan pelanggaran, masa 1, 7 atau 30 hari, serta akibat pada pasar |
 
 Keadaan akun pada kasus pelanggaran:

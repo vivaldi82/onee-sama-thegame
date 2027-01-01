@@ -4,18 +4,18 @@ Disiapkan Claude pada 2027-01-01 dengan membaca Playbook Phase 7 §K, §O dan §
 
 ## Hasil
 
-Belum siap dinilai. Dua pekerjaan dan satu keputusan tersisa.
+Belum siap dinilai. Jeda satu hari setelah revisi terakhir belum lewat.
 
 | Syarat Phase 7 §O | Keadaan | Bukti atau kekurangan |
 |---|---|---|
-| Economy Design Document berstatus Review 0.9 | Belum | OS-ECO-001 0.8.6. Menunggu pembanding selisih pendapatan (OQ-082) |
+| Economy Design Document berstatus Review 0.9 | Terpenuhi | OS-ECO-001 0.9. OQ-082 diputuskan PO |
 | Semua sumber dan penyerap uang dihitung per hari | Terpenuhi | OS-ECO-002 §2, §3 dan §4.1. Angka dihitung per pekan, dan batas harian `work` ditulis terpisah |
 | Perbandingan uang keluar dan masuk untuk tiga profil | Dihitung, menunggu penilaian PO | 86%, 92% dan 97% dengan modal pemain baru, 101% sampai 106% tanpa modal itu (OS-ECO-002 §4.2) |
 | Tidak ada sumber uang tanpa penyerap | Terpenuhi | OS-ECO-002 §4 dan §5. TASK-071 tidak menemukan celah uang tanpa batas |
 | Angka sistem rilis pertama ditetapkan | Terpenuhi sebagai kandidat | OS-ECO-001 §3. `PELUANG_MUTU` (ECO-036) belum diuji di pasar |
 | Gambling | Boleh menjadi kondisi | OQ-003 sebelum gambling dikerjakan |
 | Simulasi dijalankan dan didokumentasikan | Terpenuhi | TASK-077 dan [porsi quest](../../drafts/simulasi-ekonomi/quest-utama/README.md) |
-| Telemetri lengkap dan punya tempat di skema | Sebagian | OS-ECO-004 0.9. Data kasus akun ganda (CR-022) dan permintaan yang menerima hitungan pekerjaan (CR-023) belum ada di `docs/05-database/` |
+| Telemetri lengkap dan punya tempat di skema | Terpenuhi | OS-ECO-004 0.9.2. Data CR-022 sampai CR-024 ada di OS-DB-001 (`suspicion`, `activity.ref`, `collectible`), dan data ECO-211 di `day_close` |
 | Prosedur penyesuaian angka tertulis | Terpenuhi | OS-ECO-001 §5 |
 
 ## Yang perlu PO ketahui sebelum menilai
@@ -29,8 +29,7 @@ Belum siap dinilai. Dua pekerjaan dan satu keputusan tersisa.
 
 | Hal | Pemilik | Tenggat |
 |---|---|---|
-| OQ-082, pembanding selisih pendapatan | PO | Sebelum Gate 5 |
-| Tempat data CR-022 dan CR-023 di skema | Claude, Phase 6 | Sebelum Gate 5 |
 | Jeda satu hari, lalu pembacaan ulang | Claude di sesi lain | Paling cepat 2027-01-02 |
 | Peluang mutu alat di dalam pasar | Codex, ditinjau Claude | Sebelum angka disahkan di Gate 6 |
+| Penyimpanan pilihan permintaan (CR-025) | Claude, Phase 6 | Sebelum Gate 6 |
 | OQ-167, giliran titipan setelah absen atau pindah profesi | PO | Sebelum Gate 7 |

@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-003 |
 | Title | Economy Simulation Framework |
-| Version | 0.9.5 |
+| Version | 0.9.6 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -146,7 +146,7 @@ Menurut ketiga cara lama rancangan ini tidak lulus. Bila hanya 80% pemain berbel
 
 [Hitungan Claude](../../drafts/simulasi-ekonomi/quest-utama/README.md) menemukan bahwa quest hanya memberi 30% EXP profesi pada calon TASK-077, di bawah batas 40% dari PO (OQ-087). Dengan EXP quest harian 400 porsinya 40,6% sampai 40,9%. Keempat skenario lulus OQ-166 di 77 sampai 79 pasar, dan 79 sampai 80 pada benih baru. Menurut cara lama / gabungan / OQ-164, rentangnya 27–39 / 46–57 / 12–20. Skenario belanja lemah belum diulang dengan nilai ini.
 
-Syarat selisih pendapatan di uji memakai pendapatan rata-rata. Terhadap upah rata-rata, hanya 4 dari 320 pasar TASK-077 yang lulus batas 30% (OQ-082).
+Syarat selisih pendapatan di uji memakai pendapatan rata-rata. Terhadap upah rata-rata, hanya 4 dari 320 pasar TASK-077 yang lulus batas 30%. PO memilih pendapatan rata-rata pada 2027-01-01 21:01 (OQ-082), dan menurut ukuran itu semua 320 pasar lulus.
 
 ## 6. Tugas
 
@@ -164,6 +164,7 @@ Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9.6 | 2027-01-01 | Keputusan PO atas OQ-082 |
 | 0.9.5 | 2027-01-01 | Porsi quest dan pembanding selisih pendapatan |
 | 0.9.4 | 2027-01-01 | Batas pemusatan uang dari PO (OQ-162) |
 | 0.9.3 | 2027-01-01 | Hasil TASK-071 |
