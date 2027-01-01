@@ -129,7 +129,7 @@ Astra menguji aturan pada pasar tiruan selama 28 hari dengan 50 benih baru ([lap
 ## Batas yang perlu diketahui
 
 1. **Keluarga yang membantu searah dengan harga janggal dapat masuk kuat dugaan.** Bila anggotanya hampir hanya bekerja, catatannya sama dengan akun ganda. Data permainan tidak dapat menunjukkan siapa yang memegang akun, jadi Owner perlu menilai dan dapat menanyakan langsung kepada pemainnya.
-2. **Pelaku yang cerdik hanya masuk perlu dilihat, dan sebagian lolos.** Membalas sekitar 12% hanya mengurangi keuntungannya dari 1.103 menjadi 1.080 RC per pekan. Peniru teman lolos pada separuh kasus dengan keuntungan sekitar 114 RC per pekan. Golongan perlu dilihat tidak boleh dianggap ringan.
+2. **Pelaku yang cerdik hanya masuk perlu dilihat, dan sebagian lolos.** Membalas sekitar 12% hanya mengurangi keuntungannya dari 1.103 menjadi 1.080 RC per pekan. Peniru teman lolos pada separuh kasus dengan keuntungan sekitar 111 RC per pekan. Golongan perlu dilihat tidak boleh dianggap ringan.
 3. **Satu akun pemasok paling tinggi masuk perlu dilihat.**
 4. **Repositori ini dapat dibaca umum** saat diperiksa pada 2027-01-01, sehingga ambang uji juga dapat dibaca. Karena itu nilai saat rilis disimpan di luar repositori.
 5. Semua angka berasal dari pemain tiruan. Jumlah keluarga sungguhan, dan karena itu banyaknya kasus yang perlu dilihat Owner, baru diketahui saat uji pemain. Urutan daftar menurut nilai bersih belum diuji.
