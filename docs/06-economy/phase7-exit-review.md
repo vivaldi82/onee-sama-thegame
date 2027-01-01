@@ -15,7 +15,7 @@ Belum siap dinilai. Dua pekerjaan dan satu keputusan tersisa.
 | Angka sistem rilis pertama ditetapkan | Terpenuhi sebagai kandidat | OS-ECO-001 §3. `PELUANG_MUTU` (ECO-036) belum diuji di pasar |
 | Gambling | Boleh menjadi kondisi | OQ-003 sebelum gambling dikerjakan |
 | Simulasi dijalankan dan didokumentasikan | Terpenuhi | TASK-077 dan [porsi quest](../../drafts/simulasi-ekonomi/quest-utama/README.md) |
-| Telemetri lengkap dan punya tempat di skema | Sebagian | OS-ECO-004 0.9.1. Data kasus akun ganda (CR-022) dan permintaan yang menerima hitungan pekerjaan (CR-023) belum ada di `docs/05-database/` |
+| Telemetri lengkap dan punya tempat di skema | Sebagian | OS-ECO-004 0.9.2. Data kasus akun ganda (CR-022) dan permintaan yang menerima hitungan pekerjaan (CR-023) belum ada di `docs/05-database/` |
 | Prosedur penyesuaian angka tertulis | Terpenuhi | OS-ECO-001 §5 |
 
 ## Yang perlu PO ketahui sebelum menilai

@@ -46,7 +46,7 @@ GAME-712 Ditambah: "Satu set berisi enam benda (PO 2027-01-01, CR-024)."
 
 ## Yang belum dijawab
 
-Bila semua benda yang dimiliki pemain sudah penuh, termasuk set lama, titipan belum memiliki pengganti tingkat koleksi. Dengan 50 tingkat dan enam benda, pemain paling rajin memperoleh paling banyak 279 dari 300 tingkat sebulan. Keadaan itu tidak dapat terjadi pada set yang dimulai dari awal bulan dengan kandidat sekarang.
+Bila semua benda yang dimiliki pemain sudah penuh, termasuk set lama, titipan belum memiliki pengganti tingkat koleksi. Dengan 50 tingkat dan enam benda, pemain paling rajin memperoleh paling banyak 279 dari 300 tingkat sebulan. Keadaan itu tidak dapat terjadi pada set yang dimulai dari awal bulan dengan kandidat sekarang. Pertanyaannya dicatat sebagai OQ-170.
 
 ## Change log
 

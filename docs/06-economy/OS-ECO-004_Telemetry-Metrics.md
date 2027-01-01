@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-004 |
 | Title | Telemetry & Metrics Specification |
-| Version | 0.9.1 |
+| Version | 0.9.2 |
 | Status | Review |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -22,18 +22,19 @@ Semua batas berstatus usulan. Kolom Bermasalah memicu prosedur OS-ECO-001 §5 se
 
 | ID | Angka | Sehat | Perlu diperiksa | Bermasalah |
 |---|---|---|---|---|
-| ECO-201 | Pertumbuhan uang per 7 hari, di luar modal pemain baru | −3% sampai 3% | Sampai ±5% | Lebih dari ±5% |
-| ECO-202 | Uang keluar dibanding masuk per 7 hari, di luar modal pemain baru | 80% sampai 120% | 60% sampai 80%, atau 120% sampai 150% | Di bawah 60% atau di atas 150% |
+| ECO-201 | Pertumbuhan uang per 7 hari, di luar modal pemain baru | −3% sampai 3% | Di luar itu, sampai ±5% | Lebih dari ±5% |
+| ECO-202 | Uang keluar dibanding masuk per 7 hari, di luar modal pemain baru | 80% sampai 120% | 60% sampai di bawah 80%, atau di atas 120% sampai 150% | Di bawah 60% atau di atas 150% |
 | ECO-203 | Uang masuk per hari | Tidak dinilai sendiri. Tanda galat bila upah satu akun dalam seminggu melebihi 24 × upah tertinggi | | |
 | ECO-204 | Uang keluar per hari | Tidak dinilai sendiri. Lihat ECO-202 | | |
-| ECO-205 | Pemain aktif tiap profesi | Sedikitnya setengah rata-rata lima profesi | Di bawah setengah | Kurang dari 2 pemain |
-| ECO-206 | Pendapatan rata-rata tiap profesi terhadap rata-rata empat pekan sebelumnya | Berubah paling banyak 30% | 30% sampai 50% | Lebih dari 50% |
-| ECO-207 | Harga rata-rata per 7 hari | Berubah paling banyak 15% | 15% sampai 30% | Lebih dari 30% |
-| ECO-208 | Barang buatan yang laku | Sedikitnya 60% | 45% sampai 60% | Di bawah 45% |
-| ECO-209 | Uang di 10% pemain teratas | Paling banyak 30% | 30% sampai 45% | Di atas 45% |
-| ECO-210 | Perputaran antarpemain | Sedikitnya 30% | 10% sampai 30% | Di bawah 10% (sasaran PO) |
+| ECO-205 | Pemain aktif tiap profesi | Sedikitnya setengah rata-rata lima profesi | Di bawah setengah, dengan sedikitnya 2 pemain | Kurang dari 2 pemain |
+| ECO-206 | Pendapatan rata-rata tiap profesi terhadap rata-rata empat pekan sebelumnya | Berubah paling banyak 30% | Di atas 30% sampai 50% | Lebih dari 50% |
+| ECO-207 | Harga rata-rata per 7 hari | Berubah paling banyak 15% | Di atas 15% sampai 30% | Lebih dari 30% |
+| ECO-208 | Barang buatan yang laku | Sedikitnya 60% | 45% sampai di bawah 60% | Di bawah 45% |
+| ECO-209 | Uang di 10% pemain teratas | Paling banyak 30% | Di atas 30% sampai 45% | Di atas 45% |
+| ECO-210 | Perputaran antarpemain | Sedikitnya 30% | 10% sampai di bawah 30% | Di bawah 10% (sasaran PO) |
 | ECO-211 | Uang per pemain aktif dibanding empat bulan sebelumnya, setelah dua bulan pembukaan | Naik paling banyak 20% | Naik lebih dari 20% | |
 
+- Nilai dibandingkan dengan batas sebelum dibulatkan untuk tampilan. Nilai yang tepat pada batas sehat masih sehat.
 - ECO-201 dan ECO-202 memisahkan quest pemula dan hadiah tujuh hari. Tanpa pemisahan ini, kedatangan banyak pemain baru terlihat seperti inflasi. OS-UX-005 perlu menambahkan rumus itu.
 - ECO-201 memakai jumlah uang seluruh pemain. Selama delapan pekan pertama uang memang masih mengisi saldo pemain, sehingga dashboard menampilkan nilainya tanpa penilaian.
 - ECO-206 membandingkan profesi dengan dirinya sendiri. Harga barang tiap profesi berbeda, sehingga pendapatan kotornya tidak dapat dibandingkan langsung.
@@ -94,6 +95,7 @@ Phase 6 perlu menjaga riwayat 35 hari tetap dapat dibaca tanpa membongkar arsip.
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9.2 | 2027-01-01 | Golongan tidak lagi bertumpang tindih di batasnya (TASK-082). Nilai batas tetap |
 | 0.9.1 | 2027-01-01 | Rumus ECO-211. Hanya saldo akun aktif yang dihitung |
 | 0.9 | 2027-01-01 | Siap ditinjau untuk Gate 5, tanpa perubahan batas |
 | 0.5 | 2027-01-01 | Batas ketimpangan dan pertumbuhan uang dari PO (OQ-162), ECO-211 |
