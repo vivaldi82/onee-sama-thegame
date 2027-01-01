@@ -150,6 +150,7 @@ Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (O
 +------------------------------------------+
 ```
 
+- Rincian, formulir dan persetujuan di semua halaman muncul sebagai pop up di tengah layar laptop (PO, 2027-01-01 09:54), bukan panel di sisi kanan. Pada ponsel, isinya naik dari bawah layar selebar layar. Pop up ditutup lewat tombol silang, Escape atau ketukan di luarnya.
 - Lihat paket membuka cabang, tahap, asal, potongan yang ditanggung penjual dan tombol Beli paket ini. Hasil lanjutan menyebut tingkatnya. Mutu hanya tampil pada alat dan struktur.
 - Potongan pekan ini, penanggungnya dan aturan bahwa pekan penyelesaian yang menentukan tampil sebelum pemain membeli, menjual, meminta atau menyerahkan. Batas harga terendah tetap memakai biaya pasar penuh pada pekan tanpa potongan (FR-020).
 - Alat dan struktur dibedakan lewat nomor seri, sisa pemakaian dan pembuat pada daftar, pilihan, konfirmasi dan Milikku. Barang yang bukan buatan pemain menyebut asalnya di tempat yang sama.

@@ -61,6 +61,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
 
+### 2027-01-01 10:00 — Claude — Rincian di situs menjadi pop up di tengah
+- Instruksi PO: (09:54, komentar pada sketsa) "Saya tidak suka ini muncul di samping kanan seperti ini, buat muncul sebagai pop up di tengah supaya lebih rapih nanti di final productnya".
+- Dikerjakan oleh Claude: mengubah semua panel kanan pada tampilan laptop menjadi pop up di tengah. Tampilan ponsel tetap muncul dari bawah. Codex tidak dilibatkan karena perubahannya kecil.
+- Berkas berubah: `drafts/situs-pemain/situs-pemain.html`, OS-UX-004, `docs/ai/HANDOFF.md`, di cabang `claude/phase10-situs-pemain`.
+- Keputusan / OQ baru: tidak ada OQ baru.
+- Berikutnya: PO menilai halaman baru pada sketsa situs.
+
 ### 2027-01-01 09:36 — Claude — Label barang Toko di pasar
 - Instruksi PO: (09:33) "Barang dari toko boleh dijual lagi dipasar dengan label".
 - Dikerjakan oleh Claude: mencatat keputusan OQ-151 dan menambah label Barang Toko pada sketsa situs serta dua draf UX. Codex tidak dilibatkan karena perubahannya kecil.

@@ -131,7 +131,7 @@ code{font:600 .95em/1 ui-monospace,Consolas,monospace;background:#352b2b;padding
 .jalur{display:grid;gap:18px;margin-top:14px}.jalur h3{font:600 16px/1.3 Figtree,sans-serif;color:var(--soft)}
 .masuk{animation:masuk .36s var(--e)}
 .awal>*{animation:awal .41s var(--e) backwards}.awal>:nth-child(2){animation-delay:.045s}.awal>:nth-child(3){animation-delay:.08s}.awal>:nth-child(4){animation-delay:.115s}
-@keyframes masuk{from{opacity:0;translate:0 10px}}@keyframes awal{from{translate:0 9px}}@keyframes pudar{from{opacity:0}}@keyframes naik{from{opacity:0;translate:0 32px}}@keyframes naik2{from{opacity:0;translate:0 14px}}@keyframes geser{from{opacity:0;translate:32px 0}}@keyframes mekar{from{scale:.7;rotate:-24deg;opacity:0}}
+@keyframes masuk{from{opacity:0;translate:0 10px}}@keyframes awal{from{translate:0 9px}}@keyframes pudar{from{opacity:0}}@keyframes naik{from{opacity:0;translate:0 32px}}@keyframes naik2{from{opacity:0;translate:0 14px}}@keyframes muncul{from{opacity:0;scale:.96}}@keyframes mekar{from{scale:.7;rotate:-24deg;opacity:0}}
 .mekar{animation:mekar .5s var(--e)}
 @container app (min-width:760px){
  .rangka{grid-template-rows:auto minmax(0,1fr)}.bawah{display:none}.atas{display:block;background:none;border:0;margin-left:20px}
@@ -150,7 +150,11 @@ code{font:600 .95em/1 ui-monospace,Consolas,monospace;background:#352b2b;padding
  .rak .kartu{grid-template-columns:1fr;grid-template-rows:auto 1fr}.rak .kartu .gb{min-height:132px}.rak .kartu .gb svg{width:86px;height:86px}.kartu .dlm{padding:14px 16px 16px;align-content:start}
  .titah{padding:28px 30px}.titah h2{font-size:28px}.titah .mawar{right:-40px;bottom:auto;top:-50px;width:560px;opacity:.9}
  .duo{grid-template-columns:1fr 1fr;align-items:start}
- .lembar{left:auto;top:0;width:430px;max-height:none;border-radius:24px 0 0 24px;padding:24px;animation-name:geser}
+ .lembar{inset:0;margin:auto;width:480px;height:fit-content;max-height:calc(100% - 48px);border-radius:24px;padding:24px;animation-name:muncul}
+ .lembar.keluar{scale:.97;transition:opacity .15s,scale .15s}
+ .lembar:has(>.rinci),.lembar:has(.pilih){width:760px}
+ .lembar:has(>.rinci){display:grid;grid-template:repeat(10,auto) 1fr/256px minmax(0,1fr);column-gap:24px}.lembar:has(>.rinci)>*{grid-column:2}.lembar:has(>.rinci)>.besar{grid-area:1/1/-1/2;height:auto;min-height:312px;margin:0}.lembar>.besar svg{width:140px;height:140px}.lembar:has(>.rinci)>h2{padding-right:50px}
+ .pilih{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
  .toast{bottom:24px}
  .tab.dua{min-width:330px}.rak.barang .kartu .foto{width:104px;height:104px}.kartu .alas{min-height:150px}
  .jatah{grid-template-columns:auto 1fr auto;gap:22px;align-items:center}.jatah .pip{margin:0}
