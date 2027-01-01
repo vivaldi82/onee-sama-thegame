@@ -114,9 +114,13 @@ export const work = (pool, p, key) => act(pool, { player: p, command: 1, key }, 
   x.pay(p, 20, 50)
 })
 // Permintaan pekerjaan yang masih dapat dikerjakan. Urutan pertama adalah pilihan pemain, lalu yang berakhir paling dulu (GAME-553, CR-025).
-export const JOBS = `select z.id,z.id is not distinct from $2::int picked from onee_quest z left join onee_quest_player g on g.quest_id=z.id and g.player_id=$1
-    where z.state=0 and z.goal_kind is null and g.done_action_id is null and coalesce(g.progress,0)<z.goal_qty and not is_due(3::smallint,z.opened_at,z.due_at,$3)
-    order by picked desc,z.due_at+paused(3::smallint,z.opened_at,$3),z.id`
+// Pemanggilnya memegang kunci sinyal. Bila sinyal sudah lebih tua dari 60 detik, tenggat dinilai pada sinyal itu karena waktu permainan dianggap berhenti.
+export const JOBS = `select z.id,z.id is not distinct from $2::int picked from onee_quest z
+    cross join (select case when seen_at<$3::timestamptz-interval '60 seconds' then seen_at else $3 end t from heartbeat) h
+    left join onee_quest_player g on g.quest_id=z.id and g.player_id=$1
+    where z.state=0 and z.goal_kind is null and g.done_action_id is null and coalesce(g.progress,0)<z.goal_qty
+      and z.opened_at<=$3 and not is_due(3::smallint,z.opened_at,z.due_at,h.t)
+    order by picked desc,z.due_at+paused(3::smallint,z.opened_at,h.t),z.id`
 // Satu pekerjaan dihitung untuk satu permintaan. Permintaan hanya dibaca, tidak dikunci.
 const credit = async (x, me) => {
   const r = (await x.q(JOBS + ' limit 1', [me.id, me.quest_pick, x.at])).rows[0]
@@ -124,13 +128,13 @@ const credit = async (x, me) => {
   return r?.id ?? null
 }
 // Pilihan berlaku sampai diganti atau permintaannya berakhir, di kedua kanal
-export const choose = (pool, p, id, key) => act(pool, { player: p, command: 73, ref: id, key }, async x => {
+export const choose = (pool, p, id, key) => act(pool, { player: p, command: 73, signal: true, ref: id, key }, async x => {
   await x.lock(p)
   if (!(await x.q(JOBS, [p, id, x.at])).rows[0]?.picked) throw new Reject(28)
   await x.q('update player set quest_pick=$2 where id=$1', [p, id])
 })
 // Resep uji: 2 bahan kind, aus alat, hasil 3 unit.
-export const craft = (pool, p, inKind, outKind, key) => act(pool, { player: p, command: 2, key }, async x => {
+export const craft = (pool, p, inKind, outKind, key) => act(pool, { player: p, command: 2, signal: true, key }, async x => {
   const [me] = await x.lock(p); x.ref = await credit(x, me)
   if (inKind) for (const s of await x.take(p, inKind, 2)) x.move({ lot: s.lot_id, from: p, qty: s.qty, reason: 2 })
   const u = (await x.q('select * from unit where owner_id=$1 and offer_id is null and not locked and durability>0 order by id limit 1 for update', [p])).rows[0]

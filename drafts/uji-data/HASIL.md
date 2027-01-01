@@ -1,6 +1,6 @@
 # Uji rancangan data Phase 6
 
-Dijalankan Claude pada 2026-12-31 dan diulang 2027-01-01 setelah TASK-065, CR-020, CR-021 sampai CR-024 dan ADR-017, PostgreSQL 16.16 di mesin cloud. Semua harga, resep dan sebaran aksi adalah data uji. Kecepatannya bukan ukuran laptop PO.
+Dijalankan Claude pada 2026-12-31 dan diulang 2027-01-01 setelah TASK-065, CR-020, CR-021 sampai CR-025 dan ADR-017, PostgreSQL 16.16 di mesin cloud. Semua harga, resep dan sebaran aksi adalah data uji. Kecepatannya bukan ukuran laptop PO.
 
 ## Isi folder
 
@@ -99,6 +99,15 @@ Empat celah diperbaiki Claude. Celah keempat ditemukan Codex lewat pembacaan, ta
 
 Codex mengusulkan tabel tambahan untuk celah kedua dan ketiga. Tabel `sanction` sudah dapat memuatnya, sehingga tidak ada tabel baru. Jalankan `DATABASE_URL=... node drafts/uji-kasus-ganda/uji.mjs`. Hasilnya di [`hasil-ulang.json`](../uji-kasus-ganda/hasil-ulang.json), sedangkan `hasil.json` memuat uji sebelum perbaikan.
 
+### Pilihan permintaan di laptop
+
+Codex menjalankan [TASK-083](../../docs/ai/tasks/TASK-083-uji-pilihan-dan-perbaikan-kasus.md#hasil-diisi-pelaksana) di laptop PO. Keempat perbaikan di atas lulus, begitu juga pilihan permintaan dan titipan saat koleksi penuh. Dari pembacaan, Codex menemukan dua celah waktu. Claude menutupnya di `alat.mjs` dan menambahkan uji yang gagal bila salah satu perbaikannya dilepas:
+
+| Celah | Perbaikan | Uji |
+|---|---|---|
+| Setelah layanan mati, pilihan yang masih berlaku dapat dianggap berakhir karena jedanya belum tersimpan | Memilih dan bekerja memakai kunci sinyal. Sinyal yang lebih tua dari 60 detik dipakai sebagai waktu penilaian | 20 kali saat bot sedang menyimpan jeda, dan sekali sebelum jeda disimpan. Semua pekerjaan masuk ke pilihan pemain |
+| Permintaan yang terbit setelah waktu aksi dapat ikut dihitung | Hanya permintaan yang dibuka sampai waktu aksi | Permintaan disisipkan tepat sebelum daftar dibaca. Pekerjaan tidak masuk ke sana dan pilihan ke sana ditolak |
+
 ## Ukuran dan kecepatan baca
 
 Data: 100 akun, 200 percobaan sehari, 42 hari. Rinciannya ada di OS-DB-001 §3 dan §6.
@@ -113,7 +122,7 @@ Data: 100 akun, 200 percobaan sehari, 42 hari. Rinciannya ada di OS-DB-001 §3 d
 
 - Praktik, ujian, bengkel, penangguhan keempat dan hadiah barang dari permintaan Onee-sama.
 - Koreksi nilai setelah akun ganda terbukti. Cara koreksinya sama dengan yang sudah diuji.
-- Perbaikan setelah TASK-081 dan pilihan permintaan CR-025 di laptop PO (TASK-083). Ujinya baru dijalankan di mesin cloud.
+- Dua perbaikan waktu setelah TASK-083 di laptop PO. Ujinya baru dijalankan di mesin cloud.
 - Giliran titipan menurut jawaban OQ-167.
 - Cerita yang ditarik atau ditambahkan saat urutan berjalan.
 - Pencocokan malam yang memakai riwayat padat, dan ukuran pada pola main yang sebenarnya.

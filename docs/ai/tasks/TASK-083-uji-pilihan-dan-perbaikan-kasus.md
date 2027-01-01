@@ -67,3 +67,11 @@ Setelah butir 2, 3 dan 4, seluruh `CHECKS` harus kosong.
 - Berkas berubah: brief ini, [skrip](../../../drafts/uji-pilihan/uji.mjs) dan [angka hasil](../../../drafts/uji-pilihan/hasil.json). HANDOFF menjadi bagian Claude sesuai batasan brief.
 - OPEN QUESTION: tidak ada keputusan baru yang diperlukan untuk uji ini.
 - Asumsi dan batas: semua pekerjaan uji cocok. Tenggat lewat disimulasikan dengan memundurkan tenggat di PostgreSQL. Titipan memakai satu kolom EXP purwarupa. Dua jalur EXP dan pemberitahuan sebelum penyerahan tidak diuji.
+
+## Tinjauan Claude (2027-01-01)
+Diterima. Skrip Codex dijalankan ulang di mesin cloud dan lulus. Modelnya ditulis dari aturan, tidak menyalin kueri `JOBS`.
+
+- Kedua celah pada butir 5 nyata. Uji baru di `drafts/uji-data/coba.mjs` gagal tanpa perbaikan dan lulus dengannya.
+- Kunci sinyal saja belum cukup. Sebelum bot menyimpan jeda, permintaan masih terbaca berakhir. Karena itu sinyal yang lebih tua dari 60 detik dipakai sebagai waktu penilaian.
+- `uji.mjs` sekarang menerima `DATABASE_URL`, dan langkah tenggat lewat memperbarui sinyal bot. `hasil.json` tetap memuat angka dari laptop.
+- Perbaikan ini belum dijalankan di laptop. Perubahannya satu kueri dan dua kunci yang sudah dipakai aksi lain, sehingga tidak dibuatkan tugas tersendiri.

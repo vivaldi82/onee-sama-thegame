@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-DB-002 |
 | Title | Concurrency & Transaction Design |
-| Version | 0.9.6 |
+| Version | 0.9.7 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
@@ -93,8 +93,8 @@ Semua aksi memakai §1. Kolom Kunci hanya menyebut yang ditambahkan aksi itu. P 
 |---|---|---|---|
 | Pilih profesi pertama | P | Profesi, hak bonus menurut populasi, langkah pemula 1, ledger 21 | `player_right` jenis 1 |
 | `work` | P, `story_order` | Energi, jeda, hitungan kerja, EXP, ledger 20, cerita bila muncul | `receipt` |
-| Pilih permintaan pekerjaan Onee-sama | P | `player.quest_pick`. Permintaan barang, yang sudah selesai atau berakhir ditolak | Baris P |
-| Produksi satuan atau massal | P, `stack`, `unit`, `onee_quest_player`, `serial_counter` | Bahan habis, alat aus, barang terbit, bengkel, EXP, energi, quest harian, kemajuan permintaan Onee-sama, cerita | CHECK jumlah dan daya tahan |
+| Pilih permintaan pekerjaan Onee-sama | sinyal, P | `player.quest_pick`. Permintaan barang, yang sudah selesai atau berakhir ditolak | Baris P |
+| Produksi satuan atau massal | sinyal, P, `stack`, `unit`, `onee_quest_player`, `serial_counter` | Bahan habis, alat aus, barang terbit, bengkel, EXP, energi, quest harian, kemajuan permintaan Onee-sama, cerita | CHECK jumlah dan daya tahan |
 | Jawab cerita | P, `story`, `stack` atau `unit` | Kit habis bila dipakai, hasil undian, bonus, cerita ditutup | `story.state` |
 | Praktik | sinyal, P pembeli dan penjual, `offer`, `stack` atau `unit`, advisory praktik | Pembelian seperti di bawah, hitungan kerja, energi, jeda, EXP, barang habis atau terikat | Stok dihitung setelah kunci praktik |
 | Pasang penawaran | P, `stack` atau `unit` | Barang disisihkan, `offer` dibuka | Jumlah penawaran aktif dihitung setelah P terkunci |
@@ -129,7 +129,7 @@ Semua aksi memakai §1. Kolom Kunci hanya menyebut yang ditambahkan aksi itu. P 
 Penjelasan tambahan:
 
 - **Kemajuan permintaan Onee-sama** ditulis produksi tanpa mengunci `onee_quest` dan tanpa menilai tenggat. Bila permintaan ditutup pada saat yang sama, kemajuan dapat tertulis sesudahnya, tetapi tidak memberi apa pun. Hadiah hanya terbit lewat aksi "Penuhi permintaan Onee-sama", yang mengunci permintaan lalu memeriksa status, tenggat dan kuota. Mengunci permintaan pada setiap produksi akan membuat semua pembuat barang saling menunggu.
-- **Pekerjaan untuk satu permintaan.** Produksi memilih satu permintaan pekerjaan yang masih aktif dan belum dipenuhi pemain itu: pilihan pemain, atau yang tenggatnya paling dekat setelah ditambah jeda. Bila tenggatnya sama, ID terkecil dipakai. Pilihan disimpan di baris pemain dan berlaku sampai diganti, hitungan pekerjaannya cukup, atau permintaannya ditutup (CR-025). Sesudah itu pilihan diabaikan dan pekerjaan kembali mengikuti tenggat terdekat, tanpa menolak pekerjaannya (USULAN, FR-074). Kolomnya tidak perlu dikosongkan karena permintaan yang sudah berakhir tidak dibuka lagi.
+- **Pekerjaan untuk satu permintaan.** Produksi memilih satu permintaan pekerjaan yang masih aktif dan belum dipenuhi pemain itu: pilihan pemain, atau yang tenggatnya paling dekat setelah ditambah jeda. Bila tenggatnya sama, ID terkecil dipakai. Pilihan disimpan di baris pemain dan berlaku sampai diganti, hitungan pekerjaannya cukup, atau permintaannya ditutup (CR-025). Sesudah itu pilihan diabaikan dan pekerjaan kembali mengikuti tenggat terdekat, tanpa menolak pekerjaannya (USULAN, FR-074). Kolomnya tidak perlu dikosongkan karena permintaan yang sudah berakhir tidak dibuka lagi. Hanya permintaan yang dibuka pada atau sebelum waktu aksi yang dihitung. Bila sinyal bot sudah lebih tua dari `BATAS_SINYAL`, tenggatnya dinilai pada sinyal itu (OS-ARC-001), karena pekerjaan yang masuk ke permintaan lain tidak dapat ditarik kembali.
 - **Putusan atas dugaan.** Menutup kasus dan menyatakannya terbukti sama-sama membawa waktu ubah kasus yang Owner lihat. Bila pemeriksaan harian sudah memperbarui buktinya, keduanya ditolak dan Owner membaca ulang. Akun yang dipilih harus ada di dalam bukti. Urutan sanksi akun utama dihitung setelah akunnya terkunci. Bila akun utama sudah punya tiga pelanggaran, pilihannya diserahkan kepada Owner (GAME-824).
 - **Blokir dari beberapa putusan.** Setiap putusan menulis barisnya sendiri, juga bila pemasoknya sudah diblokir. Akun tetap diblokir selama satu baris masih berlaku. Dengan begitu hasilnya tidak bergantung pada urutan putusan dan banding.
 - **Banding atas blokir permanen** mengunci `sanction`, lalu memeriksa apakah blokir itu sudah pernah dibanding. Banding yang dikabulkan hanya membatalkan putusan yang dirujuk. Putusan lain tetap berlaku (PO, OQ-169).
@@ -223,7 +223,9 @@ Uji CR-022 sampai CR-024 menjalankan pemeriksaan pada 1.000 akun dan 5,6 juta ak
 
 [TASK-081](../ai/tasks/TASK-081-uji-kasus-akun-ganda.md#hasil-diisi-pelaksana) mengulang beban itu di laptop PO dengan PostgreSQL dibatasi 300 MB. p95 aksi pemain 45 ms saat diperiksa. Setelan awal dengan `shared_buffers` 128 MB kehabisan ruang, sedangkan `shared_buffers` 32 MB dan `max_parallel_maintenance_workers` 0 lulus dua kali. Karena itu kedua nilai terakhir menjadi usulan setelan. OS-ARC-001 §13 masih menulis 128 MB sebagai usulan dan disesuaikan saat angka itu diukur pada program sebenarnya.
 
-Uji yang sama menemukan tiga celah pada penutupan kasus, blokir dari dua putusan dan banding. Claude memperbaikinya dan mengulang semua urutannya di mesin cloud, masing-masing 50 kali, tanpa kegagalan. Perbaikan itu belum dijalankan di laptop.
+Uji yang sama menemukan tiga celah pada penutupan kasus, blokir dari dua putusan dan banding. Claude memperbaikinya dan mengulang semua urutannya di mesin cloud, masing-masing 50 kali, tanpa kegagalan.
+
+[TASK-083](../ai/tasks/TASK-083-uji-pilihan-dan-perbaikan-kasus.md#hasil-diisi-pelaksana) mengulang perbaikan itu dan menguji pilihan permintaan di laptop PO. Semuanya lulus, termasuk 2.000 langkah acak yang dibandingkan dengan model terpisah. Codex juga menemukan dua celah waktu pada pemilihan permintaan lewat pembacaan. Claude menutup keduanya dan mengujinya di mesin cloud. Penutupan itu belum dijalankan di laptop.
 
 Belum terbukti pada skema ini:
 

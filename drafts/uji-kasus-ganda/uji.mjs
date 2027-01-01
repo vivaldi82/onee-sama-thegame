@@ -299,6 +299,7 @@ async function scenarios(pool, q, check) {
 
   await q("insert into week(start,opened_at,quest_budget,action_id,economy_version) values('2027-01-04',now(),10000,1,1)")
   for (const mode of ['cancel', 'full', 'expire']) {
+    await q('update heartbeat set seen_at=clock_timestamp()')
     await batch('7.' + mode, async (p, rival, n, owner, forward) => {
       const [{ id }, fallback] = await q(`insert into onee_quest(opened_at,due_at,action_id,week_start,goal_qty,quota,reward_coins)
         select now()-interval '1 hour',now()+delay,nextval('activity_id_seq'),'2027-01-04',2,1,5

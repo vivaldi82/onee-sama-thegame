@@ -10,8 +10,10 @@ function pick(list) {
   return list[Math.floor(seed / 2 ** 32 * list.length)]
 }
 
-await lab(async ({ cfg }) => {
-  const pool = a.pools('postgres://postgres:' + cfg.password + '@127.0.0.1:' + cfg.port + '/postgres', 6)
+// DATABASE_URL: basis data kosong. Tanpa itu skrip memakai kontainer sementara
+const run = process.env.DATABASE_URL ? f => f({ url: process.env.DATABASE_URL }) : lab
+await run(async ({ cfg, url }) => {
+  const pool = a.pools(url ?? 'postgres://postgres:' + cfg.password + '@127.0.0.1:' + cfg.port + '/postgres', 6)
   const q = async (sql, args) => (await pool.query(sql, args)).rows
   async function check(n) {
     assert.deepEqual(await a.verify(pool), {})
@@ -52,7 +54,7 @@ await lab(async ({ cfg }) => {
       if (op === 'open') await add()
       if (op === 'close' || op === 'expire') {
         if (op === 'close') assert.ok((await close(r.id)).ok)
-        else await q("update onee_quest set due_at=clock_timestamp()-interval '1 second' where id=$1", [r.id])
+        else await q("with h as (update heartbeat set seen_at=clock_timestamp()) update onee_quest set due_at=clock_timestamp()-interval '1 second' where id=$1", [r.id])
         r.active = false
       }
       if (op === 'choose') {
