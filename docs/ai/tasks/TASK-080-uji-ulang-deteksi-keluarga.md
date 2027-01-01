@@ -133,3 +133,5 @@ Batas bukti:
 - Nilai balik keluarga saling membeli dalam uji ini 37,5% sampai 50%. Keluarga yang membalas kurang dari 10% diperlakukan seperti bantuan searah (nomor 5) dan dapat masuk dugaan kuat bila anggotanya juga hampir hanya bekerja.
 - Semua keluarga santai (100%) masuk "perlu dilihat". Banyaknya pekerjaan Owner bergantung pada jumlah keluarga yang sebenarnya, yang baru diketahui setelah rilis.
 - Separuh peniru teman tetap lolos, dengan keuntungan sekitar 114 RC per pekan.
+
+Claude mengulang `periksa.mjs` di mesin lain (2027-01-01) dan hasilnya identik. [CR-022](../../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) memakai aturan ini.
