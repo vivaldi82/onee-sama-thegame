@@ -18,7 +18,7 @@ GAME-124 Hasil untuk konsumen berbeda pada graf tidak saling menggantikan meskip
 
 GAME-125 Setiap profesi menghasilkan produk spesialti yang dapat dibeli dan dipakai pemain dari profesi mana pun (OQ-036).
 
-GAME-155 Hasil graf yang masih dapat dipakai dan tersedia, spesialti yang belum dipakai dan barang tambahan Builder GAME-157 yang belum diaktifkan dapat diperdagangkan. Hanya bahan dan barang habis pakai beratribut sama yang dapat ditumpuk. Perlengkapan, struktur dan barang tambahan Builder dicatat per unit (OQ-042). Hadiah sistem dapat diperdagangkan kecuali yang terikat menurut GAME-151, GAME-236, GAME-703 atau GAME-773. GAME-096 berlaku pada semua jalur penyerahan (USULAN, CR-005).
+GAME-155 Hasil graf yang masih dapat dipakai dan tersedia, spesialti yang belum dipakai dan barang tambahan Builder GAME-157 yang belum diaktifkan dapat diperdagangkan. Hanya bahan dan barang habis pakai beratribut sama yang dapat ditumpuk. Perlengkapan, struktur dan barang tambahan Builder dicatat per unit (OQ-042). Hadiah sistem dapat diperdagangkan kecuali yang terikat menurut GAME-151, GAME-236, GAME-703 atau GAME-773. GAME-096 berlaku pada semua jalur penyerahan (USULAN, CR-005). Barang yang dibeli dari Toko boleh dijual lagi di pasar dengan label Toko (PO 2027-01-01 09:33, CR-023).
 
 GAME-137 Pembuatan produk spesialti memakai masukan dari kedua pemasok profesi pembuatnya pada graf OS-LOOP-002 (OQ-036).
 

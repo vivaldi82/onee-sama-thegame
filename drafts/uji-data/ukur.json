@@ -47,13 +47,29 @@
    "bytePerCatatan": 6.1
   },
   "bytePerAksi": 8.7,
-  "msPerHari": 830
+  "msPerHari": 830,
+  "msBukaSatuAkunSehari": 8
  },
  "query": {
   "saldo 100 akun tujuh hari lalu": {
    "ms": 1.49,
    "indeks": "ledger_player",
    "seq": "player"
+  },
+  "uang 10% teratas tujuh hari lalu": {
+   "ms": 71.76,
+   "indeks": "activity_time ledger_player",
+   "seq": "player"
+  },
+  "semua aksi semua akun 28 hari": {
+   "ms": 65.06,
+   "indeks": "activity_time",
+   "seq": ""
+  },
+  "jual beli tiap pasangan 28 hari": {
+   "ms": 3.49,
+   "indeks": "",
+   "seq": "trade"
   },
   "uang masuk dan keluar 14 hari": {
    "ms": 12.34,

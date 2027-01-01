@@ -55,7 +55,7 @@ Owner: PO = Product Owner, GD = Game Designer, ARC = Architect, ENG = Engineer, 
 - RSK-002 dan RSK-017. Pembebasan mengurangi uang yang keluar. Uang naik rata-rata 48,9% dalam 16 pekan dengan bengkel maksimal sejak awal. Uji ulang acuan global tetap saat populasi berubah, termasuk titipan dan penundaan transaksi di batas pekan.
 - RSK-018, RSK-019 dan RSK-021. Pada minat latihan 25%, hanya 0 dari 20 pasar sehat bila praktik terbatas pada peminat latihan. Ukur minat independen dan pembelian berulang. Periksa pasokan tanpa Miner atau Builder dan saat bengkel maksimal. Pasar 10 pemain gagal 20 dari 20 kali, risiko yang diterima PO untuk simulasi ini.
 - RSK-019 dan RSK-022. Volume Jewelcraft dan Alchemy turun sekitar 30%. Hanya 16 dari 40 pasar memenuhi lima butir sekaligus menjaga kas tiap profesi terhadap A. Bandingkan volume, kas, upah dan pendapatan per energi di Phase 7. Uji penghitung per jenis dan tahap, perawatan serta benturan bonus Alchemy.
-- RSK-003, RSK-015 dan RSK-020. Uji pembelian melingkar, stok semu, perpindahan profesi, asal gabungan serta penggunaan serentak lintas server. Periksa konfirmasi ikatan permanen dan pastikan satu unit hanya dipakai sekali. OQ-030 tetap terbuka.
+- RSK-003, RSK-015 dan RSK-020. Uji pembelian melingkar, stok semu, perpindahan profesi, asal gabungan serta penggunaan serentak lintas server. Periksa konfirmasi ikatan permanen dan pastikan satu unit hanya dipakai sekali. OQ-030 dijawab CR-022 pada 2027-01-01. Pelaku yang meniru teman masih lolos pada separuh kasus uji (TASK-080).
 
 ## Catatan peninjauan
 

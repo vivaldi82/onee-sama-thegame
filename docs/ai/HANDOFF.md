@@ -9,11 +9,12 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Keadaan saat ini
 
 - Terakhir diperbarui: 2027-01-01 oleh Claude
-- **CR-021 disetujui PO pada 2027-01-01 14:26 dan diterapkan. Draf Phase 7 masuk `main`.** [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) menetapkan potongan pasar yang sama setiap pekan, upah penuh, titipan harian dan Toko Onee-sama. GDD 1.10 (554 aturan), Rule Index 1.9, Source & Sink 1.4, SRS dan RTM 1.7 (160 FR, 889 blok kriteria), OS-SRS-002 1.5 dan OS-MVP-001 1.3. Draf ekonomi ada di [`docs/06-economy/`](../06-economy/OS-ECO-001_Economy-Design-Document.md). Semua angkanya kandidat uji. [TASK-077](tasks/TASK-077-uji-toko-onee-sama.md) lulus menurut OQ-166 dengan 75 sampai 79 dari 80 pasar, tetapi hanya 12 sampai 59 menurut ketiga cara lama. Rangkaian uji sebelumnya ada di OS-ECO-003. PO tidak mau upah turun atau potongan naik (10:35). Yang menyusul: skema dan tarif pekan di Phase 6, serta `docs/09-ux/`.
-- **Deteksi akun ganda didahulukan (PO, 14:26 dan 14:29).** Sistem perlu membedakan akun ganda dari keluarga atau teman dekat memakai seluruh aksi yang tercatat, dan Owner yang menjatuhkan sanksi. Siap dikerjakan Codex: [TASK-078](tasks/TASK-078-uji-deteksi-akun-ganda.md). [TASK-071](tasks/TASK-071-celah-uang-dan-harga-acuan.md) ditahan sampai TASK-078 ditinjau.
+- **CR-021 disetujui PO pada 2027-01-01 14:26 dan diterapkan. Draf Phase 7 masuk `main`.** [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) menetapkan potongan pasar yang sama setiap pekan, upah penuh, titipan harian dan Toko Onee-sama. Versi dokumennya ada di butir CR-023. Draf ekonomi ada di [`docs/06-economy/`](../06-economy/OS-ECO-001_Economy-Design-Document.md). Semua angkanya kandidat uji. [TASK-077](tasks/TASK-077-uji-toko-onee-sama.md) lulus menurut OQ-166 dengan 75 sampai 79 dari 80 pasar, tetapi hanya 12 sampai 59 menurut ketiga cara lama. Rangkaian uji sebelumnya ada di OS-ECO-003. PO tidak mau upah turun atau potongan naik (10:35). Skema dan tarif pekan sudah disesuaikan di Phase 6. Yang menyusul: `docs/09-ux/`.
+- **CR-022 disetujui PO pada 2027-01-01 17:28, pilihan A, dan diterapkan di `main`.** [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) memberi Owner daftar dugaan akun ganda beserta buktinya. Akun pemasok yang terbukti diblokir permanen, akun utama dibekukan 1, 7 lalu 30 hari. Sistem tidak menjatuhkan sanksi sendiri. OQ-030 ditutup. Versi dokumennya ada di butir CR-023. Dasarnya [TASK-078](tasks/TASK-078-uji-deteksi-akun-ganda.md) dan [TASK-080](tasks/TASK-080-uji-ulang-deteksi-keluarga.md). Ambang yang dipakai saat rilis tidak boleh masuk repositori. Yang menyusul: `docs/05-database/` (kasus dugaan dan pembacaan riwayat) serta `docs/09-ux/` (halaman dugaan, banding atas blokir permanen).
+- **CR-023 dan batas ketimpangan disetujui PO pada 2027-01-01 17:30, dan diterapkan di `main`.** [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) memakai nilai tengah untuk hadiah terendah Onee-sama, menolak alat terpakai, menghitung satu pekerjaan untuk satu permintaan, mengikat hiasan pada akun dan memberi label pada barang Toko. OQ-162: 10% pemain teratas memegang paling banyak 30% uang, dan uang per pemain aktif naik paling banyak 20% dalam empat bulan setelah dua bulan pembukaan. GDD 1.12 (561 aturan), Rule Index 1.11, SRS dan RTM 1.9 (161 FR, 908 blok kriteria), OS-SRS-002 1.7, OS-MVP-001 1.5, OS-ECO-001 0.8.5, OS-ECO-002 0.7, OS-ECO-003 0.9.4 dan OS-ECO-004 0.5. Menutup OQ-120 dan OQ-162. [TASK-071](tasks/TASK-071-celah-uang-dan-harga-acuan.md) tidak menemukan celah uang tanpa batas.
 - **CR-020 disetujui PO pada 2027-01-01 09:26 dan diterapkan. Draf Phase 10 masuk `main`.** [CR-020](../15-change-requests/CR-020-dashboard-dan-ukuran-ekonomi.md) menetapkan angka dashboard, ukuran target 10% (OQ-022) dan penundaan bonus server PO (OQ-012). Charter 1.3, OS-MVP-001 dan OS-MVP-002 1.2, SRS dan RTM 1.6 (158 FR, 869 blok kriteria termasuk NFR dan SEC), OS-SRS-002 1.4 dan OS-ARC-001 1.1. Draf UX di `docs/09-ux/` tetap belum boleh menjadi dasar kode.
 - Draf 45 cerita rilis pertama ada di [OS-UX-006](../09-ux/OS-UX-006_Story-Catalogue.md) 0.5. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) disetujui PO dan diterapkan: GDD 1.9, Rule Index 1.8, SRS dan RTM 1.5. [TASK-060](tasks/TASK-060-periksa-cerita.md#hasil-diisi-pelaksana) sudah dikerjakan Codex dan temuannya diterapkan Claude.
-- **Phase 6: rancangan data sudah di `main` sejak 2027-01-01 (PO, 09:25).** Enam dokumen berstatus Review 0.9 ada di [`docs/05-database/`](../05-database/OS-DB-001_Database-Specification.md): 47 tabel untuk 111 FR dan SEC rilis pertama. [Uji rancangan](../../drafts/uji-data/HASIL.md) lulus, dan riwayat padat memakai 8,7 byte per aksi. [TASK-065](tasks/TASK-065-uji-beban-pekan-dan-sinyal.md#hasil-diisi-pelaksana) (Codex) sudah ditinjau dan diterima Claude, sehingga uji beban yang disyaratkan Gate 4 sebelum Gate 5 sudah dijalankan. OS-DB-001 dan OS-DB-002 menjadi 0.9.1. Dokumen belum disahkan. Penyesuaian dari Phase 7 masuk sebelum Gate 6 ditutup.
+- **Phase 6: rancangan data sudah di `main` sejak 2027-01-01 (PO, 09:25).** Enam dokumen berstatus Review 0.9 ada di [`docs/05-database/`](../05-database/OS-DB-001_Database-Specification.md): 49 tabel untuk 113 FR dan SEC rilis pertama. [Uji rancangan](../../drafts/uji-data/HASIL.md) lulus, dan riwayat padat memakai 8,7 byte per aksi. [TASK-065](tasks/TASK-065-uji-beban-pekan-dan-sinyal.md#hasil-diisi-pelaksana) (Codex) sudah ditinjau dan diterima Claude, sehingga uji beban yang disyaratkan Gate 4 sebelum Gate 5 sudah dijalankan. OS-DB-002 menjadi 0.9.1. Kebutuhan data CR-020 sudah terpenuhi tanpa tabel baru (OS-DB-001 0.9.2). Penyesuaian CR-021 dan data untuk mengenali akun ganda ada di OS-DB-001 0.9.4. [ADR-017](../14-adr/ADR-017-anggaran-pekan-saat-dibutuhkan.md) disetujui PO pada 2027-01-01 17:10, dan OS-ARC-001 menjadi 1.2. Semuanya sudah di `main`. Dokumen data tetap Review. Penyesuaian lanjutan dari Phase 7 masuk sebelum Gate 6 ditutup.
 - **Gate 4: GO WITH CONDITIONS, 2026-12-31 23:28 (PO).** Phase 5 selesai dan sudah di `main`. OS-ARC-001 dan OS-ARC-002 Approved 1.0, ADR-001 sampai ADR-016 Accepted, CR-014 sampai CR-017 disetujui. Akibatnya SRS dan RTM 1.4 (158 FR, 12 NFR, 11 SEC), OS-SRS-002 1.3, OS-MVP-001 dan OS-MVP-002 1.1, Charter 1.2, RULEBOOK §1 dan §5. Kondisi beserta pemiliknya ada di [Gate Log](../00-project/OS-GATE-001_Gate-Log.md). [Laporan tinjauan](../04-architecture/phase5-exit-review.md). CR-016 dan CR-017 belum diterapkan pada `docs/09-ux/`, yang sedang dikerjakan di cabang `claude/phase10-perbaikan-ux`.
 - **Gate 3: GO WITH CONDITIONS, 2026-12-31 16:16 (PO).** Lingkup rilis pertama dibekukan. OS-MVP-001, OS-MVP-002, OS-DOD-001 dan OS-IDEA-001 Approved 1.0. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) disetujui: FR-158 dan UC-025 baru, SRS dan RTM 1.3 (158 FR), OS-SRS-002 1.2. Kondisi yang tersisa: OQ-003 sebelum gambling dikerjakan. OQ-012 dan OQ-022 sudah dijawab PO. Temuan di chat menyusul setelah rilis pertama. Penambahan fitur rilis pertama perlu CR Major.
 - Draf Phase 10 untuk rilis pertama ada di [`docs/09-ux/`](../09-ux/OS-UX-001_Discord-UX-Specification.md), OS-UX-001 sampai OS-UX-006, berstatus Draft atau Working Draft. Halaman Owner berada di aplikasi Owner (CR-016). PO memutuskan OQ-129 sampai OQ-134 (16:35): nama command berbahasa Inggris, uang bernama Rosa Coins, kabar lewat DM, batas nada Onee-sama dan warna situs. Draf ini belum boleh menjadi dasar kode karena masukan Phase 8 dan 9 belum ada. OQ-135 sampai OQ-138 juga sudah diputuskan. OQ-144 sampai OQ-150 terbuka dan tidak memblokir. [TASK-058](tasks/TASK-058-periksa-draf-ux.md#hasil-diisi-pelaksana) sudah dikerjakan Codex dan temuannya diterapkan Claude.
@@ -51,10 +52,10 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
 - PO mencabut penundaan push pada 2026-12-30 ("do the git thing"). Dokumen, SRS, skrip dan laporan simulasi sudah digabung ke `main` di GitHub lewat fast-forward dari cabang `claude/project-thread-n03d44`. Checkout utama di PC sudah diselaraskan dengan `main` pada 2026-12-30 dan menjadi tempat kerja berikutnya. Arsip `minat-rendah/utama-S0.json.gz` ada di git sejak 2026-12-30 (`3c41e13`), sehingga simulasi CR-006 dapat diulang dari clone baru. Sebanyak 109 arsip `*.json.gz` lain sengaja tidak di-commit dan hanya ada di worktree simulasi-ekonomi pada PC. Jangan hapus folder itu. Perubahan CR-011, CR-012 dan Phase 4 di-commit ke `main` pada 2026-12-31. Arsip `builder-inti/*.json.gz` tidak ikut.
 - Langkah berikutnya yang disarankan:
-  1. Codex mengerjakan TASK-078. Setelah ditinjau, Claude menulis CR untuk aturan deteksi, sanksi akun pemasok dan daftar dugaan di aplikasi Owner. Phase 6 menambah data CR-021: jenis ledger untuk bekal, koleksi dan hiasan, catatan titipan per hari serta tingkat koleksi.
-  2. Phase 6 memeriksa apakah skema sudah memenuhi kebutuhan data CR-020 (OS-ARC-001 §12): saldo akun aktif pada jam pembanding dan asal setiap unit setelah tumpukan dipecah atau digabung.
-  3. PO menilai halaman baru pada sketsa situs pemain di cabang `claude/phase10-situs-pemain`. Temuan TASK-063 sudah diterapkan di sana. CR-019 (hadiah tujuh hari di situs, OQ-138) belum ditulis. Setelah itu Claude mempercantik semua halaman sekaligus.
-  4. OQ-011 dan OQ-126 jatuh tempo sebelum Gate 7. OQ-120, umur alat dan angka ekonomi menunggu Phase 7. Minat praktik perlu diuji dengan pemain.
+  1. Menuju Gate 5: (a) Claude menutup OQ-082, OQ-087, OQ-097 dan OQ-168 bersama PO, lalu menaikkan OS-ECO-001, OS-ECO-002 dan OS-ECO-004 ke Review 0.9. (b) Phase 6 menambah kebutuhan data CR-022 (OS-ECO-004 §4) dan CR-023. (c) Jeda satu hari setelah revisi terakhir (Playbook §12.2), lalu PO menilai Gate 5.
+  2. Phase 10 menambah halaman dugaan akun ganda (FR-161, UC-028) dan banding atas blokir permanen pada `docs/09-ux/`. Dari CR-023 menyusul label Toko, pratinjau jumlah penjual dan pembeli, pilihan permintaan sebelum bekerja, serta ECO-211 pada OS-UX-005.
+  3. PO menilai halaman baru pada sketsa situs pemain di cabang `claude/phase10-situs-pemain`. Temuan TASK-063 sudah diterapkan di sana. CR-019 (hadiah tujuh hari di situs, OQ-138) belum ditulis.
+  4. OQ-011 dan OQ-126 jatuh tempo sebelum Gate 7. Umur alat dan angka ekonomi menunggu Phase 7. Minat praktik perlu diuji dengan pemain.
   5. T3–T6 dari [TASK-034](tasks/TASK-034-review-cr-005.md#hasil) masih terbuka.
 
 ---
@@ -62,6 +63,83 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2027-01-01 — Codex — TASK-074, uji tahap titipan
+- Instruksi: brief TASK-074 dari Claude
+- Dikerjakan oleh Codex: memeriksa model Claude, memperbaiki undian harian, syarat tahap lain dan hitungan pekan berpotongan. Pengulangan 800 pasar uji dan 160 pembanding identik. Neraca uang, barang dan simpanan cocok.
+- Berkas berubah: [laporan dan simulasi](../../drafts/simulasi-ekonomi/titipan-tahap/HASIL.md), [TASK-074](tasks/TASK-074-uji-tahap-diminta.md#hasil-diisi-pelaksana).
+- Keputusan / OQ baru: tidak ada. Menurut OQ-164, acak lulus 75/80 dan termurah 77/80. Peluang mencoba terendah yang lulus di antara titik uji termurah 60%. Praktik demi keuntungan sendiri gagal pada saldo Blacksmith (0,73986).
+- Berikutnya: Claude meninjau TASK-074, lalu PO menilai CR-021.
+
+### 2027-01-01 — Codex — TASK-073, uji titipan senilai
+- Instruksi: brief TASK-073 dari Claude
+- Dikerjakan oleh Codex: memeriksa model Claude, memperbaiki pembelian paket dan pergantian profesi, lalu mengulang 960 pasar uji dan 160 pembanding dengan hasil identik. Entri ini ditambahkan Claude sesuai batasan brief.
+- Berkas berubah: [laporan dan simulasi](../../drafts/simulasi-ekonomi/titipan-senilai/HASIL.md), [TASK-073](tasks/TASK-073-uji-titipan-senilai.md#hasil-diisi-pelaksana).
+- Keputusan / OQ baru: tidak ada. 35/80 menurut syarat lama, 73/80 menurut usulan. Gagal saat pembeli memilih barang termurah.
+- Berikutnya: Claude meninjau TASK-073.
+
+### 2027-01-01 — Codex — TASK-072, uji titipan dan upah
+- Instruksi: brief TASK-072 dari Claude
+- Dikerjakan oleh Codex: memeriksa model Claude, memperbaiki giliran, EXP, upah pembuka dan neraca, lalu menguji 11 calon dan satu rancangan beku. Pengulangan 460 pasar identik. Entri ini ditambahkan Claude sesuai batasan brief.
+- Berkas berubah: [laporan dan simulasi](../../drafts/simulasi-ekonomi/titipan/HASIL.md), [TASK-072](tasks/TASK-072-uji-titipan-dan-upah.md#hasil-diisi-pelaksana).
+- Keputusan / OQ baru: tidak ada. 10/40 pasar lulus dari target 36.
+- Berikutnya: Claude meninjau TASK-072.
+
+### 2027-01-01 — Codex — TASK-065, uji beban pekan dan sinyal
+- Instruksi: brief TASK-065 dari Claude
+- Dikerjakan oleh Codex: menguji sepuluh pergantian pekan, dua transaksi yang macet, sinyal bot selama 90 dan 65 detik serta layanan mati pada PostgreSQL 16.14 di laptop. Butir 1 sampai 4 lulus. Butir 5 menemukan 250 penawaran yang ditutup terlalu awal oleh purwarupa, lalu lulus setelah diperbaiki. Entri ini ditulis Claude sesuai batasan brief.
+- Berkas berubah: `drafts/uji-beban-pekan/`, TASK-065.
+- Keputusan / OQ baru: tidak ada. Kontainer uji sudah dibersihkan.
+- Berikutnya: Claude meninjau dan memperbaiki OS-DB-002.
+
+### 2027-01-01 17:40 — Claude — CR-023 dan OQ-162 disetujui dan diterapkan
+- Instruksi PO: (17:30) memilih "Terkaya paling banyak 30%" pada kartu "Setujui penutup celah uang dan pilih batas ketimpangan uang?".
+- Dikerjakan oleh Claude: menerapkan CR-023, menyamakan FR-088 yang memakai harga acuan yang sama, mencatat OQ-162 dan ECO-211, lalu memasukkannya ke `main`. Codex tidak dilibatkan karena bagian ini sinkronisasi dokumen dan git. Uji celahnya dikerjakan Codex lewat TASK-071.
+- Berkas berubah: Bab 04, 12, 14 dan 18, OS-GDD-001, OS-GDD-002, OS-SRS-001, OS-SRS-002, OS-RTM-001, OS-MVP-001, OS-OQ-001, OS-ECO-001 sampai OS-ECO-004, CR-023, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: CR-023 disetujui, OQ-120 dan OQ-162 diputuskan. Tidak ada OQ baru.
+- Berikutnya: Claude menyiapkan OQ-082, OQ-087, OQ-097 dan OQ-168 bersama daftar angka untuk PO.
+
+### 2027-01-01 17:32 — Claude — CR-022 disetujui dan diterapkan
+- Instruksi PO: (17:28) memilih "Blokir pemasok, bekukan akun utama" pada kartu "Setujui aturan akun ganda dan pilih sanksi bagi pelakunya?".
+- Dikerjakan oleh Claude: menerapkan CR-022 pilihan A, mencocokkan aturan, FR, RTM dan lingkup dengan skrip, lalu memasukkannya ke `main`. Codex tidak dilibatkan karena bagian ini sinkronisasi dokumen dan git. Uji deteksinya dikerjakan Codex lewat TASK-078 dan TASK-080.
+- Berkas berubah: Bab 21 dan 22, OS-GDD-001, OS-GDD-002, OS-SRS-001, OS-SRS-002, OS-RTM-001, OS-MVP-001, OS-OQ-001, OS-RSK-001, OS-ECO-004, CR-022, `docs/ai/HANDOFF.md`. Ikut masuk `main`: CR-023 (Proposed), tinjauan TASK-071 dan TASK-080 serta draf ekonomi terbaru.
+- Keputusan / OQ baru: CR-022 disetujui, OQ-030 diputuskan. Tidak ada OQ baru.
+- Berikutnya: PO memutuskan CR-023 dan OQ-162.
+
+### 2027-01-01 17:12 — Claude — ADR-017 disetujui, rancangan data terbaru masuk `main`
+- Instruksi PO: (17:10) memilih "Setujui dan masukkan" pada kartu "Setujui aturan pekan baru dan masukkan rancangan database ke main?".
+- Dikerjakan oleh Claude: mengesahkan ADR-017, mencatat bagian yang diganti pada status ADR-010 dan ADR-011, lalu menggabungkan `claude/phase6-data` ke `main`. Codex tidak dilibatkan karena bagian ini hanya dokumen dan git.
+- Berkas berubah: ADR-010, ADR-011, ADR-017, OS-ARC-001 1.2, OS-DB-002, `docs/ai/HANDOFF.md`. Ikut masuk: rancangan data untuk CR-020, CR-021, FR-159 dan FR-160.
+- Keputusan / OQ baru: ADR-017 Accepted. Tidak ada OQ baru.
+- Berikutnya: tabel deteksi setelah TASK-078 ditinjau, lalu penilaian Gate 5 dan 6.
+
+### 2027-01-01 16:35 — Claude — Tinjauan TASK-071, CR-023 diajukan
+- Instruksi PO: tidak ada yang baru. Lanjutan dari arahan 14:26, ditambah keputusan 09:33 "Barang dari toko boleh dijual lagi dipasar dengan label".
+- Dikerjakan oleh Claude: mengulang uji TASK-071, menulis CR-023, menghitung uang masuk dan keluar per profil pemain serta mengisi kandidat yang masih kosong. Codex mengerjakan TASK-071 dan tidak dipakai untuk hitungan profil karena hanya memakai model yang sudah ada.
+- Berkas berubah: CR-023, OS-ECO-001 0.8.4, OS-ECO-002 0.6, OS-ECO-003 0.9.3, OS-OQ-001, `drafts/simulasi-ekonomi/profil-uang/`, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: tidak ada. CR-023 akan menjawab OQ-120. Saran OQ-162 diperbarui. Uang masuk melebihi uang keluar pada ketiga profil bila modal pemain baru dihitung (OS-ECO-002 §4.2).
+- Berikutnya: PO memutuskan CR-022, CR-023 dan OQ-162.
+
+### 2027-01-01 16:13 — Codex — TASK-071, celah uang dan harga acuan
+- Instruksi: brief TASK-071 dari Claude
+- Dikerjakan oleh Codex: menelaah 15 jalur dan menguji tiga cara menghitung acuan. ECO-105 dan ECO-106 gugur. Satu pembelian 10 kali harga biasa menaikkan rata-rata 20 menjadi 29 RC, kedua median tetap 20 RC. Sebelas pembelian menaikkan keduanya ke 200 RC. Hasil ulang identik. Entri ini ditambahkan Claude sesuai batasan brief.
+- Berkas berubah: [laporan dan uji](../../drafts/simulasi-ekonomi/celah-uang/HASIL.md), [TASK-071](tasks/TASK-071-celah-uang-dan-harga-acuan.md).
+- Keputusan / OQ baru: tidak ada.
+- Berikutnya: Claude meninjau TASK-071.
+
+### 2027-01-01 16:07 — Claude — Tinjauan TASK-080, CR-022 diajukan
+- Instruksi PO: tidak ada yang baru. Lanjutan dari arahan deteksi 14:26 dan 14:29.
+- Dikerjakan oleh Claude: mengulang TASK-080, mencocokkan sanksi dengan GAME-805, GAME-819 dan GAME-824, lalu menulis CR-022. Codex mengerjakan TASK-080.
+- Berkas berubah: CR-022, TASK-080, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: tidak ada. CR-022 menunggu PO dan akan menjawab OQ-030.
+- Berikutnya: PO memutuskan CR-022.
+
+### 2027-01-01 16:00 — Codex — TASK-080, uji ulang deteksi keluarga
+- Instruksi: brief TASK-080 dari Claude
+- Dikerjakan oleh Codex: menguji tiga aturan pada 50 benih baru. Dengan ≥2 dummy, 300/300 pelaku polos masuk dugaan kuat dan 300/300 pelaku harga wajar masuk tinjauan. Aturan baru menuduh 0/100 pada tiap bentuk jujur wajib, tetapi menuduh 300/300 keluarga santai yang membantu searah pada harga 3×. Pengembalian sekitar 12% menurunkan 299/300 pelaku dengan ≥2 dummy ke tinjauan. Hasil ulang identik. SQL dan JavaScript cocok pada 1.430 akun tiruan. Entri ini ditambahkan Claude sesuai batasan brief.
+- Berkas berubah: [laporan dan uji](../../drafts/simulasi-ekonomi/deteksi-ulang/HASIL.md), [TASK-080](tasks/TASK-080-uji-ulang-deteksi-keluarga.md).
+- Keputusan / OQ baru: tidak ada. OQ-030 tetap terbuka.
+- Berikutnya: Claude meninjau TASK-080 sebelum menyusun CR deteksi.
 
 ### 2027-01-01 15:58 — Claude — Perbaikan tampilan dari temuan TASK-079
 - Instruksi PO: tidak ada yang baru. Koordinator meminta temuan TASK-079 diterapkan.
@@ -77,6 +155,27 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Keputusan / OQ baru: tidak ada. OQ-167 dan OQ-168 tetap terbuka.
 - Berikutnya: Claude meninjau temuan TASK-079. Pengujian perangkat fisik dan transaksi lintas kanal belum dilakukan.
 
+### 2027-01-01 15:45 — Claude — Tinjauan TASK-078 dan uji ulang untuk keluarga
+- Instruksi PO: tidak ada yang baru. Lanjutan dari arahan deteksi 14:26 dan 14:29.
+- Dikerjakan oleh Claude: mengulang `periksa.mjs`, menguji keluarga 3 sampai 5 orang secara kasar, menambah syarat bantuan berbalik, menulis TASK-080 dan melepas TASK-071. Codex mengerjakan TASK-078. TASK-080 belum dijalankan.
+- Berkas berubah: TASK-071, TASK-078, TASK-080, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: tidak ada. OQ-030 tetap terbuka.
+- Berikutnya: Codex mengerjakan TASK-080, lalu TASK-071. Claude menulis CR deteksi setelah TASK-080 ditinjau.
+
+### 2027-01-01 15:37 — Codex — TASK-078, uji deteksi akun ganda
+- Instruksi: brief TASK-078 dari Claude
+- Dikerjakan oleh Codex: memeriksa hitungan awal Claude, membekukan aturan dan menguji 20 benih baru. Polos dan harga wajar dengan ≥2 dummy mencapai 240/240 dugaan kuat. Dari 104.360 pengamatan jujur, nol dugaan kuat dan 51 tinjauan. Peniru teman lolos 80/160. Hasil ulang identik. SQL cocok dengan JavaScript pada 100 dan 1.000 akun tiruan. Entri ini ditambahkan Claude sesuai batasan brief.
+- Berkas berubah: [laporan dan uji](../../drafts/simulasi-ekonomi/deteksi-akun/HASIL.md), [TASK-078](tasks/TASK-078-uji-deteksi-akun-ganda.md).
+- Keputusan / OQ baru: tidak ada. OQ-030 tetap terbuka.
+- Berikutnya: Claude meninjau TASK-078.
+
+### 2027-01-01 14:45 — Claude — FR-159, FR-160 dan ADR-017
+- Instruksi PO: tidak ada yang baru. Koordinator meminta FR-159 dan FR-160 masuk rancangan data, serta ADR pengganti untuk tarif pekan.
+- Dikerjakan oleh Claude: mengambil `main`, memetakan kedua FR, memperbaiki aturan isi titipan pada purwarupa, menulis ADR-017 dan menguji bahwa pergantian pekan tidak menahan pemain. Semua uji rancangan lulus di mesin cloud. Codex tidak dilibatkan karena perubahannya kecil dan memperbaiki skema yang sama.
+- Berkas berubah: ADR-017, OS-ARC-001 1.2, OS-DB-001 0.9.4, OS-DB-002 dan OS-DB-004 0.9.3, OS-DOM-001 dan OS-ERD-001 0.9.2, `drafts/uji-data/`, `docs/ai/HANDOFF.md`, di cabang `claude/phase6-data`.
+- Keputusan / OQ baru: tidak ada. Giliran titipan memakai asumsi sampai OQ-167 dijawab.
+- Berikutnya: PO menyetujui ADR-017 dan izin `main`. Setelah itu status ADR-017 menjadi Accepted dan status ADR-010 mencatat bagian yang diganti.
+
 ### 2027-01-01 14:42 — Claude — Tampilan mengikuti CR-021
 - Instruksi PO: tidak ada yang baru. Koordinator meminta sketsa dan dokumen tampilan disesuaikan setelah CR-021 disetujui (14:26).
 - Dikerjakan oleh Claude: menambah titipan harian, bekal belajar, koleksi dan hiasan pada sketsa situs, mengganti kalimat potongan menjadi persentase tetap, menyesuaikan rincian Uang keluar di sketsa Owner, memperbarui lima dokumen UX, lalu menguji alurnya pada lebar 1440 dan 390 piksel. Codex mendapat TASK-079, belum dijalankan.
@@ -90,6 +189,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Berkas berubah: Bab 02, 12, 14 dan 18, OS-GDD-001 sampai OS-GDD-003, OS-SRS-001, OS-SRS-002, OS-RTM-001, OS-MVP-001, CR-021, OS-OQ-001, OS-ECO-001, OS-ECO-002, TASK-071, TASK-078, `drafts/simulasi-ekonomi/deteksi-awal/`, `docs/ai/HANDOFF.md`, arsip Desember.
 - Keputusan / OQ baru: CR-021 disetujui. OQ-160 diputuskan, OQ-161 gugur. OQ-167 dan OQ-168 dibuka dan tidak memblokir. Arahan deteksi dicatat pada OQ-030.
 - Berikutnya: Codex mengerjakan TASK-078.
+
+### 2027-01-01 14:35 — Claude — Skema mengikuti CR-021 dan pemeriksaan data akun ganda
+- Instruksi PO: (14:29) "Ok, buat sistemnya agar lebih bisa mengenali pola mana yang abusif farming akun ganda, mana yang keluarga atau teman dekat yang hanya bermain bersama, untuk itulah kenapa saya mau seluruh aksi dan transaksi player dicatat". Koordinator meminta skema disesuaikan dengan CR-021.
+- Dikerjakan oleh Claude: menambah titipan, koleksi, bekal dan hiasan, menghapus tarif mingguan dan memeriksa data untuk deteksi. Semua uji rancangan lulus di mesin cloud. Codex tidak dilibatkan pada bagian ini. Uji deteksinya menjadi TASK-078 milik Codex.
+- Berkas berubah: OS-DB-001 0.9.3, OS-DB-002 dan OS-DB-004 0.9.2, OS-DOM-001 dan OS-ERD-001 0.9.1, `drafts/uji-data/`, `docs/ai/HANDOFF.md`, di cabang `claude/phase6-data`.
+- Keputusan / OQ baru: tidak ada. Pembukaan pekan dapat disederhanakan lewat ADR pengganti ADR-010 (OS-DB-002 §5).
+- Berikutnya: nomor FR baru dimasukkan setelah SRS untuk CR-021 masuk `main`. Tabel deteksi dirancang setelah TASK-078.
 
 ### 2027-01-01 11:30 — Claude — Tinjauan TASK-077, CR-021 diajukan
 - Instruksi PO: tidak ada yang baru. Lanjutan dari "Oke lanjutkan simulasinya dengan Astra hingga hasilnya sesuai target" (09:56).
@@ -154,13 +260,6 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Keputusan / OQ baru: tidak ada. `TANGGA_BIAYA_PASAR` menjadi ECO-046 karena nomor ECO-030 terpakai dua kali.
 - Berikutnya: PO menilai CR-021. Codex mengerjakan TASK-075 dan TASK-071.
 
-### 2027-01-01 — Codex — TASK-074, uji tahap titipan
-- Instruksi: brief TASK-074 dari Claude
-- Dikerjakan oleh Codex: memeriksa model Claude, memperbaiki undian harian, syarat tahap lain dan hitungan pekan berpotongan. Pengulangan 800 pasar uji dan 160 pembanding identik. Neraca uang, barang dan simpanan cocok.
-- Berkas berubah: [laporan dan simulasi](../../drafts/simulasi-ekonomi/titipan-tahap/HASIL.md), [TASK-074](tasks/TASK-074-uji-tahap-diminta.md#hasil-diisi-pelaksana).
-- Keputusan / OQ baru: tidak ada. Menurut OQ-164, acak lulus 75/80 dan termurah 77/80. Peluang mencoba terendah yang lulus di antara titik uji termurah 60%. Praktik demi keuntungan sendiri gagal pada saldo Blacksmith (0,73986).
-- Berikutnya: Claude meninjau TASK-074, lalu PO menilai CR-021.
-
 ### 2027-01-01 10:36 — Claude — Animasi bergaya React Bits di kedua sketsa
 - Instruksi PO: (10:22) "Ok saya melihat UI Animation yang kelihatannya bagus untuk kamu pelajari, ini githubnya: https://github.com/DavidHDev/react-bits [...] install ini sebagai skill dan terapkan di UI Website dan Admin panel kita". (10:24) "Kelihatannya developer ini menjual React bits versi pro, itu tidak usah digubris karna saya tidak beli yang pro, fokus dengan isi yang di git itu dan pelajari semua yang bisa dipelajari dan diterapkan,".
 - Dikerjakan oleh Claude: mempelajari repositori dan gambar diam dari video, menerapkan polanya pada sketsa situs dan aplikasi Owner, menulis aturan gerak dan mengusulkan skill `onee-sama-ui-motion`. Rincian di aplikasi Owner ikut menjadi pop up di tengah. Codex belum mengerjakan apa pun. Bagiannya adalah [TASK-076](tasks/TASK-076-uji-kelancaran-gerakan.md), menunggu giliran setelah uji ekonomi.
@@ -182,26 +281,12 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Keputusan / OQ baru: OQ-164 dibuka. Target belum tercapai menurut syarat lama.
 - Berikutnya: PO memilih cara menilai, lalu Codex mengerjakan TASK-074.
 
-### 2027-01-01 — Codex — TASK-073, uji titipan senilai
-- Instruksi: brief TASK-073 dari Claude
-- Dikerjakan oleh Codex: memeriksa model Claude, memperbaiki pembelian paket dan pergantian profesi, lalu mengulang 960 pasar uji dan 160 pembanding dengan hasil identik. Entri ini ditambahkan Claude sesuai batasan brief.
-- Berkas berubah: [laporan dan simulasi](../../drafts/simulasi-ekonomi/titipan-senilai/HASIL.md), [TASK-073](tasks/TASK-073-uji-titipan-senilai.md#hasil-diisi-pelaksana).
-- Keputusan / OQ baru: tidak ada. 35/80 menurut syarat lama, 73/80 menurut usulan. Gagal saat pembeli memilih barang termurah.
-- Berikutnya: Claude meninjau TASK-073.
-
 ### 2027-01-01 10:10 — Claude — Tinjauan TASK-072 dan titipan yang senilai
 - Instruksi PO: tidak ada yang baru. Koordinator meminta tinjauan, penyaringan ringan dan satu brief untuk calon terkuat.
 - Dikerjakan oleh Claude: mengulang TASK-072, menemukan penyebab ketimpangan profesi, menyaring perbaikan pada 80 pasar per rancangan dan menulis TASK-073. Codex mengerjakan simulasi TASK-072 dan tidak dipakai untuk penyaringan agar kuota mingguannya hemat.
 - Berkas berubah: `drafts/simulasi-ekonomi/fase7-nilai/`, CR-021, OS-ECO-001 dan OS-ECO-003 0.6, TASK-071 sampai TASK-073, OS-OQ-001, `docs/ai/HANDOFF.md`.
 - Keputusan / OQ baru: tidak ada. CR-021 tetap Proposed. Tiga perubahan syarat uji diusulkan dan dilaporkan bersama syarat lama.
 - Berikutnya: Codex mengerjakan TASK-073, Claude meninjau, lalu PO menilai CR-021.
-
-### 2027-01-01 — Codex — TASK-072, uji titipan dan upah
-- Instruksi: brief TASK-072 dari Claude
-- Dikerjakan oleh Codex: memeriksa model Claude, memperbaiki giliran, EXP, upah pembuka dan neraca, lalu menguji 11 calon dan satu rancangan beku. Pengulangan 460 pasar identik. Entri ini ditambahkan Claude sesuai batasan brief.
-- Berkas berubah: [laporan dan simulasi](../../drafts/simulasi-ekonomi/titipan/HASIL.md), [TASK-072](tasks/TASK-072-uji-titipan-dan-upah.md#hasil-diisi-pelaksana).
-- Keputusan / OQ baru: tidak ada. 10/40 pasar lulus dari target 36.
-- Berikutnya: Claude meninjau TASK-072.
 
 ### 2027-01-01 10:00 — Claude — Rincian di situs menjadi pop up di tengah
 - Instruksi PO: (09:54, komentar pada sketsa) "Saya tidak suka ini muncul di samping kanan seperti ini, buat muncul sebagai pop up di tengah supaya lebih rapih nanti di final productnya".
@@ -231,6 +316,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Keputusan / OQ baru: OQ-151 diputuskan. GDD dan SRS tidak berubah.
 - Berikutnya: PO menilai halaman baru pada sketsa situs.
 
+### 2027-01-01 09:32 — Claude — Skema dicocokkan dengan CR-020
+- Instruksi PO: tidak ada yang baru. Thread dashboard meminta skema dicocokkan dengan OS-ARC-001 §12 setelah CR-020 disetujui PO.
+- Dikerjakan oleh Claude: memetakan tiga kebutuhan data, menguji angka 10% teratas dan pembacaan satu snapshot di PostgreSQL 16, serta memperbaiki keterangan usang tentang CR-018 dan SRS 1.4. Codex tidak dilibatkan karena perubahannya kecil dan tidak menambah tabel.
+- Berkas berubah: OS-DB-001 0.9.2, OS-DB-004 0.9.1, `drafts/uji-data/`, `docs/ai/HANDOFF.md`, di cabang `claude/phase6-data`.
+- Keputusan / OQ baru: tidak ada. Dashboard wajib membaca semua angkanya dalam satu transaksi `REPEATABLE READ READ ONLY`.
+- Berikutnya: penyesuaian dari Phase 7, lalu izin PO untuk `main`.
+
 ### 2027-01-01 09:27 — Claude — Rancangan data masuk `main`
 - Instruksi PO: (09:25) memilih "Masukkan sekarang" pada kartu "Masukkan rancangan database ke main sekarang?".
 - Dikerjakan oleh Claude: memperbarui HANDOFF dan menggabungkan `claude/phase6-data` ke `main`. Codex tidak dilibatkan karena bagian ini hanya git (RULEBOOK §10.1).
@@ -251,13 +343,6 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Berkas berubah: OS-DB-001, OS-DB-002, `drafts/uji-data/`, `docs/ai/HANDOFF.md`, arsip Desember.
 - Keputusan / OQ baru: tidak ada.
 - Berikutnya: PO memutuskan penggabungan ke `main`.
-
-### 2027-01-01 — Codex — TASK-065, uji beban pekan dan sinyal
-- Instruksi: brief TASK-065 dari Claude
-- Dikerjakan oleh Codex: menguji sepuluh pergantian pekan, dua transaksi yang macet, sinyal bot selama 90 dan 65 detik serta layanan mati pada PostgreSQL 16.14 di laptop. Butir 1 sampai 4 lulus. Butir 5 menemukan 250 penawaran yang ditutup terlalu awal oleh purwarupa, lalu lulus setelah diperbaiki. Entri ini ditulis Claude sesuai batasan brief.
-- Berkas berubah: `drafts/uji-beban-pekan/`, TASK-065.
-- Keputusan / OQ baru: tidak ada. Kontainer uji sudah dibersihkan.
-- Berikutnya: Claude meninjau dan memperbaiki OS-DB-002.
 
 ### 2027-01-01 01:50 — Codex — Phase 7, simulasi ekonomi rilis pertama
 - Instruksi: brief TASK-070 dari Claude

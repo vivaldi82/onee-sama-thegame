@@ -2,19 +2,19 @@
 |---|---|
 | Document ID | OS-ECO-001 |
 | Title | Economy Design Document |
-| Version | 0.8.3 |
+| Version | 0.8.5 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-010, ADR-011 |
-| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021 |
+| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021, CR-022, CR-023 |
 | Supersedes | — |
 
 # Economy Design Document
 
-Acuan seluruh angka ekonomi pada rilis pertama. Semua nilai di bawah berstatus **kandidat uji** sampai TASK-071 selesai dan PO menyetujuinya. Angka ini belum boleh masuk kode, konfigurasi atau pesan kepada pemain (RULEBOOK §3).
+Acuan seluruh angka ekonomi pada rilis pertama. Semua nilai di bawah berstatus **kandidat uji** sampai PO menyetujuinya. Angka ini belum boleh masuk kode, konfigurasi atau pesan kepada pemain (RULEBOOK §3).
 
 Dokumen pendamping: [hitungan uang masuk dan keluar](OS-ECO-002_Faucet-Sink-Model.md), [simulasi](OS-ECO-003_Simulation-Framework.md) dan [telemetri serta batas dashboard](OS-ECO-004_Telemetry-Metrics.md).
 
@@ -27,7 +27,7 @@ Dokumen pendamping: [hitungan uang masuk dan keluar](OS-ECO-002_Faucet-Sink-Mode
 
 ## 2. Hal yang perlu diputuskan setelah simulasi
 
-TASK-070 menunjukkan bahwa potongan pasar saja tidak menahan uang, bahkan pada 40%. PO memilih titipan harian, upah dan potongan tetap, serta Toko Onee-sama yang menjual bekal belajar, benda koleksi dan hiasan (OQ-163, OQ-165, CR-021). PO menyetujui CR-021 pada 2027-01-01 14:26. Calon ini lulus TASK-077 menurut OQ-166, tetapi tidak menurut ketiga cara penilaian lama. Angka di §3 dibekukan paling cepat setelah TASK-078 dan TASK-071. Karena potongan tetap, temuan 2 di bawah tidak berlaku lagi.
+TASK-070 menunjukkan bahwa potongan pasar saja tidak menahan uang, bahkan pada 40%. PO memilih titipan harian, upah dan potongan tetap, serta Toko Onee-sama yang menjual bekal belajar, benda koleksi dan hiasan (OQ-163, OQ-165, CR-021). PO menyetujui CR-021 pada 2027-01-01 14:26. Calon ini lulus TASK-077 menurut OQ-166, tetapi tidak menurut ketiga cara penilaian lama. TASK-078, TASK-080 dan TASK-071 sudah selesai. PO menyetujui CR-022, CR-023 dan batas OQ-162 pada 2027-01-01. Angka di §3 dinilai PO bersama OQ-082, OQ-087, OQ-097 dan OQ-168. Karena potongan tetap, temuan 2 di bawah tidak berlaku lagi.
 
 Keempat temuan ini berasal dari pembacaan aturan dan hitungan Claude. TASK-070 dan TASK-071 mengujinya sebelum PO memilih.
 
@@ -56,7 +56,7 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-019 | `HARGA_SISTEM` | Dua kali harga dasar biaya produksi barang yang sama | A. Pembanding harga wajar menjawab OQ-097 bila disetujui |
 | ECO-020 | `JATAH_BELI_SISTEM` | 3 unit per hari, pembanding 1 | A |
 | ECO-021 | `ANGGARAN_ONEE_SAMA` | 500 per minggu untuk 50 pemain aktif, pembanding 1.000 | A. Sekitar 10% uang baru mingguan |
-| ECO-022 | `JUMLAH_ACUAN` dan caranya | Nilai tengah 20 penjualan dari sedikitnya 3 penjual dan 3 pembeli. Pembanding rata-rata 20 | A. OQ-120. Penggantian rata-rata pada GAME-554 memerlukan CR |
+| ECO-022 | `JUMLAH_ACUAN` dan caranya | Nilai tengah harga satuan 20 penjualan terakhir | A. OQ-120, TASK-071, CR-023 |
 | ECO-023 | `HARGA_ACUAN` | Harga dasar biaya produksi | A |
 | ECO-025 | `TANGGA_UPAH` | 90%, 80%, 70%, 60%, 50% mulai 100%, 107%, 115%, 122%, 130% acuan | Tidak dipakai lagi. Draf kedua CR-021 memakai potongan dan upah tetap |
 | ECO-026 | `ONGKOS_TITIPAN` | 0. Ongkos 10 lebih buruk pada TASK-072, ongkos 5 pada penyaringan | A, CR-021 |
@@ -65,7 +65,7 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-029 | `TAHAP_TITIPAN` | Dasar, lintas dan lanjutan tingkat 1 dengan peluang sama | A, CR-021, TASK-074 |
 | ECO-047 | `HARGA_BEKAL` / `EXP_BEKAL` | 75 / 50 EXP profesi, satu per hari | A, CR-021, TASK-077 |
 | ECO-048 | `HARGA_KOLEKSI` / `JATAH_KOLEKSI` | 25 / 8 per hari | A, CR-021, TASK-077 |
-| ECO-049 | `TINGKAT_KOLEKSI` | Belum ada kandidat. Set sebulan perlu memuat sekitar 240 tingkat bila jatah dipakai penuh | A, CR-021 |
+| ECO-049 | `TINGKAT_KOLEKSI` | 50, dengan 6 benda per set. Pemain terrajin memperoleh paling banyak 31 × (8 + 1) = 279 tingkat sebulan, sedangkan set memuat 300 | A, CR-021. Menjawab OQ-168 bila disetujui |
 | ECO-046 | `TANGGA_BIAYA_PASAR` | 10% mulai 105% acuan, 15% mulai 115% | Tidak dipakai lagi. Draf kedua CR-021 memakai potongan dan upah tetap |
 | ECO-024 | `SALDO_MAKSIMUM`, `KAPASITAS_STOK`, `BATAS_TUMPUKAN` | Tidak dipakai | PO (OQ-040, OQ-041). Ukur pemusatan uang dahulu |
 
@@ -79,7 +79,7 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-033 | `JUMLAH_HASIL` | Miner 3, Jewelcraft 2, Alchemy 2, Blacksmith 1, struktur Builder 1 | S |
 | ECO-034 | `JUMLAH_MASUKAN` | Blacksmith 2 logam, Jewelcraft 2 kristal, jalur lain 1 | S |
 | ECO-035 | Umur alat mutu terendah | 10 pemakaian. Tiap tingkat mutu di atasnya bertambah 2 | S untuk 10, sudah mencakup seluruh perbaikan sah. A untuk tambahan 2 |
-| ECO-036 | `PELUANG_MUTU` | Belum ada kandidat | TASK-070 mengusulkan dari laju pembuatan alat. Jumlah tingkat mengikuti Bab 08 |
+| ECO-036 | `PELUANG_MUTU` | Tiga tingkat: 100/0/0% pada tahap dasar dan lintas, 88/10/2% pada lanjutan tingkat 1 | Usulan TASK-070 dari laju pembuatan alat. Belum diuji dalam pasar |
 | ECO-037 | Kit kerja | 12 per resep, harga awal 20, `BAHAN_KIT` 2 | S |
 | ECO-038 | `PELUANG_TANPA_KIT` / `PELUANG_DENGAN_KIT` | 35% / 55% atau 80% menurut petunjuk | S |
 | ECO-039 | `BATAS_BENGKEL`, `INTERVAL_BENGKEL`, `AMBANG_RAWAT` | 1 tingkat, 16 unit, 27 unit | S |
@@ -129,6 +129,8 @@ Saldo tidak direset setelah permainan dibuka. Bila simulasi menunjukkan perlu di
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.8.5 | 2027-01-01 | CR-022, CR-023 dan OQ-162 diputuskan PO |
+| 0.8.4 | 2027-01-01 | Hasil TASK-071. Kandidat `JUMLAH_ACUAN`, `TINGKAT_KOLEKSI` dan `PELUANG_MUTU` |
 | 0.8.3 | 2027-01-01 | CR-021 disetujui PO |
 | 0.8.2 | 2027-01-01 | Hasil TASK-077 |
 | 0.8.1 | 2027-01-01 | Upah dan potongan tetap, kandidat Toko Onee-sama (ECO-047 sampai ECO-049) |

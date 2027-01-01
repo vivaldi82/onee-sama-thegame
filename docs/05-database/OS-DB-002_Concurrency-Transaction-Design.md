@@ -2,21 +2,21 @@
 |---|---|
 | Document ID | OS-DB-002 |
 | Title | Concurrency & Transaction Design |
-| Version | 0.9.1 |
+| Version | 0.9.3 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
-| Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016 |
-| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018 |
+| Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016, ADR-017 |
+| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-021 |
 | Supersedes | — |
 
 # Concurrency & Transaction Design
 
 [Domain](OS-DOM-001_Domain-Model.md) · [ERD](OS-ERD-001_Entity-Relationship-Diagram.md) · [Tabel](OS-DB-001_Database-Specification.md) · [Transaksi](OS-DB-002_Concurrency-Transaction-Design.md) · [Migrasi](OS-DB-003_Migration-Strategy.md) · [Cakupan](OS-DB-004_Schema-Gap-Analysis.md)
 
-Acuan untuk pertanyaan "aksi ini dikunci bagaimana". Dasarnya ADR-010, ADR-011 dan ADR-012. Dokumen ini menambahkan rincian tabel serta angka yang diserahkan ke Phase 6.
+Acuan untuk pertanyaan "aksi ini dikunci bagaimana". Dasarnya ADR-010, ADR-011, ADR-012 dan ADR-017. Dokumen ini menambahkan rincian tabel serta angka yang diserahkan ke Phase 6.
 
 ## 1. Pembungkus transaksi
 
@@ -25,10 +25,9 @@ Setiap aksi yang mengubah data memakai satu transaksi `READ COMMITTED`:
 1. Ambil gerbang bersama: `pg_advisory_xact_lock_shared(1)`. Pada pernyataan berikutnya, baca `switch`.
 2. Bila aksi menilai tenggat, ambil kunci sinyal bersama: `pg_advisory_xact_lock_shared(2)`. Baca `heartbeat` dan `pause` pada pernyataan berikutnya.
 3. Simpan kunci percobaan ke `receipt`. Bila kuncinya sudah ada, catat pengulangan di `activity`, kembalikan hasil tersimpan dan selesai.
-4. Periksa bahwa `week` untuk pekan ini ada. Bila belum, batalkan, buka pekan (§5), lalu mulai lagi dengan waktu penerimaan yang sama.
-5. Pasang savepoint. Kunci baris `player` dari ID terkecil. Baca waktu PostgreSQL setelah kunci didapat dan pakai sebagai `at` pada semua baris riwayat.
-6. Periksa pengajuan (`draft.used_action_id`), sanksi, lalu aturan permainan. Kunci objek lain menurut §2.
-7. Tulis perubahan, `ledger`, `item_move`, `activity` dan `outbox`. Simpan hasil di `receipt`, lalu commit.
+4. Pasang savepoint. Kunci baris `player` dari ID terkecil. Baca waktu PostgreSQL setelah kunci didapat dan pakai sebagai `at` pada semua baris riwayat.
+5. Periksa pengajuan (`draft.used_action_id`), sanksi, lalu aturan permainan. Kunci objek lain menurut §2.
+6. Tulis perubahan, `ledger`, `item_move`, `activity` dan `outbox`. Simpan hasil di `receipt`, lalu commit.
 
 Bila aturan permainan menolak, aksi kembali ke savepoint. Hanya `activity` dan hasil penolakan yang tersimpan. Bila terjadi galat teknis, seluruh transaksi batal. Aplikasi mencatat galat itu sebagai baris `activity` baru setelah basis data pulih.
 
@@ -71,7 +70,7 @@ Angka ini mengatur kerja program dan tidak memengaruhi ekonomi. Perubahan setela
 
 | Urutan | Objek | Bentuk kunci |
 |---:|---|---|
-| 1 | Gerbang | Advisory 1. Bersama untuk aksi, eksklusif untuk tombol panel dan pembukaan pekan |
+| 1 | Gerbang | Advisory 1. Bersama untuk aksi, eksklusif untuk tombol panel |
 | 2 | Sinyal | Advisory 2. Bersama untuk penilai tenggat, eksklusif untuk bot |
 | 3 | `receipt` | Kunci utama |
 | 4 | `player` | `FOR UPDATE`, ID naik. Baris milik satu akun di `player_profession`, `daily_quest`, `workshop_group` dan `story_order` ikut terlindungi |
@@ -104,10 +103,15 @@ Semua aksi memakai §1. Kolom Kunci hanya menyebut yang ditambahkan aksi itu. P 
 | Pasang permintaan | P | Ledger 1, `buy_request` dibuka | CHECK saldo |
 | Tarik atau kedaluwarsa permintaan | sinyal, P, `buy_request` | Ledger 2 | `buy_request.state` |
 | Penuhi permintaan | sinyal, P kedua pihak, `buy_request`, barang | Ledger 12, 13 dan 31, barang berpindah, `trade` | `buy_request.state` |
-| Pasang permintaan Onee-sama | P Owner, `week` | Anggaran bertambah, `onee_quest` dibuka | CHECK anggaran |
+| Pasang permintaan Onee-sama | P pembuat, `week` | Baris pekan dibuat bila belum ada, pemakaian anggaran bertambah, `onee_quest` dibuka | CHECK anggaran |
 | Penuhi permintaan Onee-sama | sinyal, P, `onee_quest`, barang, `onee_quest_player`, `week_reward` | Barang keluar, hadiah terbit, kuota bertambah | CHECK kuota |
 | Batal atau kedaluwarsa permintaan Onee-sama | sinyal, P Owner bila dibatalkan, `onee_quest` | Status ditutup. Anggaran tidak kembali | `onee_quest.state` |
 | Beli di Toko | P | Ledger 32, jatah harian, barang terbit tanpa pembuat | Jatah diperiksa setelah P terkunci |
+| Beli bekal belajar | P | Ledger 35, EXP profesi aktif | `study_day` diperiksa setelah P terkunci |
+| Beli benda koleksi | P, `collectible` | Ledger 36, tingkat naik satu, jatah harian | `collect_used`. Benda yang sudah di tingkat tertinggi ditolak tanpa memotong uang |
+| Beli hiasan profil | P, `player_right` | Ledger 37, hak hiasan | `player_right` jenis 7 |
+| Lihat atau ganti titipan | sinyal, P, `errand` | Baris hari ini dibuat setelah quest pemula selesai. Profesinya diganti hanya bila pasar tidak punya penawaran dari profesi itu | Kunci utama akun dan hari |
+| Serahkan titipan | sinyal, P, `errand`, `stack` atau `unit`, `collectible` | `item_move` 6, EXP, tingkat koleksi naik satu. Tanpa uang | `claim_action_id` |
 | Beli kosmetik | P, `player_right` | Ledger 33, hak kosmetik | `player_right` jenis 7 |
 | Pindah profesi | P | Ledger 34, profesi aktif, waktu pindah | `profession_since` |
 | Ujian | P, `stack` atau `unit`, `player_right` | Bahan habis, lisensi, pencapaian, gelar | `player_right` jenis 4 |
@@ -122,6 +126,7 @@ Semua aksi memakai §1. Kolom Kunci hanya menyebut yang ditambahkan aksi itu. P 
 Penjelasan tambahan:
 
 - **Kemajuan permintaan Onee-sama** ditulis produksi tanpa mengunci `onee_quest` dan tanpa menilai tenggat. Bila permintaan ditutup pada saat yang sama, kemajuan dapat tertulis sesudahnya, tetapi tidak memberi apa pun. Hadiah hanya terbit lewat aksi "Penuhi permintaan Onee-sama", yang mengunci permintaan lalu memeriksa status, tenggat dan kuota. Mengunci permintaan pada setiap produksi akan membuat semua pembuat barang saling menunggu.
+- **Titipan dan isi pasar.** Pergantian profesi dan penerimaan tahap lain bergantung pada penawaran pemain lain. Penawaran itu hanya dibaca, tidak dikunci. Penawaran yang muncul atau hilang pada saat yang sama dapat membuat hasilnya mengikuti keadaan sesaat sebelumnya, tanpa memengaruhi uang atau barang orang lain. Yang dihitung hanya barang yang memang dapat diserahkan: buatan profesi itu, bukan buatan penerima titipan, bukan barang Toko dan belum terpakai.
 - **Stok praktik.** Dua praktik atas dua unit berbeda dapat sama-sama membaca stok sebelum yang lain selesai. Karena itu praktik mengambil kunci advisory `(3, jenis × 4 + tingkat)` di urutan 8, setelah menutup penawarannya, lalu menghitung stok pada pernyataan berikutnya. Unitnya sendiri ditambahkan kembali ke hitungan. Penjual yang menarik barang tidak perlu kunci ini. Penarikannya terjadi sebelum atau sesudah hitungan itu.
 - **Produksi massal** memakai satu transaksi. Hitungan bengkel berjalan berurutan di memori, lalu ditulis sekali.
 - **Undian** dilakukan setelah semua kunci didapat. Hasilnya disimpan di `activity.detail`, sehingga pengulangan tidak mengundi lagi.
@@ -148,7 +153,7 @@ Penjelasan tambahan:
 
 ## 5. Pekan, maintenance dan tenggat
 
-**Pembukaan pekan** berjalan dalam transaksi sendiri: ambil advisory 1 secara eksklusif, periksa lagi `week` pada pernyataan berikutnya, jumlahkan `coins + held` pada pernyataan setelahnya, lalu simpan tarif dan anggaran. Aksi yang memegang gerbang bersama tidak boleh meminta gerbang eksklusif.
+**Anggaran pekan** dibuat oleh permintaan Onee-sama pertama pekan itu ([ADR-017](../14-adr/ADR-017-anggaran-pekan-saat-dibutuhkan.md)). Pemasangan menjalankan `insert ... on conflict do nothing` pada `week`, mengunci barisnya, lalu memeriksa sisa anggaran. Aksi pemain tidak menyentuh tabel itu, sehingga pergantian pekan tidak menahan siapa pun. Dashboard menampilkan anggaran penuh bila barisnya belum ada.
 
 **Maintenance dan tombol fitur** mengambil advisory 1 secara eksklusif, mengubah `switch`, lalu membuka atau menutup baris `pause` dengan waktu setelah kunci didapat.
 
@@ -196,13 +201,16 @@ Setelah pemadatan, butir 1 dan 2 tetap dapat diperiksa dari baris yang tersisa. 
 
 [TASK-065](../ai/tasks/TASK-065-uji-beban-pekan-dan-sinyal.md#hasil-diisi-pelaksana) menjalankan pembukaan pekan dan kunci sinyal di bawah beban pada laptop PO, dengan 100 akun dan 20 aksi serentak:
 
+- Uji ini memakai skema sebelum CR-021 (`456540d`), ketika `week` masih menyimpan saldo dan pembukaannya menahan semua aksi. ADR-017 menghapus pembukaan itu.
 - Sepuluh pergantian pekan memberi satu baris `week` dengan saldo yang tepat, tanpa aksi hilang.
 - Sinyal bot tersimpan 90 dari 90 kali saat pembelian terus berjalan, dan tidak pernah ada jeda palsu.
 - Satu transaksi yang macet 3 detik saat pekan dibuka membuat pemain lain menunggu sampai 3,1 detik. Dua dari 300 aksi perlu dicoba ulang, dan keduanya berhasil.
 
 Setelah tinjauan, Claude mengulang uji layanan mati dan sinyal di bawah transaksi panjang dengan aturan §5 dan batas waktu §1. Keduanya lulus di mesin cloud. Batas yang kembali 2 detik belum dijalankan di laptop.
 
+Uji ADR-017 memasang 20 permintaan serentak pada pekan kosong sebanyak 20 kali dan tidak pernah melampaui anggaran. Saat permintaan pertama pekan itu macet 1,5 detik, aksi pemain terlama selesai dalam 16 ms. Keduanya dijalankan di mesin cloud.
+
 Belum terbukti pada skema ini:
 
-- praktik, blokir permanen, permintaan Onee-sama, ujian dan bengkel. Rancangannya memakai kunci yang sama, tetapi ujinya baru ada bersama kode di Phase 13 sampai 15;
+- praktik, blokir permanen, pemenuhan permintaan Onee-sama, ujian dan bengkel. Rancangannya memakai kunci yang sama, tetapi ujinya baru ada bersama kode di Phase 13 sampai 15;
 - pesan bagi pemain saat `55P03`, yang ditulis di Phase 10.

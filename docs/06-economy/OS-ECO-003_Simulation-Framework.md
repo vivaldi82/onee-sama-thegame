@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-003 |
 | Title | Economy Simulation Framework |
-| Version | 0.9.2 |
+| Version | 0.9.4 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -71,7 +71,7 @@ Dinilai per pasar. Satu rancangan lulus bila sedikitnya 36 dari 40 pasar memenuh
 | Pembelian pertama pemain baru | Separuh pemain baru mampu membeli bahan resep lintas profesi pada hari ketiga |
 | Pemain baru yang masuk pada hari 90 | Mencapai level 25 paling lambat 1,5 kali waktu pemain hari pertama |
 
-Batas selain yang bertanda PO ialah usulan. PO memutuskannya setelah melihat hasil. Pemusatan uang hanya dilaporkan, karena tingkat ketimpangan yang diterima belum diputuskan (OQ-162).
+Batas selain yang bertanda PO ialah usulan. PO memutuskannya setelah melihat hasil. Pemusatan uang semula hanya dilaporkan. PO menetapkan batasnya pada 2027-01-01, setelah hasil TASK-077 terlihat: 10% pemain teratas memegang paling banyak 30% uang (OQ-162).
 
 ## 5. Hasil TASK-070 dan penyaringan
 
@@ -148,7 +148,7 @@ Menurut ketiga cara lama rancangan ini tidak lulus. Bila hanya 80% pemain berbel
 2. [TASK-072](../ai/tasks/TASK-072-uji-titipan-dan-upah.md): uji penuh CR-021. Selesai, belum lulus.
 3. [TASK-073](../ai/tasks/TASK-073-uji-titipan-senilai.md): titipan yang nilainya setara antarprofesi. Selesai.
 4. [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md): titipan dengan tahap yang diminta. Selesai, lulus menurut OQ-164.
-5. [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md): celah uang dan harga acuan.
+5. [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md): celah uang dan harga acuan. Selesai, tanpa celah uang tak terbatas.
 6. [TASK-075](../ai/tasks/TASK-075-uji-praktik-alat.md): EXP praktik dengan alat. Dibatalkan, pertanyaannya masuk TASK-077.
 7. [TASK-077](../ai/tasks/TASK-077-uji-toko-onee-sama.md): uji penuh draf kedua CR-021. Selesai, lulus menurut OQ-166.
 
@@ -158,6 +158,8 @@ Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9.4 | 2027-01-01 | Batas pemusatan uang dari PO (OQ-162) |
+| 0.9.3 | 2027-01-01 | Hasil TASK-071 |
 | 0.9.2 | 2027-01-01 | Hasil TASK-077 |
 | 0.9.1 | 2027-01-01 | Draf kedua CR-021, keputusan PO atas OQ-166 dan TASK-077 |
 | 0.9 | 2027-01-01 | Hasil TASK-074 dan TASK-075 |

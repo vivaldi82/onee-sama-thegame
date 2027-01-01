@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-GDD-002 |
 | Title | Onee-sama Rule Index |
-| Version | 1.9 |
+| Version | 1.11 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-018 dan CR-021 |
+| Approved By | Vivaldi (Product Owner), CR-018, CR-021, CR-022 dan CR-023 |
 | Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-018, CR-021 |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-018, CR-021, CR-022, CR-023 |
 | Supersedes | OS-GDD-002 1.1 |
 
 # Rule Index
@@ -19,9 +19,9 @@ Daftar seluruh aturan `GAME-###` di [OS-GDD-001](OS-GDD-001_Game-Design-Document
 
 Status "USULAN" berarti seluruh atau sebagian aturan itu adalah rincian susunan AI. Label menunjukkan asal rincian. Persetujuan mengikuti GDD 1.0 dan CR yang tercantum pada versi berlaku. "Tanpa label" berarti bab tidak menandainya sebagai usulan. Bab 13 tetap draf Post-MVP dan tidak ikut disetujui sebagai baseline.
 
-Jumlah: 554 aturan, 292 di antaranya memuat usulan.
+Jumlah: 561 aturan, 299 di antaranya memuat usulan.
 
-[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) mengubah kalimat setelah ringkasan. Lihat [GAME-153](04-item.md) untuk pengecualian EXP resep tambahan Builder dan [GAME-236](06-job.md) untuk syarat konsumsi kit. [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menambah penahanan bonus pada [GAME-235](06-job.md). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menambah kalimat setelah ringkasan pada GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menambah GAME-580 dan kalimat setelah ringkasan pada 26 aturan yang mencantumkannya sebagai rujukan. [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) menambah satu baris pada tabel biaya GAME-580 dan kalimat setelah ringkasan pada GAME-821. [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) mengubah kalimat setelah ringkasan pada GAME-236, GAME-237 dan GAME-250. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah kalimat setelah ringkasan pada GAME-232. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengganti GAME-063 dan GAME-064, menambah GAME-706 sampai GAME-715, serta mengubah kalimat setelah ringkasan pada GAME-444, GAME-445, GAME-522 dan GAME-550.
+[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) mengubah kalimat setelah ringkasan. Lihat [GAME-153](04-item.md) untuk pengecualian EXP resep tambahan Builder dan [GAME-236](06-job.md) untuk syarat konsumsi kit. [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menambah penahanan bonus pada [GAME-235](06-job.md). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menambah kalimat setelah ringkasan pada GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menambah GAME-580 dan kalimat setelah ringkasan pada 26 aturan yang mencantumkannya sebagai rujukan. [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) menambah satu baris pada tabel biaya GAME-580 dan kalimat setelah ringkasan pada GAME-821. [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) mengubah kalimat setelah ringkasan pada GAME-236, GAME-237 dan GAME-250. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah kalimat setelah ringkasan pada GAME-232. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengganti GAME-063 dan GAME-064, menambah GAME-706 sampai GAME-715, serta mengubah kalimat setelah ringkasan pada GAME-444, GAME-445, GAME-522 dan GAME-550. [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) mengubah GAME-801, menambah kalimat setelah ringkasan pada GAME-805, GAME-814, GAME-819 dan GAME-822, serta menambah GAME-825 sampai GAME-831. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) mengubah kalimat setelah ringkasan pada GAME-155, GAME-466, GAME-522, GAME-553, GAME-554 dan GAME-715.
 
 ## Bab 01 · Player
 
@@ -136,7 +136,7 @@ Jumlah: 554 aturan, 292 di antaranya memuat usulan.
 | GAME-152 | Barang langka berefek dari event bersifat soulbound, sedangkan yang berasal dari quest dan boss dapat dilelang. | USULAN | OQ-043 |
 | GAME-153 | Selama terpasang, barang langka dari quest memberi `PELUANG_HEMAT` agar bahan tidak terpakai, barang dari boss menaikkan peluang mutu tinggi sebesar `BONUS_MUTU`, dan barang dari event menambah EXP profesi sebesar `BONUS_EXP_LANGKA`. | USULAN | CR-006, OQ-043 |
 | GAME-154 | Efek bahan tidak terpakai tidak berlaku pada ujian, boss dan Mahakarya, karena masukannya harus benar-benar dipakai. | Tanpa label | OQ-029 |
-| GAME-155 | Hasil graf yang masih dapat dipakai dan tersedia, spesialti yang belum dipakai dan barang tambahan Builder GAME-157 yang belum diaktifkan dapat diperdagangkan. | USULAN | CR-005, OQ-042 |
+| GAME-155 | Hasil graf yang masih dapat dipakai dan tersedia, spesialti yang belum dipakai dan barang tambahan Builder GAME-157 yang belum diaktifkan dapat diperdagangkan. | USULAN | CR-005, CR-023, OQ-042 |
 | GAME-156 | Barang langka berefek tidak dapat digabung. | Tanpa label | — |
 | GAME-157 | Kit kerja, peningkatan bengkel pribadi, paket perawatan dan perabot adalah empat barang tambahan Builder tanpa mutu atau nomor seri. | USULAN | CR-005 |
 | GAME-158 | Pemakaian sah menghabiskan satu unit barang tambahan Builder dan mencatat manfaatnya pada akun pemakai. | USULAN | CR-005 |
@@ -366,7 +366,7 @@ Jumlah: 554 aturan, 292 di antaranya memuat usulan.
 | GAME-463 | Pekerjaan dengan tingkat lebih tinggi memberi EXP lebih besar per energi, sehingga ambang yang membesar tidak menuntut energi harian tambahan. | USULAN | CR-003 |
 | GAME-464 | Pemain dapat membuat barang pada tingkat keahliannya dan semua tingkat di bawahnya. | USULAN | CR-005 |
 | GAME-465 | Produksi massal hanya menghemat waktu. | USULAN | RSK-002 |
-| GAME-466 | Satu aksi produksi massal dihitung sebagai satu pekerjaan untuk kesempatan pameran, target quest harian, quest mingguan, event dan permintaan Onee-sama, serta untuk satu undian kejadian menurut `PELUANG_KEJADIAN`, berapa pun jumlah barangnya. | USULAN | CR-005 |
+| GAME-466 | Satu aksi produksi massal dihitung sebagai satu pekerjaan untuk kesempatan pameran, target quest harian, quest mingguan, event dan permintaan Onee-sama, serta untuk satu undian kejadian menurut `PELUANG_KEJADIAN`, berapa pun jumlah barangnya. | USULAN | CR-005, CR-023 |
 | GAME-467 | Pada produksi massal, efek spesialti dan barang langka berefek berlaku per barang, sama seperti bila setiap barang dibuat satu per satu. | USULAN | CR-005 |
 | GAME-468 | Setelah quest pemula, pemain dengan profesi aktif boleh memilih praktik di Discord dengan membeli satu unit hasil graf profesi lain melalui penawaran satuan pemain lain. | USULAN | CR-005 |
 | GAME-469 | Praktik memakai `KERJA_PRAKTIK` hitungan GAME-240 atau `KERJA_SURPLUS` yang positif dan lebih kecil bila stok mencapai `STOK_SURPLUS`. | USULAN | CR-005 |
@@ -396,7 +396,7 @@ Jumlah: 554 aturan, 292 di antaranya memuat usulan.
 | ID | Ringkasan | Status | Rujukan |
 |---|---|---|---|
 | GAME-521 | Pemain dapat menemukan penawaran dari server lain dalam ekonomi yang sama. | Tanpa label | OQ-001 |
-| GAME-522 | Penawaran menampilkan barang, jumlah, asal produksi dan satu harga bulat positif untuk seluruh paket. | USULAN | CR-005, CR-021, OQ-048 |
+| GAME-522 | Penawaran menampilkan barang, jumlah, asal produksi dan satu harga bulat positif untuk seluruh paket. | USULAN | CR-005, CR-021, CR-023, OQ-048 |
 | GAME-523 | Barang yang ditawarkan disisihkan dari stok penjual sampai laku, ditarik atau berakhir, lalu yang belum laku kembali tersedia. | Tanpa label | OQ-048 |
 | GAME-524 | Saat pembelian selesai, pembeli memperoleh jumlah yang disepakati dan penjual menerima harga dikurangi potongan menurut GAME-063 dan GAME-064. | USULAN | CR-005, CR-009, CR-021, OQ-048, OQ-088 |
 | GAME-525 | Tanpa penawaran pemain, pasar kosong dan tidak menghasilkan uang bagi penjual. | Tanpa label | OQ-037 |
@@ -427,8 +427,8 @@ Jumlah: 554 aturan, 292 di antaranya memuat usulan.
 | GAME-550 | Pemain pertama yang memenuhi seluruh permintaan pemain atau menyelesaikan jasanya menerima bayaran dikurangi potongan menurut GAME-063 dan GAME-064. | USULAN | CR-005, CR-021 |
 | GAME-551 | Penjual diberi tahu saat barangnya laku, dan peminta diberi tahu saat permintaannya dipenuhi. | USULAN | — |
 | GAME-552 | Pemilik bot dapat memasang permintaan atas nama Onee-sama dan menentukan sendiri isi serta hadiahnya. | Tanpa label | CR-009, OQ-092 |
-| GAME-553 | Permintaan Onee-sama meminta penyerahan barang buatan pemain atau penyelesaian sejumlah pekerjaan graf. | USULAN | — |
-| GAME-554 | Hadiah permintaan Onee-sama dapat berupa uang, barang setara hasil dasar, alat bermutu tinggi, atau gelar dan kosmetik khusus yang tidak dijual di tempat lain. | USULAN | CR-009, OQ-091 |
+| GAME-553 | Permintaan Onee-sama meminta penyerahan barang buatan pemain atau penyelesaian sejumlah pekerjaan graf. | USULAN | CR-023 |
+| GAME-554 | Hadiah permintaan Onee-sama dapat berupa uang, barang setara hasil dasar, alat bermutu tinggi, atau gelar dan kosmetik khusus yang tidak dijual di tempat lain. | USULAN | CR-009, CR-023, OQ-091, OQ-120 |
 | GAME-555 | Barang yang diserahkan untuk permintaan Onee-sama keluar dari peredaran. | Tanpa label | RSK-002 |
 | GAME-556 | Permintaan pemain dibatasi `BATAS_PERMINTAAN` per pemain dan berakhir setelah `MASA_PERMINTAAN`. | USULAN | — |
 | GAME-557 | Permintaan Onee-sama dapat dipenuhi oleh sebanyak `KUOTA_PEMENUH` pemain, masing-masing sekali. | USULAN | — |
@@ -545,7 +545,7 @@ Jumlah: 554 aturan, 292 di antaranya memuat usulan.
 | GAME-712 | Set koleksi berganti setiap bulan. | USULAN | CR-021 |
 | GAME-713 | Pemain memilih sendiri benda yang dibeli seharga `HARGA_KOLEKSI`, paling banyak `JATAH_KOLEKSI` per hari. | USULAN | CR-021 |
 | GAME-714 | Benda koleksi terikat pada akun, tampil di profil dan hanya mengubah tampilan menurut GAME-061. | USULAN | CR-021 |
-| GAME-715 | Toko menjual hiasan profil dalam beberapa tingkat harga, dari murah sampai sangat mahal, dengan pilihan yang berganti. | USULAN | CR-021 |
+| GAME-715 | Toko menjual hiasan profil dalam beberapa tingkat harga, dari murah sampai sangat mahal, dengan pilihan yang berganti. | USULAN | CR-021, CR-023 |
 
 ## Bab 19 · Achievement
 
@@ -590,11 +590,11 @@ Jumlah: 554 aturan, 292 di antaranya memuat usulan.
 
 | ID | Ringkasan | Status | Rujukan |
 |---|---|---|---|
-| GAME-801 | Sengaja menggandakan hadiah, memakai akun ganda untuk mengambil hak berulang, merekayasa transfer untuk menghindari batas, atau memalsukan keramaian demi temuan merupakan pelanggaran. | USULAN | CR-002, OQ-030 |
+| GAME-801 | Sengaja menggandakan hadiah, memakai akun ganda untuk mengambil hak berulang, memasok akun lain menurut GAME-825, merekayasa transfer untuk menghindari batas, atau memalsukan keramaian demi temuan merupakan pelanggaran. | USULAN | CR-002, CR-022, OQ-030 |
 | GAME-802 | Staf yang berwenang dapat meninjau profil, statistik dan riwayat ledger pemain, serta membekukan atau menangguhkan akun untuk sementara. | Tanpa label | OQ-007 |
 | GAME-803 | Setiap tindakan staf yang mengubah nilai atau hak akses memerlukan alasan dan konfirmasi dua langkah. | Tanpa label | OQ-007 |
 | GAME-804 | Jika terdapat bukti nilai bermasalah yang masih dapat dipindahkan, staf dapat membekukan perubahan nilai akun selama pemeriksaan. | USULAN | OQ-067 |
-| GAME-805 | Setelah pelanggaran terbukti, dampak yang terukur dikoreksi menurut GAME-802. | Tanpa label | CR-009, OQ-067, OQ-102 |
+| GAME-805 | Setelah pelanggaran terbukti, dampak yang terukur dikoreksi menurut GAME-802. | Tanpa label | CR-009, CR-022, OQ-067, OQ-102 |
 | GAME-806 | Pembekuan tetap mengizinkan pemain melihat profil. | USULAN | — |
 | GAME-807 | Jika transaksi selesai sebelum pembekuan, staf menilai hasil akhirnya. | USULAN | — |
 | GAME-808 | Koreksi yang disetujui pemilik bot tetap dapat memulihkan nilai selama pembekuan tanpa memberi pemain hak bertransaksi. | USULAN | — |
@@ -603,17 +603,24 @@ Jumlah: 554 aturan, 292 di antaranya memuat usulan.
 | GAME-811 | Koreksi saldo dan persediaan menambah entri kompensasi. | Tanpa label | OQ-007 |
 | GAME-812 | Perubahan persediaan mempertahankan asal, tahap, seri dan kondisi yang dapat dibuktikan. | USULAN | CR-002 |
 | GAME-813 | Konfirmasi berulang atau dua koreksi serentak untuk selisih yang sama tidak boleh memulihkan lebih dari selisih yang terbukti. | USULAN | — |
-| GAME-814 | Perdagangan timbal balik, koneksi voice yang lama atau klik ganda saja tidak membuktikan kesengajaan. | USULAN | CR-002, OQ-030 |
+| GAME-814 | Perdagangan timbal balik, koneksi voice yang lama atau klik ganda saja tidak membuktikan kesengajaan. | USULAN | CR-002, CR-022, OQ-030 |
 | GAME-815 | Pindah server tidak mengakhiri pembekuan atau penangguhan. | USULAN | — |
 | GAME-816 | Peran yang tersedia adalah pemilik bot, pengelola event dan moderator. | Tanpa label | — |
 | GAME-817 | Staf tidak dapat menambah uang atau barang langsung ke akun siapa pun, termasuk akunnya sendiri. | Tanpa label | — |
 | GAME-818 | Pemain menyampaikan keluhan dengan menceritakannya lewat perintah bot. | Tanpa label | CR-009, OQ-101 |
-| GAME-819 | Hanya pemilik bot yang dapat memblokir akun secara permanen, sebagai hukuman terberat untuk pelanggaran paling parah. | USULAN | — |
+| GAME-819 | Hanya pemilik bot yang dapat memblokir akun secara permanen, sebagai hukuman terberat untuk pelanggaran paling parah. | USULAN | CR-022 |
 | GAME-820 | Hadiah permintaan Onee-sama yang dibuat pengelola event memakai jatah tersendiri, terpisah dari `ANGGARAN_ONEE_SAMA`. | Tanpa label | CR-009, OQ-070, OQ-103 |
 | GAME-821 | Saat akun diblokir permanen, penawaran dan permintaannya yang masih terbuka ditarik dari pasar. | USULAN | CR-010, OQ-119 |
-| GAME-822 | Pemain yang ditangguhkan dapat mengajukan banding lewat perintah bot, yang tetap dapat dipakai selama akunnya dibekukan. | USULAN | CR-009, OQ-101 |
+| GAME-822 | Pemain yang ditangguhkan dapat mengajukan banding lewat perintah bot, yang tetap dapat dipakai selama akunnya dibekukan. | USULAN | CR-009, CR-022, OQ-101 |
 | GAME-823 | `JEDA_EVENT` dapat diubah langsung oleh pemilik bot tanpa CR, sebagai pengecualian dari batasan angka ekonomi OQ-007. | USULAN | OQ-007 |
 | GAME-824 | Pelanggaran keempat dan seterusnya naik ke pemilik bot untuk dipertimbangkan pemblokiran permanen. | Tanpa label | CR-009, OQ-102 |
+| GAME-825 | Memakai akun lain yang dikendalikan orang yang sama untuk memasok uang atau barang kepada satu akun adalah pelanggaran, termasuk lewat perantara dan berapa pun jumlah akunnya. | USULAN | CR-022 |
+| GAME-826 | Setelah hari berganti, sistem memeriksa transaksi dan aksi selama `JENDELA_DUGAAN`. | USULAN | CR-022 |
+| GAME-827 | Akun penerima masuk golongan "perlu dilihat" bila ada pemasok yang hampir hanya bekerja atau yang harganya jauh dari penjualan sejenis. | USULAN | CR-022 |
+| GAME-828 | Golongan dugaan hanya memberi tahu Owner. | USULAN | CR-022 |
+| GAME-829 | Setelah Owner menyatakan pelanggaran GAME-825 terbukti, akun pemasok diblokir permanen. | USULAN | CR-022 |
+| GAME-830 | Transaksi antarakun dianggap kerja sama antara pemain yang berbeda sampai Owner menyatakan pelanggaran GAME-825 terbukti. | USULAN | CR-022, OQ-030 |
+| GAME-831 | Ambang dan cara pemeriksaan tidak ditampilkan kepada pemain. | USULAN | CR-022 |
 
 ## Bab 22 · Anti-Exploit Rules
 

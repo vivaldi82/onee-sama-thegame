@@ -60,7 +60,7 @@ GAME-713 Pemain memilih sendiri benda yang dibeli seharga `HARGA_KOLEKSI`, palin
 
 GAME-714 Benda koleksi terikat pada akun, tampil di profil dan hanya mengubah tampilan menurut GAME-061 (USULAN, CR-021).
 
-GAME-715 Toko menjual hiasan profil dalam beberapa tingkat harga, dari murah sampai sangat mahal, dengan pilihan yang berganti (USULAN, CR-021).
+GAME-715 Toko menjual hiasan profil dalam beberapa tingkat harga, dari murah sampai sangat mahal, dengan pilihan yang berganti (USULAN, CR-021). Hiasan terikat pada akun (USULAN, CR-023).
 
 ## Aturan tepi
 

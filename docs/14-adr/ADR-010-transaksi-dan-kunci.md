@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ADR-010 |
 | Title | Satu pembungkus transaksi dengan kunci baris dan dua kunci unik |
-| Status | Accepted |
+| Status | Accepted. Bagian pembukaan pekan superseded by [ADR-017](ADR-017-anggaran-pekan-saat-dibutuhkan.md) |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
 | Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |

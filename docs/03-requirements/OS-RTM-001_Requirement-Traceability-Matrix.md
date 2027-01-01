@@ -2,26 +2,26 @@
 |---|---|
 | Document ID | OS-RTM-001 |
 | Title | Requirement Traceability Matrix |
-| Version | 1.7 |
+| Version | 1.9 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020 dan CR-021 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022 dan CR-023 |
 | Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023 |
 | Supersedes | — |
 
 # Requirement Traceability Matrix
 
-[SRS 1.7](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.9](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan fungsi admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
+[SRS 1.9](OS-SRS-001_Software-Requirements-Specification.md) · [Rule Index 1.11](../02-gdd/OS-GDD-002_Rule-Index.md) · [Keputusan fungsi admin](../00-project/OS-OQ-001_Open-Questions-Register.md)
 
 ## Cakupan awal
 
-Dari 554 ID Rule Index 1.9, sebanyak 543 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Lingkup MVP ada di kolom Rilis.
+Dari 561 ID Rule Index 1.11, sebanyak 550 aturan memiliki tautan awal ke FR. GAME-015 dan GAME-488 berstatus DEPRECATED. Sembilan ID lain di Bab 13 menunggu OQ-003 dan CR. Lingkup MVP ada di kolom Rilis.
 
-Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memuat 160 termasuk GAME-580, dan Bab 21–25 memuat 91. Matriks Bab 01–25 memuat 883 pasangan GAME dan FR. [Hasil TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) merinci pemeriksaan dua arah dan batas cakupan.
+Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memuat 160 termasuk GAME-580, dan Bab 21–25 memuat 98. Matriks Bab 01–25 memuat 899 pasangan GAME dan FR. [Hasil TASK-049](../ai/tasks/TASK-049-finalisasi-dokumen-phase-3.md#hasil) merinci pemeriksaan dua arah dan batas cakupan.
 
 [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) mengubah GAME-580 dan GAME-821. FR-088 dan UC-004 memakai biaya resep satu barang gabungan pada tahap dan tingkat warisan GAME-290, disesuaikan dengan sisa daya tahan. Tanpa tahap, biaya acuannya nol (OQ-118). FR-117 dan UC-003 menguji blokir permanen penawar tertinggi sebelum tenggat. Tawarannya gugur, dananya bebas dan lelang berlanjut dari harga awal dengan tenggat yang sama. Tawaran berikutnya mengikuti syarat tawaran pertama GAME-542 (OQ-119).
 
@@ -36,6 +36,10 @@ Bab 01–05 memuat 122 aturan tertaut, Bab 06–12 memuat 170, Bab 14–20 memua
 [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) mengubah GAME-232. FR-045 menguji urutan cerita per pemain. Pasangan GAME dan FR tidak berubah.
 
 [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengubah GAME-063 dan GAME-064 serta menambah GAME-706 sampai GAME-715. FR-020 menguji potongan tetap, FR-159 titipan harian dan FR-160 Toko Onee-sama.
+
+[CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) menambah GAME-825 sampai GAME-831. FR-161 menguji daftar dugaan akun ganda, FR-116 dan FR-117 sanksinya, serta FR-118 bandingnya.
+
+[CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) memperketat enam aturan tanpa menambah ID. FR-085 menguji nilai tengah, FR-074 dan FR-087 permintaan Onee-sama, FR-077 label Toko dan FR-160 hiasan.
 
 Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) (Gate 3, 2026-12-31). Bila satu baris memuat beberapa FR dengan klasifikasi berbeda, urutannya mengikuti urutan FR. Pada MVP sebagian, periksa batas blok di §2 karena satu aturan dapat termasuk bagian yang ditunda. Penanda NFR dan SEC ada di SRS.
 
@@ -154,7 +158,7 @@ Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-pro
 | GAME-152 | FR-032 | MVP sebagian | Awal | — | — | — | — |
 | GAME-153 | FR-008, FR-033 | Awal | — | — | — | — | — |
 | GAME-154 | FR-033 | Post-MVP | Awal | — | — | — | — |
-| GAME-155 | FR-007, FR-024, FR-029, FR-032, FR-034 | Awal | — | — | — | — | — |
+| GAME-155 | FR-007, FR-024, FR-029, FR-032, FR-034, FR-077 | Awal | — | — | — | — | — |
 | GAME-156 | FR-031 | Post-MVP | Awal | — | — | — | — |
 | GAME-157 | FR-008, FR-034 | Awal | — | — | — | — | — |
 | GAME-158 | FR-007, FR-034 | Awal | — | — | — | — | — |
@@ -621,7 +625,7 @@ Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-pro
 | GAME-811 | FR-005, FR-006, FR-120 | Awal | — | — | — | — | — |
 | GAME-812 | FR-120 | MVP | Awal | — | — | — | — |
 | GAME-813 | FR-006, FR-120 | Awal | — | — | — | — | — |
-| GAME-814 | FR-115 | MVP sebagian | Awal | — | — | — | — |
+| GAME-814 | FR-115, FR-161 | MVP sebagian, MVP | Awal | — | — | — | — |
 | GAME-815 | FR-115, FR-116 | Awal | — | — | — | — | — |
 | GAME-816 | FR-005, FR-006, FR-119 | Awal | — | — | — | — | — |
 | GAME-817 | FR-005, FR-119 | Awal | — | — | — | — | — |
@@ -632,6 +636,13 @@ Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-pro
 | GAME-822 | FR-118 | MVP sebagian | Awal | — | — | — | — |
 | GAME-823 | FR-121 | Post-MVP | Awal | — | — | — | — |
 | GAME-824 | FR-116 | MVP sebagian | Awal | — | — | — | — |
+| GAME-825 | FR-115, FR-161 | MVP sebagian, MVP | Awal | — | — | — | — |
+| GAME-826 | FR-161 | MVP | Awal | — | — | — | — |
+| GAME-827 | FR-115, FR-161 | MVP sebagian, MVP | Awal | — | — | — | — |
+| GAME-828 | FR-115, FR-161 | MVP sebagian, MVP | Awal | — | — | — | — |
+| GAME-829 | FR-116, FR-117, FR-158, FR-161 | MVP sebagian, MVP sebagian, MVP, MVP | Awal | — | — | — | — |
+| GAME-830 | FR-115, FR-161 | MVP sebagian, MVP | Awal | — | — | — | — |
+| GAME-831 | FR-161 | MVP | Awal | — | — | — | — |
 
 ## [Bab 22 · Anti-Exploit Rules](../02-gdd/22-anti-exploit.md)
 
@@ -722,7 +733,7 @@ Kolom Rilis memuat klasifikasi FR pada baris itu dari [OS-MVP-001 §2](../01-pro
 
 ## Web admin
 
-OQ-005 dan OQ-007 menjadi sumber enam belas fungsi aplikasi Owner (CR-016), termasuk empat tambahan dari CR-012 dan CR-013. Seluruh baris memiliki tautan awal. FR-006 juga berlaku pada setiap perubahan nilai atau hak akses. FR-115–121 menguji aturan moderasi terkait di GDD secara terpisah. Cakupan log mengikuti OQ-075. OQ-013 dan OQ-021 membahas situs pemain. OQ-109 sampai OQ-112 memperinci indikator, konfigurasi, maintenance dan pencarian. OQ-117 menetapkan periode 7 hari permainan untuk pemain aktif dan pendapatan rata-rata per profesi (FR-143, UC-010). OQ-122 menetapkan pengelompokan pendapatan per profesi dan OQ-123 menetapkan harga rata-rata barang di pasar. CR-020 menambah perputaran antarpemain, barang buatan yang laku dan uang di 10% pemain teratas. Lihat [pemetaan panel](#alur-panel) untuk SEC dan use case tiap fungsi.
+OQ-005 dan OQ-007 menjadi sumber tujuh belas fungsi aplikasi Owner (CR-016), termasuk empat tambahan dari CR-012 dan CR-013 serta satu dari CR-022. Seluruh baris memiliki tautan awal. FR-006 juga berlaku pada setiap perubahan nilai atau hak akses. FR-115–121 menguji aturan moderasi terkait di GDD secara terpisah. Cakupan log mengikuti OQ-075. OQ-013 dan OQ-021 membahas situs pemain. OQ-109 sampai OQ-112 memperinci indikator, konfigurasi, maintenance dan pencarian. OQ-117 menetapkan periode 7 hari permainan untuk pemain aktif dan pendapatan rata-rata per profesi (FR-143, UC-010). OQ-122 menetapkan pengelompokan pendapatan per profesi dan OQ-123 menetapkan harga rata-rata barang di pasar. CR-020 menambah perputaran antarpemain, barang buatan yang laku dan uang di 10% pemain teratas. Lihat [pemetaan panel](#alur-panel) untuk SEC dan use case tiap fungsi.
 
 | Sumber dan fungsi | Requirement | Rilis | Status | Komponen | Entitas DB | Endpoint / Command | Test Case |
 |---|---|---|---|---|---|---|---|
@@ -742,6 +753,7 @@ OQ-005 dan OQ-007 menjadi sumber enam belas fungsi aplikasi Owner (CR-016), term
 | OQ-005/OQ-007, CR-012 · Persetujuan server selama masa uji | FR-154 | MVP | Awal | — | — | — | — |
 | OQ-005/OQ-007, CR-012 · Quest Onee-sama melalui panel | FR-155 | MVP | Awal | — | — | — | — |
 | OQ-005/OQ-007, CR-012, CR-013 · Keluhan dan sanksi melalui panel | FR-158 | MVP | Awal | — | — | — | — |
+| OQ-030, CR-022 · Daftar dugaan akun ganda | FR-161 | MVP | Awal | — | — | — | — |
 | OQ-021, CR-012 · Kunci barang oleh pemain (situs dan Discord) | FR-156 | MVP | Awal | — | — | — | — |
 | OQ-013, OQ-021, CR-012 · Pencarian profil publik di situs | FR-157 | MVP | Awal | — | — | — | — |
 
@@ -813,3 +825,4 @@ Setiap fungsi OQ-005/OQ-007 memakai SEC-002, SEC-003, SEC-005, SEC-010 dan SEC-0
 | [UC-023](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-023--menyetujui-server) | Menyetujui server | FR-154 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi) |
 | [UC-024](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-024--memasang-quest-onee-sama) | Memasang quest Onee-sama | FR-155 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi) |
 | [UC-025](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-025--memutus-keluhan-dan-sanksi) | Memutus keluhan dan sanksi | FR-158 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi) |
+| [UC-028](OS-SRS-002_Use-Case-User-Story-Catalogue.md#uc-028--memeriksa-dugaan-akun-ganda) | Memeriksa dugaan akun ganda | FR-161, FR-006, FR-115, FR-116, FR-117, FR-118, FR-158 | [SEC-004](OS-SRS-001_Software-Requirements-Specification.md#sec-004--cakupan-konfirmasi) |

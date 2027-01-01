@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-ECO-004 |
 | Title | Telemetry & Metrics Specification |
-| Version | 0.3 |
+| Version | 0.5 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
+| Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-010, ADR-016 |
-| Related CR | CR-005, CR-011, CR-012, CR-017 |
+| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021, CR-022, CR-023 |
 | Supersedes | — |
 
 # Telemetry & Metrics Specification
@@ -32,12 +32,14 @@ Semua batas berstatus usulan. Kolom Bermasalah memicu prosedur OS-ECO-001 §5 se
 | ECO-208 | Barang buatan yang laku | Sedikitnya 60% | 45% sampai 60% | Di bawah 45% |
 | ECO-209 | Uang di 10% pemain teratas | Paling banyak 30% | 30% sampai 45% | Di atas 45% |
 | ECO-210 | Perputaran antarpemain | Sedikitnya 30% | 10% sampai 30% | Di bawah 10% (sasaran PO) |
+| ECO-211 | Uang per pemain aktif dibanding empat bulan sebelumnya, setelah dua bulan pembukaan | Naik paling banyak 20% | Naik lebih dari 20% | |
 
 - ECO-201 dan ECO-202 memisahkan quest pemula dan hadiah tujuh hari. Tanpa pemisahan ini, kedatangan banyak pemain baru terlihat seperti inflasi. OS-UX-005 perlu menambahkan rumus itu.
 - ECO-201 memakai jumlah uang seluruh pemain. Selama delapan pekan pertama uang memang masih mengisi saldo pemain, sehingga dashboard menampilkan nilainya tanpa penilaian.
 - ECO-206 membandingkan profesi dengan dirinya sendiri. Harga barang tiap profesi berbeda, sehingga pendapatan kotornya tidak dapat dibandingkan langsung.
 - ECO-208 bagi Builder mengikuti arahan PO. Bagi empat profesi lain ini usulan.
-- ECO-209 menunggu OQ-162.
+- ECO-209: batas sehat 30% ditetapkan PO (OQ-162). Batas 45% masih usulan.
+- ECO-211: batas 20% ditetapkan PO (OQ-162). Melewatinya berarti Owner memeriksa menurut OS-ECO-001 §5. OS-UX-005 perlu menambahkan angkanya.
 - ECO-210 pada simulasi hampir selalu jauh di atas 10%, karena belanja pasar lebih besar daripada upah. Karena itu 30% dipakai sebagai peringatan awal.
 
 ## 2. Data minimum sebelum dinilai
@@ -70,8 +72,24 @@ Tabel ringkasan mengikuti OS-ARC-001 §12. Kolom Kurang menjadi masukan Phase 6.
 
 Dua baris terakhir diperlukan untuk memeriksa asumsi terpenting model: bagian energi untuk `work` dan kebiasaan menjual paket.
 
-## 4. Change log
+## 4. Data untuk daftar dugaan akun ganda
+
+FR-161 memeriksa 28 hari terakhir sekali sehari. Semua sumbernya sudah termasuk aksi yang dicatat, dan tidak ada data pribadi baru (CR-022).
+
+| Yang dibaca | Dipakai untuk |
+|---|---|
+| Pembelian antarakun beserta nilai dan barangnya | Pemusatan pemasok dan bantuan yang berbalik |
+| Harga penjualan sejenis | Harga janggal |
+| Jumlah `work`, produksi dan belanja tiap akun | Akun yang hampir hanya bekerja |
+| Waktu penawaran dipasang dan dibeli, jam bermain dan umur akun | Bukti tambahan bagi Owner |
+| Kasus yang ditutup beserta pemasok dan golongannya | Mencegah kasus yang sama muncul lagi |
+
+Phase 6 perlu menjaga riwayat 35 hari tetap dapat dibaca tanpa membongkar arsip. Ambang yang dipakai saat rilis tidak ditulis di dokumen ini (GAME-831).
+
+## 5. Change log
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.5 | 2027-01-01 | Batas ketimpangan dan pertumbuhan uang dari PO (OQ-162), ECO-211 |
+| 0.4 | 2027-01-01 | Kebutuhan data daftar dugaan akun ganda menurut CR-022 |
 | 0.3 | 2026-12-31 | Draf awal batas dashboard, data minimum dan kebutuhan pencatatan |
