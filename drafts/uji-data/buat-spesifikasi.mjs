@@ -24,7 +24,7 @@ for (const block of sql.split(/^--(?=[#@] )/m).slice(1)) {
   if (rules.length || idx.length) out += '\n' + [...rules, ...idx].map(r => `- \`${r.replaceAll('`', '')}\``).join('\n') + '\n'
 }
 const NONE = { 'FR-022': 'Aturan tampilan. Kosmetik tidak dibaca saat menghitung hasil', 'FR-042': 'Diperiksa dari riwayat produksi dan stok, tanpa data baru', 'FR-052': 'Aturan level dan stok', 'FR-061': 'Aturan aksi tanpa energi', 'FR-062': 'Diselesaikan kunci baris player',
-  'FR-072': 'Kurva berada di konfigurasi', 'FR-073': 'Batas berada di konfigurasi', 'FR-074': 'Aturan hitungan pada aksi',
+  'FR-072': 'Kurva berada di konfigurasi', 'FR-073': 'Batas berada di konfigurasi',
   'SEC-003': 'Aturan izin di game-core. Hak peran basis data ada di OS-DB-001 §7', 'SEC-008': 'Diselesaikan urutan kunci OS-DB-002', 'SEC-010': 'Penempatan jaringan menurut ADR-016' }
 const missing = [...mvp].filter(r => !map[r] && !NONE[r]); if (missing.length) throw Error('tanpa tabel dan tanpa alasan: ' + missing.map(r => r + ' ' + srs.match(new RegExp('^#{3,4} ' + r + '([^\\n]*)', 'm'))[1]).join('; '))
 const cover = '| Kebutuhan | Tabel atau alasan |\n|---|---|\n' + [...mvp].sort().map(r => `| ${r} | ${map[r]?.map(t => '`' + t + '`').join(', ') ?? NONE[r]} |`).join('\n') + '\n'

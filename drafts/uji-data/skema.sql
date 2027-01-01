@@ -135,7 +135,7 @@ create table workshop_group (
 );
 
 --# Barang
---@ lot | Satu hasil penerbitan barang bertumpuk. Menyimpan asal yang tidak berubah saat tumpukan dipecah, digabung atau dijual. | FR-024, FR-027, FR-028, FR-032, FR-056, FR-143
+--@ lot | Satu hasil penerbitan barang bertumpuk. Menyimpan asal yang tidak berubah saat tumpukan dipecah, digabung atau dijual. | FR-024, FR-027, FR-028, FR-032, FR-056, FR-077, FR-143
 create table lot (
   id bigint generated always as identity primary key, -- ID asal
   action_id bigint not null, -- Aksi yang menerbitkan
@@ -169,7 +169,7 @@ create table stack (
 create unique index stack_same on stack (owner_id, kind_id, lot_id, bound, locked, sold, coalesce(offer_id, 0));
 create index stack_offer on stack (offer_id) where offer_id is not null;
 create index stack_lot on stack (lot_id);
---@ unit | Satu perlengkapan, struktur atau barang tambahan Builder. Barisnya tetap ada setelah habis supaya seri dan pembuatnya tercatat. | FR-008, FR-023, FR-024, FR-026, FR-030, FR-032, FR-034, FR-035, FR-036, FR-075, FR-156
+--@ unit | Satu perlengkapan, struktur atau barang tambahan Builder. Barisnya tetap ada setelah habis supaya seri dan pembuatnya tercatat. | FR-008, FR-023, FR-024, FR-026, FR-030, FR-032, FR-034, FR-035, FR-036, FR-075, FR-077, FR-087, FR-156, FR-159
 create table unit (
   id bigint generated always as identity primary key, -- ID unit
   action_id bigint not null, -- Aksi yang menerbitkan
@@ -188,6 +188,7 @@ create table unit (
   bound smallint not null default 0 check (bound between 0 and 2), -- 0 bebas, 1 alat awal sederhana, 2 ruang belajar permanen
   locked boolean not null default false, -- Dikunci pemain
   sold boolean not null default false, -- Sama dengan stack.sold
+  used boolean not null default false, -- Pernah terpakai. Tidak pernah kembali ke false
   is_unit boolean not null default true check (is_unit), -- Penjaga supaya bahan tidak menjadi unit
   foreign key (kind_id, is_unit) references item_kind (id, is_unit),
   unique (kind_id, serial),
@@ -207,11 +208,11 @@ create table serial_counter (
 );
 
 --# Riwayat
---@ activity | Satu baris untuk setiap percobaan di Discord, situs, aplikasi Owner dan pekerja, termasuk baca dan penolakan. ID-nya menjadi nomor transaksi bersama. | FR-148, FR-149, SEC-005, SEC-006, NFR-008
+--@ activity | Satu baris untuk setiap percobaan di Discord, situs, aplikasi Owner dan pekerja, termasuk baca dan penolakan. ID-nya menjadi nomor transaksi bersama. | FR-074, FR-148, FR-149, FR-161, SEC-005, SEC-006, NFR-008
 create table activity (
   id bigint generated always as identity primary key, -- ID aksi
   received_at timestamptz not null, -- Waktu penerimaan pertama
-  ref bigint, -- Aksi asal bila ini pengulangan, atau ID sasaran menurut command
+  ref bigint, -- Aksi asal bila ini pengulangan, atau ID sasaran menurut command. Pada produksi dan praktik: permintaan Onee-sama yang menerima hitungannya
   player_id integer, -- Pelaku. Kosong untuk pekerja dan pengunjung yang belum dikenal
   target_id integer, -- Akun sasaran, bila ada
   server_id smallint, -- Server asal. Wajib untuk channel 1
@@ -307,9 +308,10 @@ create table offer (
 create index offer_browse on offer (kind_id, tier, id) where state = 0;
 create index offer_seller on offer (seller_id) where state = 0;
 create index offer_due on offer (due_at) where state = 0;
+create index offer_time on offer using brin (opened_at);
 alter table stack add foreign key (offer_id) references offer;
 alter table unit add foreign key (offer_id) references offer;
---@ trade | Ringkasan satu jual beli antarpemain yang selesai. Dasar harga acuan dan dashboard. | FR-018, FR-020, FR-083, FR-085, FR-143, SEC-006
+--@ trade | Ringkasan satu jual beli antarpemain yang selesai. Dasar harga acuan dan dashboard. | FR-018, FR-020, FR-083, FR-085, FR-143, FR-161, SEC-006
 create table trade (
   action_id bigint primary key, -- Nomor transaksi bersama
   at timestamptz not null, -- Waktu selesai
@@ -384,7 +386,7 @@ create table onee_quest (
   check ((reward_right is null) = (reward_ref is null))
 );
 create index onee_quest_due on onee_quest (due_at) where state = 0;
---@ onee_quest_player | Kemajuan dan pemenuhan satu akun. Kunci utamanya membatasi satu hadiah per akun. | FR-087
+--@ onee_quest_player | Kemajuan dan pemenuhan satu akun. Kunci utamanya membatasi satu hadiah per akun. | FR-074, FR-087
 create table onee_quest_player (
   quest_id integer not null references onee_quest, -- Permintaan
   player_id integer not null references player, -- Akun
@@ -438,14 +440,14 @@ create table staff (
   revoked_at timestamptz -- Akhir berlaku
 );
 create unique index staff_active on staff (player_id, role) where revoked_at is null;
---@ case_file | Keluhan, banding dan dugaan pelanggaran. | FR-115, FR-116, FR-118, FR-123, FR-158
+--@ case_file | Keluhan, banding dan dugaan pelanggaran. | FR-115, FR-116, FR-118, FR-123, FR-158, FR-161
 create table case_file (
   id integer generated always as identity primary key, -- Nomor kasus
   created_at timestamptz not null default now(), -- Waktu diajukan
   updated_at timestamptz not null default now(), -- Waktu diubah
   player_id integer not null references player, -- Akun yang bersangkutan
   sanction_id integer, -- Sanksi yang dibanding
-  kind smallint not null check (kind between 1 and 3), -- 1 keluhan, 2 banding, 3 dugaan pelanggaran
+  kind smallint not null check (kind between 1 and 4), -- 1 keluhan, 2 banding, 3 dugaan pelanggaran, 4 dugaan akun ganda dari pemeriksaan harian
   state smallint not null default 0 check (state between 0 and 2), -- 0 menunggu, 1 diterima atau terbukti, 2 ditolak
   body text not null check (length(body) <= 4000), -- Penjelasan pelapor. Hanya dibaca staf berwenang
   decision text, -- Alasan keputusan
@@ -455,7 +457,15 @@ create table case_file (
 );
 create index case_open on case_file (created_at) where state = 0;
 create index case_player on case_file (player_id);
---@ sanction | Pembekuan, penangguhan dan blokir. Beberapa baris dapat berlaku bersamaan. | FR-115, FR-116, FR-117, FR-152, FR-158
+create unique index case_suspect on case_file (player_id) where kind = 4 and state = 0;
+--@ suspicion | Bukti kasus dugaan akun ganda sebagaimana saat diperiksa. Satu baris untuk tiap kasus jenis 4. Tanpa ambang. | FR-161
+create table suspicion (
+  case_id integer primary key references case_file, -- Kasus. Akun penerimanya ada di case_file.player_id
+  net bigint not null, -- Nilai bersih yang diterima dari semua pemasok, untuk urutan daftar
+  level smallint not null check (level in (1,2)), -- 1 perlu dilihat, 2 kuat dugaan. Tertinggi selama kasus terbuka
+  evidence jsonb not null check (jsonb_typeof(evidence) = 'object' and evidence <> '{}') -- Satu isi per ID akun pemasok: jendela yang diperiksa dan seluruh hitungannya
+);
+--@ sanction | Pembekuan, penangguhan dan blokir. Beberapa baris dapat berlaku bersamaan, satu untuk tiap putusan. | FR-115, FR-116, FR-117, FR-152, FR-158, FR-161
 create table sanction (
   id integer generated always as identity primary key, -- ID sanksi
   starts_at timestamptz not null, -- Mulai berlaku
@@ -470,6 +480,7 @@ create table sanction (
   check (ends_at is null or ends_at > starts_at)
 );
 create index sanction_player on sanction (player_id);
+create unique index sanction_case on sanction (case_id, player_id) where kind in (2,3) and not annulled;
 alter table case_file add foreign key (sanction_id) references sanction;
 --@ correction | Selisih terbukti dan pemulihannya. Satu selisih hanya dapat dipulihkan sekali. | FR-006, FR-120, FR-123, FR-145, FR-146
 create table correction (
@@ -633,7 +644,7 @@ create table day_close (
   day date primary key, -- Hari WIB
   money bigint not null, -- Jumlah saldo bebas dan sisihan semua akun
   top_money bigint not null, -- Saldo 10% akun aktif terkaya, jumlah akunnya dibulatkan ke atas (CR-020)
-  active_money bigint not null, -- Saldo semua akun aktif
+  active_money bigint not null, -- Saldo bebas dan sisihan semua akun aktif, termasuk akun yang dibekukan (ECO-211)
   median bigint not null, -- Saldo tengah akun aktif
   p90 bigint not null, -- Saldo persentil 90 akun aktif
   active integer not null, -- Akun aktif 7 hari
@@ -711,7 +722,7 @@ revoke insert, update, delete on staff, server, switch, correction from game_bot
 grant update (name, updated_at) on server to game_bot;
 grant execute on function pack_history to game_bot;
 grant select on all tables in schema public to game_site;
-revoke select on owner_session, owner_pin, correction, history_pack, outbox from game_site;
+revoke select on owner_session, owner_pin, case_file, suspicion, correction, history_pack, outbox from game_site;
 grant insert on activity, ledger, item_move, trade, lot, unit, player_right, errand, collectible, receipt, draft, outbox, offer, buy_request, stack,
   player, player_identity, player_profession, daily_quest, onee_quest_player, workshop_group, rate_limit, site_session, week_reward to game_site;
 grant update on player, player_identity, player_profession, daily_quest, errand, collectible, onee_quest, onee_quest_player, workshop_group, rate_limit,

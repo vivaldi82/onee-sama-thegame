@@ -34,7 +34,7 @@ export async function act(pool, o, fn) {
       const x = ctx(c, id, o.draft)
       let reply
       try {
-        reply = { ok: true, id, ...(await fn(x)) }; await x.flush(); await log(0, o.ref, x.detail)
+        reply = { ok: true, id, ...(await fn(x)) }; await x.flush(); await log(0, x.ref ?? o.ref, x.detail)
         if (o.draft) await c.query('update draft set used_action_id=$2,reply=$3 where id=$1', [o.draft, id, JSON.stringify(reply)])
       } catch (e) {
         if (!(e instanceof Reject) && !(e instanceof Used)) throw e
@@ -65,6 +65,7 @@ function ctx(c, id, draft) {
       at = (await c.query('select clock_timestamp() t')).rows[0].t
       // Baris pemilik pengajuan sudah terkunci, jadi pengajuannya tidak dapat dipakai dua kali serentak.
       if (draft) { const d = (await c.query('select * from draft where id=$1', [draft])).rows[0]; if (d.used_action_id) throw new Used(d) }
+      if (x.staff) return ids.map(i => P[i]) // tindakan Owner tetap berlaku pada akun yang sedang dibatasi
       const f = await c.query('select 1 from sanction where player_id=any($1) and lifted_at is null and (ends_at is null or ends_at>$2) limit 1', [ids, at])
       if (f.rowCount) throw new Reject(20)
       return ids.map(i => P[i])
@@ -91,8 +92,8 @@ function ctx(c, id, draft) {
       await x.addStack(owner, lot, kind, qty); x.move({ lot, to: owner, qty, reason: 1 }); return lot
     },
     // Ambil stok bebas tertua lebih dahulu. Baris dikunci menurut ID.
-    async take(owner, kind, qty) {
-      const r = await c.query('select * from stack where owner_id=$1 and kind_id=$2 and offer_id is null and not locked and bound=0 order by id for update', [owner, kind])
+    async take(owner, kind, qty, source = null) {
+      const r = await c.query('select s.* from stack s join lot l on l.id=s.lot_id where s.owner_id=$1 and s.kind_id=$2 and s.offer_id is null and not s.locked and s.bound=0 and ($3::int is null or l.source=$3) order by s.id for update of s', [owner, kind, source])
       const out = []
       for (const s of r.rows) {
         if (!qty) break
@@ -112,13 +113,22 @@ export const work = (pool, p, key) => act(pool, { player: p, command: 1, key }, 
   await x.q(`update player set work_count=work_count+1,exp=exp+3,last_job_day=${TODAY} where id=$1`, [p])
   x.pay(p, 20, 50)
 })
+// Satu pekerjaan dihitung untuk satu permintaan: pilihan pemain, atau yang berakhir paling dulu (GAME-553). Permintaan hanya dibaca, tidak dikunci.
+const credit = async (x, p, pick) => {
+  const r = (await x.q(`select z.id from onee_quest z left join onee_quest_player g on g.quest_id=z.id and g.player_id=$1
+    where z.state=0 and z.goal_kind is null and g.done_action_id is null and coalesce(g.progress,0)<z.goal_qty and ($2::int is null or z.id=$2) and not is_due(3::smallint,z.opened_at,z.due_at,$3)
+    order by z.due_at+paused(3::smallint,z.opened_at,$3),z.id limit 1`, [p, pick ?? null, x.at])).rows[0]
+  if (pick && !r) throw new Reject(28)
+  if (r) await x.q('insert into onee_quest_player as g values($1,$2,1) on conflict(quest_id,player_id) do update set progress=g.progress+1', [r.id, p])
+  return r?.id ?? null
+}
 // Resep uji: 2 bahan kind, aus alat, hasil 3 unit.
-export const craft = (pool, p, inKind, outKind, key) => act(pool, { player: p, command: 2, key }, async x => {
-  await x.lock(p)
+export const craft = (pool, p, inKind, outKind, key, pick) => act(pool, { player: p, command: 2, key }, async x => {
+  await x.lock(p); x.ref = await credit(x, p, pick)
   if (inKind) for (const s of await x.take(p, inKind, 2)) x.move({ lot: s.lot_id, from: p, qty: s.qty, reason: 2 })
   const u = (await x.q('select * from unit where owner_id=$1 and offer_id is null and not locked and durability>0 order by id limit 1 for update', [p])).rows[0]
   if (u) {
-    await x.q('update unit set durability=durability-1,owner_id=case when durability=1 then null else owner_id end,gone_at=case when durability=1 then clock_timestamp() end where id=$1', [u.id])
+    await x.q('update unit set durability=durability-1,used=true,owner_id=case when durability=1 then null else owner_id end,gone_at=case when durability=1 then clock_timestamp() end where id=$1', [u.id])
     x.move({ unit: u.id, from: p, qty: 1, reason: 4 })
     if (u.durability === 1) x.move({ unit: u.id, from: p, reason: 7 })
   }
@@ -241,7 +251,7 @@ export const study = (pool, p, key) => act(pool, { player: p, command: 92, key }
   x.pay(p, 35, -75)
 })
 export const collect = (pool, p, item, key) => act(pool, { player: p, command: 93, ref: item, key }, async x => {
-  await x.lock(p)
+  await x.lock(p); if (!SET.includes(item)) throw new Reject(34)
   if (!(await x.q(`update player set collect_used=case when collect_day=${TODAY} then collect_used else 0 end+1,collect_day=${TODAY} where id=$1 and (collect_day<${TODAY} or collect_used<8)`, [p])).rowCount) throw new Reject(21)
   x.pay(p, 36, -25); await gain(x, p, item)
 })
@@ -250,8 +260,7 @@ export const decorate = (pool, p, ref, key) => act(pool, { player: p, command: 9
   if (!(await x.q(`insert into player_right values($1,7,$2,${TODAY},$3) on conflict do nothing`, [p, ref, x.id])).rowCount) throw new Reject(22)
 })
 // Barang yang dapat dibeli dari pemain lain untuk titipan: buatan profesi itu, bukan buatan sendiri, bukan barang Toko, alat belum terpakai.
-// Uji ini memakai daya tahan awal 20 untuk semua alat.
-const USABLE = `l.source=1 and l.maker_id<>$1`, FRESH = `u.source=1 and u.maker_id<>$1 and u.durability is not distinct from 20`
+const USABLE = `l.source=1 and l.maker_id<>$1`, FRESH = `u.source=1 and u.maker_id<>$1 and not u.used`
 const onMarket = async (x, p, prof, stage) => (await x.q(`select 1 from offer o join item_kind k on k.id=o.kind_id
   cross join lateral (select (select coalesce(sum(s.qty),0) from stack s join lot l on l.id=s.lot_id where s.offer_id=o.id and ${USABLE})
     +(select count(*) from unit u where u.offer_id=o.id and ${FRESH}) n) g
@@ -271,6 +280,7 @@ export const errandOf = (pool, p, swap, key) => act(pool, { player: p, command: 
   await x.q(`insert into errand(player_id,day,profession,stage,remaining) values($1,${TODAY},$2,1,$3) on conflict(player_id,day) do update set profession=excluded.profession,remaining=excluded.remaining`, [p, now, rest])
   return { profession: now }
 })
+export const SET = [1, 2, 3, 4, 5, 6], OLD = [101, 102, 103, 104, 105, 106] // set bulan ini dan set lama pada data uji
 // give: { kind } untuk dua bahan sejenis atau { unit } untuk satu alat atau struktur
 export const handIn = (pool, p, item, give, key) => act(pool, { player: p, command: 96, signal: true, ref: item, key }, async x => {
   await x.lock(p)
@@ -292,8 +302,36 @@ export const handIn = (pool, p, item, give, key) => act(pool, { player: p, comma
   }
   if (k.profession !== e.profession || (k.stage !== e.stage && await onMarket(x, p, e.profession, e.stage))) throw new Reject(26)
   await x.q(`update errand set claim_action_id=$2 where player_id=$1 and day=${TODAY}`, [p, x.id])
+  // Set lama terbuka hanya bila semua benda bulan ini penuh (CR-024). Daftar benda berasal dari konfigurasi.
+  const full = (await x.q('select count(*) n from collectible where player_id=$1 and item=any($2) and level=20', [p, SET])).rows[0].n === SET.length
+  if (!(full ? OLD : SET).includes(item)) throw new Reject(34)
   await x.q('update player set exp=exp+100 where id=$1', [p]); await gain(x, p, item)
 })
+// Permintaan Onee-sama. give: { unit } untuk alat, kosong untuk bahan bertumpuk atau pekerjaan
+export const fulfil = (pool, p, id, give = {}, key) => act(pool, { player: p, command: 71, signal: true, ref: id, key }, async x => {
+  await x.lock(p)
+  const r = (await x.q('select *,is_due(3::smallint,opened_at,due_at,clock_timestamp()) late from onee_quest where id=$1 for update', [id])).rows[0]
+  if (r.state) throw new Reject(13); if (r.late) throw new Reject(15)
+  const g = (await x.q('select * from onee_quest_player where quest_id=$1 and player_id=$2', [id, p])).rows[0]
+  if (g?.done_action_id) throw new Reject(29)
+  if (!r.goal_kind) { if ((g?.progress ?? 0) < r.goal_qty) throw new Reject(11) }
+  else if (give.unit) {
+    const u = (await x.q('select id from unit where id=$1 and owner_id=$2 and kind_id=$3 and source=1 and not used and offer_id is null and not locked and bound=0 for update', [give.unit, p, r.goal_kind])).rows[0]
+    if (!u) throw new Reject(11)
+    await x.q('update unit set owner_id=null,gone_at=clock_timestamp() where id=$1', [u.id]); x.move({ unit: u.id, from: p, reason: 6 })
+  } else for (const s of await x.take(p, r.goal_kind, r.goal_qty, 1)) x.move({ lot: s.lot_id, from: p, qty: s.qty, reason: 6 })
+  await x.q('insert into onee_quest_player values($1,$2,0,$3) on conflict(quest_id,player_id) do update set done_action_id=excluded.done_action_id', [id, p, x.id])
+  await x.q('update onee_quest set filled=filled+1,state=case when filled+1=quota then 1 else 0 end,closed_action_id=case when filled+1=quota then $2::bigint end where id=$1', [id, x.id])
+  x.pay(p, 23, r.reward_coins)
+})
+// Nilai tengah harga satuan n penjualan pasar terakhir, dikali need, dibulatkan ke atas sekali. Dihitung sebagai pecahan supaya 20/3 x 3 tetap 20 (GAME-554).
+export const REF = `with s as (select gross::numeric g,qty::numeric q,seller_id,buyer_id from trade where via in (1,2) and kind_id=$1 and tier=$2 and quality=$3 order by at desc,action_id desc limit $4),
+  r as (select g,q,row_number() over (order by g/q) i,count(*) over () n from s),
+  m as (select (array_agg(g order by i))[1] g1,(array_agg(q order by i))[1] q1,(array_agg(g order by i desc))[1] g2,(array_agg(q order by i desc))[1] q2 from r where i in ((n+1)/2,(n+2)/2))
+  select (select count(*) from s) n,(select count(distinct seller_id) from s) sellers,(select count(distinct buyer_id) from s) buyers,
+    div((g1*q2+g2*q1)*$5+2*q1*q2-1,2*q1*q2)::bigint price from m`
+// Label Toko pada penawaran (GAME-522). Asal tidak berubah saat tumpukan dipecah atau berpindah pemilik.
+export const SHOP = `select o.id,exists(select from stack s join lot l on l.id=s.lot_id where s.offer_id=o.id and l.source=2) or exists(select from unit u where u.offer_id=o.id and u.source=2) shop from offer o where o.state=0`
 // Anggaran permintaan Onee-sama. Baris pekan dibuat oleh permintaan pertama pekan itu (ADR-017). Anggaran uji 1.000.
 export const post = (pool, p, coins, quota, key, wait = 0) => act(pool, { player: p, command: 70, key }, async x => {
   await x.lock(p)

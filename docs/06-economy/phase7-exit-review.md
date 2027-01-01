@@ -4,7 +4,7 @@ Disiapkan Claude pada 2027-01-01 dengan membaca Playbook Phase 7 §K, §O dan §
 
 ## Hasil
 
-Belum siap dinilai. Data untuk CR-022 sampai CR-024 belum masuk `main`, dan jeda satu hari belum lewat.
+Belum siap dinilai. Jeda satu hari setelah revisi terakhir belum lewat.
 
 | Syarat Phase 7 §O | Keadaan | Bukti atau kekurangan |
 |---|---|---|
@@ -15,7 +15,7 @@ Belum siap dinilai. Data untuk CR-022 sampai CR-024 belum masuk `main`, dan jeda
 | Angka sistem rilis pertama ditetapkan | Terpenuhi sebagai kandidat | OS-ECO-001 §3. `PELUANG_MUTU` (ECO-036) belum diuji di pasar |
 | Gambling | Boleh menjadi kondisi | OQ-003 sebelum gambling dikerjakan |
 | Simulasi dijalankan dan didokumentasikan | Terpenuhi | TASK-077 dan [porsi quest](../../drafts/simulasi-ekonomi/quest-utama/README.md) |
-| Telemetri lengkap dan punya tempat di skema | Sebagian | OS-ECO-004 0.9.2. Data kasus akun ganda (CR-022) dan permintaan yang menerima hitungan pekerjaan (CR-023) belum ada di `docs/05-database/` |
+| Telemetri lengkap dan punya tempat di skema | Terpenuhi | OS-ECO-004 0.9.2. Data CR-022 sampai CR-024 ada di OS-DB-001 (`suspicion`, `activity.ref`, `collectible`), dan data ECO-211 di `day_close` |
 | Prosedur penyesuaian angka tertulis | Terpenuhi | OS-ECO-001 §5 |
 
 ## Yang perlu PO ketahui sebelum menilai
@@ -29,7 +29,6 @@ Belum siap dinilai. Data untuk CR-022 sampai CR-024 belum masuk `main`, dan jeda
 
 | Hal | Pemilik | Tenggat |
 |---|---|---|
-| Tempat data CR-022 dan CR-023 di skema | Claude, Phase 6 | Sebelum Gate 5 |
 | Jeda satu hari, lalu pembacaan ulang | Claude di sesi lain | Paling cepat 2027-01-02 |
 | Peluang mutu alat di dalam pasar | Codex, ditinjau Claude | Sebelum angka disahkan di Gate 6 |
 | OQ-170 sampai OQ-172, koleksi penuh, pilihan permintaan dan benda set lama | PO | Sebelum Gate 7 |

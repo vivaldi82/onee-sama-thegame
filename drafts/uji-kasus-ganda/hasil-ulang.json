@@ -1,0 +1,72 @@
+{
+  "checks": {
+    "2": 12,
+    "3": 12,
+    "4": 12,
+    "5": 12,
+    "6": 12,
+    "7": 12,
+    "8": 12
+  },
+  "trials": {
+    "3.dismiss": {
+      "staleRejected": 25,
+      "newCase": 25
+    },
+    "3.prove": {
+      "staleRejected": 25,
+      "newCase": 25
+    },
+    "9.twoDays": {
+      "bothKept": 50
+    },
+    "4.shared": {
+      "bothRecorded": 50
+    },
+    "4.reverse": {
+      "bothRecorded": 50
+    },
+    "5.buy": {
+      "blocked": 25,
+      "playedFirst": 25
+    },
+    "5.sell": {
+      "blocked": 25,
+      "playedFirst": 25
+    },
+    "5.ask": {
+      "blocked": 25,
+      "playedFirst": 25
+    },
+    "5.handIn": {
+      "blocked": 25,
+      "playedFirst": 25
+    },
+    "6.appeal": {
+      "stillBlocked": 50
+    },
+    "7.cancel": {
+      "creditNoReward": 25,
+      "rejected": 25
+    },
+    "7.full": {
+      "creditNoReward": 25,
+      "rejected": 25
+    },
+    "7.expire": {
+      "creditNoReward": 25,
+      "rejected": 25
+    },
+    "8.collect": {
+      "oldGained": 25,
+      "rolledBack": 25
+    }
+  },
+  "evidence": {
+    "players": 240,
+    "trades": 601,
+    "cases": 198,
+    "overlap": 159,
+    "pairs": 239
+  }
+}
