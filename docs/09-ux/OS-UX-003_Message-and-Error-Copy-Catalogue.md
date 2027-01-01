@@ -9,7 +9,7 @@
 | Last Updated | 2027-01-01 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | CR-016, CR-017, CR-018 dan CR-021 sampai CR-024. CR-019 belum ditulis |
+| Related CR | CR-016, CR-017, CR-018 dan CR-021 sampai CR-025. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
 # Katalog pesan rilis pertama
@@ -221,7 +221,7 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `toko.koleksi_jatah_titipan` | Jatah koleksimu hari ini sudah habis. Jatah baru dibuka {waktu}. Titipan hari ini masih bisa menambah satu tingkat. | Lihat titipan | FR-159, FR-160 |
 | `toko.koleksi_penuh` | {benda} sudah di tingkat tertinggi. Tidak ada uang yang terpakai. | Pilih benda lain | FR-160 |
 | `toko.koleksi_set_penuh` | Keenam benda set ini sudah di tingkat tertinggi. Titipan harian sekarang menaikkan benda dari set lama. | Lihat titipan | FR-159, FR-160 |
-| `toko.koleksi_semua_penuh` | Semua benda koleksimu sudah di tingkat tertinggi. Set berikutnya datang {tanggal}. | | FR-160, OQ-170 |
+| `toko.koleksi_semua_penuh` | Semua benda koleksimu sudah di tingkat tertinggi. Set berikutnya datang {tanggal}. | | FR-160, CR-025 |
 | `toko.koleksi_lewat_tingkat` | {benda} tinggal {sisa} tingkat lagi sampai tingkat tertinggi. Tidak ada uang yang terpakai. | Ubah jumlah | FR-160 |
 | `toko.set_berganti` | Set {set} sudah berganti. Tidak ada uang yang terpakai. Benda yang kamu miliki tetap tampil di profil. | Lihat set baru | FR-160 |
 | `toko.hiasan_konfirmasi` | Beli {kosmetik} seharga {uang}? Hiasan ini terikat pada akunmu dan hanya mengubah tampilan profil. | Beli hiasan / Batal | FR-022, FR-160 |
@@ -254,7 +254,7 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `titipan.ganti_ditolak` | Barang buatan {profesi} sudah dijual lagi di pasar, jadi titipannya tetap. | Cari di pasar | FR-159 |
 | `titipan.pilih_koleksi` | Kamu menyerahkan {barang} ×{jumlah}. Pilih satu benda yang naik satu tingkat. | Nama tiap benda | FR-159 |
 | `titipan.pilih_set_lama` | Kamu menyerahkan {barang} ×{jumlah}. Keenam benda set {set} sudah penuh, jadi pilih satu benda dari set lama. | Nama tiap benda, menurut set | FR-159 |
-| `titipan.semua_penuh` | Semua benda koleksimu sudah di tingkat tertinggi. Titipan ini tetap memberi {exp} EXP, tetapi tidak menaikkan koleksi. Barangmu belum diserahkan. | Serahkan / Nanti saja | FR-159, OQ-170 |
+| `titipan.semua_penuh` | Semua benda koleksimu sudah di tingkat tertinggi. Titipan ini tetap memberi {exp} EXP, tetapi tidak menaikkan koleksi. Barangmu belum diserahkan. | Serahkan / Nanti saja | FR-159, CR-025 |
 | `titipan.set_lama_belum` | Masih ada benda set {set} yang bisa naik. Pilih dari set itu dahulu. Barang titipanmu tetap di tas. | Pilih benda | FR-159 |
 | `titipan.konfirmasi` | Serahkan {barang} ×{jumlah} untukku? {rincian_barang} Kamu menerima {exp} EXP, dan {profesi_aktif} juga menerima {exp} EXP. {benda} naik menjadi tingkat {tingkat}. Tidak ada Rosa Coins untuk titipan. Barangnya tidak bisa diminta kembali. | Serahkan titipan / Batal | FR-159 |
 | `titipan.diterima` | Tepat seperti yang kuminta. {exp} EXP masuk untukmu dan untuk {profesi_aktif}. {benda} sekarang tingkat {tingkat}. | | FR-159 |
@@ -285,7 +285,7 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `praktik.belum_terbuka` | Praktik terbuka setelah quest pemulamu selesai. | Lihat langkahku | FR-026 |
 | `praktik.tidak_layak` | {barang} ini tidak bisa dipakai untuk praktik karena {sebab_praktik}. | Lihat barang lain | FR-026, FR-075 |
 
-`{sebab}` pada `titipan.barang_tidak_sah` berisi salah satu dari: berasal dari Toko, terikat pada akunmu, buatanmu sendiri, sudah pernah dipakai, masih terkunci, atau bukan buatan {profesi}. `titipan.tahap_salah` hanya dipakai selama tahap yang diminta masih dijual dalam jumlah cukup, tanpa melihat saldo pemain. Titipan yang dilewatkan tidak memiliki pesan, karena tidak ada hukuman (GAME-710). `{waktu}` pada titipan dan jatah menyebut hari dan WIB, misalnya "besok pukul 00.00 WIB". `toko.koleksi_jatah_titipan` hanya dipakai bila titipan hari itu sudah terbuka bagi pemain dan belum diserahkan. Selain itu dipakai `toko.koleksi_jatah`. `toko.koleksi_set_penuh` hanya dipakai bila masih ada benda set lama yang dapat dinaikkan lewat titipan. Benda lama yang belum dimiliki ikut dihitung (usulan sementara, OQ-172). Bila tidak ada, dipakai `toko.koleksi_semua_penuh` dan `titipan.semua_penuh` (usulan sementara, OQ-170).
+`{sebab}` pada `titipan.barang_tidak_sah` berisi salah satu dari: berasal dari Toko, terikat pada akunmu, buatanmu sendiri, sudah pernah dipakai, masih terkunci, atau bukan buatan {profesi}. `titipan.tahap_salah` hanya dipakai selama tahap yang diminta masih dijual dalam jumlah cukup, tanpa melihat saldo pemain. Titipan yang dilewatkan tidak memiliki pesan, karena tidak ada hukuman (GAME-710). `{waktu}` pada titipan dan jatah menyebut hari dan WIB, misalnya "besok pukul 00.00 WIB". `toko.koleksi_jatah_titipan` hanya dipakai bila titipan hari itu sudah terbuka bagi pemain dan belum diserahkan. Selain itu dipakai `toko.koleksi_jatah`. `toko.koleksi_set_penuh` hanya dipakai bila masih ada benda set lama yang dapat dinaikkan lewat titipan. Benda lama yang belum dimiliki ikut dihitung (CR-025). Bila tidak ada, dipakai `toko.koleksi_semua_penuh` dan `titipan.semua_penuh` (CR-025).
 
 `{hal}` pada `praktik.berubah` berisi harga, barang atau biaya hitungan kerja. Perubahan stok yang tidak mengubah ketiganya tidak membatalkan praktik. `{sebab_praktik}` berisi salah satu dari: ini hasil profesimu sendiri, ini penawaranmu sendiri, dijual lebih dari satu unit, asalnya tidak sah, atau alatnya sudah tidak bisa dipakai.
 
@@ -372,6 +372,7 @@ Untuk kasus akun ganda, `{pelanggaran}` berisi "akun ini memasok akun lain milik
 | `admin.dugaan_kembali` | Kasus ini pernah ditutup {waktu} dengan alasan: {alasan}. Muncul lagi karena {sebab}. | | FR-161 |
 | `admin.dugaan_pilih_pemasok` | Centang sedikitnya satu akun yang terbukti memasok. | | FR-161 |
 | `admin.dugaan_akibat` | {pemasok} diblokir permanen. Penawaran dan permintaannya ditarik. {akun_utama} {akibat_utama}. Akun yang tidak dicentang tidak terkena sanksi. {pembekuan} | Lanjut ke konfirmasi / Kembali | FR-116, FR-117, FR-161 |
+| `admin.dugaan_bukti_berubah` | Bukti kasus ini diperbarui setelah kamu membukanya. Tidak ada perubahan yang diterapkan. Baca bukti terbaru, lalu putuskan lagi. | | FR-161 |
 | `admin.dugaan_tutup` | Kasus ditutup. Kasus muncul lagi hanya bila golongannya naik atau ada pemasok baru. | | FR-161 |
 | `admin.quest_acuan` | Harga acuan {uang} per unit, dari {n} penjualan terakhir oleh {penjual} penjual dan {pembeli} pembeli berbeda. | | FR-085 |
 | `admin.quest_acuan_sistem` | Baru {n} dari {perlu} penjualan. Hadiah paling sedikit mengikuti {jenis_acuan}, {uang} per unit. | | FR-085 |

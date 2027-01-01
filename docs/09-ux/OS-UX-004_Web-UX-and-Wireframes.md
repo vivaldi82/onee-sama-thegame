@@ -9,7 +9,7 @@
 | Last Updated | 2027-01-01 |
 | Approved By | Belum ada |
 | Related ADR | ADR-016 |
-| Related CR | CR-012, CR-013, CR-016, CR-017 dan CR-021 sampai CR-024. CR-019 belum ditulis |
+| Related CR | CR-012, CR-013, CR-016, CR-017 dan CR-021 sampai CR-025. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
 # Rancangan situs dan aplikasi Owner
@@ -166,7 +166,7 @@ Langkah yang hanya berjalan di Discord menyebut command yang harus dipakai.
 - Setiap hak hadiah harian tampil di baris sendiri dengan tanggal dan profesi penerima EXP. Pemain memilih urutan pengambilannya. Hak ini tidak hangus. Kemajuan target hari ini tampil terpisah dari hak yang sudah siap.
 - Hadiah tujuh hari menyebut batas pengambilannya, yaitu pergantian hari WIB. Tanggal, urutan dan profesi diperiksa lagi saat tombol ditekan. Setelah hadiah ketujuh, baris ini hilang.
 - Titipan hari ini tampil setelah quest pemula selesai (FR-159). Pop up-nya memuat profesi pembuat, tahap, hadiah dan waktu berakhir, lalu dua langkah: pilih barang dan pilih benda koleksi. Alur, barang yang ditolak dan pergantian profesi mengikuti [OS-UX-001 bagian 8.5](OS-UX-001_Discord-UX-Specification.md#85-titipan-harian). Langkah terakhir mengulang tahap, pembuat, EXP, tingkat akhir benda dan keterangan tanpa Rosa Coins. Cari di pasar membuka Pasar dengan jenis dan tahap yang sudah terisi. Hasilnya disaring menurut jenis barang dan hanya memuat buatan pemain lain, sehingga Kristal tidak ikut menampilkan Kristal potong. Mengetik di kolom pencarian mengembalikan pencarian biasa. Setelah diserahkan, kartunya menyebut waktu titipan berikutnya. Titipan tidak masuk daftar langkah berikutnya karena kartunya sudah memiliki tombol dan boleh dilewati.
-- Pilihan benda pada titipan berisi set bulan ini. Setelah keenam bendanya penuh, pilihan itu berganti menjadi benda dari set lama dengan judul nama setnya, termasuk benda yang belum dimiliki (usulan sementara, OQ-172). Bila semua set penuh, langkah ini diganti keterangan bahwa titipan hanya memberi EXP (usulan sementara, OQ-170). Benda yang sudah di tingkat tertinggi tampil tanpa dapat dipilih (GAME-709, CR-024).
+- Pilihan benda pada titipan berisi set bulan ini. Setelah keenam bendanya penuh, pilihan itu berganti menjadi benda dari set lama dengan judul nama setnya, termasuk benda yang belum dimiliki, yang dimulai dari tingkat 1. Bila semua set penuh, langkah ini diganti keterangan bahwa titipan hanya memberi EXP (CR-025). Benda yang sudah di tingkat tertinggi tampil tanpa dapat dipilih (GAME-709, CR-024).
 - Akun yang diblokir permanen melihat sebab blokir dan cara mengajukan satu banding lewat `/report appeal`. Setelah banding masuk, keterangannya berganti menjadi sedang ditinjau. Setelah banding ditolak, keterangannya menyebut keputusan itu. Tawaran mengajukan banding tidak tampil lagi pada kedua keadaan. Bila ada lebih dari satu keputusan blokir, situs menampilkan daftarnya: waktu, keadaan dan apakah banding masih dapat diajukan. Keputusan yang dibatalkan tetap terlihat sebagai sudah dibatalkan, dan akun tetap diblokir selama satu keputusan masih berlaku (PO 2027-01-01, OQ-169). Tombol yang mengubah nilai tidak tampil (GAME-822).
 - Baru selesai memuat barang laku dan permintaan yang terpenuhi. Isinya tetap ada walaupun kabar DM dimatikan, dan membukanya tidak mengirim DM lagi.
 
@@ -194,7 +194,7 @@ Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (O
 - Penolakan setelah persetujuan menyebut sebab, akibat pada barang dan uang, serta langkah berikutnya. Isian formulir tetap ada bila penolakannya berupa batas permintaan (SEC-009).
 - Papan permintaan menempatkan permintaan Onee-sama paling atas dengan hadiah, sisa kuota dan tenggat. Permintaan barang hanya menerima alat yang belum pernah dipakai. Bila pemain hanya punya yang terpakai, kartunya menyebut sebab itu dan tombol Serahkan tidak tampil (GAME-553).
 - Penuhi permintaan membuka tiga langkah: periksa syarat, pilih unit yang cocok sampai jumlahnya lengkap, lalu setujui penyerahan. Permintaan tetap dapat dipenuhi walaupun pemintanya sudah keluar dari server.
-- Permintaan pekerjaan dari Onee-sama menampilkan hitungan, tanpa tombol Serahkan. Satu pekerjaan hanya dihitung untuk satu permintaan yang cocok. Permintaan yang dipilih diberi tanda Sedang dihitung, dan permintaan lain memiliki tombol Hitung untuk ini (FR-074). Tanpa pilihan, tanda itu ada pada permintaan cocok yang paling dulu berakhir. Pilihan berlaku sampai diubah, atau sampai permintaannya terpenuhi atau ditutup (usulan sementara, OQ-171). Pekerjaan yang sudah tercatat tidak berpindah. Pilihan di situs dan Discord sama.
+- Permintaan pekerjaan dari Onee-sama menampilkan hitungan, tanpa tombol Serahkan. Satu pekerjaan hanya dihitung untuk satu permintaan yang cocok. Permintaan yang dipilih diberi tanda Sedang dihitung, dan permintaan lain memiliki tombol Hitung untuk ini (FR-074). Tanpa pilihan, tanda itu ada pada permintaan cocok yang paling dulu berakhir. Pilihan berlaku sampai diubah, atau sampai permintaannya terpenuhi atau ditutup (CR-025). Pekerjaan yang sudah tercatat tidak berpindah. Pilihan di situs dan Discord sama.
 - Formulir permintaan mewajibkan mutu minimal untuk alat dan struktur. Kolom itu tidak ada untuk barang tanpa mutu.
 - Milikku memuat penawaran dan permintaan aktif, masa tersisa serta tombol Tarik.
 - Jual barang dimulai dari Tas atau Milikku. Pasang permintaan dimulai dari papan permintaan.
@@ -392,7 +392,7 @@ Pop up kasus
 | Nilai yang terbukti dipindahkan | Dikoreksi terpisah menurut bagian 6.1, setelah sanksi disahkan |
 | Waktu pemeriksaan | Waktu pemeriksaan terakhir selalu tampil, juga bila tidak ada dugaan |
 | Pemeriksaan gagal atau belum selesai | Daftar terakhir beserta waktunya |
-| Data berubah sejak pop up dibuka | Putusan ditolak dan kasus dimuat ulang |
+| Bukti berubah sejak pop up dibuka | Nyatakan terbukti dan Tutup kasus ditolak tanpa perubahan apa pun (OS-DB-002). Pop up kembali ke bukti terbaru beserta pemberitahuan, centang pemasok dikosongkan, dan Owner membaca ulang sebelum memutuskan. Alasan yang sudah ditulis tetap ada, sedangkan PIN diisi lagi |
 | Wewenang | Baca dan putuskan kasus. Akun lain tidak menerima isi atau ambang, dan percobaannya dicatat |
 | Sumber | FR-115 sampai FR-118, FR-145, FR-146, FR-161, UC-028 |
 

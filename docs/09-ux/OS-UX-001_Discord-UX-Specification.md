@@ -9,7 +9,7 @@
 | Last Updated | 2027-01-01 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | CR-016, CR-017, CR-018 dan CR-021 sampai CR-024. CR-019 belum ditulis |
+| Related CR | CR-016, CR-017, CR-018 dan CR-021 sampai CR-025. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
 # Rancangan pengalaman di Discord
@@ -193,7 +193,7 @@ Resep tambahan Builder tidak memberi EXP, tidak memunculkan cerita dan tidak men
 
 Saat bahan kurang, bot menyebut barang yang kurang, jumlahnya dan profesi pembuatnya. Tombolnya Cari di pasar dan Pasang permintaan. Untuk produksi lintas profesi, Toko juga ditawarkan bila barang jenis itu tersedia. Untuk pekerjaan lanjutan dan ujian, Toko tidak ditawarkan karena barangnya tidak sah.
 
-Satu pekerjaan hanya dihitung untuk satu permintaan pekerjaan Onee-sama (FR-074). Bila beberapa permintaan cocok, bot menghitung yang paling dulu berakhir. Permintaan yang tidak cocok dengan pekerjaan itu tidak ikut diurutkan. Pemain dapat memilih permintaan lain di `/request browse` sebelum bekerja. Pilihan itu berlaku bagi pekerjaan yang cocok sampai pemain mengubahnya, atau sampai permintaannya terpenuhi atau ditutup. Setelah itu hitungan kembali ke yang paling dulu berakhir. Masa berlaku ini usulan sementara (OQ-171). Pekerjaan yang sudah tercatat tidak berpindah. Jawaban pribadi setelah produksi menyebut permintaan yang bertambah.
+Satu pekerjaan hanya dihitung untuk satu permintaan pekerjaan Onee-sama (FR-074). Bila beberapa permintaan cocok, bot menghitung yang paling dulu berakhir. Permintaan yang tidak cocok dengan pekerjaan itu tidak ikut diurutkan. Pemain dapat memilih permintaan lain di `/request browse` sebelum bekerja. Pilihan itu berlaku bagi pekerjaan yang cocok sampai pemain mengubahnya, atau sampai permintaannya terpenuhi atau ditutup. Masa berlaku ini mengikuti CR-025. USULAN: setelah pilihan selesai, hitungan kembali ke yang paling dulu berakhir. Bila itu terjadi tepat sebelum pemain bekerja, pekerjaannya tidak ditolak. Pekerjaan yang sudah tercatat tidak berpindah. Jawaban pribadi setelah produksi menyebut permintaan yang bertambah.
 
 ### 8.3 Pasar dan papan permintaan
 
@@ -217,7 +217,7 @@ Setelah quest pemula selesai, `/quest` dan Beranda menampilkan satu titipan per 
 
 1. Pemain membaca profesi pembuat, tahap, jumlah, hadiah dan waktu berakhirnya. Nama barang yang diterima ikut tertulis, misalnya dua Logam atau dua Kristal.
 2. Bila pemain memiliki barang yang sah, tombolnya Pilih barang. Bila belum, tombolnya Cari di pasar dengan jenis dan tahap yang sudah terisi. Hasilnya disaring menurut jenis barang, bukan potongan namanya, dan hanya memuat buatan pemain lain. Bot juga menyebut sebab barang sejenis di tas belum dapat diserahkan.
-3. Pemain memilih barang, lalu satu benda koleksi yang naik satu tingkat. Benda di tingkat tertinggi tidak dapat dipilih. Setelah keenam benda set bulan ini penuh, daftar berganti menjadi benda dari set lama yang belum penuh, dikelompokkan menurut set (GAME-709, CR-024). Daftar itu juga memuat benda lama yang belum dimiliki (usulan sementara, OQ-172). Bila semua set sudah penuh, bot memberi tahu sebelum barang diserahkan bahwa titipan hanya memberi EXP (usulan sementara, OQ-170). Sebelum itu, bot tidak menampilkan set lama pada titipan.
+3. Pemain memilih barang, lalu satu benda koleksi yang naik satu tingkat. Benda di tingkat tertinggi tidak dapat dipilih. Setelah keenam benda set bulan ini penuh, daftar berganti menjadi benda dari set lama yang belum penuh, dikelompokkan menurut set (GAME-709, CR-024). Daftar itu juga memuat benda lama yang belum dimiliki, yang dimulai dari tingkat 1. Bila semua set sudah penuh, bot memberi tahu sebelum barang diserahkan bahwa titipan hanya memberi EXP (CR-025). Sebelum itu, bot tidak menampilkan set lama pada titipan.
 4. Serahkan titipan menutup alur. Hasilnya menyebut EXP untuk pemain dan profesi, serta tingkat baru benda itu.
 
 Barang Toko, barang terikat, buatan sendiri dan alat yang sudah terpakai tidak masuk daftar pilihan. Bila tahap yang diminta tidak dijual dalam jumlah cukup, bot menyebut bahwa tahap lain diterima. Bila profesi itu tidak memiliki penawaran sama sekali, bot menawarkan pergantian profesi tanpa biaya. Keduanya tidak muncul hanya karena uang pemain kurang.

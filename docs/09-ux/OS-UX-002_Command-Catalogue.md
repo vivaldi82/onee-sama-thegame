@@ -9,7 +9,7 @@
 | Last Updated | 2027-01-01 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | CR-016, CR-017 dan CR-021 sampai CR-024. CR-019 belum ditulis |
+| Related CR | CR-016, CR-017 dan CR-021 sampai CR-025. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
 # Katalog command rilis pertama
@@ -159,7 +159,7 @@ Bot mengisi unit yang cocok secara otomatis bila tidak ada pilihan lain. Bila ad
 
 Permintaan Onee-sama ada dua jenis. Permintaan barang mengambil barang sah buatan pemain. Permintaan pekerjaan menghitung pekerjaan graf pemain dan memberi hadiah setelah jumlahnya tercapai. Hadiah Onee-sama tidak dipotong. Alat yang sudah pernah dipakai tidak diterima (FR-087).
 
-Bila lebih dari satu permintaan cocok dengan pekerjaan pemain, yang paling dulu berakhir dihitung. Tombol Hitung untuk ini memilih permintaan lain sebelum pemain bekerja. Pilihan berlaku sampai diubah, atau sampai permintaannya terpenuhi atau ditutup (usulan sementara, OQ-171). Pekerjaan yang sudah terhitung tidak ikut pindah.
+Bila lebih dari satu permintaan cocok dengan pekerjaan pemain, yang paling dulu berakhir dihitung. Tombol Hitung untuk ini memilih permintaan lain sebelum pemain bekerja. Pilihan berlaku sampai diubah, atau sampai permintaannya terpenuhi atau ditutup (CR-025). Pekerjaan yang sudah terhitung tidak ikut pindah.
 
 Permintaan sendiri dapat ditarik saat hanya fitur ini yang dimatikan, dengan syarat yang sama seperti `/market`.
 
