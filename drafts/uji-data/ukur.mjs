@@ -83,6 +83,9 @@ const Q = {
   'uang masuk dan keluar 14 hari': `select (at at time zone 'Asia/Jakarta')::date d,kind,sum(coins_delta+held_delta) from ledger where at>=now()-interval '14 days' group by 1,2`,
   'barang laku 7 hari': `select l.maker_profession,sum(m.qty) from item_move m join lot l on l.id=m.lot_id where m.first_sale and m.at>=now()-interval '7 days' and l.made_at>=now()-interval '7 days' group by 1`,
   'harga acuan 10 penjualan terakhir': `select sum(gross),sum(qty) from (select gross,qty from trade where kind_id=1 and tier=0 and quality=0 and via in (1,2) order by at desc limit 10) x`,
+  'uang 10% teratas tujuh hari lalu': a.TOP.replaceAll('$1', "(now()-interval '7 days')"),
+  'semua aksi semua akun 28 hari': `select player_id,command,count(*),min(received_at),max(received_at) from activity where received_at>=now()-interval '28 days' group by 1,2`,
+  'jual beli tiap pasangan 28 hari': `select buyer_id,seller_id,sum(gross),count(*) from trade where at>=now()-interval '28 days' group by 1,2`,
   'halaman pasar': `select * from offer where state=0 and kind_id=1 and tier=0 order by id limit 20`,
   'isi tas satu akun': `select s.kind_id,l.tier,l.maker_id,s.bound,s.locked,sum(s.qty) from stack s join lot l on l.id=s.lot_id where s.owner_id=5 group by 1,2,3,4,5`,
   'riwayat uang satu akun': `select * from ledger where player_id=5 order by at desc,action_id desc,line desc limit 20`,
@@ -94,4 +97,8 @@ R.query = {}
 for (const [k, s] of Object.entries(Q)) { await q(s); const e = (await q('explain (analyze,format json) ' + s))[0]['QUERY PLAN'][0]
   const idx = new Set(), seq = new Set(), walk = p => { if (p['Index Name']) idx.add(p['Index Name']); if (p['Node Type'] === 'Seq Scan') seq.add(p['Relation Name']); (p.Plans ?? []).forEach(walk) }; walk(e.Plan)
   R.query[k] = { ms: +e['Execution Time'].toFixed(2), indeks: [...idx].join(' '), seq: [...seq].join(' ') } }
+// Membuka riwayat padat satu akun: satu paket aksi, uang dan barang untuk satu hari
+{ const t0 = performance.now(); for (let i = 0; i < 20; i++) for (const r of await q('select source,row_count,body from history_pack where day=$1 and part=1', [day])) {
+    const cols = (await q(`select column_name c from information_schema.columns where table_name=$1 and table_schema='public' order by ordinal_position`, [T[r.source][0]])).map(x => x.c); decode(brotliDecompressSync(r.body), r.row_count, cols) }
+  R.pack.msBukaSatuAkunSehari = +((performance.now() - t0) / 20).toFixed(1) }
 console.log(JSON.stringify(R, null, 1)); await pool.end()

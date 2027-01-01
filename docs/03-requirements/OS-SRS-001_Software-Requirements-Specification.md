@@ -2,22 +2,22 @@
 |---|---|
 | Document ID | OS-SRS-001 |
 | Title | Software Requirements Specification |
-| Version | 1.7 |
+| Version | 1.8 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020 dan CR-021 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020, CR-021 dan CR-022 |
 | Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022 |
 | Supersedes | — |
 
 # Software Requirements Specification
 
 ## 1. Pendahuluan dan pemeriksaan masuk
 
-Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan enam belas fungsi aplikasi Owner. PO menilai G2 pada 2026-12-31 ([Gate Log](../00-project/OS-GATE-001_Gate-Log.md)).
+Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan tujuh belas fungsi aplikasi Owner. PO menilai G2 pada 2026-12-31 ([Gate Log](../00-project/OS-GATE-001_Gate-Log.md)).
 
 | Phase 3 §C | Hasil 29 Desember 2026 | Bukti lokal |
 |---|---|---|
@@ -28,7 +28,7 @@ Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan enam belas fungsi a
 
 ## 2. Ruang lingkup dan acuan
 
-SRS mengikuti GDD 1.10 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) menambah NFR-009 sampai NFR-011, [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md) memindahkan fungsi admin ke aplikasi Owner dan menambah SEC-010, SEC-011 serta NFR-012, dan [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md) mengubah FR-150. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah enam kriteria pada FR-045. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengubah FR-020 dan menambah FR-159 serta FR-160. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
+SRS mengikuti GDD 1.11 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) menambah NFR-009 sampai NFR-011, [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md) memindahkan fungsi admin ke aplikasi Owner dan menambah SEC-010, SEC-011 serta NFR-012, dan [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md) mengubah FR-150. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah enam kriteria pada FR-045. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengubah FR-020 dan menambah FR-159 serta FR-160. [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) menambah FR-161 dan menyesuaikan FR-115 sampai FR-118 serta FR-158. Kalimat yang menunggu OQ-030 pada FR lain kini mengikuti GAME-830: akun berbeda dianggap pemain berbeda sampai Owner menyatakan pelanggaran terbukti. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
 
 Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Baris Rilis pada tiap kebutuhan adalah penanda dari Gate 3. Untuk rilis pertama, blok yang berlaku mengikuti [OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) §2 dan [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) (OQ-021, OQ-034, OQ-051, OQ-054). FR-036 pada rilis pertama menguji alat yang keluar permanen saat daya tahannya habis, tanpa jatah perbaikan. OQ-022 diukur di FR-143. PO menetapkan `UNTUNG_MINIMAL` sebesar 5% untuk jual beli langsung (OQ-100). Pengujian parameter ekonomi tetap di Phase 7.
 
@@ -47,7 +47,7 @@ Untuk FR-040–076, penolakan tanpa efek mempertahankan nilai, hak, progres, per
 
 Untuk FR-077–114, gunakan arti penolakan tanpa efek dan kendali undian di atas. Periksa sisa dana yang disisihkan, status persetujuan dan kuota setelah tiap percobaan. Uji persaingan dalam setiap urutan yang mungkin dan pengiriman ulang sesudah layanan dimulai kembali menurut NFR-004. Gunakan batas waktu §8 dan periode FR-059. Uji transaksi Bab 14 di kedua kanal dengan syarat dan hasil yang sama, kecuali pelaksanaan jasa dan praktik yang hanya tersedia di Discord (FR-009, FR-075). Pembagian rilis situs, cabang dan boss mengikuti OQ-021, OQ-034 dan OQ-051. Gunakan asal tercatat untuk pemeriksaan pembuat (OQ-030).
 
-Untuk FR-115–160, uji tiap penolakan tanpa efek dan setiap persaingan menurut ketentuan di atas. Gunakan pengaman FR-006 untuk seluruh tindakan staf yang mengubah nilai atau hak akses, termasuk tindakan pemilik. Keputusan staf dalam skenario uji menjadi kondisi masukan. Sistem tidak menyimpulkan kesengajaan dari pola aktivitas saja (OQ-030). Lingkup rilis temuan dan boss mengikuti OQ-054 dan OQ-051. Uji boss solo dan party. FR-136 membandingkan parameter Phase 7.
+Untuk FR-115–161, uji tiap penolakan tanpa efek dan setiap persaingan menurut ketentuan di atas. Gunakan pengaman FR-006 untuk seluruh tindakan staf yang mengubah nilai atau hak akses, termasuk tindakan pemilik. Keputusan staf dalam skenario uji menjadi kondisi masukan. Sistem tidak menyimpulkan kesengajaan dari pola aktivitas saja (GAME-828). Lingkup rilis temuan dan boss mengikuti OQ-054 dan OQ-051. Uji boss solo dan party. FR-136 membandingkan parameter Phase 7.
 
 Untuk seluruh FR, cocokkan catatan dengan §6 dan OQ-075, termasuk aktivitas situs sejak login. Uji pengajuan dan penyelesaian perdagangan sebagai kegiatan terpisah dengan satu nomor transaksi antarpemain. Untuk jual beli dan ajakan, catat alasan sistem bila sistem menolak. Pemain yang menolak memilih dari daftar pendek yang memuat “tanpa alasan”, tanpa isian bebas (OQ-113, SEC-005). Cocokkan saldo dan persediaan terkini dengan riwayat yang hanya bertambah.
 
@@ -59,9 +59,9 @@ Bedakan jatah permainan dari batas permintaan SEC-009. Command yang ditolak kare
 | Profesi, pengumpulan, produksi, resep, energi, efek dan progres | 06–12 | FR-002–004, FR-007–015, FR-017, FR-020–021, FR-024–031, FR-033–076, FR-088, FR-093, FR-106 |
 | Pasar, perdagangan, pernikahan dan rumah | 14–17 | FR-003–004, FR-009, FR-014–015, FR-018–021, FR-023, FR-025, FR-028, FR-030, FR-032, FR-034–035, FR-038, FR-045, FR-069, FR-074, FR-077–101, FR-115, FR-117 |
 | Quest, achievement dan event | 18–20 | FR-009, FR-012–013, FR-016, FR-030, FR-032, FR-039, FR-052, FR-060, FR-065, FR-068, FR-070–071, FR-074, FR-076, FR-102–114, FR-159–160 |
-| Moderasi dan anti-exploit | 21–22 | FR-002, FR-004–007, FR-019, FR-026, FR-033, FR-039, FR-041, FR-054–055, FR-074, FR-076, FR-078, FR-086, FR-098, FR-103, FR-110, FR-112–124 |
+| Moderasi dan anti-exploit | 21–22 | FR-002, FR-004–007, FR-019, FR-026, FR-033, FR-039, FR-041, FR-054–055, FR-074, FR-076, FR-078, FR-086, FR-098, FR-103, FR-110, FR-112–124, FR-161 |
 | Temuan, boss dan Mahakarya | 23–25 | FR-030–033, FR-050, FR-060, FR-064, FR-066, FR-070, FR-125–142 |
-| Aplikasi Owner | OQ-005/007, OQ-075, OQ-103, OQ-109–112, OQ-117, OQ-122, OQ-123, CR-012, CR-013 dan CR-016 | FR-005–006, FR-143–155, FR-158 |
+| Aplikasi Owner | OQ-005/007, OQ-075, OQ-103, OQ-109–112, OQ-117, OQ-122, OQ-123, CR-012, CR-013, CR-016 dan CR-022 | FR-005–006, FR-143–155, FR-158, FR-161 |
 | Situs pemain | OQ-013/021 dan CR-012 | FR-009–010, FR-156–157 |
 
 ### FR-001 · Profil lintas server
@@ -1771,14 +1771,14 @@ Sistem harus menerima satu kontribusi per kesempatan sebelum penutupan. FR-039 m
 
 ### FR-115 · Pemeriksaan dugaan dan pembekuan sementara
 
-Sistem harus membedakan pembekuan untuk pemeriksaan dari sanksi atas pelanggaran terbukti. Uji keputusan staf dengan bukti yang ditentukan sebelumnya. Penilaian independensi akun menunggu OQ-030.
+Sistem harus membedakan pembekuan untuk pemeriksaan dari sanksi atas pelanggaran terbukti. Uji keputusan staf dengan bukti yang ditentukan sebelumnya. Akun berbeda dianggap pemain berbeda sampai pelanggaran terbukti (GAME-830).
 
-- Sumber: GAME-543, GAME-801, GAME-804, GAME-806, GAME-807, GAME-814, GAME-815
+- Sumber: GAME-543, GAME-801, GAME-804, GAME-806, GAME-807, GAME-814, GAME-815, GAME-825, GAME-827, GAME-828, GAME-830
 - Prioritas usulan: Must
 - Rilis: MVP sebagian
-- Memuat USULAN: GAME-543, GAME-801, GAME-804, GAME-806, GAME-807, GAME-814, GAME-815
-- GIVEN hanya ada perdagangan timbal balik, koneksi voice lama atau klik ganda WHEN staf meninjau kejadian itu THEN kejadian saja tidak memicu sanksi otomatis atau menambah jumlah pelanggaran terbukti.
-- GIVEN staf membuktikan kesengajaan menggandakan hadiah, mengambil hak berulang lewat akun ganda, menghindari batas transfer atau memalsukan keramaian demi temuan WHEN staf menilai tiap kasus sebagai pelanggaran THEN kasus dapat ditindak menurut FR-116. Cocokkan hak dan perolehan dengan catatan tindakan, termasuk upaya yang ditolak.
+- Memuat USULAN: GAME-543, GAME-801, GAME-804, GAME-806, GAME-807, GAME-814, GAME-815, GAME-825, GAME-827, GAME-828, GAME-830
+- GIVEN hanya ada perdagangan timbal balik, koneksi voice lama, klik ganda atau golongan dugaan GAME-827 WHEN staf meninjau kejadian itu THEN kejadian saja tidak memicu sanksi otomatis atau menambah jumlah pelanggaran terbukti.
+- GIVEN staf membuktikan kesengajaan menggandakan hadiah, mengambil hak berulang lewat akun ganda, memasok akun lain menurut GAME-825, menghindari batas transfer atau memalsukan keramaian demi temuan WHEN staf menilai tiap kasus sebagai pelanggaran THEN kasus dapat ditindak menurut FR-116. Cocokkan hak dan perolehan dengan catatan tindakan, termasuk upaya yang ditolak.
 - GIVEN ada bukti nilai bermasalah masih dapat berpindah WHEN staf berwenang membekukan akun lalu pemain berpindah server THEN profil tetap dapat dibaca dan perubahan nilai oleh pemain tetap tertahan tanpa menghapus aset.
 - GIVEN pembekuan dan pelunasan jual beli langsung bersaing WHEN pembekuan berlaku dahulu THEN kedua pihak mempertahankan uang dan barang tanpa biaya. Dalam urutan sebaliknya staf meninjau hasil akhir FR-018 tanpa pembatalan otomatis.
 - GIVEN penjual atau pemenang dibekukan pada tenggat lelang WHEN staf memeriksa aset THEN barang dan dana tetap disisihkan menurut FR-081 dan SEC-008. Pembekuan tidak membatalkan lelang itu.
@@ -1788,26 +1788,27 @@ Sistem harus membedakan pembekuan untuk pemeriksaan dari sanksi atas pelanggaran
 
 Sistem harus menerapkan masa penangguhan menurut urutan pelanggaran terbukti. Gunakan FR-006 untuk pengesahan tindakan dan FR-115 untuk efek pembekuan.
 
-- Sumber: GAME-802, GAME-805, GAME-806, GAME-815, GAME-819, GAME-824
+- Sumber: GAME-802, GAME-805, GAME-806, GAME-815, GAME-819, GAME-824, GAME-829
 - Prioritas usulan: Must
 - Rilis: MVP sebagian
-- Memuat USULAN: GAME-806, GAME-815, GAME-819
+- Memuat USULAN: GAME-806, GAME-815, GAME-819, GAME-829
 - GIVEN pelanggaran biasa terbukti dengan dampak terukur WHEN staf menjalankan koreksi yang disetujui dan menjatuhkan sanksi pertama, kedua atau ketiga THEN hanya selisih terbukti dikoreksi dan `MASA_SUSPEND` masing-masing satu, tujuh atau tiga puluh hari. Kirim ulang keputusan yang sama tanpa menaikkan urutan atau memperpanjang masa.
 - GIVEN keputusan penangguhan di tengah hari dan pemain berganti server WHEN ia bertransaksi sesaat sebelum lalu tepat pada akhir `MASA_SUSPEND` dengan setiap hari dihitung 24 jam penuh sejak keputusan THEN transaksi pertama ditolak dan transaksi kedua dapat berlangsung bila tidak ada pembatasan lain. Pergantian hari permainan tidak memperpendek sanksi. Pembekuan terpisah tetap berlaku hingga dicabut.
 - GIVEN pelanggaran keempat atau berikutnya terbukti WHEN staf meneruskan kasus THEN pemilik bot menerima kasus untuk mempertimbangkan blokir permanen tanpa pemblokiran otomatis.
 - GIVEN kasus keempat atau berikutnya menunggu keputusan pemilik WHEN pemain mencoba memindahkan nilai THEN akun tetap dibekukan. Bila pemilik memutuskan tidak memblokir, penangguhan berlangsung 30 hari penuh sejak keputusan itu. Uji akhir masa seperti di atas.
 - GIVEN pelanggaran paling parah telah terbukti sejak kasus pertama WHEN staf meneruskan kasus langsung kepada pemilik THEN kasus dapat dinilai tanpa penangguhan terdahulu dan akun tetap dibekukan selama menunggu keputusan.
 - GIVEN moderator menangani pelanggaran terbukti atau pemilik menangani dugaan yang belum terbukti WHEN pelaku mencoba memblokir permanen THEN status akun tetap pada kedua kasus.
+- GIVEN satu kasus GAME-825 dengan dua akun pemasok atau lebih terbukti WHEN Owner mengesahkan sanksi dan mengirim ulang keputusannya THEN urutan pelanggaran akun utama naik tepat sekali dan masanya mengikuti urutan itu, berapa pun jumlah pemasoknya. Kasus GAME-825 berikutnya menaikkan urutan sekali lagi.
 
 ### FR-117 · Dampak blokir permanen pada pasar
 
 Sistem harus menutup penawaran, permintaan dan lelang milik akun yang diblokir permanen. Untuk lelang yang tertunda pada tenggat, uji blokir penjual dan pemenang secara terpisah.
 
-- Sumber: GAME-542, GAME-543, GAME-819, GAME-821, OQ-119
+- Sumber: GAME-542, GAME-543, GAME-819, GAME-821, GAME-829, OQ-119
 - Prioritas usulan: Must
 - Rilis: MVP sebagian
-- Memuat USULAN: GAME-542, GAME-543, GAME-819, GAME-821
-- GIVEN pemilik bot mengesahkan blokir atas pelanggaran terberat yang terbukti WHEN blokir berlaku THEN akun tetap diblokir setelah masa penangguhan biasa lewat dan penawaran serta permintaan terbukanya tidak dapat dipenuhi lagi.
+- Memuat USULAN: GAME-542, GAME-543, GAME-819, GAME-821, GAME-829
+- GIVEN pemilik bot mengesahkan blokir atas pelanggaran terberat yang terbukti, atau atas akun pemasok yang terbukti menurut GAME-829, WHEN blokir berlaku THEN akun tetap diblokir setelah masa penangguhan biasa lewat dan penawaran serta permintaan terbukanya tidak dapat dipenuhi lagi.
 - GIVEN lelang akun itu masih terbuka dengan penawar tertinggi WHEN blokir berlaku sebelum penutupan dan keputusan diproses ulang THEN lelang batal dan dana penawar kembali bebas tepat sekali tanpa pembelian atau potongan.
 - GIVEN lelang tertunda karena pembekuan pada tenggat WHEN pemilik memblokir permanen pihak yang dibekukan THEN barang kembali kepada penjual dan seluruh dana kembali kepada pemenang tanpa potongan. Pengulangan penutupan tidak melunasi lelang atau mengembalikan aset lagi.
 - GIVEN penjualan sudah lunas WHEN pemilik memblokir salah satu pihak THEN hasil penjualan dan entri semula tetap utuh.
@@ -1829,6 +1830,7 @@ Sistem harus meneruskan keluhan dan banding dari perintah bot kepada peninjau ya
 - GIVEN terdapat beberapa moderator WHEN moderator yang membekukan akun mencoba meninjau bandingnya THEN ia tidak dapat menjadi peninjau banding itu.
 - GIVEN banding masih ditinjau WHEN masa penangguhan berakhir THEN sanksi berakhir sesuai FR-116 tanpa tambahan waktu karena banding.
 - GIVEN pelanggaran kedua sedang dikenai sanksi WHEN peninjau mengabulkan banding THEN sanksi itu berakhir dan pelanggaran keluar dari hitungan FR-116. Catatan pelanggaran dan keputusan tetap ada. Pelanggaran biasa berikutnya dikenai sanksi kedua. Uji juga pengabulan setelah masa berakhir dan pastikan pembatasan lain tetap berlaku.
+- GIVEN akun diblokir permanen WHEN pemiliknya mengajukan banding lewat perintah bot THEN banding sampai kepada pemilik bot. Banding yang dikabulkan membuka blokir tanpa memasang kembali penawaran yang sudah ditarik. Banding kedua atas keputusan yang sama ditolak.
 
 ### FR-119 · Batas kewenangan staf
 
@@ -2372,14 +2374,14 @@ Situs harus memungkinkan pemain yang sudah masuk mencari pemain lain dengan nama
 
 Aplikasi Owner harus memungkinkan Owner membaca serta memutus keluhan, pelanggaran dan banding. FR-116 menguji urutan dan masa sanksi, FR-117 akibat blokir, dan FR-118 pengajuan dari Discord. Gunakan FR-006 untuk setiap keputusan.
 
-- Sumber: GAME-802, GAME-805, GAME-818, GAME-819, GAME-822, GAME-824, OQ-005/OQ-007, CR-012, CR-013
+- Sumber: GAME-802, GAME-805, GAME-818, GAME-819, GAME-822, GAME-824, GAME-829, OQ-005/OQ-007, CR-012, CR-013, CR-022
 - Prioritas usulan: Must
 - Rilis: MVP
-- Memuat USULAN: GAME-819, GAME-822
+- Memuat USULAN: GAME-819, GAME-822, GAME-829
 - GIVEN pemain mengirim satu keluhan dan pemain lain satu banding WHEN Owner membuka halaman kasus THEN masing-masing tampil sekali dengan pengirim, waktu, isi cerita dan status yang benar.
 - GIVEN keluhan kehilangan belum diputus WHEN Owner menolaknya THEN status kasus berubah sekali tanpa perubahan saldo atau persediaan. Bila Owner menerimanya, penggantian berjalan lewat koreksi FR-145 atau FR-146 dan catatannya tertaut pada kasus itu.
 - GIVEN pelanggaran biasa terbukti WHEN Owner menjatuhkan sanksi dari panel THEN panel menampilkan urutan pelanggaran dan masa menurut FR-116 sebelum konfirmasi. Pengiriman ulang tidak menaikkan urutan.
-- GIVEN kasus keempat atau pelanggaran paling parah yang terbukti WHEN Owner memutus lewat panel THEN pilihan blokir permanen tersedia dan akibatnya mengikuti FR-117. Pada dugaan yang belum terbukti, panel menolak blokir permanen tanpa mengubah status akun.
+- GIVEN kasus keempat, pelanggaran paling parah atau akun pemasok GAME-829 yang terbukti WHEN Owner memutus lewat panel THEN pilihan blokir permanen tersedia dan akibatnya mengikuti FR-117. Pada dugaan yang belum terbukti, panel menolak blokir permanen tanpa mengubah status akun.
 - GIVEN banding menunggu putusan WHEN Owner mengabulkannya THEN sanksi berakhir dan urutan pelanggaran berubah menurut FR-118. Bila Owner menolaknya, sanksi berjalan sampai akhir masa semula.
 - GIVEN pelaku tanpa kewenangan WHEN ia mencoba membaca atau memutus kasus, termasuk lewat permintaan langsung THEN tidak ada isi kasus yang terkirim atau keputusan yang berlaku, dan percobaan tercatat.
 
@@ -2418,6 +2420,27 @@ Sistem harus menjual bekal belajar, benda koleksi dan hiasan profil tanpa undian
 - GIVEN bulan berganti menurut WIB WHEN pemain membuka Toko dan profil THEN set baru dijual, sedangkan benda serta tingkat dari set lama tetap tampil di profil.
 - GIVEN pemain memiliki benda koleksi WHEN ia mencoba menjual, menyerahkan atau memakainya sebagai bahan THEN ditolak. Hasil kerja, EXP, energi, jeda dan harga sama dengan akun tanpa koleksi.
 - GIVEN hiasan profil pada beberapa tingkat harga WHEN pemain membeli satu yang belum dimiliki THEN hiasan dimiliki sekali dan total uang turun sebesar harganya. Saat pilihan Toko berganti, hiasan yang sudah dibeli tetap dapat dipakai.
+
+### FR-161 · Daftar dugaan akun ganda
+
+Aplikasi Owner harus menampilkan akun yang diduga menerima pasokan dari akun ganda beserta buktinya. FR-115 menguji pemeriksaan, FR-116 dan FR-117 akibat sanksi, FR-158 keputusan kasus.
+
+- Sumber: GAME-814, GAME-825, GAME-826, GAME-827, GAME-828, GAME-829, GAME-830, GAME-831, OQ-030, CR-022
+- Prioritas usulan: Must
+- Rilis: MVP
+- Memuat USULAN: GAME-814, GAME-825, GAME-826, GAME-827, GAME-828, GAME-829, GAME-830, GAME-831
+- GIVEN dua akun yang hampir hanya bekerja membeli barang satu akun dengan harga jauh di atas penjualan sejenis, tanpa balasan WHEN pemeriksaan harian selesai THEN akun penerima tampil sekali sebagai kuat dugaan bersama kedua pemasoknya.
+- GIVEN keadaan yang sama dengan hanya satu pemasok, atau dengan harga wajar WHEN pemeriksaan selesai THEN akun penerima tampil sebagai perlu dilihat.
+- GIVEN keluarga berisi tiga sampai lima orang saling membeli, atau teman yang santai membeli dengan cepat pada harga wajar WHEN pemeriksaan selesai THEN tidak ada yang tampil sebagai kuat dugaan. Gunakan kelompok uji TASK-080.
+- GIVEN dua pemasok memiliki seluruh ciri kecuali balasan WHEN nilai balasannya tepat pada ambang lalu sedikit di atasnya THEN golongannya kuat dugaan lalu perlu dilihat.
+- GIVEN akun masuk salah satu golongan WHEN pemeriksaan selesai dan diulang THEN akun tetap dapat bertransaksi, tidak menerima pesan, hitungan pelanggarannya tidak berubah dan kasusnya tidak berganda.
+- GIVEN Owner membuka satu kasus WHEN rincian tampil THEN setiap pemasok menunjukkan nilai yang diberikan dan dibalas, harga dibanding penjualan sejenis, bagian kerja dan produksi, jumlah hari belanja pribadi, jeda pembelian, jam bermain dan daftar transaksinya. Jumlahnya cocok dengan ledger.
+- GIVEN beberapa kasus dengan golongan dan nilai berbeda WHEN Owner membuka daftar THEN kuat dugaan tampil lebih dahulu. Dalam tiap golongan, urutannya menurut nilai bersih yang diterima.
+- GIVEN Owner menutup kasus dengan alasan WHEN pemeriksaan berikutnya menemukan pemasok dan golongan yang sama THEN kasus tetap tertutup. Bila golongannya naik atau ada pemasok baru, kasus muncul lagi dengan catatan penutupan sebelumnya.
+- GIVEN Owner menyatakan pelanggaran terbukti WHEN sanksi disahkan dan dikirim ulang THEN akibatnya mengikuti GAME-829 tepat sekali bagi setiap akun yang dipilih Owner. Pemasok yang tidak dipilih tidak terkena sanksi.
+- GIVEN akun yang diblokir mengajukan banding WHEN Owner mengabulkannya THEN akun dapat bermain lagi dengan saldo dan barang yang tersisa, dan pelanggarannya keluar dari hitungan. Banding kedua atas keputusan yang sama ditolak.
+- GIVEN pemain atau staf tanpa kewenangan WHEN ia meminta daftar atau ambang dugaan, termasuk lewat permintaan langsung THEN tidak ada isi yang terkirim dan percobaan tercatat.
+- GIVEN 1.000 akun dengan riwayat 28 hari WHEN pemeriksaan berjalan saat pemain bertransaksi THEN batas waktu respons pada NFR tetap terpenuhi.
 
 ## 5. Non-functional requirements
 

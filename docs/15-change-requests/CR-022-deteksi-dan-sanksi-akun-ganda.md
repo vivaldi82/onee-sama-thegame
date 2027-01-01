@@ -16,10 +16,10 @@
 | Security Impact | Menjawab OQ-030 dan mengurangi RSK-015. Daftar dugaan hanya tersedia di aplikasi Owner (SEC-010). Alamat IP, perangkat dan data pribadi lain tidak dikumpulkan. |
 | Migration Required | Tidak ada. Belum ada implementasi. |
 | Player Communication | Larangannya ditulis di aturan permainan sebelum uji pemain, termasuk bahwa keluarga dan teman boleh bermain bersama. Cara sistem mengenali pelaku tidak diumumkan. |
-| Decision | Proposed |
-| Decision Date | — |
+| Decision | Approved oleh PO, pilihan A |
+| Decision Date | 2027-01-01, 17:28 UTC+9 |
 | Related ADR | — |
-| Implemented In | — |
+| Implemented In | GDD 1.11, Rule Index 1.10, SRS 1.8, RTM 1.8, OS-SRS-002 1.6, OS-MVP-001 1.4, OS-ECO-004 0.4. `docs/05-database/` dan `docs/09-ux/` menyusul. |
 
 ## Cara kerjanya
 
@@ -69,7 +69,7 @@ Bab 22, baris "Akun ganda" dan "Hadiah pemain baru", merujuk GAME-825 sampai GAM
 
 ## Pilihan sanksi
 
-GAME-829 di atas memuat saran Claude. PO dapat memilih yang lain, dan hanya aturan itu yang berubah.
+PO memilih A pada 2027-01-01 17:28 UTC+9, sesuai GAME-829 di atas. Pilihan lain dicatat sebagai pembanding.
 
 | Pilihan | Akun pemasok | Akun utama | Akibat |
 |---|---|---|---|

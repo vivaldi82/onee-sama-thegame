@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-DOM-001 |
 | Title | Domain Model |
-| Version | 0.9 |
+| Version | 0.9.2 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
-| Last Updated | 2026-12-31 |
+| Last Updated | 2027-01-01 |
 | Approved By | — |
-| Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016 |
-| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018 |
+| Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016, ADR-017 |
+| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-021 |
 | Supersedes | — |
 
 # Domain Model
@@ -40,7 +40,9 @@ Dokumen ini menjelaskan data permainan dengan bahasa permainan. Lingkupnya rilis
 | Permintaan pemain | Barang yang dicari beserta bayaran yang disisihkan | `buy_request` |
 | Jual beli selesai | Penjual, pembeli, harga dan potongan | `trade` |
 | Permintaan Onee-sama | Target, hadiah, kuota dan kemajuan tiap pemain | `onee_quest`, `onee_quest_player`, `week_reward` |
-| Pekan | Tarif dan anggaran satu pekan | `week` |
+| Titipan | Permintaan harian Onee-sama kepada satu akun | `errand` |
+| Koleksi | Benda koleksi dan tingkatnya | `collectible` |
+| Pekan | Anggaran permintaan Onee-sama untuk satu pekan | `week` |
 | Cerita | Cerita yang muncul serta urutan acak milik pemain | `story`, `story_order` |
 | Kasus | Keluhan, banding atau dugaan | `case_file` |
 | Sanksi | Pembekuan, penangguhan atau blokir permanen | `sanction` |
