@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-003 |
 | Title | Economy Simulation Framework |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -96,12 +96,17 @@ Pemeriksaan lanjutan menunjukkan angka 12 pasar terlalu baik. Undian barang lebi
 
 Penyaringan itu juga mengusulkan tiga perubahan syarat: saldo per akun dan waktu ke level 25 dinilai pada gabungan pasar, dan kestabilan dihitung tanpa uang yang dibawa pemain berhenti. Usulan dibuat setelah hasil terlihat. TASK-073 menilai keadilannya dan melaporkan syarat lama berdampingan.
 
+### Hasil TASK-073
+
+[TASK-073](../../drafts/simulasi-ekonomi/titipan-senilai/HASIL.md) meluluskan 35 dari 80 pasar menurut syarat lama, 51 bila bagian uang dan level 25 dinilai gabungan, dan 73 bila uang pemain yang berhenti juga dikembalikan ke hitungan kestabilan. Batasnya 72. PO memilih cara menilai lewat OQ-164. Angka tanpa koreksi tetap dilaporkan. Kelemahan terbesar ialah pembeli termurah (20 dari 80), yang ditangani oleh calon pada [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md).
+
 ## 6. Tugas
 
 1. [TASK-070](../ai/tasks/TASK-070-simulasi-ekonomi-rilis-pertama.md): simulasi rilis pertama selama 180 hari.
 2. [TASK-072](../ai/tasks/TASK-072-uji-titipan-dan-upah.md): uji penuh CR-021. Selesai, belum lulus.
-3. [TASK-073](../ai/tasks/TASK-073-uji-titipan-senilai.md): titipan yang nilainya setara antarprofesi.
-4. [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md): celah uang dan harga acuan. Dijalankan setelah TASK-073 ditinjau.
+3. [TASK-073](../ai/tasks/TASK-073-uji-titipan-senilai.md): titipan yang nilainya setara antarprofesi. Selesai.
+4. [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md): titipan dengan tahap yang diminta. Menunggu OQ-164.
+5. [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md): celah uang dan harga acuan. Dijalankan setelah TASK-074 ditinjau.
 
 Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk dan tidak meramalkan perilaku pemain. Semua angka diperiksa lagi pada masa uji pemain.
 
@@ -109,6 +114,7 @@ Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.7 | 2027-01-01 | Hasil TASK-073, OQ-164 dan TASK-074 |
 | 0.6 | 2027-01-01 | Hasil TASK-072, penyebab ketimpangan dan TASK-073 |
 | 0.5 | 2027-01-01 | Pilihan PO atas OQ-163, koreksi hasil penyaringan dan TASK-072 |
 | 0.4 | 2027-01-01 | Tinjauan TASK-070, usulan perbaikan syarat dan hasil penyaringan |

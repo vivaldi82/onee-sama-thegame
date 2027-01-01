@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-001 |
 | Title | Economy Design Document |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -62,6 +62,8 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-026 | `ONGKOS_TITIPAN` | 0. Ongkos 10 lebih buruk pada TASK-072, ongkos 5 pada penyaringan | A, CR-021 |
 | ECO-027 | `EXP_TITIPAN` | 100, dan quest harian turun menjadi 200 | A, CR-021 |
 | ECO-028 | `JUMLAH_TITIPAN` | 1 alat atau struktur, atau 2 bahan | A, CR-021, TASK-073 |
+| ECO-029 | `TAHAP_TITIPAN` | Dasar, lintas dan lanjutan tingkat 1 dengan peluang sama | A, CR-021, TASK-074 |
+| ECO-030 | `TANGGA_BIAYA_PASAR` | 10% mulai 105% acuan, 15% mulai 115% | A, CR-021, TASK-074 |
 | ECO-024 | `SALDO_MAKSIMUM`, `KAPASITAS_STOK`, `BATAS_TUMPUKAN` | Tidak dipakai | PO (OQ-040, OQ-041). Ukur pemusatan uang dahulu |
 
 ### Kerja, alat dan Builder
@@ -124,6 +126,7 @@ Saldo tidak direset setelah permainan dibuka. Bila simulasi menunjukkan perlu di
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.7 | 2027-01-01 | Kandidat `TAHAP_TITIPAN` dan `TANGGA_BIAYA_PASAR` |
 | 0.6 | 2027-01-01 | Kandidat setelah TASK-072, `JUMLAH_TITIPAN` baru |
 | 0.5 | 2027-01-01 | Kandidat parameter CR-021 |
 | 0.4 | 2027-01-01 | Hasil TASK-070: potongan saja tidak cukup, OQ-163 dibuka |

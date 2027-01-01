@@ -21,7 +21,7 @@
 | Related ADR | ADR-010, ADR-011 |
 | Implemented In | — |
 
-TASK-072 meluluskan 10 dari 40 pasar. Setelah itu jumlah barang pada GAME-706 diubah. Persetujuan teks diminta setelah [TASK-073](../ai/tasks/TASK-073-uji-titipan-senilai.md), supaya PO menilai aturan bersama hasil ujinya.
+TASK-072 meluluskan 10 dari 40 pasar. Setelah itu jumlah barang pada GAME-706 diubah. TASK-073 menguji perubahan itu. Setelahnya tahap yang diminta dan potongan dua langkah ditambahkan. Persetujuan teks diminta setelah [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md), supaya PO menilai aturan bersama hasil ujinya.
 
 ## Perubahan teks
 
@@ -33,7 +33,7 @@ Nilai parameter tetap kandidat Phase 7 dan dicatat di OS-ECO-001.
 |---|---|
 | GAME-056, tambahan | "Upah dikalikan tingkat upah pekan berjalan menurut GAME-066, dibulatkan ke bawah." |
 | GAME-063, ganti `ACUAN_UANG` tetap | "`ACUAN_UANG` ialah nilai per pemain aktif dikali jumlah pemain aktif menurut GAME-065 saat pekan dibuka." (OQ-161) |
-| GAME-063, ganti potongan tetap | "`BIAYA_PASAR` berupa persentase harga seluruh transaksi, dibulatkan ke atas." (OQ-160) |
+| GAME-063, ganti potongan tetap | "`BIAYA_PASAR` berupa persentase harga seluruh transaksi, dibulatkan ke atas. Persentasenya naik dalam dua langkah menurut uang dibanding `ACUAN_UANG` saat pekan dibuka." (OQ-160) |
 | GAME-065, baru | "Pemain aktif ialah akun yang sudah menyelesaikan quest pemula dan memakai energi pada sedikitnya satu dari tujuh hari sebelum pekan dibuka." |
 | GAME-066, baru | "Saat pekan dibuka, bandingkan uang menurut GAME-064 dengan `ACUAN_UANG`. Tingkat upah 100% bila uang di bawah ambang pertama pada `TANGGA_UPAH`, lalu turun menurut ambang yang tercapai. Tingkat terendah 50%. Tingkat itu berlaku sama bagi semua profesi dan tingkat keahlian sampai pekan berikutnya, dan ditampilkan sebelum `work`. EXP tidak berubah." |
 
@@ -43,8 +43,8 @@ Karena persentasenya sama, Intermediate tetap menerima upah lebih besar daripada
 
 | Aturan | Usulan |
 |---|---|
-| GAME-706, baru | "Setelah quest pemula selesai, Onee-sama menitipkan satu permintaan per hari. Titipan meminta barang graf buatan pemain lain dari satu profesi selain profesi aktif pemain: satu alat atau struktur, atau dua bahan sejenis dan setahap. Profesi yang diminta bergilir, sehingga keempat profesi lain muncul sekali sebelum berulang." |
-| GAME-707, baru | "Pemain boleh menyerahkan tahap dan jenis apa pun dari profesi itu. Barang Toko, barang terikat, buatan sendiri dan alat yang sudah terpakai ditolak. Sisa paket boleh disimpan untuk titipan berikutnya." |
+| GAME-706, baru | "Setelah quest pemula selesai, Onee-sama menitipkan satu permintaan per hari. Titipan meminta barang graf buatan pemain lain dari satu profesi selain profesi aktif pemain: satu alat atau struktur, atau dua bahan sejenis dan setahap. Onee-sama juga menyebut tahap barang yang diminta hari itu. Profesi yang diminta bergilir, sehingga keempat profesi lain muncul sekali sebelum berulang." |
+| GAME-707, baru | "Pemain boleh menyerahkan jenis apa pun dari profesi dan tahap yang diminta. Bila tahap itu tidak ditawarkan dalam jumlah cukup, tahap lain diterima. Barang Toko, barang terikat, buatan sendiri dan alat yang sudah terpakai ditolak. Sisa paket boleh disimpan untuk titipan berikutnya." |
 | GAME-708, baru | "Bila pasar tidak memiliki penawaran dari profesi yang diminta, pemain dapat berganti ke profesi lain pada giliran itu tanpa biaya." |
 | GAME-709, baru | "Saat diserahkan, barang keluar dari peredaran, pemain membayar `ONGKOS_TITIPAN` yang keluar dari ekonomi, dan menerima `EXP_TITIPAN` untuk pemain dan profesi aktif. Ketiganya terjadi bersama atau tidak sama sekali. Titipan tidak memberi uang." |
 | GAME-710, baru | "Titipan berganti pukul 00.00 WIB. Titipan yang terlewat tidak menumpuk dan tidak memberi hukuman. Dua penyerahan bersamaan hanya berlaku satu." |
@@ -70,9 +70,13 @@ Angka pada kartu terlalu baik. Undian dari seluruh pasar lebih sering mengambil 
 
 Uang hampir berhenti menumpuk (hari 180/60 menjadi 1,21), tetapi saldo Alchemy, Miner dan Jewelcraft jauh di bawah Blacksmith dan Builder. Penyebabnya satu unit alat setara satu kali produksi, sedangkan satu unit bahan hanya setengah atau sepertiganya. Dengan dua bahan, saldo per akun tiap profesi menjadi 0,91 sampai 1,20 kali rata-rata pada [hitungan ringan](../../drafts/simulasi-ekonomi/fase7-nilai/README.md). Bila hanya sepertiga hari hadir diisi titipan, uang masih berubah terlalu cepat.
 
+## Setelah TASK-073
+
+[TASK-073](../../drafts/simulasi-ekonomi/titipan-senilai/HASIL.md) meratakan uang antarprofesi (0,94 sampai 1,15 kali rata-rata). Calon itu lulus 35 dari 80 pasar menurut syarat lama dan 73 menurut syarat yang diusulkan setelah hasil terlihat. Bila pemain selalu membeli barang termurah, hanya 20 yang lulus. [Hitungan ringan](../../drafts/simulasi-ekonomi/fase7-murah/README.md) menunjukkan bahwa menyebut tahap yang diminta menghilangkan kelemahan itu. Cara menilai kelulusan menunggu PO (OQ-164).
+
 ## Risiko
 
-- Belum ada rancangan yang mencapai batas 90% pasar. TASK-073 menentukan apakah titipan senilai dan upah terendah 50% cukup.
+- Belum ada rancangan yang mencapai batas 90% pasar. TASK-074 menentukan apakah rancangan terakhir cukup.
 - Bila hanya sedikit pemain mengisi titipan, uang kembali menumpuk.
 - Titipan menambah fitur pada lingkup yang dibekukan di Gate 3, termasuk tampilannya di Discord dan situs.
 - Pemain baru ikut menerima upah rendah saat pemain lama memiliki banyak uang. Quest pemula dan hadiah tujuh hari tidak ikut turun.
