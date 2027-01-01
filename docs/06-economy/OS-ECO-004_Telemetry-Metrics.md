@@ -2,8 +2,8 @@
 |---|---|
 | Document ID | OS-ECO-004 |
 | Title | Telemetry & Metrics Specification |
-| Version | 0.5 |
-| Status | Draft |
+| Version | 0.9 |
+| Status | Review |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
@@ -14,7 +14,7 @@
 
 # Telemetry & Metrics Specification
 
-Angka yang dipantau Owner, batas sehatnya dan data yang harus dicatat sejak hari pertama. Rumus tampilan ada di OS-UX-005 §3 (cabang `claude/phase10-dashboard-owner`).
+Angka yang dipantau Owner, batas sehatnya dan data yang harus dicatat sejak hari pertama. Rumus tampilan ada di OS-UX-005 §3.
 
 ## 1. Batas sehat dashboard
 
@@ -90,6 +90,7 @@ Phase 6 perlu menjaga riwayat 35 hari tetap dapat dibaca tanpa membongkar arsip.
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9 | 2027-01-01 | Siap ditinjau untuk Gate 5, tanpa perubahan batas |
 | 0.5 | 2027-01-01 | Batas ketimpangan dan pertumbuhan uang dari PO (OQ-162), ECO-211 |
 | 0.4 | 2027-01-01 | Kebutuhan data daftar dugaan akun ganda menurut CR-022 |
 | 0.3 | 2026-12-31 | Draf awal batas dashboard, data minimum dan kebutuhan pencatatan |

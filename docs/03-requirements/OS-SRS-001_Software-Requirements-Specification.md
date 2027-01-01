@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-SRS-001 |
 | Title | Software Requirements Specification |
-| Version | 1.9 |
+| Version | 1.10 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022 dan CR-023 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023 dan CR-024 |
 | Approval Date | 2027-01-01 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023, CR-024 |
 | Supersedes | — |
 
 # Software Requirements Specification
@@ -28,7 +28,7 @@ Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan tujuh belas fungsi 
 
 ## 2. Ruang lingkup dan acuan
 
-SRS mengikuti GDD 1.12 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) menambah NFR-009 sampai NFR-011, [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md) memindahkan fungsi admin ke aplikasi Owner dan menambah SEC-010, SEC-011 serta NFR-012, dan [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md) mengubah FR-150. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah enam kriteria pada FR-045. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengubah FR-020 dan menambah FR-159 serta FR-160. [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) menambah FR-161 dan menyesuaikan FR-115 sampai FR-118 serta FR-158. Kalimat yang menunggu OQ-030 pada FR lain kini mengikuti GAME-830: akun berbeda dianggap pemain berbeda sampai Owner menyatakan pelanggaran terbukti. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) menyesuaikan FR-074, FR-077, FR-085, FR-087, FR-088 dan FR-160. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007).
+SRS mengikuti GDD 1.13 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) menambah NFR-009 sampai NFR-011, [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md) memindahkan fungsi admin ke aplikasi Owner dan menambah SEC-010, SEC-011 serta NFR-012, dan [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md) mengubah FR-150. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah enam kriteria pada FR-045. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengubah FR-020 dan menambah FR-159 serta FR-160. [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) menambah FR-161 dan menyesuaikan FR-115 sampai FR-118 serta FR-158. Kalimat yang menunggu OQ-030 pada FR lain kini mengikuti GAME-830: akun berbeda dianggap pemain berbeda sampai Owner menyatakan pelanggaran terbukti. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) menyesuaikan FR-074, FR-077, FR-085, FR-087, FR-088 dan FR-160. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007). [CR-024](../15-change-requests/CR-024-ukuran-quest-toko-dan-koleksi.md) memberi ukuran pada FR-072 dan FR-079 serta pilihan set lama pada FR-159.
 
 Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Baris Rilis pada tiap kebutuhan adalah penanda dari Gate 3. Untuk rilis pertama, blok yang berlaku mengikuti [OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) §2 dan [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) (OQ-021, OQ-034, OQ-051, OQ-054). FR-036 pada rilis pertama menguji alat yang keluar permanen saat daya tahannya habis, tanpa jatah perbaikan. OQ-022 diukur di FR-143. PO menetapkan `UNTUNG_MINIMAL` sebesar 5% untuk jual beli langsung (OQ-100). Pengujian parameter ekonomi tetap di Phase 7.
 
@@ -1169,12 +1169,13 @@ Sistem harus menghentikan kenaikan level di gerbang yang belum lulus tanpa mengh
 
 Peninjau parameter Phase 7 harus menguji waktu kumulatif dengan ritme bermain biasa dan anggaran energi harian yang sama. Kriteria ini belum membuktikan waktu tempuh pemain.
 
-- Sumber: GAME-462, GAME-463
+- Sumber: GAME-442, GAME-462, GAME-463
 - Prioritas usulan: Must
 - Rilis: MVP sebagian
-- Memuat USULAN: GAME-463
+- Memuat USULAN: GAME-442, GAME-463
 - GIVEN waktu awal dan ritme uji disepakati WHEN peninjau membandingkan waktu mencapai level 25, 50, 75 dan 100 THEN sasaran kumulatif berturut-turut adalah 1, 4, 9 dan 16 kali `WAKTU_GERBANG`. Ukur sejak awal yang sama, terpisah dari waktu kelulusan tiap ujian. Untuk level antara gerbang, bandingkan waktu kumulatif sasaran pada level L dengan `WAKTU_GERBANG` × (L / 25)².
 - GIVEN pekerjaan sebanding pada cabang yang sama tanpa bonus WHEN peninjau membagi EXP profesi pekerjaan dengan energi yang dipakai THEN rasio pada tingkat lebih tinggi harus lebih besar tanpa menambah jatah energi harian.
+- GIVEN simulasi dengan pemain reguler yang masuk pada hari pertama WHEN peninjau menjumlahkan EXP profesi dari semua sumber sampai level 25 THEN quest harian dan titipan bersama memberi sedikitnya 40%. Bonus awal profesi ikut menjadi pembagi. Laporkan pula porsi quest harian saja.
 
 ### FR-073 · Hak dan biaya produksi massal
 
@@ -1271,7 +1272,7 @@ Sistem harus menyerahkan paket yang disetujui hanya selama penawaran sah. Gunaka
 
 ### FR-079 · Jatah barang umum
 
-Sistem harus membatasi penjualan barang umum dari sistem per pemain per hari. FR-021 menguji pembayaran. Perbandingan harga wajar menunggu Phase 7.
+Sistem harus membatasi penjualan barang umum dari sistem per pemain per hari. FR-021 menguji pembayaran. Harga wajar ialah harga dasar biaya produksi pada OS-ECO-001 §4.
 
 - Sumber: GAME-525, GAME-537, GAME-538, GAME-539, GAME-540, GAME-553
 - Prioritas usulan: Must
@@ -1281,7 +1282,7 @@ Sistem harus membatasi penjualan barang umum dari sistem per pemain per hari. FR
 - GIVEN sisa `JATAH_BELI_SISTEM` satu unit WHEN dua pembelian satuan bersaing lintas server THEN hanya satu berhasil dan hanya satu harga keluar dari ekonomi. Pembelian berikutnya gagal tanpa efek sampai hari baru menurut FR-059.
 - GIVEN barang Toko tersedia WHEN pemain menyodorkannya sebagai masukan lanjutan, ujian, boss, Mahakarya atau permintaan Onee-sama THEN tiap upaya gagal tanpa konsumsi atau imbalan.
 - GIVEN pemain menawarkan barang di luar permintaan Onee-sama WHEN ia mencoba menjualnya kepada sistem THEN sistem tidak mengambil barang atau membayar pemain.
-- GIVEN pembanding harga wajar untuk barang pemain setara sudah tersedia pada Phase 7 WHEN peninjau membandingkan harga per unit THEN `HARGA_SISTEM` harus lebih tinggi untuk tiap jenis. Nilai yang sama tidak memenuhi syarat.
+- GIVEN harga dasar biaya produksi tiap jenis barang tersedia WHEN peninjau membandingkan harga per unit THEN `HARGA_SISTEM` tepat dua kali harga dasar jenis yang sama. Pecahan dibulatkan ke atas.
 
 ### FR-080 · Penawaran lelang dan dana tertahan
 
@@ -1612,7 +1613,7 @@ Sistem harus mempertahankan langkah pemula dan kesempatan ujian saat periode ber
 
 ### FR-103 · Pekerjaan untuk target berkala
 
-Sistem harus memisahkan hitungan harian dan mingguan dari hak yang sudah diperoleh. FR-065 dan FR-074 menguji hasil tambahan dan produksi massal. Ukuran peran quest dalam progres menunggu OQ-087 di Phase 7.
+Sistem harus memisahkan hitungan harian dan mingguan dari hak yang sudah diperoleh. FR-065 dan FR-074 menguji hasil tambahan dan produksi massal. FR-072 menguji peran quest dalam progres.
 
 - Sumber: GAME-684, GAME-688, GAME-689, GAME-696, GAME-697, GAME-841
 - Prioritas usulan: Must
@@ -2394,10 +2395,10 @@ Aplikasi Owner harus memungkinkan Owner membaca serta memutus keluhan, pelanggar
 
 Sistem harus meminta satu titipan per hari dan menukar barang yang sah dengan EXP serta satu tingkat koleksi. Titipan tersedia di kedua kanal seperti transaksi lain (OQ-021). FR-018 menguji pembelian barangnya, FR-068 menguji penerima EXP. Giliran saat pemain absen atau berganti profesi menunggu OQ-167.
 
-- Sumber: GAME-444, GAME-706, GAME-707, GAME-708, GAME-709, GAME-710
+- Sumber: GAME-444, GAME-706, GAME-707, GAME-708, GAME-709, GAME-710, GAME-712
 - Prioritas usulan: Must
 - Rilis: MVP
-- Memuat USULAN: GAME-444, GAME-706, GAME-707, GAME-708, GAME-709, GAME-710
+- Memuat USULAN: GAME-444, GAME-706, GAME-707, GAME-708, GAME-709, GAME-710, GAME-712
 - GIVEN quest pemula belum selesai WHEN pemain membuka titipan THEN tidak ada permintaan. Setelah quest pemula selesai, satu permintaan menyebut profesi, tahap dan jumlahnya.
 - GIVEN profesi aktif tetap WHEN pemain membuka titipan selama delapan hari berturut-turut THEN profesinya sendiri tidak pernah diminta dan keempat profesi lain masing-masing muncul sekali dalam empat hari pertama serta empat hari berikutnya.
 - GIVEN permintaan alat atau struktur, lalu permintaan bahan (uji terpisah) WHEN pemain menyerahkan barang sah THEN satu alat atau struktur sudah cukup, sedangkan bahan memerlukan dua unit sejenis dan setahap. Uji dua unit dari pembuat berbeda, dua unit beda jenis dan satu unit saja. Hanya yang pertama diterima.
@@ -2408,6 +2409,7 @@ Sistem harus meminta satu titipan per hari dan menukar barang yang sah dengan EX
 - GIVEN penyerahan sah WHEN penyerahan selesai THEN barang keluar dari peredaran, pemain menerima `EXP_TITIPAN` pada kedua jalur dan satu tingkat benda pilihannya, serta saldo semua akun tetap. Hentikan layanan di tengah proses. Semua efek berlaku sekali atau tidak satu pun.
 - GIVEN dua penyerahan dari dua kanal tiba bersamaan, atau penyerahan dikirim ulang WHEN sistem memprosesnya THEN hanya satu berlaku dan barang untuk penyerahan lain tetap dimiliki.
 - GIVEN titipan belum diisi WHEN hari berganti pukul 00.00 WIB THEN permintaan lama hilang tanpa hukuman dan hanya satu permintaan baru tersedia. Sisa barang dari paket tetap dapat dipakai untuk titipan berikutnya.
+- GIVEN enam benda set bulan ini sudah mencapai `TINGKAT_KOLEKSI` WHEN pemain menyerahkan titipan THEN ia memilih benda dari set lama yang belum penuh dan benda itu naik satu tingkat. Selama satu benda set bulan ini belum penuh, benda set lama tidak dapat dipilih.
 
 ### FR-160 · Toko Onee-sama
 

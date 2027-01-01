@@ -2,8 +2,8 @@
 |---|---|
 | Document ID | OS-ECO-002 |
 | Title | Faucet & Sink Model |
-| Version | 0.7 |
-| Status | Draft |
+| Version | 0.9 |
+| Status | Review |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
@@ -104,6 +104,18 @@ Bila hanya 70% pemain berbelanja dan minatnya separuh setelah level 50, angkanya
 
 **Uang masuk melebihi uang keluar pada ketiga profil bila modal pemain baru dihitung.** Playbook Phase 7 §P meminta mitigasi untuk keadaan ini. Selisihnya mengisi saldo yang mulai dari nol. Saldo rata-rata hari 180 hanya 1,03 sampai 1,05 kali hari 60 pada keempat skenario wajib TASK-077, dan 1,14 kali pada skenario belanja terlemah. Penahannya ialah Toko Onee-sama, yang bersifat sukarela. Karena itu OS-ECO-004 memantau perbandingan ini dan OS-ECO-001 §5 mengatur penyesuaiannya. Batas yang diterima PO ada di OQ-162. Kecukupannya dinilai PO di Gate 5.
 
+## 4.3 Sebaran uang
+
+Saldo per pemain aktif dalam RC, rentang empat skenario wajib dengan EXP quest harian 400 ([cara hitung](../../drafts/simulasi-ekonomi/quest-utama/README.md)).
+
+| Hari | Median | Persentil 90 | Uang di 10% pemain teratas |
+|---:|---:|---:|---:|
+| 30 | 219–231 | 391–394 | 21–22% |
+| 90 | 221–231 | 385–389 | 22% |
+| 180 | 240–249 | 403–410 | 21–22% |
+
+Jarak pemain teratas dengan pemain biasa tidak melebar dalam simulasi. Batas PO ialah 30% (OQ-162).
+
 ## 5. Sumber tersembunyi
 
 TASK-071 tidak menemukan jalur yang menghasilkan uang tanpa batas. Kolom Hasil mengikuti tinjauan Claude.
@@ -126,6 +138,7 @@ TASK-071 tidak menemukan jalur yang menghasilkan uang tanpa batas. Kolom Hasil m
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9 | 2027-01-01 | Sebaran uang pada hari 30, 90 dan 180. Siap ditinjau untuk Gate 5 |
 | 0.7 | 2027-01-01 | CR-023 dan OQ-162 diputuskan PO |
 | 0.6 | 2027-01-01 | Perbandingan per profil (§4.2) dan hasil TASK-071 |
 | 0.5.1 | 2027-01-01 | CR-021 disetujui PO |
