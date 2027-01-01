@@ -10,7 +10,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 - Terakhir diperbarui: 2027-01-01 oleh Claude
 - **CR-021 disetujui PO pada 2027-01-01 14:26 dan diterapkan. Draf Phase 7 masuk `main`.** [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) menetapkan potongan pasar yang sama setiap pekan, upah penuh, titipan harian dan Toko Onee-sama. GDD 1.10 (554 aturan), Rule Index 1.9, Source & Sink 1.4, SRS dan RTM 1.7 (160 FR, 889 blok kriteria), OS-SRS-002 1.5 dan OS-MVP-001 1.3. Draf ekonomi ada di [`docs/06-economy/`](../06-economy/OS-ECO-001_Economy-Design-Document.md). Semua angkanya kandidat uji. [TASK-077](tasks/TASK-077-uji-toko-onee-sama.md) lulus menurut OQ-166 dengan 75 sampai 79 dari 80 pasar, tetapi hanya 12 sampai 59 menurut ketiga cara lama. Rangkaian uji sebelumnya ada di OS-ECO-003. PO tidak mau upah turun atau potongan naik (10:35). Yang menyusul: skema dan tarif pekan di Phase 6, serta `docs/09-ux/`.
-- **Deteksi akun ganda didahulukan (PO, 14:26 dan 14:29).** [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) berisi aturan deteksi, sanksi dan FR-161, menunggu keputusan PO. Dasarnya [TASK-078](tasks/TASK-078-uji-deteksi-akun-ganda.md) dan [TASK-080](tasks/TASK-080-uji-ulang-deteksi-keluarga.md), keduanya sudah ditinjau. [TASK-071](tasks/TASK-071-celah-uang-dan-harga-acuan.md) sedang dikerjakan Codex.
+- **Deteksi akun ganda didahulukan (PO, 14:26 dan 14:29).** [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) berisi aturan deteksi, sanksi dan FR-161, menunggu keputusan PO. Dasarnya [TASK-078](tasks/TASK-078-uji-deteksi-akun-ganda.md) dan [TASK-080](tasks/TASK-080-uji-ulang-deteksi-keluarga.md), keduanya sudah ditinjau. [TASK-071](tasks/TASK-071-celah-uang-dan-harga-acuan.md) selesai dan sudah ditinjau: tidak ada celah uang tanpa batas. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) menutup celah kecilnya dan menunggu PO bersama OQ-162.
 - **CR-020 disetujui PO pada 2027-01-01 09:26 dan diterapkan. Draf Phase 10 masuk `main`.** [CR-020](../15-change-requests/CR-020-dashboard-dan-ukuran-ekonomi.md) menetapkan angka dashboard, ukuran target 10% (OQ-022) dan penundaan bonus server PO (OQ-012). Charter 1.3, OS-MVP-001 dan OS-MVP-002 1.2, SRS dan RTM 1.6 (158 FR, 869 blok kriteria termasuk NFR dan SEC), OS-SRS-002 1.4 dan OS-ARC-001 1.1. Draf UX di `docs/09-ux/` tetap belum boleh menjadi dasar kode.
 - Draf 45 cerita rilis pertama ada di [OS-UX-006](../09-ux/OS-UX-006_Story-Catalogue.md) 0.5. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) disetujui PO dan diterapkan: GDD 1.9, Rule Index 1.8, SRS dan RTM 1.5. [TASK-060](tasks/TASK-060-periksa-cerita.md#hasil-diisi-pelaksana) sudah dikerjakan Codex dan temuannya diterapkan Claude.
 - **Phase 6: rancangan data sudah di `main` sejak 2027-01-01 (PO, 09:25).** Enam dokumen berstatus Review 0.9 ada di [`docs/05-database/`](../05-database/OS-DB-001_Database-Specification.md): 47 tabel untuk 111 FR dan SEC rilis pertama. [Uji rancangan](../../drafts/uji-data/HASIL.md) lulus, dan riwayat padat memakai 8,7 byte per aksi. [TASK-065](tasks/TASK-065-uji-beban-pekan-dan-sinyal.md#hasil-diisi-pelaksana) (Codex) sudah ditinjau dan diterima Claude, sehingga uji beban yang disyaratkan Gate 4 sebelum Gate 5 sudah dijalankan. OS-DB-001 dan OS-DB-002 menjadi 0.9.1. Dokumen belum disahkan. Penyesuaian dari Phase 7 masuk sebelum Gate 6 ditutup.
@@ -50,7 +50,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Keputusan PO 2026-12-20 (Phase 0): situs pemain masuk MVP dan sekaligus jadi admin panel (OQ-013); penyeimbang profesi otomatis masuk MVP (OQ-016); biaya Rp0 selama lokal (OQ-017); vibecode penuh, belajar JS bukan target (OQ-018, RULEBOOK §1 disesuaikan); bonus server PO ditunda ke Phase 7 (OQ-012).
 - PO mencabut penundaan push pada 2026-12-30 ("do the git thing"). Dokumen, SRS, skrip dan laporan simulasi sudah digabung ke `main` di GitHub lewat fast-forward dari cabang `claude/project-thread-n03d44`. Checkout utama di PC sudah diselaraskan dengan `main` pada 2026-12-30 dan menjadi tempat kerja berikutnya. Arsip `minat-rendah/utama-S0.json.gz` ada di git sejak 2026-12-30 (`3c41e13`), sehingga simulasi CR-006 dapat diulang dari clone baru. Sebanyak 109 arsip `*.json.gz` lain sengaja tidak di-commit dan hanya ada di worktree simulasi-ekonomi pada PC. Jangan hapus folder itu. Perubahan CR-011, CR-012 dan Phase 4 di-commit ke `main` pada 2026-12-31. Arsip `builder-inti/*.json.gz` tidak ikut.
 - Langkah berikutnya yang disarankan:
-  1. PO memutuskan CR-022, lalu Claude menerapkannya pada GDD, SRS, use case dan lingkup. Claude meninjau TASK-071 setelah Codex selesai. Phase 6 menambah data CR-021: jenis ledger untuk bekal, koleksi dan hiasan, catatan titipan per hari serta tingkat koleksi.
+  1. Menuju Gate 5: (a) PO memutuskan CR-022, CR-023 dan OQ-162. (b) Claude menerapkannya, menutup OQ-082, OQ-087, OQ-097 dan OQ-168 bersama PO, lalu menaikkan OS-ECO-001, OS-ECO-002 dan OS-ECO-004 ke Review 0.9. (c) Phase 6 masuk `main` setelah ADR-017 diputuskan dan mencatat kebutuhan data CR-021 sampai CR-023. (d) Jeda satu hari setelah revisi terakhir (Playbook §12.2), lalu PO menilai Gate 5.
   2. Phase 6 memeriksa apakah skema sudah memenuhi kebutuhan data CR-020 (OS-ARC-001 §12): saldo akun aktif pada jam pembanding dan asal setiap unit setelah tumpukan dipecah atau digabung.
   3. PO menilai halaman baru pada sketsa situs pemain di cabang `claude/phase10-situs-pemain`. Temuan TASK-063 sudah diterapkan di sana. CR-019 (hadiah tujuh hari di situs, OQ-138) belum ditulis.
   4. OQ-011 dan OQ-126 jatuh tempo sebelum Gate 7. OQ-120, umur alat dan angka ekonomi menunggu Phase 7. Minat praktik perlu diuji dengan pemain.
@@ -61,6 +61,20 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2027-01-01 16:35 — Claude — Tinjauan TASK-071, CR-023 diajukan
+- Instruksi PO: tidak ada yang baru. Lanjutan dari arahan 14:26, ditambah keputusan 09:33 "Barang dari toko boleh dijual lagi dipasar dengan label".
+- Dikerjakan oleh Claude: mengulang uji TASK-071, menulis CR-023, menghitung uang masuk dan keluar per profil pemain serta mengisi kandidat yang masih kosong. Codex mengerjakan TASK-071 dan tidak dipakai untuk hitungan profil karena hanya memakai model yang sudah ada.
+- Berkas berubah: CR-023, OS-ECO-001 0.8.4, OS-ECO-002 0.6, OS-ECO-003 0.9.3, OS-OQ-001, `drafts/simulasi-ekonomi/profil-uang/`, `docs/ai/HANDOFF.md`.
+- Keputusan / OQ baru: tidak ada. CR-023 akan menjawab OQ-120. Saran OQ-162 diperbarui. Uang masuk melebihi uang keluar pada ketiga profil bila modal pemain baru dihitung (OS-ECO-002 §4.2).
+- Berikutnya: PO memutuskan CR-022, CR-023 dan OQ-162.
+
+### 2027-01-01 16:13 — Codex — TASK-071, celah uang dan harga acuan
+- Instruksi: brief TASK-071 dari Claude
+- Dikerjakan oleh Codex: menelaah 15 jalur dan menguji tiga cara menghitung acuan. ECO-105 dan ECO-106 gugur. Satu pembelian 10 kali harga biasa menaikkan rata-rata 20 menjadi 29 RC, kedua median tetap 20 RC. Sebelas pembelian menaikkan keduanya ke 200 RC. Hasil ulang identik. Entri ini ditambahkan Claude sesuai batasan brief.
+- Berkas berubah: [laporan dan uji](../../drafts/simulasi-ekonomi/celah-uang/HASIL.md), [TASK-071](tasks/TASK-071-celah-uang-dan-harga-acuan.md).
+- Keputusan / OQ baru: tidak ada.
+- Berikutnya: Claude meninjau TASK-071.
 
 ### 2027-01-01 16:07 — Claude — Tinjauan TASK-080, CR-022 diajukan
 - Instruksi PO: tidak ada yang baru. Lanjutan dari arahan deteksi 14:26 dan 14:29.
