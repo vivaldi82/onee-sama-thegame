@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-DOM-001 |
 | Title | Domain Model |
-| Version | 0.9.2 |
+| Version | 0.9.3 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016, ADR-017 |
-| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-021 |
+| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-021, CR-022, CR-023, CR-024 |
 | Supersedes | — |
 
 # Domain Model
@@ -45,6 +45,7 @@ Dokumen ini menjelaskan data permainan dengan bahasa permainan. Lingkupnya rilis
 | Pekan | Anggaran permintaan Onee-sama untuk satu pekan | `week` |
 | Cerita | Cerita yang muncul serta urutan acak milik pemain | `story`, `story_order` |
 | Kasus | Keluhan, banding atau dugaan | `case_file` |
+| Bukti dugaan akun ganda | Satu penerima beserta pemasoknya, golongan dan hitungan saat diperiksa | `suspicion` |
 | Sanksi | Pembekuan, penangguhan atau blokir permanen | `sanction` |
 | Koreksi | Selisih terbukti dan pemulihannya | `correction` |
 | Operasi | Server, maintenance, jeda, sinyal, pesan keluar, batas permintaan, staf dan sesi | `server`, `switch`, `pause`, `heartbeat`, `outbox`, `rate_limit`, `staff`, `site_session`, `owner_session`, `owner_pin`, `economy_version` |
@@ -59,6 +60,7 @@ Dokumen ini menjelaskan data permainan dengan bahasa permainan. Lingkupnya rilis
 5. Unit yang habis kehilangan pemiliknya. Nomor seri dan pembuatnya tetap tercatat.
 6. Akun tidak bergantung pada server. Server hanya dicatat pada aksi, sehingga bonus server milik PO dapat ditambahkan nanti tanpa mengubah akun.
 7. Data turunan seperti level, tingkat keahlian dan urutan pelanggaran dihitung dari data asalnya, tidak disimpan dua kali.
+8. Dugaan tidak mengubah akun. Hanya putusan Owner atas kasus yang menghasilkan sanksi, dan satu kasus menghasilkan paling banyak satu pelanggaran bagi tiap akun.
 
 ## 3. Asal barang
 

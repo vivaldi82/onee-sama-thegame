@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-DB-002 |
 | Title | Concurrency & Transaction Design |
-| Version | 0.9.3 |
+| Version | 0.9.4 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016, ADR-017 |
-| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-021 |
+| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-021, CR-022, CR-023, CR-024 |
 | Supersedes | — |
 
 # Concurrency & Transaction Design
@@ -121,11 +121,16 @@ Semua aksi memakai §1. Kolom Kunci hanya menyebut yang ditambahkan aksi itu. P 
 | Kunci atau lepas barang | P, `stack` atau `unit` | Status kunci pemain | Barang yang disisihkan ditolak CHECK |
 | Koreksi uang atau barang | P Owner dan pemain, `correction`, barang | Ledger 3 atau `item_move` 8 dan 9 | `applied_action_id`, indeks unik selisih |
 | Sanksi, pencabutan dan banding | P staf dan pemain, `case_file`, `sanction` | Status kasus dan sanksi. Bonus cerita yang ditahan cair setelah pembatasan terakhir berakhir | Pembatasan dibaca setelah P terkunci |
+| Catat hasil dugaan | `case_file` terbuka per penerima, `suspicion` | Kasus dibuat atau buktinya diperbarui. Akun tidak disentuh | `case_suspect`, `j:suspect:<hari>` |
+| Nyatakan akun ganda terbukti | P Owner, akun utama dan pemasok yang dipilih, lalu `case_file`, `sanction`, `offer`, `buy_request`, barang | Kasus diputus, akun utama ditangguhkan, tiap pemasok diblokir seperti baris di bawah | `case_file.state`, `sanction_case` |
 | Blokir permanen | P Owner dan pemain, `offer`, `buy_request`, barang | Sanksi, semua penawaran dan permintaan ditutup, isinya kembali | `offer.state` |
 
 Penjelasan tambahan:
 
 - **Kemajuan permintaan Onee-sama** ditulis produksi tanpa mengunci `onee_quest` dan tanpa menilai tenggat. Bila permintaan ditutup pada saat yang sama, kemajuan dapat tertulis sesudahnya, tetapi tidak memberi apa pun. Hadiah hanya terbit lewat aksi "Penuhi permintaan Onee-sama", yang mengunci permintaan lalu memeriksa status, tenggat dan kuota. Mengunci permintaan pada setiap produksi akan membuat semua pembuat barang saling menunggu.
+- **Pekerjaan untuk satu permintaan.** Produksi memilih satu permintaan pekerjaan yang masih aktif dan belum dipenuhi pemain itu: pilihan pemain, atau yang tenggatnya paling dekat setelah ditambah jeda. Bila tenggatnya sama, ID terkecil dipakai. Pilihan yang sudah tidak berlaku ditolak sebelum bahan dan energi terpakai.
+- **Putusan atas dugaan.** Pengajuan Owner membawa waktu ubah kasus yang ia lihat. Bila pemeriksaan harian sudah memperbarui buktinya, putusan ditolak dan Owner membaca ulang. Akun yang dipilih harus ada di dalam bukti. Urutan sanksi akun utama dihitung setelah akunnya terkunci. Bila akun utama sudah punya tiga pelanggaran, pilihannya diserahkan kepada Owner (GAME-824).
+- **Banding atas blokir permanen** mengunci `sanction`, lalu memeriksa apakah blokir itu sudah pernah dibanding.
 - **Titipan dan isi pasar.** Pergantian profesi dan penerimaan tahap lain bergantung pada penawaran pemain lain. Penawaran itu hanya dibaca, tidak dikunci. Penawaran yang muncul atau hilang pada saat yang sama dapat membuat hasilnya mengikuti keadaan sesaat sebelumnya, tanpa memengaruhi uang atau barang orang lain. Yang dihitung hanya barang yang memang dapat diserahkan: buatan profesi itu, bukan buatan penerima titipan, bukan barang Toko dan belum terpakai.
 - **Stok praktik.** Dua praktik atas dua unit berbeda dapat sama-sama membaca stok sebelum yang lain selesai. Karena itu praktik mengambil kunci advisory `(3, jenis × 4 + tingkat)` di urutan 8, setelah menutup penawarannya, lalu menghitung stok pada pernyataan berikutnya. Unitnya sendiri ditambahkan kembali ke hitungan. Penjual yang menarik barang tidak perlu kunci ini. Penarikannya terjadi sebelum atau sesudah hitungan itu.
 - **Produksi massal** memakai satu transaksi. Hitungan bengkel berjalan berurutan di memori, lalu ditulis sekali.
@@ -172,6 +177,7 @@ Tenggat pasar, permintaan, cerita dan permintaan Onee-sama ikut berhenti. Jeda k
 |---|---|---|
 | Tenggat | Baca paling banyak 50 baris menurut `due_at`, lalu jalankan satu aksi per baris | Baris yang belum selesai muncul lagi pada putaran berikutnya |
 | Pesan keluar | `FOR UPDATE SKIP LOCKED`, beri `lease_token` baru, commit, kirim, lalu tandai bila tandanya masih sama | Dapat diambil lagi setelah 60 detik. Pesan dapat terkirim dua kali |
+| Dugaan akun ganda | Setelah hari berganti, baca 28 hari dalam satu transaksi `REPEATABLE READ READ ONLY` pada satu koneksi tanpa proses paralel, lalu catat hasilnya dalam transaksi kedua | Diulang seluruhnya. Hasilnya tidak berganda |
 | Ringkasan hari | Hapus dan tulis ulang lima tabel `day_*` untuk satu hari dalam satu transaksi | Diulang seluruhnya |
 | Pemadatan | `pack_history` per jenis, hari dan sepuluh akun | Paket yang belum commit tidak menghapus apa pun |
 | Pembersihan | Hapus `receipt`, `draft` dan `outbox` lama, paling banyak 1.000 baris per transaksi | Dilanjutkan pada putaran berikutnya |
@@ -210,7 +216,9 @@ Setelah tinjauan, Claude mengulang uji layanan mati dan sinyal di bawah transaks
 
 Uji ADR-017 memasang 20 permintaan serentak pada pekan kosong sebanyak 20 kali dan tidak pernah melampaui anggaran. Saat permintaan pertama pekan itu macet 1,5 detik, aksi pemain terlama selesai dalam 16 ms. Keduanya dijalankan di mesin cloud.
 
+Uji CR-022 sampai CR-024 menjalankan pemeriksaan pada 1.000 akun dan 5,6 juta aksi sambil 20 pemain terus bertransaksi. p95 aksi pemain naik dari 24 menjadi 34 ms, jauh di bawah batas 1 detik NFR-001. Kasus, sanksi, banding, hitungan pekerjaan dan set koleksi lama juga diuji dengan kiriman serentak. Semuanya dijalankan di mesin cloud.
+
 Belum terbukti pada skema ini:
 
-- praktik, blokir permanen, pemenuhan permintaan Onee-sama, ujian dan bengkel. Rancangannya memakai kunci yang sama, tetapi ujinya baru ada bersama kode di Phase 13 sampai 15;
+- praktik, ujian, bengkel, penangguhan keempat dan hadiah barang dari permintaan Onee-sama. Rancangannya memakai kunci yang sama, tetapi ujinya baru ada bersama kode di Phase 13 sampai 15;
 - pesan bagi pemain saat `55P03`, yang ditulis di Phase 10.

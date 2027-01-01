@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-DB-001 |
 | Title | Database Specification |
-| Version | 0.9.4 |
+| Version | 0.9.5 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016, ADR-017 |
-| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-020, CR-021 |
+| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023, CR-024 |
 | Supersedes | — |
 
 # Database Specification
@@ -75,7 +75,7 @@ Transaksi biasa (`READ COMMITTED`) tidak cukup, karena setiap kueri melihat kead
 
 ### Data untuk mengenali akun ganda
 
-PO meminta sistem membedakan akun farming dari keluarga atau teman yang bermain bersama (2027-01-01 14:29). Aturannya diuji di TASK-078 (Phase 7). Sebelum hasilnya ada, tidak ada tabel, indeks atau kueri deteksi yang ditetapkan di sini.
+PO meminta sistem membedakan akun farming dari keluarga atau teman yang bermain bersama (2027-01-01 14:29), lalu menyetujui CR-022. Setelah hari berganti, pekerja membaca 28 hari terakhir dan mencatat akun penerima yang diduga (FR-161).
 
 | Yang perlu dilihat | Sudah tercatat di |
 |---|---|
@@ -89,7 +89,26 @@ PO meminta sistem membedakan akun farming dari keluarga atau teman yang bermain 
 - Semua aksi 35 hari terakhir dapat dikueri langsung. Jendela deteksi 28 hari muat di dalamnya, jadi umur pemadatan tidak boleh diturunkan di bawah itu. Pada data §3, membaca seluruh aksi 28 hari milik 100 akun memakan 65 ms dan seluruh jual belinya 3,5 ms.
 - `trade` dan `offer` tidak pernah dipadatkan, sehingga pola jual beli dapat dibaca sejak hari pertama.
 - Aksi, uang dan barang yang lebih tua dibuka dari `history_pack` tanpa kehilangan isi. Satu akun untuk satu hari memakan sekitar 8 ms, atau kira-kira 3 detik untuk setahun. Cukup untuk memeriksa satu kasus, tetapi terlalu lambat untuk menyisir semua akun.
-- Alamat IP, perangkat, isi obrolan dan siapa yang bersama di voice tidak dicatat. TASK-078 tidak membutuhkannya. Menambahkannya menyangkut data pribadi dan memerlukan keputusan PO.
+- Alamat IP, perangkat, isi obrolan dan siapa yang bersama di voice tidak dicatat. CR-022 menetapkan pemeriksaan hanya memakai data permainan.
+
+Hasil pemeriksaan disimpan sebagai `case_file` jenis 4 dan satu baris `suspicion`:
+
+- Satu akun penerima hanya punya satu kasus terbuka, dijaga indeks `case_suspect`. Pemeriksaan ulang memperbarui bukti kasus itu.
+- `evidence` memuat satu isi per akun pemasok: jendela yang diperiksa (`from`, `to`), nilai yang diberikan dan dibalas (`value`, `back`), uang yang dibayar dua arah (`paid`, `paid_back`), harga yang dibayar dan harga sejenis (`actual`, `usual`), jeda pembelian (`wait`, `fast`), jumlah kerja dan produksi (`work`, `jobs`), hari belanja pribadi (`own_days`), aksi per jam (`hours`) dan ciri yang terpenuhi (`signs`).
+- Bukti disalin karena riwayat aksinya dipadatkan setelah 35 hari. Daftar transaksi tidak disalin. Daftar itu dibaca dari `trade` menurut pasangan akun dan jendelanya.
+- Pemasok yang tidak memiliki ciri janggal tidak masuk kasus, supaya Owner tidak menindaknya karena keliru.
+- Kasus yang sudah diputus tetap menyimpan pemasok dan golongannya. Kasus baru dibuat hanya bila ada pemasok yang belum pernah dinilai pada golongan itu. Catatan penutupan sebelumnya dibaca dari kasus lama.
+- Ambang tidak disimpan di basis data, log atau repositori. Pekerja membacanya dari konfigurasi layanan (GAME-831).
+
+### Kebutuhan data CR-023 dan CR-024
+
+| Kebutuhan | Dipenuhi oleh |
+|---|---|
+| Satu pekerjaan untuk satu permintaan Onee-sama (GAME-553) | `onee_quest_player.progress` bertambah pada satu permintaan. Nomornya disimpan di `activity.ref` pada aksi produksi. Pilihan pemain ikut dikirim bersama perintah kerja, sehingga tidak disimpan terpisah |
+| Alat yang belum pernah terpakai (GAME-553) | `unit.used`. Riwayat aus tidak cukup karena dipadatkan setelah 35 hari, dan sisa daya tahan tidak cukup bila alat kelak dapat diperbaiki |
+| Nilai tengah penjualan terakhir (GAME-554) | `trade` lewat `trade_price`. Jumlah penjual dan pembeli yang berbeda dihitung dari penjualan yang sama |
+| Label Toko (GAME-522) | `lot.source` dan `unit.source` dari isi penawaran. Asal tidak berubah saat tumpukan dipecah atau berpindah pemilik |
+| Titipan menaikkan benda dari set lama (GAME-709) | `collectible` sudah menyimpan benda dari semua set. Pembagian set ada di konfigurasi |
 
 ## 3. Ukuran
 
@@ -391,7 +410,7 @@ Dasar: FR-034, FR-054, FR-055, FR-057
 
 Satu hasil penerbitan barang bertumpuk. Menyimpan asal yang tidak berubah saat tumpukan dipecah, digabung atau dijual.
 
-Dasar: FR-024, FR-027, FR-028, FR-032, FR-056, FR-143
+Dasar: FR-024, FR-027, FR-028, FR-032, FR-056, FR-077, FR-143
 
 | Kolom | Tipe | Kosong | Bawaan | Isi |
 |---|---|---|---|---|
@@ -439,7 +458,7 @@ Dasar: FR-007, FR-023, FR-024, FR-025, FR-048, FR-156
 
 Satu perlengkapan, struktur atau barang tambahan Builder. Barisnya tetap ada setelah habis supaya seri dan pembuatnya tercatat.
 
-Dasar: FR-008, FR-023, FR-024, FR-026, FR-030, FR-032, FR-034, FR-035, FR-036, FR-075, FR-156
+Dasar: FR-008, FR-023, FR-024, FR-026, FR-030, FR-032, FR-034, FR-035, FR-036, FR-075, FR-077, FR-087, FR-156, FR-159
 
 | Kolom | Tipe | Kosong | Bawaan | Isi |
 |---|---|---|---|---|
@@ -460,6 +479,7 @@ Dasar: FR-008, FR-023, FR-024, FR-026, FR-030, FR-032, FR-034, FR-035, FR-036, F
 | `bound` | smallint | Tidak | `0` | 0 bebas, 1 alat awal sederhana, 2 ruang belajar permanen. CHECK `bound between 0 and 2` |
 | `locked` | boolean | Tidak | `false` | Dikunci pemain |
 | `sold` | boolean | Tidak | `false` | Sama dengan stack.sold |
+| `used` | boolean | Tidak | `false` | Pernah terpakai. Tidak pernah kembali ke false |
 | `is_unit` | boolean | Tidak | `true` | Penjaga supaya bahan tidak menjadi unit. CHECK `is_unit` |
 
 - `foreign key (kind_id, is_unit) references item_kind (id, is_unit)`
@@ -490,13 +510,13 @@ Dasar: FR-030
 
 Satu baris untuk setiap percobaan di Discord, situs, aplikasi Owner dan pekerja, termasuk baca dan penolakan. ID-nya menjadi nomor transaksi bersama.
 
-Dasar: FR-148, FR-149, SEC-005, SEC-006, NFR-008
+Dasar: FR-074, FR-148, FR-149, FR-161, SEC-005, SEC-006, NFR-008
 
 | Kolom | Tipe | Kosong | Bawaan | Isi |
 |---|---|---|---|---|
 | `id` | bigint | Tidak | `identity` | ID aksi (kunci utama) |
 | `received_at` | timestamptz | Tidak |  | Waktu penerimaan pertama |
-| `ref` | bigint | Ya |  | Aksi asal bila ini pengulangan, atau ID sasaran menurut command |
+| `ref` | bigint | Ya |  | Aksi asal bila ini pengulangan, atau ID sasaran menurut command. Pada produksi dan praktik: permintaan Onee-sama yang menerima hitungannya |
 | `player_id` | integer | Ya |  | Pelaku. Kosong untuk pekerja dan pengunjung yang belum dikenal |
 | `target_id` | integer | Ya |  | Akun sasaran, bila ada |
 | `server_id` | smallint | Ya |  | Server asal. Wajib untuk channel 1 |
@@ -626,6 +646,7 @@ Dasar: FR-003, FR-004, FR-020, FR-077, FR-078, FR-117
 - `create index offer_browse on offer (kind_id, tier, id) where state = 0`
 - `create index offer_seller on offer (seller_id) where state = 0`
 - `create index offer_due on offer (due_at) where state = 0`
+- `create index offer_time on offer using brin (opened_at)`
 - `alter table stack add foreign key (offer_id) references offer`
 - `alter table unit add foreign key (offer_id) references offer`
 
@@ -633,7 +654,7 @@ Dasar: FR-003, FR-004, FR-020, FR-077, FR-078, FR-117
 
 Ringkasan satu jual beli antarpemain yang selesai. Dasar harga acuan dan dashboard.
 
-Dasar: FR-018, FR-020, FR-083, FR-085, FR-143, SEC-006
+Dasar: FR-018, FR-020, FR-083, FR-085, FR-143, FR-161, SEC-006
 
 | Kolom | Tipe | Kosong | Bawaan | Isi |
 |---|---|---|---|---|
@@ -736,7 +757,7 @@ Dasar: FR-021, FR-086, FR-087, FR-155
 
 Kemajuan dan pemenuhan satu akun. Kunci utamanya membatasi satu hadiah per akun.
 
-Dasar: FR-087
+Dasar: FR-074, FR-087
 
 | Kolom | Tipe | Kosong | Bawaan | Isi |
 |---|---|---|---|---|
@@ -825,7 +846,7 @@ Dasar: FR-119, FR-147, SEC-001
 
 Keluhan, banding dan dugaan pelanggaran.
 
-Dasar: FR-115, FR-116, FR-118, FR-123, FR-158
+Dasar: FR-115, FR-116, FR-118, FR-123, FR-158, FR-161
 
 | Kolom | Tipe | Kosong | Bawaan | Isi |
 |---|---|---|---|---|
@@ -834,7 +855,7 @@ Dasar: FR-115, FR-116, FR-118, FR-123, FR-158
 | `updated_at` | timestamptz | Tidak | `now()` | Waktu diubah |
 | `player_id` | integer | Tidak |  | Akun yang bersangkutan (→ player) |
 | `sanction_id` | integer | Ya |  | Sanksi yang dibanding |
-| `kind` | smallint | Tidak |  | 1 keluhan, 2 banding, 3 dugaan pelanggaran. CHECK `kind between 1 and 3` |
+| `kind` | smallint | Tidak |  | 1 keluhan, 2 banding, 3 dugaan pelanggaran, 4 dugaan akun ganda dari pemeriksaan harian. CHECK `kind between 1 and 4` |
 | `state` | smallint | Tidak | `0` | 0 menunggu, 1 diterima atau terbukti, 2 ditolak. CHECK `state between 0 and 2` |
 | `body` | text | Tidak |  | Penjelasan pelapor. Hanya dibaca staf berwenang. CHECK `length(body) <= 4000` |
 | `decision` | text | Ya |  | Alasan keputusan |
@@ -844,12 +865,26 @@ Dasar: FR-115, FR-116, FR-118, FR-123, FR-158
 - `check ((kind = 2) = (sanction_id is not null))`
 - `create index case_open on case_file (created_at) where state = 0`
 - `create index case_player on case_file (player_id)`
+- `create unique index case_suspect on case_file (player_id) where kind = 4 and state = 0`
+
+#### suspicion
+
+Bukti kasus dugaan akun ganda sebagaimana saat diperiksa. Satu baris untuk tiap kasus jenis 4. Tanpa ambang.
+
+Dasar: FR-161
+
+| Kolom | Tipe | Kosong | Bawaan | Isi |
+|---|---|---|---|---|
+| `case_id` | integer | Tidak |  | Kasus. Akun penerimanya ada di case_file.player_id (kunci utama, → case_file) |
+| `net` | bigint | Tidak |  | Nilai bersih yang diterima dari semua pemasok, untuk urutan daftar |
+| `level` | smallint | Tidak |  | 1 perlu dilihat, 2 kuat dugaan. Tertinggi selama kasus terbuka. CHECK `level in (1,2)` |
+| `evidence` | jsonb | Tidak |  | Satu isi per ID akun pemasok: jendela yang diperiksa dan seluruh hitungannya. CHECK `jsonb_typeof(evidence) = 'object' and evidence <> '{}'` |
 
 #### sanction
 
 Pembekuan, penangguhan dan blokir. Beberapa baris dapat berlaku bersamaan.
 
-Dasar: FR-115, FR-116, FR-117, FR-152, FR-158
+Dasar: FR-115, FR-116, FR-117, FR-152, FR-158, FR-161
 
 | Kolom | Tipe | Kosong | Bawaan | Isi |
 |---|---|---|---|---|
@@ -866,6 +901,7 @@ Dasar: FR-115, FR-116, FR-117, FR-152, FR-158
 - `check ((kind = 2) = (ends_at is not null))`
 - `check (ends_at is null or ends_at > starts_at)`
 - `create index sanction_player on sanction (player_id)`
+- `create unique index sanction_case on sanction (case_id, player_id) where kind in (2,3) and not annulled`
 - `alter table case_file add foreign key (sanction_id) references sanction`
 
 #### correction
@@ -1157,6 +1193,7 @@ Setiap indeks menambah pekerjaan pada setiap aksi, sehingga hanya kueri nyata ya
 | Saldo 100 akun tujuh hari lalu | `ledger_player` | 1,5 ms |
 | Uang 10% teratas pada jam yang sama tujuh hari lalu | `activity_time`, `ledger_player` | 72 ms |
 | Harga acuan dari penjualan terakhir | `trade_price` | 0,06 ms |
+| Dugaan akun ganda, 1.000 akun selama 28 hari | `trade_time`, `activity_player`, `offer_time` | 1,5 detik sendiri, paling lama 5,6 detik saat permainan ramai |
 | Log satu akun tujuh hari | `activity_player` | 0,07 ms |
 | Jejak satu asal atau unit | `item_move_lot`, `item_move_unit` | 0,01 ms |
 | Uang masuk dan keluar 14 hari | `ledger_time` | 12 ms |
@@ -1170,7 +1207,7 @@ Tidak dibuat:
 
 - indeks menurut server, karena akun tidak terikat server dan belum ada layar yang mencarinya;
 - indeks menurut command atau kode hasil pada `activity`. Pemeriksaan jarang ini memakai rentang waktu;
-- indeks pada `trade.seller_id` dan `trade.buyer_id`. Riwayat pemain dibaca dari `ledger`. Kebutuhan deteksi akun ganda diputuskan setelah TASK-078;
+- indeks pada `trade.seller_id` dan `trade.buyer_id`. Riwayat pemain dibaca dari `ledger`, dan pemeriksaan akun ganda membaca seluruh jendela sekaligus;
 - indeks papan peringkat, karena fiturnya menyusul setelah rilis pertama;
 - indeks pada isi `jsonb`.
 
@@ -1181,7 +1218,7 @@ ADR-016 meminta penilaian akun basis data yang lebih terbatas untuk situs. Ranca
 | Peran | Dipakai | Batas |
 |---|---|---|
 | `game_bot` | Bot dan pekerja | Tidak dapat membaca PIN atau sesi Owner. Tidak dapat mengubah staf, persetujuan server, tombol fitur dan koreksi |
-| `game_site` | Situs | Seperti di atas. Juga tidak dapat membaca koreksi atau pesan keluar, dan tidak dapat memberi sanksi |
+| `game_site` | Situs | Seperti di atas. Juga tidak dapat membaca kasus, bukti dugaan, koreksi atau pesan keluar, dan tidak dapat memberi sanksi |
 | `game_admin` | Layanan admin | Dapat menjalankan tindakan Owner |
 
 Tidak satu pun peran itu dapat mengubah atau menghapus `activity`, `ledger`, `item_move`, `trade`, `lot`, `player_right` dan `history_pack`. Satu-satunya jalan untuk memindahkan riwayat ialah `pack_history`, yang hanya dapat dijalankan bot. Perintah migrasi memakai pemilik skema.

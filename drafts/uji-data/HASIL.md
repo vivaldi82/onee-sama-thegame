@@ -1,18 +1,20 @@
 # Uji rancangan data Phase 6
 
-Dijalankan Claude pada 2026-12-31 dan diulang 2027-01-01 setelah TASK-065, CR-020, CR-021 dan ADR-017, PostgreSQL 16.16 di mesin cloud. Semua harga, resep dan sebaran aksi adalah data uji. Kecepatannya bukan ukuran laptop PO.
+Dijalankan Claude pada 2026-12-31 dan diulang 2027-01-01 setelah TASK-065, CR-020, CR-021 sampai CR-024 dan ADR-017, PostgreSQL 16.16 di mesin cloud. Semua harga, resep dan sebaran aksi adalah data uji. Kecepatannya bukan ukuran laptop PO.
 
 ## Isi folder
 
 | Berkas | Guna |
 |---|---|
-| `skema.sql` | Spesifikasi 49 tabel, fungsi dan hak akses. Belum menjadi migrasi |
+| `skema.sql` | Spesifikasi 50 tabel, fungsi dan hak akses. Belum menjadi migrasi |
 | `alat.mjs` | Purwarupa pembungkus transaksi dan 12 pencocokan |
 | `coba.mjs` | Uji persaingan, asal barang, jeda, beban dan hak akses |
+| `dugaan.mjs` | Kueri pemeriksaan akun ganda, pencatatan kasus, putusan dan banding. Ambang datang dari pemanggil |
+| `coba-dugaan.mjs` | Uji FR-161, termasuk 1.000 akun selama 28 hari. Memakai ambang data uji TASK-080, bukan ambang rilis |
 | `ukur.mjs`, `ukur.json` | Ukuran, pemadatan dan waktu kueri |
 | `buat-spesifikasi.mjs` | Mencocokkan skema dengan SRS dan mengisi tabel di OS-DB-001 dan OS-DB-004 |
 
-`coba.mjs` dan `ukur.mjs` menghapus skema `public`. Pakai basis data kosong. Pasang `pg` dengan `npm ci` di `drafts/uji-transaksi/`.
+`coba.mjs`, `coba-dugaan.mjs` dan `ukur.mjs` menghapus skema `public`. Pakai basis data kosong. Pasang `pg` dengan `npm ci` di `drafts/uji-transaksi/`.
 
 ## Kebenaran
 
@@ -42,7 +44,13 @@ Dua belas pencocokan OS-DB-002 §7 diperiksa setelah setiap kelompok, dan semuan
 | Barang tahap lain | Diterima hanya bila pasar tidak menawarkan dua unit sejenis pada tahap yang diminta |
 | Profesi titipan diganti | Ditolak selama pasar punya penawarannya. Profesi yang diganti tetap mendapat giliran |
 | Quest pemula belum selesai | Tidak ada titipan |
-| 20 aksi serentak selama 10 detik | 13.121 percobaan, 1.215 per detik, p95 28,0 ms, tanpa galat |
+| Koleksi bulan ini penuh | Titipan dapat menaikkan benda set lama. Selama satu benda belum penuh, benda set lama ditolak dan barang titipan tidak hilang |
+| Satu pekerjaan, beberapa permintaan Onee-sama | Hanya permintaan yang berakhir paling dulu, atau pilihan pemain, yang bertambah. Lima kiriman yang sama menambah satu |
+| Satu tempat tersisa pada permintaan, delapan pemain | Satu berhasil |
+| Alat terpakai dan barang Toko pada permintaan Onee-sama | Ditolak tanpa efek. Alat baru diterima |
+| Label Toko | Bertahan setelah tumpukan dipecah dan dijual dua kali |
+| Nilai tengah harga | Sama dengan hitungan pecahan bulat pada 200 sampel acak. Satu penjualan 10 kali harga tidak menggeser batas |
+| 20 aksi serentak selama 8 detik | 11.338 percobaan, 1.315 per detik, p95 25,2 ms, tanpa galat |
 | Saldo pada waktu lampau | 1.500 dari 1.500 sama dengan salinan saat itu |
 | Dashboard dibuka 72 kali selama beban: uang awal ditambah arus dibanding uang akhir | Selalu cocok dalam satu snapshot. Tanpa snapshot, 71 dari 72 menampilkan selisih semu |
 | Uang di 10% akun teratas pada 15 waktu lampau | Sama dengan salinan saat itu |
@@ -56,6 +64,23 @@ Empat kesalahan ditemukan dan diperbaiki:
 - Purwarupa menutup penawaran berdasarkan jam saat itu, bukan sinyal bot. Codex menemukannya di TASK-065.
 - Fungsi `paused` gagal bila sinyal terakhir lebih tua dari pembukaan penawaran. Kasus itu muncul setelah perbaikan di atas.
 
+## Dugaan akun ganda
+
+| Uji | Hasil |
+|---|---|
+| Kelompok uji TASK-080, 1.430 akun | Golongan, pemasok dan nilainya sama dengan kueri TASK-080: 9 kuat dan 23 perlu dilihat |
+| Pemeriksaan diulang, termasuk lima kali serentak | Tetap satu kasus. Saldo, pesan dan hitungan pelanggaran tidak berubah |
+| Kasus ditutup | Tetap tertutup untuk pemasok dan golongan yang sama. Muncul lagi dengan catatan lama saat ada pemasok baru atau golongannya naik |
+| Nilai pada bukti | Sama dengan ledger |
+| Putusan dikirim 10 kali, lima di antaranya dengan kunci berbeda | Satu pelanggaran bagi akun utama, satu blokir bagi tiap pemasok yang dipilih. Pemasok lain tetap dapat bermain |
+| Kasus berikutnya | Penangguhan 7 hari |
+| Blokir saat penawarannya sedang dibeli | Penawaran terjual atau ditutup, tidak pernah keduanya. Sisihan permintaan kembali |
+| Banding dikirim lima kali, lalu dikabulkan | Satu banding. Akun dapat bermain lagi, penawarannya tidak dipasang kembali, banding kedua ditolak |
+| 1.000 akun, 28 hari, 5,6 juta aksi, 112.000 jual beli | 1,5 detik tanpa pemain |
+| Pemeriksaan yang sama, enam kali berturut-turut, saat 20 pemain bertransaksi | Paling lama 5,6 detik. p95 aksi pemain 34 ms, dibanding 24 ms tanpa pemeriksaan. Terlama 128 ms |
+
+Data 1.000 akun dibuat acak dan hanya memuat tiga kelompok dugaan, sehingga angka itu mengukur kecepatan, bukan ketepatan deteksi.
+
 ## Ukuran dan kecepatan baca
 
 Data: 100 akun, 200 percobaan sehari, 42 hari. Rinciannya ada di OS-DB-001 §3 dan §6.
@@ -68,7 +93,9 @@ Data: 100 akun, 200 percobaan sehari, 42 hari. Rinciannya ada di OS-DB-001 §3 d
 
 ## Belum diuji
 
-- Praktik, pemenuhan permintaan Onee-sama, ujian, bengkel dan blokir permanen.
+- Praktik, ujian, bengkel, penangguhan keempat dan hadiah barang dari permintaan Onee-sama.
+- Koreksi nilai setelah akun ganda terbukti. Cara koreksinya sama dengan yang sudah diuji.
+- Pemeriksaan akun ganda di laptop PO (TASK-081).
 - Giliran titipan menurut jawaban OQ-167.
 - Cerita yang ditarik atau ditambahkan saat urutan berjalan.
 - Pencocokan malam yang memakai riwayat padat, dan ukuran pada pola main yang sebenarnya.
