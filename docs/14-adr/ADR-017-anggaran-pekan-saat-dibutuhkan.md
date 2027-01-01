@@ -2,10 +2,10 @@
 |---|---|
 | Document ID | OS-ADR-017 |
 | Title | Baris pekan dibuat saat permintaan Onee-sama dipasang |
-| Status | Proposed |
+| Status | Accepted |
 | Date | 2027-01-01 |
 | Owner | Vivaldi (Architect) |
-| Approved By | — |
+| Approved By | Vivaldi (Product Owner), 2027-01-01 17:10 |
 | Related | CR-021, FR-020, FR-059, FR-086, FR-087, ADR-010, ADR-011, OS-DB-002 |
 
 # ADR-017: Baris pekan dibuat saat permintaan Onee-sama dipasang

@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ADR-011 |
 | Title | Waktu berasal dari basis data dan tenggat dapat berhenti |
-| Status | Accepted |
+| Status | Accepted. Kalimat tentang tarif pekan superseded by [ADR-017](ADR-017-anggaran-pekan-saat-dibutuhkan.md) |
 | Date | 2026-12-31 |
 | Owner | Vivaldi (Architect) |
 | Approved By | Vivaldi (Product Owner), Gate 4, 2026-12-31 |

@@ -153,7 +153,7 @@ Penjelasan tambahan:
 
 ## 5. Pekan, maintenance dan tenggat
 
-**Anggaran pekan** dibuat oleh permintaan Onee-sama pertama pekan itu ([ADR-017](../14-adr/ADR-017-anggaran-pekan-saat-dibutuhkan.md), menunggu persetujuan PO). Pemasangan menjalankan `insert ... on conflict do nothing` pada `week`, mengunci barisnya, lalu memeriksa sisa anggaran. Aksi pemain tidak menyentuh tabel itu, sehingga pergantian pekan tidak menahan siapa pun. Dashboard menampilkan anggaran penuh bila barisnya belum ada.
+**Anggaran pekan** dibuat oleh permintaan Onee-sama pertama pekan itu ([ADR-017](../14-adr/ADR-017-anggaran-pekan-saat-dibutuhkan.md)). Pemasangan menjalankan `insert ... on conflict do nothing` pada `week`, mengunci barisnya, lalu memeriksa sisa anggaran. Aksi pemain tidak menyentuh tabel itu, sehingga pergantian pekan tidak menahan siapa pun. Dashboard menampilkan anggaran penuh bila barisnya belum ada.
 
 **Maintenance dan tombol fitur** mengambil advisory 1 secara eksklusif, mengubah `switch`, lalu membuka atau menutup baris `pause` dengan waktu setelah kunci didapat.
 

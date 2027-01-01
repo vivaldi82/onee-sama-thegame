@@ -7,7 +7,7 @@
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), Gate 4 dan CR-020. Perubahan 1.2 menunggu persetujuan bersama ADR-017 |
+| Approved By | Vivaldi (Product Owner), Gate 4, CR-020 dan ADR-017 |
 | Approval Date | 2027-01-01 |
 | Related ADR | ADR-001 sampai ADR-017 |
 | Related CR | CR-014, CR-015, CR-016, CR-017, CR-018, CR-020, CR-021 |
