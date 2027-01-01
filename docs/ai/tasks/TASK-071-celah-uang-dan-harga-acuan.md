@@ -5,7 +5,7 @@
 - Dikerjakan oleh: Codex (GPT-6.3-Astra)
 - Reasoning effort: xhigh (Playbook Phase 7 §I, deteksi sumber tersembunyi)
 - Skill: karpathy-guidelines, antislop, antislop-copywriting untuk laporan
-- Status: Ditahan. PO mendahulukan deteksi akun ganda (TASK-078). Dijalankan setelah TASK-078, tanpa jalur akun tambahan yang sudah dinilai di sana
+- Status: Ready. TASK-078 sudah ditinjau. Jalankan setelah TASK-080, tanpa jalur akun tambahan yang sudah dinilai di TASK-078
 
 ## Fase dan batas
 Fase aktif: Phase 7 dalam jendela desain bersama. "Phase 7: Menulis angka ekonomi di kode atau konfigurasi, menjanjikan besaran reward" dilarang sebelum selesai.

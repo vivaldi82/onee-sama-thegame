@@ -160,3 +160,7 @@ Hal lain untuk Owner:
 - Satu dummy dan rantai dummy selalu berhenti di "perlu dilihat". Penerima akhir rantai hanya memiliki satu pemasok langsung.
 - Peniru teman lolos 50% karena cukup membeli koleksi pada lebih dari empat hari. Aturan ini mudah dihindari bila ambangnya diketahui, sehingga ambang sebaiknya tidak ditampilkan kepada pemain.
 - Selisih 416 dan 269 RC dari TASK-077 hampir seluruhnya berasal dari dummy, bukan kebiasaan bermain.
+
+### Tinjauan kedua (Claude, 2027-01-01)
+
+Claude mengulang `periksa.mjs` di mesin lain dan hasilnya identik. Saran `dua` diterima dengan satu tambahan: bantuan yang berbalik lebih dari 10% tidak masuk dugaan kuat. Pada hitungan kasar dengan 10 benih lain, keluarga yang saling membeli dengan harga 3 kali lipat dan hampir hanya bekerja dituduh kuat 60/60 oleh `dua`. Dengan tambahan itu hasilnya 0/60, sedangkan jumlah pelaku yang masuk dugaan kuat tidak berubah pada kesembilan pola. Keluarga yang hanya bekerja dan terus memberi uang searah kepada satu orang tetap tidak dapat dibedakan dari akun dummy. [TASK-080](TASK-080-uji-ulang-deteksi-keluarga.md) mengujinya dengan benih baru.
