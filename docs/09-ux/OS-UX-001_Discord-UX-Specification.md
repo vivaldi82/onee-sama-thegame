@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-001 |
 | Title | Discord UX Specification |
-| Version | 0.8 |
+| Version | 0.9 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -137,7 +137,7 @@ Perubahan berikut menentukan nasib persetujuan yang sudah tampil:
 | Titipan: hari berganti atau titipan sudah diisi lewat kanal lain | Ditolak. Barang tetap dimiliki (FR-159) |
 | Koleksi: benda yang dipilih sudah di tingkat tertinggi | Ditolak tanpa biaya. Pada titipan, barang tetap dimiliki dan pemain memilih benda lain |
 | Titipan: benda dari set lama dipilih, padahal satu benda set bulan ini belum penuh | Ditolak. Barang tetap dimiliki dan pilihan set bulan ini dimuat ulang (FR-159) |
-| Banding: keputusan yang sama sudah pernah dibanding saat diblokir permanen | Ditolak. Putusan pertama tetap berlaku (GAME-822, FR-118) |
+| Banding: banding atas blokir permanen yang sama sudah pernah diajukan | Ditolak. Keadaan banding pertama tidak berubah, baik masih ditinjau maupun sudah diputuskan (GAME-822, FR-118) |
 | Saldo, energi, barang atau hak tidak lagi cukup | Ditolak dengan sebab yang sesuai |
 
 ## 7. Lima menit pertama
@@ -193,7 +193,7 @@ Resep tambahan Builder tidak memberi EXP, tidak memunculkan cerita dan tidak men
 
 Saat bahan kurang, bot menyebut barang yang kurang, jumlahnya dan profesi pembuatnya. Tombolnya Cari di pasar dan Pasang permintaan. Untuk produksi lintas profesi, Toko juga ditawarkan bila barang jenis itu tersedia. Untuk pekerjaan lanjutan dan ujian, Toko tidak ditawarkan karena barangnya tidak sah.
 
-Satu pekerjaan hanya dihitung untuk satu permintaan pekerjaan Onee-sama (FR-074). Bila beberapa permintaan cocok, bot menghitung yang paling dulu berakhir. Pemain dapat memilih permintaan lain di `/request browse` sebelum bekerja. Pilihan itu berlaku sampai diubah atau permintaannya selesai, lalu hitungan kembali ke yang paling dulu berakhir. Masa berlaku pilihan ini usulan Claude. Jawaban pribadi setelah produksi menyebut permintaan yang bertambah.
+Satu pekerjaan hanya dihitung untuk satu permintaan pekerjaan Onee-sama (FR-074). Bila beberapa permintaan cocok, bot menghitung yang paling dulu berakhir. Permintaan yang tidak cocok dengan pekerjaan itu tidak ikut diurutkan. Pemain dapat memilih permintaan lain di `/request browse` sebelum bekerja. Pilihan itu berlaku bagi pekerjaan yang cocok sampai pemain mengubahnya, atau sampai permintaannya terpenuhi atau ditutup. Setelah itu hitungan kembali ke yang paling dulu berakhir. Masa berlaku ini usulan sementara (OQ-171). Pekerjaan yang sudah tercatat tidak berpindah. Jawaban pribadi setelah produksi menyebut permintaan yang bertambah.
 
 ### 8.3 Pasar dan papan permintaan
 
@@ -217,7 +217,7 @@ Setelah quest pemula selesai, `/quest` dan Beranda menampilkan satu titipan per 
 
 1. Pemain membaca profesi pembuat, tahap, jumlah, hadiah dan waktu berakhirnya. Nama barang yang diterima ikut tertulis, misalnya dua Logam atau dua Kristal.
 2. Bila pemain memiliki barang yang sah, tombolnya Pilih barang. Bila belum, tombolnya Cari di pasar dengan jenis dan tahap yang sudah terisi. Hasilnya disaring menurut jenis barang, bukan potongan namanya, dan hanya memuat buatan pemain lain. Bot juga menyebut sebab barang sejenis di tas belum dapat diserahkan.
-3. Pemain memilih barang, lalu satu benda koleksi yang naik satu tingkat. Benda di tingkat tertinggi tidak dapat dipilih. Setelah keenam benda set bulan ini penuh, daftar berganti menjadi benda dari set lama yang belum penuh, dikelompokkan menurut set (GAME-709, CR-024). Sebelum itu, bot tidak menampilkan set lama pada titipan.
+3. Pemain memilih barang, lalu satu benda koleksi yang naik satu tingkat. Benda di tingkat tertinggi tidak dapat dipilih. Setelah keenam benda set bulan ini penuh, daftar berganti menjadi benda dari set lama yang belum penuh, dikelompokkan menurut set (GAME-709, CR-024). Daftar itu juga memuat benda lama yang belum dimiliki (usulan sementara, OQ-172). Bila semua set sudah penuh, bot memberi tahu sebelum barang diserahkan bahwa titipan hanya memberi EXP (usulan sementara, OQ-170). Sebelum itu, bot tidak menampilkan set lama pada titipan.
 4. Serahkan titipan menutup alur. Hasilnya menyebut EXP untuk pemain dan profesi, serta tingkat baru benda itu.
 
 Barang Toko, barang terikat, buatan sendiri dan alat yang sudah terpakai tidak masuk daftar pilihan. Bila tahap yang diminta tidak dijual dalam jumlah cukup, bot menyebut bahwa tahap lain diterima. Bila profesi itu tidak memiliki penawaran sama sekali, bot menawarkan pergantian profesi tanpa biaya. Keduanya tidak muncul hanya karena uang pemain kurang.
@@ -229,7 +229,7 @@ Titipan boleh dilewati. Bot tidak mengirim pengingat dan tidak menegur pemain ya
 `/shop` memuat empat bagian: barang umum, bekal belajar, koleksi dan hiasan (FR-079, FR-160, UC-027).
 
 - Bekal belajar menyebut EXP, profesi penerima dan jatah satu kali sehari. Pada level 50, bot menjelaskan bahwa EXP-nya disimpan.
-- Koleksi menampilkan set bulan ini, tanggal pergantian, tingkat yang dimiliki dan sisa jatah. Pemain memilih bendanya sendiri. Jumlah yang melewati tingkat tertinggi ditolak tanpa biaya. Tidak ada kata atau animasi yang menyerupai undian. Toko hanya menjual set bulan ini. Bila keenam bendanya penuh, bot menyebut bahwa titipan harian menaikkan benda dari set lama.
+- Koleksi menampilkan set bulan ini, tanggal pergantian, tingkat yang dimiliki dan sisa jatah. Pemain memilih bendanya sendiri. Jumlah yang melewati tingkat tertinggi ditolak tanpa biaya. Tidak ada kata atau animasi yang menyerupai undian. Toko hanya menjual set bulan ini. Bila keenam bendanya penuh, bot menyebut bahwa titipan harian menaikkan benda dari set lama, selama masih ada yang belum penuh.
 - Hiasan menampilkan harga dan status sudah dimiliki. Pilihannya dapat berganti, sedangkan yang sudah dibeli tetap dimiliki. Hiasan terikat pada akun, sehingga tidak dapat dijual atau diberikan (GAME-715).
 
 Setiap bagian menyebut bahwa koleksi dan hiasan hanya mengubah tampilan.

@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-005 |
 | Title | Onee-sama Owner Dashboard |
-| Version | 0.12 |
+| Version | 0.13 |
 | Status | Working Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
@@ -40,7 +40,7 @@ Versi 0.7 menerapkan hasil pemeriksaan Codex pada [TASK-059](../ai/tasks/TASK-05
 | Keadaan | Yang tampil |
 |---|---|
 | Batas sudah ada | Garis batas sehat di pop up. Jumlah masalah pada kalimat teratas hanya menghitung angka ekonomi di luar batas, sedangkan kasus pemain, termasuk dugaan akun ganda, tidak dihitung. Uang masuk, uang keluar dan perbandingan keduanya berasal dari arus yang sama, sehingga paling banyak dihitung satu masalah. Masalah diurutkan menurut jarak dari batas dibagi lebar batas. Batas satu sisi memakai nilai batas itu sebagai pembagi (OQ-147) |
-| Batas belum ada | Naik atau turun tanpa penilaian. Perubahan diurutkan menurut persentase terbesar tanpa memandang arahnya. Arus uang diwakili uang masuk atau uang keluar, mana yang berubah lebih besar |
+| Batas belum ada | Naik atau turun tanpa penilaian. Batas 30% pada uang di 10% pemain teratas dan batas naik 20% pada uang per pemain aktif tetap tampil dan tetap dinilai, karena sudah ditetapkan PO (OQ-162). Perubahan diurutkan menurut persentase terbesar tanpa memandang arahnya. Arus uang diwakili uang masuk atau uang keluar, mana yang berubah lebih besar |
 | Data masih sedikit | Nilai dan tulisan Belum cukup data, tanpa perubahan dan tanpa peringatan ekonomi. Kasus pemain tetap tampil bila ada. Garis sasaran tidak tampil. Grafik di Ringkasan muncul setelah satu pekan penuh. Tab Uang tetap menampilkan batang untuk hari yang sudah ada |
 | Gagal memuat | Angka terakhir beserta waktu perhitungannya. Angka, grafik, pembanding dan isi pop up berasal dari perhitungan yang sama |
 
@@ -119,9 +119,11 @@ Ringkasan harian pada OS-ARC-001 §12 belum cukup untuk angka berikut:
 | Perubahan mingguan | Ekonomi sudah berjalan sejak pukul 00.00 pada hari pertama periode sebelumnya, yaitu 14 hari permainan termasuk hari ini |
 | Harga rata-rata | Rata-rata selalu tampil. Perubahannya dinilai bila jumlah pembelian minimum tercapai pada kedua periode, menunggu Phase 7. Syarat ini terpisah dari `JUMLAH_ACUAN` pada FR-085 |
 | Pendapatan dan barang laku per profesi | Jumlah pemain aktif minimum, menunggu Phase 7 |
-| Uang di 10% pemain teratas | Jumlah akun aktif minimum, menunggu Phase 7 |
+| Uang di 10% pemain teratas | Sedikitnya 30 akun aktif (OS-ECO-004 §2, ECO-209). Di bawah itu nilainya tetap tampil dengan tulisan Belum cukup data, dan batas 30% tetap terlihat |
 | Uang per pemain aktif | Hari ke-180, karena pembanding paling awal ialah hari ke-60. Sebelum itu nilainya tetap tampil dengan tulisan Belum cukup data |
 | Perputaran antarpemain | Jumlah transaksi minimum, menunggu Phase 7 |
+
+Nilai dibandingkan dengan batas sebelum dibulatkan untuk tampilan. Nilai yang tepat pada batas sehat masih sehat, misalnya tepat 30% pada uang di 10% pemain teratas (OS-ECO-004 §1).
 
 Profesi tanpa pemain aktif menampilkan "belum ada data", sedangkan pemain aktif tanpa penerimaan menghasilkan nol (FR-143).
 

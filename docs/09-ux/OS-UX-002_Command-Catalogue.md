@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-UX-002 |
 | Title | Command Catalogue |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
@@ -159,7 +159,7 @@ Bot mengisi unit yang cocok secara otomatis bila tidak ada pilihan lain. Bila ad
 
 Permintaan Onee-sama ada dua jenis. Permintaan barang mengambil barang sah buatan pemain. Permintaan pekerjaan menghitung pekerjaan graf pemain dan memberi hadiah setelah jumlahnya tercapai. Hadiah Onee-sama tidak dipotong. Alat yang sudah pernah dipakai tidak diterima (FR-087).
 
-Bila lebih dari satu permintaan pekerjaan terbuka, yang paling dulu berakhir dihitung. Tombol Hitung untuk ini memindahkan hitungan ke permintaan lain sebelum pemain bekerja. Pekerjaan yang sudah terhitung tidak ikut pindah.
+Bila lebih dari satu permintaan cocok dengan pekerjaan pemain, yang paling dulu berakhir dihitung. Tombol Hitung untuk ini memilih permintaan lain sebelum pemain bekerja. Pilihan berlaku sampai diubah, atau sampai permintaannya terpenuhi atau ditutup (usulan sementara, OQ-171). Pekerjaan yang sudah terhitung tidak ikut pindah.
 
 Permintaan sendiri dapat ditarik saat hanya fitur ini yang dimatikan, dengan syarat yang sama seperti `/market`.
 
@@ -234,7 +234,7 @@ Penolakan: barang tidak ada, bengkel sudah maksimal, bengkel belum maksimal untu
 | `complaint` | Formulir jenis masalah dan cerita | Semua pemain, termasuk yang dibekukan |
 | `appeal` | Sanksi yang sedang berlaku dan formulir alasan. Pada blokir permanen, formulir menyebut bahwa banding hanya dapat diajukan satu kali | Pemain yang ditangguhkan dan pemain yang diblokir permanen. Banding atas penangguhan tetap ditinjau setelah masanya berakhir |
 
-Penolakan: tidak ada sanksi yang dapat dibanding, banding atas blokir permanen yang sama sudah pernah diputuskan atau masih ditinjau (GAME-822). Sumber: FR-115 sampai FR-118. Saat maintenance, keduanya diterima dan ditindak setelah maintenance selesai (OQ-137, FR-150). Bot membalas dengan `akun.keluhan_diterima_maintenance` atau `akun.banding_diterima_maintenance`.
+Penolakan: tidak ada sanksi yang dapat diajukan banding, banding atas blokir permanen yang sama sudah pernah diputuskan atau masih ditinjau (GAME-822). Sumber: FR-115 sampai FR-118. Saat maintenance, keduanya diterima dan ditindak setelah maintenance selesai (OQ-137, FR-150). Bot membalas dengan `akun.keluhan_diterima_maintenance` untuk keluhan, `akun.banding_diterima_maintenance` untuk banding atas penangguhan dan `akun.banding_blokir_maintenance` untuk banding atas blokir permanen. Banding kedua atas blokir yang sama dijawab dengan `akun.banding_blokir_sudah`.
 
 ### `/help`
 
