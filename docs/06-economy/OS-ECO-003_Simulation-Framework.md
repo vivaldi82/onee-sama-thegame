@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-ECO-003 |
 | Title | Economy Simulation Framework |
-| Version | 0.9 |
+| Version | 0.9.1 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | — |
-| Related CR | CR-005, CR-011, CR-012, CR-017 |
+| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021 |
 | Supersedes | — |
 
 # Economy Simulation Framework
@@ -113,6 +113,22 @@ Batasnya 72. Menurut syarat lama, rancangan ini tidak lulus. Pengulangan dengan 
 
 Bila pemain memilih praktik demi keuntungan sendiri, saldo Blacksmith turun menjadi 0,63 sampai 0,74 kali rata-rata. [Hitungan ringan](../../drafts/simulasi-ekonomi/fase7-praktik/README.md) menunjukkan bahwa EXP praktik 1,5 kali untuk alat menaikkannya menjadi 1,12. TASK-075 memeriksanya.
 
+### Draf kedua CR-021 dan OQ-166
+
+PO menolak upah yang turun (10:35), lalu memilih upah dan potongan tetap dengan Toko Onee-sama. Pada 11:09 PO mengganti ukuran kestabilan (OQ-166). Syarat yang menentukan sejak itu:
+
+| Syarat | Batas |
+|---|---|
+| Uang per pemain aktif per empat pekan, mulai pekan 13, tanpa koreksi uang pemain yang berhenti | Berubah paling banyak 20% |
+| Uang per pemain aktif, hari 180 | Paling banyak 1,2 kali hari 60 |
+| Saldo per akun tiap profesi, gabungan 80 pasar | Sedikitnya 0,75 kali rata-rata |
+| Median hari ke level 25 angkatan hari 90, gabungan 80 pasar | Paling banyak 1,5 kali angkatan pertama |
+| Syarat lain | Seperti §4 dengan perbaikan §5, per pasar |
+
+Lulus bila sedikitnya 72 dari 80 pasar memenuhi syarat per pasar dan kedua syarat gabungan terpenuhi. Claude mengusulkan ukuran ini setelah hasil terlihat. Batas goyangan lebih longgar daripada OQ-164 (10%), sedangkan batas jangka panjang lebih ketat daripada §4 (1,5). Angka menurut syarat lama, gabungan dan penuh (OQ-164) tetap dilaporkan.
+
+[Hitungan ringan](../../drafts/simulasi-ekonomi/fase7-tetap/README.md) dengan harga yang memakai potongan 5%: 43 / 51 / 7 menurut ketiga cara lama dan 77 menurut OQ-166, bila 90% pemain berbelanja. TASK-077 mengujinya.
+
 ## 6. Tugas
 
 1. [TASK-070](../ai/tasks/TASK-070-simulasi-ekonomi-rilis-pertama.md): simulasi rilis pertama selama 180 hari.
@@ -120,7 +136,8 @@ Bila pemain memilih praktik demi keuntungan sendiri, saldo Blacksmith turun menj
 3. [TASK-073](../ai/tasks/TASK-073-uji-titipan-senilai.md): titipan yang nilainya setara antarprofesi. Selesai.
 4. [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md): titipan dengan tahap yang diminta. Selesai, lulus menurut OQ-164.
 5. [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md): celah uang dan harga acuan.
-6. [TASK-075](../ai/tasks/TASK-075-uji-praktik-alat.md): EXP praktik dengan alat.
+6. [TASK-075](../ai/tasks/TASK-075-uji-praktik-alat.md): EXP praktik dengan alat. Dibatalkan, pertanyaannya masuk TASK-077.
+7. [TASK-077](../ai/tasks/TASK-077-uji-toko-onee-sama.md): uji penuh draf kedua CR-021.
 
 Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk dan tidak meramalkan perilaku pemain. Semua angka diperiksa lagi pada masa uji pemain.
 
@@ -128,6 +145,7 @@ Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9.1 | 2027-01-01 | Draf kedua CR-021, keputusan PO atas OQ-166 dan TASK-077 |
 | 0.9 | 2027-01-01 | Hasil TASK-074 dan TASK-075 |
 | 0.8 | 2027-01-01 | Keputusan PO atas OQ-164 |
 | 0.7 | 2027-01-01 | Hasil TASK-073, OQ-164 dan TASK-074 |

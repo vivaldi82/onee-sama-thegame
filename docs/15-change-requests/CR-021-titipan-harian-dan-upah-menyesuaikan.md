@@ -65,7 +65,7 @@ Koleksi dipilih, tidak diundi, supaya tidak menjadi bentuk judi (OQ-003). Benda 
 
 Kandidat uji: potongan 5%, `EXP_TITIPAN` 100, `HARGA_BEKAL` 75, `EXP_BEKAL` 50, `HARGA_KOLEKSI` 25, `JATAH_KOLEKSI` 8, hiasan 100 sampai 6.400 RC. Quest harian memberi 200 EXP.
 
-Hasil draf kedua ada di [fase7-tetap](../../drafts/simulasi-ekonomi/fase7-tetap/README.md): dari 80 pasar, 40 lulus menurut syarat lama, 52 gabungan dan 11 menurut syarat yang berlaku, bila 90% pemain berbelanja. Batasnya 72, sehingga rancangan ini **belum lulus**. OQ-166 menanyakan ukuran kestabilannya.
+Hasil draf kedua ada di [fase7-tetap](../../drafts/simulasi-ekonomi/fase7-tetap/README.md): dari 80 pasar, 43 lulus menurut syarat lama, 51 gabungan dan 7 menurut OQ-164, bila 90% pemain berbelanja. Batasnya 72. PO mengganti ukuran kestabilan pada 11:09 (OQ-166), dan menurut ukuran itu 77 lulus. [TASK-077](../ai/tasks/TASK-077-uji-toko-onee-sama.md) mengujinya sebelum PO menilai teks ini.
 
 Bagian berikut mencatat uji draf pertama.
 
@@ -105,7 +105,7 @@ Bila pemain memilih praktik demi keuntungan sendiri, saldo Blacksmith hanya 0,63
 
 ## Risiko
 
-- Rancangan bergantung pada belanja pemain. Bila hanya 70% yang berbelanja dan minat turun separuh setelah level 50, 63 dari 80 pasar lulus menurut ukuran usulan. Kebiasaan pemain nyata belum diketahui.
+- Rancangan bergantung pada belanja pemain. Bila hanya 80% yang berbelanja dan minat turun separuh setelah level 50, 70 dari 80 pasar lulus menurut OQ-166, di bawah batas 72. Kebiasaan pemain nyata belum diketahui.
 - Koleksi memerlukan gambar baru setiap bulan.
 - Draf kedua dan tambahan GAME-445 belum diuji Codex.
 - Akun utama yang dibantu akun tambahan menyimpan hampir dua kali saldo pembanding pada draf pertama. TASK-071 memeriksanya setelah disesuaikan.

@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-001 |
 | Title | Economy Design Document |
-| Version | 0.8 |
+| Version | 0.8.1 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -27,7 +27,7 @@ Dokumen pendamping: [hitungan uang masuk dan keluar](OS-ECO-002_Faucet-Sink-Mode
 
 ## 2. Hal yang perlu diputuskan setelah simulasi
 
-TASK-070 menunjukkan bahwa potongan pasar saja tidak menahan uang, bahkan pada 40%. PO memilih titipan harian dan upah menyesuaikan (OQ-163, CR-021). Angka di §3 dibekukan paling cepat setelah TASK-072 dan TASK-071.
+TASK-070 menunjukkan bahwa potongan pasar saja tidak menahan uang, bahkan pada 40%. PO memilih titipan harian, upah dan potongan tetap, serta Toko Onee-sama yang menjual bekal belajar, benda koleksi dan hiasan (OQ-163, OQ-165, CR-021). Angka di §3 dibekukan paling cepat setelah TASK-077 dan TASK-071. Karena potongan tetap, temuan 2 di bawah tidak berlaku lagi.
 
 Keempat temuan ini berasal dari pembacaan aturan dan hitungan Claude. TASK-070 dan TASK-071 mengujinya sebelum PO memilih.
 
@@ -48,22 +48,25 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-011 | `HADIAH_QUEST` | 200, pembanding 100, 400 dan 3.000 | A. Cukup untuk satu resep lintas profesi: dua sampai tiga bahan sekitar 44 dan sisa untuk alat termurah |
 | ECO-012 | `BAGIAN_LANGKAH` | 40% lalu 60% dari hadiah | S (120 dan 180) |
 | ECO-013 | `HADIAH_TUJUH_HARI` | Uang 20 per hari. Hari pertama alat sederhana, hari lain satu bahan dasar. Pembanding uang 50 | A. 50 berasal dari S |
-| ECO-014 | `BIAYA_PASAR` | 15% harga dibulatkan ke atas, pembanding 10%, 20% dan 10 per transaksi | A. Bentuk persentase menunggu OQ-160. Pada harga rata-rata 44, potongan lama setara 23% |
-| ECO-015 | Acuan uang per pemain aktif | 1.000, pembanding 500 dan 2.000 | A. Satu sampai dua minggu belanja ditambah cadangan. Belanja simulasi 410 sampai 550 per minggu. Bentuknya menunggu OQ-161 |
-| ECO-016 | `AMBANG_BIAYA` | 115% | S |
+| ECO-014 | `BIAYA_PASAR` | 5% harga dibulatkan ke atas, tetap setiap pekan | Tetap: PO, OQ-163. Angka: A, TASK-077 |
+| ECO-015 | Acuan uang per pemain aktif | 1.000, pembanding 500 dan 2.000 | Tidak dipakai lagi. Draf kedua CR-021 memakai potongan dan upah tetap |
+| ECO-016 | `AMBANG_BIAYA` | 115% | Tidak dipakai lagi. Draf kedua CR-021 memakai potongan dan upah tetap |
 | ECO-017 | `BIAYA_PINDAH` | 200, pembanding 400 | A. Sekitar satu sampai dua minggu upah |
-| ECO-018 | `HARGA_KOSMETIK` | 200, 500 dan 1.000 | A. Satu barang murah, satu sedang, satu untuk tabungan panjang |
+| ECO-018 | `HARGA_KOSMETIK` | 100, 200, 400, 800, 1.600, 3.200 dan 6.400, di samping 200, 500 dan 1.000 dari TASK-070 | A, CR-021 GAME-715, TASK-077 |
 | ECO-019 | `HARGA_SISTEM` | Dua kali harga dasar biaya produksi barang yang sama | A. Pembanding harga wajar menjawab OQ-097 bila disetujui |
 | ECO-020 | `JATAH_BELI_SISTEM` | 3 unit per hari, pembanding 1 | A |
 | ECO-021 | `ANGGARAN_ONEE_SAMA` | 500 per minggu untuk 50 pemain aktif, pembanding 1.000 | A. Sekitar 10% uang baru mingguan |
 | ECO-022 | `JUMLAH_ACUAN` dan caranya | Nilai tengah 20 penjualan dari sedikitnya 3 penjual dan 3 pembeli. Pembanding rata-rata 20 | A. OQ-120. Penggantian rata-rata pada GAME-554 memerlukan CR |
 | ECO-023 | `HARGA_ACUAN` | Harga dasar biaya produksi | A |
-| ECO-025 | `TANGGA_UPAH` | 90%, 80%, 70%, 60%, 50% mulai 100%, 107%, 115%, 122%, 130% acuan | Batas bawah 50%: PO, OQ-163. Ambang: A, CR-021 |
+| ECO-025 | `TANGGA_UPAH` | 90%, 80%, 70%, 60%, 50% mulai 100%, 107%, 115%, 122%, 130% acuan | Tidak dipakai lagi. Draf kedua CR-021 memakai potongan dan upah tetap |
 | ECO-026 | `ONGKOS_TITIPAN` | 0. Ongkos 10 lebih buruk pada TASK-072, ongkos 5 pada penyaringan | A, CR-021 |
 | ECO-027 | `EXP_TITIPAN` | 100, dan quest harian turun menjadi 200 | A, CR-021 |
 | ECO-028 | `JUMLAH_TITIPAN` | 1 alat atau struktur, atau 2 bahan | A, CR-021, TASK-073 |
 | ECO-029 | `TAHAP_TITIPAN` | Dasar, lintas dan lanjutan tingkat 1 dengan peluang sama | A, CR-021, TASK-074 |
-| ECO-046 | `TANGGA_BIAYA_PASAR` | 10% mulai 105% acuan, 15% mulai 115% | A, CR-021, TASK-074 |
+| ECO-047 | `HARGA_BEKAL` / `EXP_BEKAL` | 75 / 50 EXP profesi, satu per hari | A, CR-021, TASK-077 |
+| ECO-048 | `HARGA_KOLEKSI` / `JATAH_KOLEKSI` | 25 / 8 per hari | A, CR-021, TASK-077 |
+| ECO-049 | `TINGKAT_KOLEKSI` | Belum ada kandidat. Set sebulan perlu memuat sekitar 240 tingkat bila jatah dipakai penuh | A, CR-021 |
+| ECO-046 | `TANGGA_BIAYA_PASAR` | 10% mulai 105% acuan, 15% mulai 115% | Tidak dipakai lagi. Draf kedua CR-021 memakai potongan dan upah tetap |
 | ECO-024 | `SALDO_MAKSIMUM`, `KAPASITAS_STOK`, `BATAS_TUMPUKAN` | Tidak dipakai | PO (OQ-040, OQ-041). Ukur pemusatan uang dahulu |
 
 ### Kerja, alat dan Builder
@@ -93,7 +96,7 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 |---|---|---|---|
 | ECO-050 | `AMBANG_EXP` profesi | 6,4 × level², dibulatkan ke bawah. Level 25 pada 4.000, level 50 pada 16.000 | Bentuk kuadrat dan 7 hari: PO, CR-003. Angka: A |
 | ECO-051 | `EXP_SUMBER` pekerjaan dan `work` | 100. Lintas profesi 120, lanjutan tingkat 1 150 | Perbandingan 1 : 1,2 : 1,5 dari S |
-| ECO-052 | `EXP_SUMBER` quest harian | 300 untuk profesi dan pemain | A. Lihat hitungan di bawah |
+| ECO-052 | `EXP_SUMBER` quest harian | 200 untuk profesi dan pemain. 100 sisanya pindah ke `EXP_TITIPAN` | A, CR-021. Lihat hitungan di bawah |
 | ECO-053 | `TARGET_HARIAN` | 2 pekerjaan graf | S |
 | ECO-054 | EXP pemain dari praktik | 100 dasar, 200 lintas profesi, 300 lanjutan tingkat 1. Alat buatan Blacksmith 1,5 kali | S dikali 10. Pengali alat: A, CR-021, TASK-075 |
 | ECO-055 | `KERJA_PRAKTIK`, `KERJA_SURPLUS`, `STOK_SURPLUS` | 2, 1, 2 | S |
@@ -126,6 +129,7 @@ Saldo tidak direset setelah permainan dibuka. Bila simulasi menunjukkan perlu di
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.8.1 | 2027-01-01 | Upah dan potongan tetap, kandidat Toko Onee-sama (ECO-047 sampai ECO-049) |
 | 0.8 | 2027-01-01 | Pengali EXP praktik dengan alat. `TANGGA_BIAYA_PASAR` menjadi ECO-046 karena ECO-030 sudah milik `ENERGI_AKSI` |
 | 0.7 | 2027-01-01 | Kandidat `TAHAP_TITIPAN` dan `TANGGA_BIAYA_PASAR` |
 | 0.6 | 2027-01-01 | Kandidat setelah TASK-072, `JUMLAH_TITIPAN` baru |

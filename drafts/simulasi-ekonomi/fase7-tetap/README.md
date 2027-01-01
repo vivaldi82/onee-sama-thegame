@@ -71,6 +71,8 @@ Calon: upah penuh, potongan 5%, bekal harian 75 RC (50 EXP), benda koleksi 25 RC
 - Goyangan sisanya berasal dari pasar kecil. Pada 200 dan 400 pemain, calon lulus gabungan di 12 dari 12 pasar.
 - **Ukuran usulan** (OQ-166): uang per pemain berubah paling banyak 20% per empat pekan tanpa koreksi, dan hari 180 paling banyak 1,2 kali hari 60. Batas lama 10% dan 1,5 kali. Syarat lain tetap, dengan saldo profesi dan waktu level 25 dinilai gabungan. Usulan ini dibuat setelah hasil terlihat. Satu batas dilonggarkan dan satu diketatkan.
 - Lima cara memilih barang dan praktik memberi 76 sampai 80 pada 90% dan 0,9, serta 67 sampai 76 pada 80% dan 0,5. Batasnya 72.
-- Model masih menghitung harga jual seolah potongan 15%. Uji penuh perlu memakai 5%.
+- Hitungan di atas menaikkan harga jual seolah potongan 15%. Dengan harga yang memakai potongan 5% ([calon.json](calon.json), [hasil](hasil-calon.txt)), calon 90% dan 0,9 lulus 43 / 51 / 7 menurut ketiga cara lama dan 77 menurut ukuran usulan. Empat cara memilih lain memberi 74 sampai 80.
+- Dengan harga yang sama, keadaan 80% dan 0,5 **gagal**: 54 sampai 70 dari 80. Selisih pendapatan antarprofesi ikut melewati batas.
+- PO memilih ukuran usulan pada 11:09 (OQ-166).
 
 [Hasil awal](hasil.txt).
