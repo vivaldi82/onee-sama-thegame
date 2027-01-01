@@ -1,0 +1,250 @@
+{
+ "TASK-072": {},
+ "dua bahan": {
+  "jumlah": {
+   "Miner": 2,
+   "Jewelcraft": 2,
+   "Alchemy": 2
+  }
+ },
+ "dua bahan, upah lima langkah": {
+  "jumlah": {
+   "Miner": 2,
+   "Jewelcraft": 2,
+   "Alchemy": 2
+  },
+  "tangga": [
+   [
+    100,
+    90
+   ],
+   [
+    107,
+    80
+   ],
+   [
+    115,
+    70
+   ],
+   [
+    122,
+    60
+   ],
+   [
+    130,
+    50
+   ]
+  ]
+ },
+ "lima langkah, isi 55%": {
+  "jumlah": {
+   "Miner": 2,
+   "Jewelcraft": 2,
+   "Alchemy": 2
+  },
+  "tangga": [
+   [
+    100,
+    90
+   ],
+   [
+    107,
+    80
+   ],
+   [
+    115,
+    70
+   ],
+   [
+    122,
+    60
+   ],
+   [
+    130,
+    50
+   ]
+  ],
+  "titip": 0.55
+ },
+ "lima langkah, isi 40%": {
+  "jumlah": {
+   "Miner": 2,
+   "Jewelcraft": 2,
+   "Alchemy": 2
+  },
+  "tangga": [
+   [
+    100,
+    90
+   ],
+   [
+    107,
+    80
+   ],
+   [
+    115,
+    70
+   ],
+   [
+    122,
+    60
+   ],
+   [
+    130,
+    50
+   ]
+  ],
+  "titip": 0.4
+ },
+ "lima langkah, isi 20%": {
+  "jumlah": {
+   "Miner": 2,
+   "Jewelcraft": 2,
+   "Alchemy": 2
+  },
+  "tangga": [
+   [
+    100,
+    90
+   ],
+   [
+    107,
+    80
+   ],
+   [
+    115,
+    70
+   ],
+   [
+    122,
+    60
+   ],
+   [
+    130,
+    50
+   ]
+  ],
+  "titip": 0.2
+ },
+ "lima langkah, termurah": {
+  "jumlah": {
+   "Miner": 2,
+   "Jewelcraft": 2,
+   "Alchemy": 2
+  },
+  "tangga": [
+   [
+    100,
+    90
+   ],
+   [
+    107,
+    80
+   ],
+   [
+    115,
+    70
+   ],
+   [
+    122,
+    60
+   ],
+   [
+    130,
+    50
+   ]
+  ],
+  "termurah": true
+ },
+ "lima langkah, praktik bebas": {
+  "jumlah": {
+   "Miner": 2,
+   "Jewelcraft": 2,
+   "Alchemy": 2
+  },
+  "tangga": [
+   [
+    100,
+    90
+   ],
+   [
+    107,
+    80
+   ],
+   [
+    115,
+    70
+   ],
+   [
+    122,
+    60
+   ],
+   [
+    130,
+    50
+   ]
+  ],
+  "praktikBebas": true
+ },
+ "lima langkah, praktik bebas, termurah": {
+  "jumlah": {
+   "Miner": 2,
+   "Jewelcraft": 2,
+   "Alchemy": 2
+  },
+  "tangga": [
+   [
+    100,
+    90
+   ],
+   [
+    107,
+    80
+   ],
+   [
+    115,
+    70
+   ],
+   [
+    122,
+    60
+   ],
+   [
+    130,
+    50
+   ]
+  ],
+  "praktikBebas": true,
+  "termurah": true
+ },
+ "lima langkah, tanpa belanja pilihan": {
+  "jumlah": {
+   "Miner": 2,
+   "Jewelcraft": 2,
+   "Alchemy": 2
+  },
+  "tangga": [
+   [
+    100,
+    90
+   ],
+   [
+    107,
+    80
+   ],
+   [
+    115,
+    70
+   ],
+   [
+    122,
+    60
+   ],
+   [
+    130,
+    50
+   ]
+  ],
+  "pilihan": false
+ }
+}

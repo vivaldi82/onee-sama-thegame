@@ -1,0 +1,101 @@
+{
+  "utama": {
+    "potongan": 15,
+    "tetap": 0,
+    "upah": 15,
+    "quest": 200,
+    "hadiah": 20,
+    "acuan": 1000,
+    "global": false,
+    "risiko": 3,
+    "paket": 5,
+    "pilihan": true
+  },
+  "pembanding": {
+    "persen10": {
+      "potongan": 10
+    },
+    "persen20": {
+      "potongan": 20
+    },
+    "tetap10": {
+      "tetap": 10
+    },
+    "upah20": {
+      "upah": 20
+    },
+    "quest100": {
+      "quest": 100
+    },
+    "quest400": {
+      "quest": 400
+    },
+    "quest3000": {
+      "quest": 3000
+    },
+    "hadiah50": {
+      "hadiah": 50
+    },
+    "acuan500": {
+      "acuan": 500
+    },
+    "acuan2000": {
+      "acuan": 2000
+    },
+    "global": {
+      "global": true
+    },
+    "risiko2": {
+      "risiko": 2
+    },
+    "satuan": {
+      "paket": 1
+    },
+    "tanpa": {
+      "pilihan": false
+    }
+  },
+  "latih": [
+    17,
+    43,
+    89,
+    131,
+    211
+  ],
+  "profil": [
+    "kasual",
+    "reguler",
+    "intensif"
+  ],
+  "kasMinimum": 50,
+  "stokBahan": 7,
+  "stokAlat": 2,
+  "cerita": 0.1,
+  "umur": 10,
+  "produk": {
+    "K": [
+      12,
+      20
+    ],
+    "B": [
+      12,
+      30
+    ],
+    "R": [
+      21,
+      20
+    ]
+  },
+  "kosmetik": [
+    200,
+    500,
+    1000
+  ],
+  "minatKosmetik": 0.08,
+  "minatPindah": 0.01,
+  "hargaPindah": 200,
+  "minatToko": 0.1,
+  "proporsiPaket": 0.5,
+  "anggaran50": 500,
+  "ambang": 115
+}

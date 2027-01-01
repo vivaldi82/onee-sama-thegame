@@ -1,0 +1,1673 @@
+{
+ "acuan CR-021": {},
+ "upah 100 potongan 10": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10
+ },
+ "upah 100 potongan 15": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 15
+ },
+ "upah 80 potongan 10": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 10
+ },
+ "upah 80 potongan 15": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 15
+ },
+ "upah 70 potongan 10": {
+  "tangga": [],
+  "upahTetap": 70,
+  "tarifTetap": 10
+ },
+ "upah 70 potongan 15": {
+  "tangga": [],
+  "upahTetap": 70,
+  "tarifTetap": 15
+ },
+ "upah 60 potongan 10": {
+  "tangga": [],
+  "upahTetap": 60,
+  "tarifTetap": 10
+ },
+ "upah 60 potongan 15": {
+  "tangga": [],
+  "upahTetap": 60,
+  "tarifTetap": 15
+ },
+ "upah 50 potongan 10": {
+  "tangga": [],
+  "upahTetap": 50,
+  "tarifTetap": 10
+ },
+ "upah 50 potongan 15": {
+  "tangga": [],
+  "upahTetap": 50,
+  "tarifTetap": 15
+ },
+ "upah 100 potongan 5 rumah": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    200,
+    300,
+    450,
+    650,
+    900,
+    1200,
+    1500
+   ]
+  }
+ },
+ "upah 100 potongan 10 rumah": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    200,
+    300,
+    450,
+    650,
+    900,
+    1200,
+    1500
+   ]
+  }
+ },
+ "upah 80 potongan 5 rumah": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    200,
+    300,
+    450,
+    650,
+    900,
+    1200,
+    1500
+   ]
+  }
+ },
+ "upah 80 potongan 10 rumah": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    200,
+    300,
+    450,
+    650,
+    900,
+    1200,
+    1500
+   ]
+  }
+ },
+ "upah 60 potongan 5 rumah": {
+  "tangga": [],
+  "upahTetap": 60,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    200,
+    300,
+    450,
+    650,
+    900,
+    1200,
+    1500
+   ]
+  }
+ },
+ "upah 60 potongan 10 rumah": {
+  "tangga": [],
+  "upahTetap": 60,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    200,
+    300,
+    450,
+    650,
+    900,
+    1200,
+    1500
+   ]
+  }
+ },
+ "bayar 1x/hari, pot 5": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "kerjaBayar": 1
+ },
+ "bayar 2x/hari, pot 5": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "kerjaBayar": 2
+ },
+ "bayar 1x + koleksi300, pot 5": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "kerjaBayar": 1,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    300
+   ]
+  }
+ },
+ "bayar 2x + koleksi300, pot 5": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "kerjaBayar": 2,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    300
+   ]
+  }
+ },
+ "bayar 1x/hari, pot 10": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "kerjaBayar": 1
+ },
+ "bayar 2x/hari, pot 10": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "kerjaBayar": 2
+ },
+ "bayar 1x + koleksi300, pot 10": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "kerjaBayar": 1,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    300
+   ]
+  }
+ },
+ "bayar 2x + koleksi300, pot 10": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "kerjaBayar": 2,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    300
+   ]
+  }
+ },
+ "bayar 1x/hari, pot 15": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 15,
+  "kerjaBayar": 1
+ },
+ "bayar 2x/hari, pot 15": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 15,
+  "kerjaBayar": 2
+ },
+ "bayar 1x + koleksi300, pot 15": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 15,
+  "kerjaBayar": 1,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    300
+   ]
+  }
+ },
+ "bayar 2x + koleksi300, pot 15": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 15,
+  "kerjaBayar": 2,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    300
+   ]
+  }
+ },
+ "penuh + koleksi300 35%, pot 5": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    300
+   ]
+  }
+ },
+ "penuh + koleksi300 60%, pot 5": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.6,
+   "sisa": 200,
+   "harga": [
+    300
+   ]
+  }
+ },
+ "penuh + koleksi500 60%, pot 5": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.6,
+   "sisa": 200,
+   "harga": [
+    500
+   ]
+  }
+ },
+ "penuh + koleksi300 60% semua suka, pot 5": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.6,
+   "sisa": 200,
+   "harga": [
+    300
+   ]
+  }
+ },
+ "penuh + koleksi300 35%, pot 10": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 200,
+   "harga": [
+    300
+   ]
+  }
+ },
+ "penuh + koleksi300 60%, pot 10": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.6,
+   "sisa": 200,
+   "harga": [
+    300
+   ]
+  }
+ },
+ "penuh + koleksi500 60%, pot 10": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.6,
+   "sisa": 200,
+   "harga": [
+    500
+   ]
+  }
+ },
+ "penuh + koleksi300 60% semua suka, pot 10": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.6,
+   "sisa": 200,
+   "harga": [
+    300
+   ]
+  }
+ },
+ "tangga CR, pot tetap 5": {
+  "tarifTetap": 5
+ },
+ "tangga CR, pot tetap 10": {
+  "tarifTetap": 10
+ },
+ "tangga CR, pot tetap 15": {
+  "tarifTetap": 15
+ },
+ "upah tetap, pot CR": {
+  "tangga": [],
+  "upahTetap": 100
+ },
+ "upah 100 pot 5 katalog 70% x 35%": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 100 pot 5 katalog 70% x 60%": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.6,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 100 pot 5 katalog 100% x 50%": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 100 pot 5 katalog 40% x 50%": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.4,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 100 pot 10 katalog 70% x 35%": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 100 pot 10 katalog 70% x 60%": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.6,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 100 pot 10 katalog 100% x 50%": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 100 pot 10 katalog 40% x 50%": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.4,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 80 pot 5 katalog 70% x 35%": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 80 pot 5 katalog 70% x 60%": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.6,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 80 pot 5 katalog 100% x 50%": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 80 pot 5 katalog 40% x 50%": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.4,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 80 pot 10 katalog 70% x 35%": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 80 pot 10 katalog 70% x 60%": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.6,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 80 pot 10 katalog 100% x 50%": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 80 pot 10 katalog 40% x 50%": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.4,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 60 pot 5 katalog 70% x 35%": {
+  "tangga": [],
+  "upahTetap": 60,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 60 pot 5 katalog 70% x 60%": {
+  "tangga": [],
+  "upahTetap": 60,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.6,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 60 pot 5 katalog 100% x 50%": {
+  "tangga": [],
+  "upahTetap": 60,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 60 pot 5 katalog 40% x 50%": {
+  "tangga": [],
+  "upahTetap": 60,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.4,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 60 pot 10 katalog 70% x 35%": {
+  "tangga": [],
+  "upahTetap": 60,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 60 pot 10 katalog 70% x 60%": {
+  "tangga": [],
+  "upahTetap": 60,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.6,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 60 pot 10 katalog 100% x 50%": {
+  "tangga": [],
+  "upahTetap": 60,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 60 pot 10 katalog 40% x 50%": {
+  "tangga": [],
+  "upahTetap": 60,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.4,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 100 pot CR katalog 70x35": {
+  "tangga": [],
+  "upahTetap": 100,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "upah 100 pot CR katalog 70x60": {
+  "tangga": [],
+  "upahTetap": 100,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.6,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "CR + katalog 70x35": {
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "tangga sampai 70 + katalog 70x35, pot 10": {
+  "tangga": [
+   [
+    100,
+    90
+   ],
+   [
+    110,
+    80
+   ],
+   [
+    120,
+    70
+   ]
+  ],
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 5 ikut 0.8 sisa 150 katalog 50": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 5 ikut 0.8 sisa 400 katalog 50": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.5,
+   "sisa": 400,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 5 ikut 0.8 sisa 400 katalog 100": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.5,
+   "sisa": 400,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 5 ikut 0.9 sisa 150 katalog 50": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 5 ikut 0.9 sisa 400 katalog 50": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.5,
+   "sisa": 400,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 5 ikut 0.9 sisa 400 katalog 100": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.5,
+   "sisa": 400,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 5 ikut 1 sisa 150 katalog 50": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 5 ikut 1 sisa 400 katalog 50": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.5,
+   "sisa": 400,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 5 ikut 1 sisa 400 katalog 100": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.5,
+   "sisa": 400,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 10 ikut 0.8 sisa 150 katalog 50": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 10 ikut 0.8 sisa 400 katalog 50": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.5,
+   "sisa": 400,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 10 ikut 0.8 sisa 400 katalog 100": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.5,
+   "sisa": 400,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 10 ikut 0.9 sisa 150 katalog 50": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 10 ikut 0.9 sisa 400 katalog 50": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.5,
+   "sisa": 400,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 10 ikut 0.9 sisa 400 katalog 100": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.5,
+   "sisa": 400,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 10 ikut 1 sisa 150 katalog 50": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.5,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 10 ikut 1 sisa 400 katalog 50": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.5,
+   "sisa": 400,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  }
+ },
+ "penuh pot 10 ikut 1 sisa 400 katalog 100": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.5,
+   "sisa": 400,
+   "harga": [
+    100,
+    300,
+    600,
+    1200
+   ],
+   "pilih": 1
+  }
+ },
+ "ikut 1 pot 5 upah 100 fest 500x0.95 bonus 450:130": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 500,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 450,
+   "upah": 130
+  }
+ },
+ "ikut 1 pot 5 upah 100 fest 400x0.95 bonus 350:130": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 400,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 350,
+   "upah": 130
+  }
+ },
+ "ikut 1 pot 5 upah 100 fest 600x0.95 bonus 550:130": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 600,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 550,
+   "upah": 130
+  }
+ },
+ "ikut 1 pot 5 upah 80 fest 500x0.95 bonus 450:110": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 500,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 450,
+   "upah": 110
+  }
+ },
+ "ikut 1 pot 10 upah 80 fest 500x0.95 bonus 450:120": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.25,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 500,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 450,
+   "upah": 120
+  }
+ },
+ "ikut 1 pot 5 upah 100 fest 500x0.95 bonus 450:150": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.2,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 500,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 450,
+   "upah": 150
+  }
+ },
+ "ikut 0.9 pot 5 upah 100 fest 500x0.95 bonus 450:130": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 500,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 450,
+   "upah": 130
+  }
+ },
+ "ikut 0.9 pot 5 upah 100 fest 400x0.95 bonus 350:130": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 400,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 350,
+   "upah": 130
+  }
+ },
+ "ikut 0.9 pot 5 upah 100 fest 600x0.95 bonus 550:130": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 600,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 550,
+   "upah": 130
+  }
+ },
+ "ikut 0.9 pot 5 upah 80 fest 500x0.95 bonus 450:110": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 500,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 450,
+   "upah": 110
+  }
+ },
+ "ikut 0.9 pot 10 upah 80 fest 500x0.95 bonus 450:120": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.25,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 500,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 450,
+   "upah": 120
+  }
+ },
+ "ikut 0.9 pot 5 upah 100 fest 500x0.95 bonus 450:150": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.2,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 500,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 450,
+   "upah": 150
+  }
+ },
+ "ikut 0.8 pot 5 upah 100 fest 500x0.95 bonus 450:130": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 500,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 450,
+   "upah": 130
+  }
+ },
+ "ikut 0.8 pot 5 upah 100 fest 400x0.95 bonus 350:130": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 400,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 350,
+   "upah": 130
+  }
+ },
+ "ikut 0.8 pot 5 upah 100 fest 600x0.95 bonus 550:130": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 600,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 550,
+   "upah": 130
+  }
+ },
+ "ikut 0.8 pot 5 upah 80 fest 500x0.95 bonus 450:110": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.35,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 500,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 450,
+   "upah": 110
+  }
+ },
+ "ikut 0.8 pot 10 upah 80 fest 500x0.95 bonus 450:120": {
+  "tangga": [],
+  "upahTetap": 80,
+  "tarifTetap": 10,
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.25,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 500,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 450,
+   "upah": 120
+  }
+ },
+ "ikut 0.8 pot 5 upah 100 fest 500x0.95 bonus 450:150": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.2,
+   "sisa": 150,
+   "harga": [
+    50,
+    100,
+    200,
+    400,
+    800
+   ],
+   "pilih": 1
+  },
+  "festival": {
+   "batas": 500,
+   "minat": 0.95
+  },
+  "bonus": {
+   "batas": 450,
+   "upah": 150
+  }
+ }
+}

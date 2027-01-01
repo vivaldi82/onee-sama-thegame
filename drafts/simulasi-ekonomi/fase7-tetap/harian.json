@@ -1,0 +1,318 @@
+{
+ "harga 75 sisa 300 minat 0.9": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  }
+ },
+ "minat 0.75": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.75,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  }
+ },
+ "suka 0.95": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.95,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  }
+ },
+ "suka 0.9": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  }
+ },
+ "harian 90% besar 0.25 sisa 300": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  },
+  "besar": {
+   "minat": 0.25,
+   "harga": [
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "harian 90% besar 0.5 sisa 300": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  },
+  "besar": {
+   "minat": 0.5,
+   "harga": [
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "harian 90% besar 0.5 sisa 500": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  },
+  "besar": {
+   "minat": 0.5,
+   "harga": [
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 500
+  }
+ },
+ "harian 70% besar 0.25 sisa 300": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  },
+  "besar": {
+   "minat": 0.25,
+   "harga": [
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "harian 70% besar 0.5 sisa 300": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  },
+  "besar": {
+   "minat": 0.5,
+   "harga": [
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "harian 70% besar 0.5 sisa 500": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  },
+  "besar": {
+   "minat": 0.5,
+   "harga": [
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 500
+  }
+ },
+ "harian 50% besar 0.25 sisa 300": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.5,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  },
+  "besar": {
+   "minat": 0.25,
+   "harga": [
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "harian 50% besar 0.5 sisa 300": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.5,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  },
+  "besar": {
+   "minat": 0.5,
+   "harga": [
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "harian 50% besar 0.5 sisa 500": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 0.5,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  },
+  "besar": {
+   "minat": 0.5,
+   "harga": [
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 500
+  }
+ },
+ "harian 100% besar .25": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "rumah": {
+   "suka": 1,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1
+  },
+  "besar": {
+   "minat": 0.25,
+   "harga": [
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ }
+}

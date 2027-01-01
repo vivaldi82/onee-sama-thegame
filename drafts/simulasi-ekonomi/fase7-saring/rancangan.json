@@ -1,0 +1,10 @@
+{
+  "dasar": {"stok": 4},
+  "batas kerja 1x sehari": {"stok": 4, "batas": 1},
+  "upah turun ke 75/50": {"stok": 4, "tangga": [[100, 75], [130, 50]]},
+  "upah turun ke 50/25": {"stok": 4, "tangga": [[100, 50], [130, 25]]},
+  "titipan saja": {"stok": 4, "titip": 0.7},
+  "titipan + 75/50": {"stok": 4, "titip": 0.7, "tangga": [[100, 75], [130, 50]]},
+  "titipan 40% + 75/50": {"stok": 4, "titip": 0.4, "tangga": [[100, 75], [130, 50]]},
+  "titipan 20% + 75/50": {"stok": 4, "titip": 0.2, "tangga": [[100, 75], [130, 50]]}
+}

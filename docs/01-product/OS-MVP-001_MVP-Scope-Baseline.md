@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-MVP-001 |
 | Title | MVP Scope Baseline |
-| Version | 1.2 |
+| Version | 1.3 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-015, CR-016, CR-017 dan CR-020 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-015, CR-016, CR-017, CR-020 dan CR-021 |
 | Approval Date | 2027-01-01 |
 | Related ADR | Tidak ada |
-| Related CR | CR-005 sampai CR-017, CR-020 |
+| Related CR | CR-005 sampai CR-017, CR-020, CR-021 |
 | Supersedes | Tidak ada |
 | Scope freeze | 2026-12-31 |
 
@@ -22,7 +22,7 @@
 
 **Pilihan PO pada 31 Desember.** Pemain mulai di Discord, berdagang lewat pasar dan papan permintaan, lulus ujian 25, lalu melanjutkan profesi sampai level 50. Kelebihan EXP tetap tersimpan. Builder menjual kit untuk kelima profesi tanpa lapak dagang. Situs pemain dan aplikasi Owner tetap masuk. Selama uji, hanya pemilik server yang disetujui PO boleh mengundang bot.
 
-**Pelengkap yang disetujui PO (15:50).** Cerita kerja, hadiah tujuh hari, quest harian, pencapaian dan gelar ujian, praktik, produksi massal terbatas, peningkatan bengkel dan perawatan masuk. Temuan beserta potret, galeri, penggabungan mutu, jual beli langsung, hadiah ulang tahun, event, musim, latihan dan pameran menyusul. Temuan disesuaikan nanti menurut reaksi pemain, dan pemain santai yang bermain sendirian tidak boleh merasa tertinggal. Dari 158 FR, rilis pertama memakai 33 secara utuh dan 67 sebagian. Sebanyak 56 menyusul dan 2 menunggu kondisi lain.
+**Pelengkap yang disetujui PO (15:50).** Cerita kerja, hadiah tujuh hari, quest harian, pencapaian dan gelar ujian, praktik, produksi massal terbatas, peningkatan bengkel dan perawatan masuk. Temuan beserta potret, galeri, penggabungan mutu, jual beli langsung, hadiah ulang tahun, event, musim, latihan dan pameran menyusul. Temuan disesuaikan nanti menurut reaksi pemain, dan pemain santai yang bermain sendirian tidak boleh merasa tertinggal. Titipan harian dan Toko Onee-sama ditambahkan pada 2027-01-01 lewat [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md). Dari 160 FR, rilis pertama memakai 35 secara utuh dan 67 sebagian. Sebanyak 56 menyusul dan 2 menunggu kondisi lain.
 
 **Status pembekuan.** Perubahan aturan yang diperlukan sudah disahkan lewat CR-011, [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) dan CR-013. Tidak ada pertanyaan pemblokir Gate 3 yang tersisa. Dampak umur alat tanpa perbaikan pada ekonomi belum disimulasikan dan diuji di Phase 7. PO membekukan lingkup pada 2026-12-31 lewat Gate 3 ([Gate Log](../00-project/OS-GATE-001_Gate-Log.md)). Tidak ada fitur kandidat yang tersisa. Bonus di server PO ditunda (OQ-012).
 
@@ -37,7 +37,7 @@
 
 ### Acuan dan keputusan
 
-[Charter 1.3](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.9](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.6](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.6](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
+[Charter 1.3](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.10](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.7](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.7](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
 
 | Keputusan | Isi yang masih berlaku |
 |---|---|
@@ -58,7 +58,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 
 | Kelompok | MVP | MVP sebagian | Post-MVP | Future | Jumlah |
 |---|---:|---:|---:|---:|---:|
-| FR | 33 | 67 | 56 | 2 | 158 |
+| FR | 35 | 67 | 56 | 2 | 160 |
 | NFR | 11 | 0 | 0 | 1 | 12 |
 | SEC | 7 | 4 | 0 | 0 | 11 |
 
@@ -69,7 +69,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 | FR-001 | Profil lintas server | MVP | Akun yang sama membawa saldo dan progres ke server lain. Identitas Discord dan SEC-001. |
 | FR-002 | Hitungan kerja | MVP | Praktik memerlukan hitungan dari `work` yang berhasil. FR-004 dan FR-075 menjaga sisa lintas pekan. |
 | FR-003 | Perubahan penawaran praktik | MVP | Pembeli harus menyetujui ulang perubahan biaya praktik. Periksa penawaran FR-077 dan stok FR-075. |
-| FR-004 | Permintaan praktik serentak | MVP | Satu unit hanya membiayai satu praktik. Satukan pembayaran FR-018, tarif FR-020, ikatan FR-026 dan biaya FR-058. |
+| FR-004 | Permintaan praktik serentak | MVP | Satu unit hanya membiayai satu praktik. Satukan pembayaran FR-018, potongan FR-020, ikatan FR-026 dan biaya FR-058. |
 | FR-005 | Riwayat ledger | MVP sebagian | Ledger hanya baca bagi Owner. Tunda skenario cabut peran B3. Tetap uji izin terkini. B5 tetap menolak pemain, tanpa contoh pengelola event. OQ-007 dan SEC-003. |
 | FR-006 | Pengaman perubahan administratif | MVP sebagian | Alasan, dua konfirmasi dan persetujuan Owner tetap wajib. Tunda B5,9 tentang moderator. Uji pencabutan izin sebelum konfirmasi akhir lewat SEC-003. B2 tetap menolak pihak tanpa hak dan koreksi tanpa persetujuan. SEC-004. |
 | FR-007 | Hadiah cerita `work` | MVP sebagian | Pertahankan cerita, ikatan dan penahanan bonus. B3–4 berlaku untuk lima profesi menurut CR-011, B5 tanpa kasus kapasitas. Tunda B10 dan bagian jasa, hadiah antarpemain, gabungan, boss, Mahakarya, galeri dan pameran B11–12. FR-047. |
@@ -85,7 +85,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 | FR-017 | Upah menurut energi dan lisensi | MVP sebagian | Upah menurut energi. B2 tanpa latihan, B3,5 hanya Beginner dan Intermediate karena ujian berikutnya ditunda. FR-070. |
 | FR-018 | Pelunasan dan penyerahan barang | MVP sebagian | Pembayaran dan barang pasar harus berpindah bersama. Tunda B3,6 dan bagian jual beli langsung serta ulang tahun B4–5,7. FR-078. |
 | FR-019 | Saldo yang diperebutkan dan batas penerimaan | MVP sebagian | Jaga saldo bebas dan cegah uang berputar menciptakan hak. B1 hanya pasar, tunda B5 tentang plafon dan cadangan rumah. FR-082. |
-| FR-020 | Penetapan tarif dan penyelesaian lintas pekan | MVP sebagian | Tarif menurut pekan penyelesaian. Tunda B2, B3 tanpa rumah dan lelang, B7 tanpa jasa. Hitung saldo beku dan bayaran tersisih sekali. FR-082. |
+| FR-020 | Potongan tetap dan penyelesaian transaksi | MVP sebagian | Persentase yang sama setiap pekan. B5 tanpa jasa, B7 tanpa lelang dan jual langsung. FR-082 (CR-021). |
 | FR-021 | Uang yang keluar dari ekonomi | MVP sebagian | Pertahankan Toko, pindah profesi, hadiah Owner dan kerusakan tanpa debit. Tunda B2–3,6 serta perbaikan B5,7. FR-040 dan FR-087. |
 | FR-022 | Batas pengaruh tampilan profil | MVP sebagian | Kosmetik profil tanpa manfaat kerja. B2 hanya tampilan aktif, B3 hanya harga, tanpa poin galeri, perabot, rumah atau lawan. FR-109. |
 | FR-023 | Kepemilikan dan perebutan unit | MVP sebagian | Lindungi stok dan perpindahan pasar. B2 tanpa perbaikan, B3 tanpa jual beli langsung, tunda B4. Uji perebutan stok lewat FR-077–078. |
@@ -244,6 +244,8 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 | FR-156 | Kunci barang oleh pemain | MVP | Mencegah barang terjual atau terpakai tanpa sengaja. FR-023 dan FR-078. |
 | FR-157 | Pencarian profil publik | MVP | Pemain menemukan mitra di situs. FR-010. |
 | FR-158 | Keluhan dan sanksi melalui panel | MVP | Owner memutus kasus tanpa akses langsung ke data. FR-006 dan FR-116–118 menurut batas barisnya. Tanpa lelang pada FR-117. |
+| FR-159 | Titipan harian Onee-sama | MVP | Hasil kerja pemain lain tetap terpakai setiap hari. FR-018 dan FR-078 (CR-021). |
+| FR-160 | Toko Onee-sama | MVP | Uang keluar lewat belanja pilihan, tanpa menurunkan upah. Koleksi perlu gambar baru setiap bulan (CR-021). |
 
 ### Mutu layanan
 
@@ -308,7 +310,7 @@ Baca seluruh baris dengan batas yang sama. Semua profesi dan resep yang disebut 
 
 | Jalur | Cara menjaga putaran tanpa fitur tertunda |
 |---|---|
-| Pasar dan tarif | Penjual menyisihkan paket, peminta menyisihkan bayaran. Harga keduanya harus melampaui biaya penuh bahkan pada pekan bebas. Hitung tarif dari semua saldo pemain saat pembukaan atau awal pekan sebelum aksi baru. Hitung saldo beku dan tersisih sekali meski bertumpang tindih. Tanpa cadangan rumah dan tawaran lelang, tidak ada saldo dari dua pos itu. Abaikan hadiah belum terbit. Tampilkan aturan sebelum persetujuan. Pakai tarif pekan penyelesaian sekali dan pertahankan saat diulang. Penarikan atau kedaluwarsa mengembalikan stok atau dana utuh (GAME-063–064, 522–524, 549–550). |
+| Pasar dan potongan | Penjual menyisihkan paket, peminta menyisihkan bayaran. Harga keduanya harus melampaui potongannya. Persentasenya sama setiap pekan dan tampil sebelum persetujuan. Potong sekali saat selesai dan pertahankan saat diulang. Penarikan atau kedaluwarsa mengembalikan stok atau dana utuh (GAME-063–064, 522–524, 549–550). |
 | Praktik | Sesudah quest pemula, pembeli memilih satu unit graf profesi lain dari pemain lain di Discord. Periksa asal, kelayakan, stok global sejenis termasuk unit terpilih, harga dan biaya hitungan saat konfirmasi serta penyelesaian. Bila berubah, batalkan tanpa biaya. Satu transaksi meliputi uang, potongan, unit, hitungan kerja, energi, jeda dan EXP akun. Bahan habis, alat utuh terikat permanen di ruang belajar. Pembelian biasa tidak memberi EXP. Tidak perlu latihan, galeri atau kegagalan produksi (GAME-468–471, 474). |
 | Bengkel | Peningkatan pribadi dan perawatan tetap tersedia lintas profesi tanpa rumah. Pisahkan hitungan per jenis, cabang, tahap dan tingkat. Hanya hasil biasa resep graf masuk hitungan. Pada bengkel maksimal, perawatan yang siap menunggu resep kelompok itu tanpa tambahan biasa. Bila setiap resep selalu memberi tambahan, paket tidak pernah terpakai. Uji T3 pada tiap kelompok di Phase 7 sebelum menetapkan parameter (GAME-345–349). |
 | Pekerjaan massal | Hanya Intermediate untuk resep dasar dan lintas. Jumlah pelaksanaan menentukan biaya, aus, EXP, undian mutu dan urutan bengkel. Satu aksi hanya memakai satu jeda dan satu kesempatan cerita serta menambah satu hitungan per target yang sesuai. Tolak seluruhnya bila tidak cukup. Jangan membuka produksi massal tingkat 1, ujian atau resep tambahan (GAME-344, 464–467). |
@@ -381,6 +383,7 @@ PO menyetujui seluruh baris berikut pada 2026-12-31 15:50, kecuali baris bonus s
 | Moderasi Onee-sama | Masuk untuk penanganan oleh Owner | Terapkan pemeriksaan bukti, keluhan, banding, pembekuan, penangguhan, blokir dan koreksi Bab 21–22. PO menanggung seluruh kasus. Tidak ada dasar untuk membuat Onee-sama menjatuhkan hukuman otomatis. |
 | Pengumuman bot tentang situs | Menyusul | FR-084 sudah memberi tahu pihak transaksi. Pengumuman umum menyusul (OQ-021). |
 | Bonus kecil di server PO (OQ-012) | Menyusul | PO menunda bonus agar angkanya ditentukan dari data uji. Aksi di Discord tetap mencatat ID server. |
+| Titipan dan Toko Onee-sama (OQ-163, OQ-165) | Masuk | Hasil kerja terpakai dan uang keluar tanpa menurunkan upah (CR-021). Set koleksi bulanan berbeda dari kosmetik musiman, yang tetap menyusul. |
 
 ## 7. Technical Scope
 
@@ -415,6 +418,7 @@ Selama pengujian, persetujuan server tidak memberi akses di luar kelompok penguj
 | Situs, panel, undangan, kunci barang dan pencarian | Disahkan lewat CR-012. FR-153 sampai FR-157 memuat kriterianya. |
 | Batas ringan, tanpa Redis, aplikasi Owner terpisah dan waktu saat layanan terputus | Disahkan di Gate 4 lewat CR-014 sampai CR-017. Tidak ada fitur permainan baru. |
 | Halaman keluhan dan sanksi | Fungsinya disahkan lewat CR-012. [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambahkan kriterianya sebagai FR-158. |
+| Potongan tetap, titipan harian dan Toko Onee-sama | Disahkan PO pada 2027-01-01 14:26 lewat [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) sebagai tambahan pada lingkup yang dibekukan. Jadwal dan gambar koleksi bulanan belum ditinjau. |
 | Hak membaca seluruh log (OQ-011) dan daftar tombol fitur (OQ-126) | Terbuka, jatuh tempo sebelum Gate 7. Keduanya tidak memblokir Gate 3. |
 | Penilaian uji (OQ-023) | Terbuka, jatuh tempo sebelum Test Strategy Phase 15. Bila penilaian resmi dipindah ke akhir uji ulang, Charter §Success Criteria diubah lewat CR. |
 
@@ -424,7 +428,7 @@ Penanda lingkup resmi ada di SRS (baris Rilis) dan RTM (kolom Rilis). Bila berbe
 
 | Butir | Hasil | Bukti atau kekurangan |
 |---|---|---|
-| Setiap FR memiliki klasifikasi | Terpenuhi | §2 mencakup 158 FR, 12 NFR dan 11 SEC. MVP sebagian merinci bagian aktif dan sisanya. |
+| Setiap FR memiliki klasifikasi | Terpenuhi | §2 mencakup 160 FR, 12 NFR dan 11 SEC. MVP sebagian merinci bagian aktif dan sisanya. |
 | Tidak ada ketergantungan MVP ke luar MVP | Terpenuhi pada tingkat dokumen | §2–3 memisahkan jalur, dan GDD memuat pengecualian untuk perbaikan, ujian, barang tambahan dan peran staf. Kesetaraan umur alat dibuktikan di Phase 7. |
 | Putaran tertutup dapat dimainkan | Terpenuhi pada tingkat graf | §4 menunjukkan urutan dari stok kosong sampai pengulangan tingkat 1, dengan asumsi eksplisit. Kecukupan ekonomi dan uji pemain belum terbukti. |
 | Out of Scope beralasan | Terpenuhi | [OS-MVP-002](OS-MVP-002_Out-of-Scope-Register.md) memuat alasan dan syarat membuka kembali. |

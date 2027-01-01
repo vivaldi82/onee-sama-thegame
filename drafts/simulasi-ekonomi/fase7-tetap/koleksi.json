@@ -1,0 +1,296 @@
+{
+ "100% ikut, minat setelah 50 0.9": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "minat50": 0.9,
+  "koleksi": {
+   "suka": 1,
+   "minat": 0.8,
+   "maks": 8,
+   "sisa": 300,
+   "harga": 25
+  },
+  "rumah": {
+   "suka": 1,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1,
+   "exp": 50
+  },
+  "besar": {
+   "minat": 0.75,
+   "harga": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "100% ikut, minat setelah 50 0.5": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "minat50": 0.5,
+  "koleksi": {
+   "suka": 1,
+   "minat": 0.8,
+   "maks": 8,
+   "sisa": 300,
+   "harga": 25
+  },
+  "rumah": {
+   "suka": 1,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1,
+   "exp": 50
+  },
+  "besar": {
+   "minat": 0.75,
+   "harga": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "90% ikut, minat setelah 50 0.9": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "minat50": 0.9,
+  "koleksi": {
+   "suka": 0.9,
+   "minat": 0.8,
+   "maks": 8,
+   "sisa": 300,
+   "harga": 25
+  },
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1,
+   "exp": 50
+  },
+  "besar": {
+   "minat": 0.75,
+   "harga": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "90% ikut, minat setelah 50 0.5": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "minat50": 0.5,
+  "koleksi": {
+   "suka": 0.9,
+   "minat": 0.8,
+   "maks": 8,
+   "sisa": 300,
+   "harga": 25
+  },
+  "rumah": {
+   "suka": 0.9,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1,
+   "exp": 50
+  },
+  "besar": {
+   "minat": 0.75,
+   "harga": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "80% ikut, minat setelah 50 0.9": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "minat50": 0.9,
+  "koleksi": {
+   "suka": 0.8,
+   "minat": 0.8,
+   "maks": 8,
+   "sisa": 300,
+   "harga": 25
+  },
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1,
+   "exp": 50
+  },
+  "besar": {
+   "minat": 0.75,
+   "harga": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "80% ikut, minat setelah 50 0.5": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "minat50": 0.5,
+  "koleksi": {
+   "suka": 0.8,
+   "minat": 0.8,
+   "maks": 8,
+   "sisa": 300,
+   "harga": 25
+  },
+  "rumah": {
+   "suka": 0.8,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1,
+   "exp": 50
+  },
+  "besar": {
+   "minat": 0.75,
+   "harga": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "70% ikut, minat setelah 50 0.9": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "minat50": 0.9,
+  "koleksi": {
+   "suka": 0.7,
+   "minat": 0.8,
+   "maks": 8,
+   "sisa": 300,
+   "harga": 25
+  },
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1,
+   "exp": 50
+  },
+  "besar": {
+   "minat": 0.75,
+   "harga": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "70% ikut, minat setelah 50 0.5": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 5,
+  "minat50": 0.5,
+  "koleksi": {
+   "suka": 0.7,
+   "minat": 0.8,
+   "maks": 8,
+   "sisa": 300,
+   "harga": 25
+  },
+  "rumah": {
+   "suka": 0.7,
+   "minat": 0.9,
+   "sisa": 300,
+   "harga": [
+    75
+   ],
+   "harian": 1,
+   "exp": 50
+  },
+  "besar": {
+   "minat": 0.75,
+   "harga": [
+    100,
+    200,
+    400,
+    800,
+    1600,
+    3200,
+    6400
+   ],
+   "sisa": 300
+  }
+ },
+ "tanpa belanja, potongan 15%": {
+  "tangga": [],
+  "upahTetap": 100,
+  "tarifTetap": 15
+ },
+ "CR-021": {}
+}

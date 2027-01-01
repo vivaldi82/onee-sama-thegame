@@ -1,0 +1,2004 @@
+{
+  "beku": {
+    "pilihan": "dua bahan, upah lima langkah",
+    "x": {
+      "potongan": 15,
+      "tetap": 0,
+      "upah": 15,
+      "quest": 200,
+      "hadiah": 20,
+      "acuan": 1000,
+      "global": false,
+      "risiko": 3,
+      "paket": 5,
+      "pilihan": true,
+      "stok": 4,
+      "titip": 0.7,
+      "ongkos": 0,
+      "tangga": [
+        [
+          100,
+          90
+        ],
+        [
+          107,
+          80
+        ],
+        [
+          115,
+          70
+        ],
+        [
+          122,
+          60
+        ],
+        [
+          130,
+          50
+        ]
+      ],
+      "expHarian": 200,
+      "expTitipan": 100,
+      "termurah": false,
+      "jumlah": {
+        "Miner": 2,
+        "Jewelcraft": 2,
+        "Alchemy": 2
+      }
+    },
+    "seeds": [
+      794845820,
+      400274234,
+      618566042,
+      413529240,
+      662765536,
+      390313749,
+      476657417,
+      399529659,
+      214894417,
+      267607242,
+      275876760,
+      358527292,
+      724744391,
+      522682463,
+      374118062,
+      231964361,
+      467530874,
+      366032680,
+      444986841,
+      560596321
+    ],
+    "cari": [
+      45,
+      50,
+      60,
+      65
+    ]
+  },
+  "hasil": {
+    "utama": {
+      "lama": 35,
+      "usulan": 73,
+      "kas": true,
+      "level": true,
+      "lolos": true,
+      "gagal": {
+        "stabil": 29,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 7,
+        "kas": 25,
+        "koreksi": 7
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 9,
+          "usulan": 20
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 3,
+          "usulan": 19
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 15,
+          "usulan": 20
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 8,
+          "usulan": 14
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1147,
+          "rc": 990.6966,
+          "rasio": 1.01425,
+          "bawah10": 3,
+          "rataRasioPasar": 1.10186,
+          "neto": 38.7898
+        },
+        "Blacksmith": {
+          "n": 1203,
+          "rc": 1120.50125,
+          "rasio": 1.14714,
+          "bawah10": 8,
+          "rataRasioPasar": 1.11545,
+          "neto": 37.97113
+        },
+        "Jewelcraft": {
+          "n": 1235,
+          "rc": 932.14332,
+          "rasio": 0.9543,
+          "bawah10": 4,
+          "rataRasioPasar": 0.96817,
+          "neto": 39.59934
+        },
+        "Alchemy": {
+          "n": 1221,
+          "rc": 923.89517,
+          "rasio": 0.94586,
+          "bawah10": 7,
+          "rataRasioPasar": 0.95492,
+          "neto": 40.69284
+        },
+        "Builder": {
+          "n": 1194,
+          "rc": 918.85762,
+          "rasio": 0.9407,
+          "bawah10": 6,
+          "rataRasioPasar": 0.95937,
+          "neto": 44.02128
+        }
+      },
+      "rc": 976.78017,
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 11,
+        "belum": 0
+      },
+      "acakGagal": 31.725,
+      "stabil": {
+        "naik": 6,
+        "turun": 1,
+        "pulih": 25,
+        "baruGagal": 3
+      },
+      "panjang": 1.07882,
+      "top10": 0.45734,
+      "selisih": 0.15907,
+      "terisi": 0.62054,
+      "titipan": {
+        "hadir": 960054,
+        "coba": 669964,
+        "isi": 595755,
+        "ganti": 61,
+        "kosong": 0,
+        "kurang": 7,
+        "mahal": 74202,
+        "dariSisa": 24949,
+        "gabungan": 60231,
+        "duaLot": 130325,
+        "sisa": 23737,
+        "unitBeli": 976082,
+        "exp": 59575500,
+        "unit": 952345
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13398.75,
+        "work": 175141.0375,
+        "onee": 16963,
+        "pasar": 75243.65,
+        "toko": 27516,
+        "kosmetik": 25558.75,
+        "pindah": 1962.5,
+        "ongkos": 0
+      },
+      "sha256": "3962698c6bb0470357455c9ae80e1bea51f8cde05d1ce7a7653bdf4a6f463fa8"
+    },
+    "isi20": {
+      "lama": 8,
+      "usulan": 0,
+      "kas": true,
+      "level": true,
+      "lolos": false,
+      "gagal": {
+        "stabil": 60,
+        "panjang": 46,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 31,
+        "putar": 0,
+        "mampu": 0,
+        "level": 18,
+        "kas": 22,
+        "koreksi": 80
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 1,
+          "usulan": 0
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 3,
+          "usulan": 0
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 0,
+          "usulan": 0
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 4,
+          "usulan": 0
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1159,
+          "rc": 1636.66264,
+          "rasio": 1.00059,
+          "bawah10": 6,
+          "rataRasioPasar": 1.00852,
+          "neto": 33.51687
+        },
+        "Blacksmith": {
+          "n": 1170,
+          "rc": 2134.08803,
+          "rasio": 1.30469,
+          "bawah10": 3,
+          "rataRasioPasar": 1.33842,
+          "neto": 32.89233
+        },
+        "Jewelcraft": {
+          "n": 1255,
+          "rc": 1439.95219,
+          "rasio": 0.88033,
+          "bawah10": 5,
+          "rataRasioPasar": 0.88977,
+          "neto": 33.51997
+        },
+        "Alchemy": {
+          "n": 1236,
+          "rc": 1551.19498,
+          "rasio": 0.94834,
+          "bawah10": 6,
+          "rataRasioPasar": 0.92878,
+          "neto": 34.444
+        },
+        "Builder": {
+          "n": 1180,
+          "rc": 1437.31102,
+          "rasio": 0.87871,
+          "bawah10": 9,
+          "rataRasioPasar": 0.86546,
+          "neto": 41.4867
+        }
+      },
+      "rc": 1635.70317,
+      "awal": {
+        "n": 2400,
+        "hari": 11,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 14,
+        "belum": 0
+      },
+      "acakGagal": 19.455,
+      "stabil": {
+        "naik": 80,
+        "turun": 0,
+        "pulih": 0,
+        "baruGagal": 20
+      },
+      "panjang": 1.51119,
+      "top10": 0.35658,
+      "selisih": 0.27696,
+      "terisi": 0.1619,
+      "titipan": {
+        "hadir": 960054,
+        "coba": 192060,
+        "isi": 155432,
+        "ganti": 0,
+        "kosong": 0,
+        "kurang": 0,
+        "mahal": 36628,
+        "dariSisa": 4339,
+        "gabungan": 8180,
+        "duaLot": 20902,
+        "sisa": 15755,
+        "unitBeli": 265793,
+        "exp": 15543200,
+        "unit": 250038
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13395.25,
+        "work": 190035.3125,
+        "onee": 16960.5,
+        "pasar": 39820.175,
+        "toko": 16860.25,
+        "kosmetik": 29640,
+        "pindah": 1920,
+        "ongkos": 0
+      },
+      "sha256": "13c2e4788417fd6380a175952d3260abc5d9ab9f6ef0db98e63490eae6b8dd5e"
+    },
+    "isi40": {
+      "lama": 37,
+      "usulan": 33,
+      "kas": true,
+      "level": true,
+      "lolos": false,
+      "gagal": {
+        "stabil": 12,
+        "panjang": 1,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 3,
+        "putar": 0,
+        "mampu": 0,
+        "level": 12,
+        "kas": 27,
+        "koreksi": 46
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 12,
+          "usulan": 2
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 4,
+          "usulan": 16
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 11,
+          "usulan": 3
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 10,
+          "usulan": 12
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1145,
+          "rc": 1336.63231,
+          "rasio": 1.06183,
+          "bawah10": 4,
+          "rataRasioPasar": 1.10559,
+          "neto": 35.83355
+        },
+        "Blacksmith": {
+          "n": 1187,
+          "rc": 1570.74221,
+          "rasio": 1.24781,
+          "bawah10": 5,
+          "rataRasioPasar": 1.24025,
+          "neto": 35.14225
+        },
+        "Jewelcraft": {
+          "n": 1255,
+          "rc": 1116.16733,
+          "rasio": 0.88669,
+          "bawah10": 5,
+          "rataRasioPasar": 0.90772,
+          "neto": 36.12955
+        },
+        "Alchemy": {
+          "n": 1234,
+          "rc": 1146.38331,
+          "rasio": 0.91069,
+          "bawah10": 8,
+          "rataRasioPasar": 0.90914,
+          "neto": 37.42573
+        },
+        "Builder": {
+          "n": 1179,
+          "rc": 1138.66158,
+          "rasio": 0.90456,
+          "bawah10": 10,
+          "rataRasioPasar": 0.89381,
+          "neto": 41.81214
+        }
+      },
+      "rc": 1258.804,
+      "awal": {
+        "n": 2400,
+        "hari": 10,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 12.5,
+        "belum": 0
+      },
+      "acakGagal": 24.615,
+      "stabil": {
+        "naik": 46,
+        "turun": 0,
+        "pulih": 5,
+        "baruGagal": 39
+      },
+      "panjang": 1.24343,
+      "top10": 0.40412,
+      "selisih": 0.19323,
+      "terisi": 0.33645,
+      "titipan": {
+        "hadir": 960054,
+        "coba": 382596,
+        "isi": 323011,
+        "ganti": 0,
+        "kosong": 0,
+        "kurang": 0,
+        "mahal": 59585,
+        "dariSisa": 12022,
+        "gabungan": 26417,
+        "duaLot": 61001,
+        "sisa": 22103,
+        "unitBeli": 539633,
+        "exp": 32301100,
+        "unit": 517530
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13398.75,
+        "work": 178778.3875,
+        "onee": 16963,
+        "pasar": 57911.3,
+        "toko": 21896.25,
+        "kosmetik": 27720,
+        "pindah": 1977.5,
+        "ongkos": 0
+      },
+      "sha256": "3f336a32e2a2f2e6004a94d831a216f57b16b9c4c238d4ceda11e3f387dc268e"
+    },
+    "isi55": {
+      "lama": 35,
+      "usulan": 75,
+      "kas": true,
+      "level": true,
+      "lolos": true,
+      "gagal": {
+        "stabil": 14,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 12,
+        "kas": 30,
+        "koreksi": 5
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 10,
+          "usulan": 19
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 3,
+          "usulan": 20
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 14,
+          "usulan": 18
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 8,
+          "usulan": 18
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1156,
+          "rc": 1109.31661,
+          "rasio": 1.04188,
+          "bawah10": 4,
+          "rataRasioPasar": 1.0771,
+          "neto": 37.38491
+        },
+        "Blacksmith": {
+          "n": 1200,
+          "rc": 1238.8175,
+          "rasio": 1.1635,
+          "bawah10": 8,
+          "rataRasioPasar": 1.1438,
+          "neto": 36.62736
+        },
+        "Jewelcraft": {
+          "n": 1230,
+          "rc": 1001.84553,
+          "rasio": 0.94094,
+          "bawah10": 5,
+          "rataRasioPasar": 0.98311,
+          "neto": 37.75976
+        },
+        "Alchemy": {
+          "n": 1232,
+          "rc": 986.40503,
+          "rasio": 0.92644,
+          "bawah10": 8,
+          "rataRasioPasar": 0.92974,
+          "neto": 39.12396
+        },
+        "Builder": {
+          "n": 1182,
+          "rc": 991.45854,
+          "rasio": 0.93118,
+          "bawah10": 9,
+          "rataRasioPasar": 0.9448,
+          "neto": 42.80412
+        }
+      },
+      "rc": 1064.72933,
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 11,
+        "belum": 0
+      },
+      "acakGagal": 28.44,
+      "stabil": {
+        "naik": 5,
+        "turun": 0,
+        "pulih": 14,
+        "baruGagal": 5
+      },
+      "panjang": 1.10993,
+      "top10": 0.43647,
+      "selisih": 0.16965,
+      "terisi": 0.47716,
+      "titipan": {
+        "hadir": 960054,
+        "coba": 527364,
+        "isi": 458099,
+        "ganti": 0,
+        "kosong": 0,
+        "kurang": 0,
+        "mahal": 69265,
+        "dariSisa": 18401,
+        "gabungan": 42794,
+        "duaLot": 94295,
+        "sisa": 23640,
+        "unitBeli": 756276,
+        "exp": 45809900,
+        "unit": 732636
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13397.5,
+        "work": 174962.5875,
+        "onee": 16963,
+        "pasar": 68917.1375,
+        "toko": 24771.25,
+        "kosmetik": 26522.5,
+        "pindah": 1920,
+        "ongkos": 0
+      },
+      "sha256": "ae48ceecc5992d386c9b8b96db47304f2cbe2894652f7c33fd62aeacbaff89a5"
+    },
+    "termurah": {
+      "lama": 14,
+      "usulan": 20,
+      "kas": true,
+      "level": true,
+      "lolos": false,
+      "gagal": {
+        "stabil": 14,
+        "panjang": 4,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 26,
+        "putar": 0,
+        "mampu": 0,
+        "level": 19,
+        "kas": 36,
+        "koreksi": 58
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 3,
+          "usulan": 0
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 4,
+          "usulan": 11
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 4,
+          "usulan": 0
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 3,
+          "usulan": 9
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1168,
+          "rc": 1006.47089,
+          "rasio": 0.7685,
+          "bawah10": 15,
+          "rataRasioPasar": 0.7789,
+          "neto": 40.1703
+        },
+        "Blacksmith": {
+          "n": 1162,
+          "rc": 1968.02668,
+          "rasio": 1.50271,
+          "bawah10": 5,
+          "rataRasioPasar": 1.56674,
+          "neto": 36.39939
+        },
+        "Jewelcraft": {
+          "n": 1263,
+          "rc": 1110.39747,
+          "rasio": 0.84786,
+          "bawah10": 10,
+          "rataRasioPasar": 0.87043,
+          "neto": 46.56002
+        },
+        "Alchemy": {
+          "n": 1226,
+          "rc": 1401.52692,
+          "rasio": 1.07016,
+          "bawah10": 5,
+          "rataRasioPasar": 1.07426,
+          "neto": 46.91828
+        },
+        "Builder": {
+          "n": 1181,
+          "rc": 1079.40898,
+          "rasio": 0.8242,
+          "bawah10": 14,
+          "rataRasioPasar": 0.83245,
+          "neto": 42.33101
+        }
+      },
+      "rc": 1309.6485,
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 12,
+        "belum": 0
+      },
+      "acakGagal": 25.425,
+      "stabil": {
+        "naik": 58,
+        "turun": 0,
+        "pulih": 3,
+        "baruGagal": 47
+      },
+      "panjang": 1.29397,
+      "top10": 0.40967,
+      "selisih": 0.27082,
+      "terisi": 0.5683,
+      "titipan": {
+        "hadir": 960054,
+        "coba": 669964,
+        "isi": 545596,
+        "ganti": 11,
+        "kosong": 0,
+        "kurang": 4,
+        "mahal": 124364,
+        "dariSisa": 11239,
+        "gabungan": 28659,
+        "duaLot": 123192,
+        "sisa": 6876,
+        "unitBeli": 878143,
+        "exp": 54559600,
+        "unit": 871267
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13399,
+        "work": 172045.875,
+        "onee": 16963,
+        "pasar": 56218.3625,
+        "toko": 13153.75,
+        "kosmetik": 27465,
+        "pindah": 1947.5,
+        "ongkos": 0
+      },
+      "sha256": "256bf1a7cb6e1a1f2e4d0ca7c864717d0a09b49061bdbf5206de0b017229be91"
+    },
+    "praktik": {
+      "lama": 21,
+      "usulan": 70,
+      "kas": false,
+      "level": true,
+      "lolos": false,
+      "gagal": {
+        "stabil": 35,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 5,
+        "kas": 38,
+        "koreksi": 10
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 2,
+          "usulan": 20
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 4,
+          "usulan": 17
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 10,
+          "usulan": 19
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 5,
+          "usulan": 14
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1179,
+          "rc": 881.5106,
+          "rasio": 0.91232,
+          "bawah10": 5,
+          "rataRasioPasar": 0.94736,
+          "neto": 38.17
+        },
+        "Blacksmith": {
+          "n": 1232,
+          "rc": 651.05682,
+          "rasio": 0.67381,
+          "bawah10": 27,
+          "rataRasioPasar": 0.66204,
+          "neto": 36.30333
+        },
+        "Jewelcraft": {
+          "n": 1198,
+          "rc": 998.47162,
+          "rasio": 1.03337,
+          "bawah10": 3,
+          "rataRasioPasar": 1.06683,
+          "neto": 39.71306
+        },
+        "Alchemy": {
+          "n": 1201,
+          "rc": 1230.49042,
+          "rasio": 1.2735,
+          "bawah10": 1,
+          "rataRasioPasar": 1.30524,
+          "neto": 40.03123
+        },
+        "Builder": {
+          "n": 1190,
+          "rc": 1077.29412,
+          "rasio": 1.11495,
+          "bawah10": 4,
+          "rataRasioPasar": 1.12176,
+          "neto": 44.38859
+        }
+      },
+      "rc": 966.2285,
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 11,
+        "belum": 0
+      },
+      "acakGagal": 32.505,
+      "stabil": {
+        "naik": 10,
+        "turun": 0,
+        "pulih": 29,
+        "baruGagal": 4
+      },
+      "panjang": 1.06974,
+      "top10": 0.4717,
+      "selisih": 0.21163,
+      "terisi": 0.6313,
+      "titipan": {
+        "hadir": 960054,
+        "coba": 669964,
+        "isi": 606085,
+        "ganti": 160,
+        "kosong": 0,
+        "kurang": 66,
+        "mahal": 63813,
+        "dariSisa": 26537,
+        "gabungan": 62110,
+        "duaLot": 121660,
+        "sisa": 24746,
+        "unitBeli": 992087,
+        "exp": 60608500,
+        "unit": 967341
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13398.75,
+        "work": 174850.2125,
+        "onee": 16963,
+        "pasar": 73498.2875,
+        "toko": 29356.75,
+        "kosmetik": 25861.25,
+        "pindah": 2027.5,
+        "ongkos": 0
+      },
+      "sha256": "8f85716f3be3f287d9bc610869e1d34f4b441acae321397e25d1f27b03b495e5"
+    },
+    "tanpa": {
+      "lama": 44,
+      "usulan": 76,
+      "kas": true,
+      "level": true,
+      "lolos": true,
+      "gagal": {
+        "stabil": 8,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 11,
+        "kas": 26,
+        "koreksi": 4
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 12,
+          "usulan": 20
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 4,
+          "usulan": 20
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 18,
+          "usulan": 16
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 10,
+          "usulan": 20
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1200,
+          "rc": 1167.55333,
+          "rasio": 1.00437,
+          "bawah10": 3,
+          "rataRasioPasar": 1.04023,
+          "neto": 37.27227
+        },
+        "Blacksmith": {
+          "n": 1200,
+          "rc": 1233.3325,
+          "rasio": 1.06096,
+          "bawah10": 8,
+          "rataRasioPasar": 1.05016,
+          "neto": 36.74157
+        },
+        "Jewelcraft": {
+          "n": 1200,
+          "rc": 1148.2775,
+          "rasio": 0.98779,
+          "bawah10": 2,
+          "rataRasioPasar": 0.99608,
+          "neto": 38.72319
+        },
+        "Alchemy": {
+          "n": 1200,
+          "rc": 1158.955,
+          "rasio": 0.99698,
+          "bawah10": 5,
+          "rataRasioPasar": 0.99648,
+          "neto": 40.43881
+        },
+        "Builder": {
+          "n": 1200,
+          "rc": 1104.22417,
+          "rasio": 0.9499,
+          "bawah10": 9,
+          "rataRasioPasar": 0.91705,
+          "neto": 42.47346
+        }
+      },
+      "rc": 1162.4685,
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 11,
+        "belum": 0
+      },
+      "acakGagal": 22.715,
+      "stabil": {
+        "naik": 4,
+        "turun": 0,
+        "pulih": 8,
+        "baruGagal": 4
+      },
+      "panjang": 1.09477,
+      "top10": 0.42462,
+      "selisih": 0.16023,
+      "terisi": 0.62803,
+      "titipan": {
+        "hadir": 960054,
+        "coba": 669964,
+        "isi": 602942,
+        "ganti": 27,
+        "kosong": 0,
+        "kurang": 0,
+        "mahal": 67022,
+        "dariSisa": 25844,
+        "gabungan": 61838,
+        "duaLot": 135102,
+        "sisa": 24655,
+        "unitBeli": 988686,
+        "exp": 60294200,
+        "unit": 964031
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13399,
+        "work": 151334.4625,
+        "onee": 16963,
+        "pasar": 89696.975,
+        "toko": 0,
+        "kosmetik": 0,
+        "pindah": 0,
+        "ongkos": 0
+      },
+      "sha256": "48f06686feff0bb8640fd10b209700d9761b45548b853fc2762e2a858c92f1eb"
+    },
+    "akun": {
+      "lama": 35,
+      "usulan": 73,
+      "kas": true,
+      "level": true,
+      "lolos": true,
+      "gagal": {
+        "stabil": 23,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 5,
+        "kas": 35,
+        "koreksi": 7
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 9,
+          "usulan": 20
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 1,
+          "usulan": 15
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 17,
+          "usulan": 19
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 8,
+          "usulan": 19
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1176,
+          "rc": 1048.55697,
+          "rasio": 1.0515,
+          "bawah10": 6,
+          "rataRasioPasar": 1.08117,
+          "neto": 40.52753
+        },
+        "Blacksmith": {
+          "n": 1191,
+          "rc": 1162.93115,
+          "rasio": 1.1662,
+          "bawah10": 4,
+          "rataRasioPasar": 1.21859,
+          "neto": 39.12826
+        },
+        "Jewelcraft": {
+          "n": 1181,
+          "rc": 1012.18374,
+          "rasio": 1.01503,
+          "bawah10": 9,
+          "rataRasioPasar": 1.03355,
+          "neto": 40.3521
+        },
+        "Alchemy": {
+          "n": 1232,
+          "rc": 905.01948,
+          "rasio": 0.90756,
+          "bawah10": 10,
+          "rataRasioPasar": 0.92792,
+          "neto": 42.31874
+        },
+        "Builder": {
+          "n": 1220,
+          "rc": 864.48033,
+          "rasio": 0.86691,
+          "bawah10": 10,
+          "rataRasioPasar": 0.84823,
+          "neto": 44.85323
+        }
+      },
+      "rc": 997.19883,
+      "awal": {
+        "n": 2160,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 284,
+        "hari": 11,
+        "belum": 0
+      },
+      "acakGagal": 36.205,
+      "stabil": {
+        "naik": 7,
+        "turun": 0,
+        "pulih": 19,
+        "baruGagal": 3
+      },
+      "panjang": 1.0474,
+      "top10": 0.50787,
+      "selisih": 0.15172,
+      "terisi": 0.62068,
+      "titipan": {
+        "hadir": 865594,
+        "coba": 603986,
+        "isi": 537253,
+        "ganti": 276,
+        "kosong": 0,
+        "kurang": 18,
+        "mahal": 66715,
+        "dariSisa": 21979,
+        "gabungan": 53943,
+        "duaLot": 121262,
+        "sisa": 21374,
+        "unitBeli": 881006,
+        "exp": 53725300,
+        "unit": 859632
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13399.25,
+        "work": 173770.675,
+        "onee": 16963,
+        "pasar": 76376.525,
+        "toko": 24888,
+        "kosmetik": 23781.25,
+        "pindah": 1792.5,
+        "ongkos": 0
+      },
+      "utama": 3300.5277,
+      "reguler": 1503.79032,
+      "sha256": "adf32f2fa6203fb2ac69c8d55df65d357a717dc0de37583484d3bc2b42af539f"
+    },
+    "isi45": {
+      "lama": 40,
+      "usulan": 54,
+      "kas": true,
+      "level": true,
+      "lolos": false,
+      "gagal": {
+        "stabil": 11,
+        "panjang": 1,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 1,
+        "putar": 0,
+        "mampu": 0,
+        "level": 12,
+        "kas": 28,
+        "koreksi": 24
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 13,
+          "usulan": 8
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 4,
+          "usulan": 18
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 13,
+          "usulan": 10
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 10,
+          "usulan": 18
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1156,
+          "rc": 1237.91782,
+          "rasio": 1.04713,
+          "bawah10": 3,
+          "rataRasioPasar": 1.0877,
+          "neto": 36.43522
+        },
+        "Blacksmith": {
+          "n": 1185,
+          "rc": 1436.87511,
+          "rasio": 1.21542,
+          "bawah10": 5,
+          "rataRasioPasar": 1.20172,
+          "neto": 35.80546
+        },
+        "Jewelcraft": {
+          "n": 1249,
+          "rc": 1078.86229,
+          "rasio": 0.91258,
+          "bawah10": 5,
+          "rataRasioPasar": 0.93823,
+          "neto": 36.83823
+        },
+        "Alchemy": {
+          "n": 1232,
+          "rc": 1085.74269,
+          "rasio": 0.9184,
+          "bawah10": 8,
+          "rataRasioPasar": 0.91639,
+          "neto": 37.91714
+        },
+        "Builder": {
+          "n": 1178,
+          "rc": 1081.80645,
+          "rasio": 0.91507,
+          "bawah10": 10,
+          "rataRasioPasar": 0.9147,
+          "neto": 42.2541
+        }
+      },
+      "rc": 1182.20533,
+      "awal": {
+        "n": 2400,
+        "hari": 10,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 12,
+        "belum": 0
+      },
+      "acakGagal": 26.17,
+      "stabil": {
+        "naik": 24,
+        "turun": 0,
+        "pulih": 8,
+        "baruGagal": 21
+      },
+      "panjang": 1.19072,
+      "top10": 0.41698,
+      "selisih": 0.1827,
+      "terisi": 0.38384,
+      "titipan": {
+        "hadir": 960054,
+        "coba": 431308,
+        "isi": 368508,
+        "ganti": 0,
+        "kosong": 0,
+        "kurang": 0,
+        "mahal": 62800,
+        "dariSisa": 14123,
+        "gabungan": 31841,
+        "duaLot": 71660,
+        "sisa": 22893,
+        "unitBeli": 612644,
+        "exp": 36850800,
+        "unit": 589751
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13397.75,
+        "work": 176767.0125,
+        "onee": 16963,
+        "pasar": 61367.15,
+        "toko": 23131.25,
+        "kosmetik": 27555,
+        "pindah": 1922.5,
+        "ongkos": 0
+      },
+      "sha256": "615bb3485121d4f2b48094971a671db7c5bbc23288eb4a4de4109043b59bfbbf"
+    },
+    "isi50": {
+      "lama": 40,
+      "usulan": 73,
+      "kas": true,
+      "level": true,
+      "lolos": true,
+      "gagal": {
+        "stabil": 14,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 11,
+        "kas": 26,
+        "koreksi": 7
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 13,
+          "usulan": 18
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 3,
+          "usulan": 19
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 15,
+          "usulan": 20
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 9,
+          "usulan": 16
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1143,
+          "rc": 1187.27209,
+          "rasio": 1.05934,
+          "bawah10": 3,
+          "rataRasioPasar": 1.11869,
+          "neto": 36.85879
+        },
+        "Blacksmith": {
+          "n": 1197,
+          "rc": 1365.66332,
+          "rasio": 1.21851,
+          "bawah10": 6,
+          "rataRasioPasar": 1.19064,
+          "neto": 36.22669
+        },
+        "Jewelcraft": {
+          "n": 1244,
+          "rc": 1028.80305,
+          "rasio": 0.91795,
+          "bawah10": 3,
+          "rataRasioPasar": 0.94743,
+          "neto": 37.29436
+        },
+        "Alchemy": {
+          "n": 1240,
+          "rc": 999.80968,
+          "rasio": 0.89208,
+          "bawah10": 9,
+          "rataRasioPasar": 0.88188,
+          "neto": 38.60273
+        },
+        "Builder": {
+          "n": 1176,
+          "rc": 1031.66497,
+          "rasio": 0.9205,
+          "bawah10": 10,
+          "rataRasioPasar": 0.91979,
+          "neto": 42.42212
+        }
+      },
+      "rc": 1120.764,
+      "awal": {
+        "n": 2400,
+        "hari": 10,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 12,
+        "belum": 0
+      },
+      "acakGagal": 26.515,
+      "stabil": {
+        "naik": 7,
+        "turun": 0,
+        "pulih": 13,
+        "baruGagal": 6
+      },
+      "panjang": 1.14882,
+      "top10": 0.42588,
+      "selisih": 0.17194,
+      "terisi": 0.43011,
+      "titipan": {
+        "hadir": 960054,
+        "coba": 479880,
+        "isi": 412928,
+        "ganti": 0,
+        "kosong": 0,
+        "kurang": 0,
+        "mahal": 66952,
+        "dariSisa": 16179,
+        "gabungan": 37489,
+        "duaLot": 82948,
+        "sisa": 23243,
+        "unitBeli": 684167,
+        "exp": 41292800,
+        "unit": 660924
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13398.25,
+        "work": 175696.6125,
+        "onee": 16963,
+        "pasar": 65522.6125,
+        "toko": 23872.5,
+        "kosmetik": 26997.5,
+        "pindah": 1940,
+        "ongkos": 0
+      },
+      "sha256": "3ab6eed73c83eb76884061e440bd841fb115c93dcda01a875f5386a6ff20977e"
+    },
+    "isi60": {
+      "lama": 29,
+      "usulan": 76,
+      "kas": true,
+      "level": true,
+      "lolos": true,
+      "gagal": {
+        "stabil": 24,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 10,
+        "kas": 29,
+        "koreksi": 4
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 9,
+          "usulan": 20
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 2,
+          "usulan": 19
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 11,
+          "usulan": 20
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 7,
+          "usulan": 17
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1139,
+          "rc": 1093.08077,
+          "rasio": 1.06643,
+          "bawah10": 4,
+          "rataRasioPasar": 1.1312,
+          "neto": 37.93381
+        },
+        "Blacksmith": {
+          "n": 1210,
+          "rc": 1148.71653,
+          "rasio": 1.12071,
+          "bawah10": 7,
+          "rataRasioPasar": 1.11273,
+          "neto": 37.10113
+        },
+        "Jewelcraft": {
+          "n": 1228,
+          "rc": 970.7785,
+          "rasio": 0.94711,
+          "bawah10": 5,
+          "rataRasioPasar": 0.97505,
+          "neto": 38.42024
+        },
+        "Alchemy": {
+          "n": 1243,
+          "rc": 958.20837,
+          "rasio": 0.93484,
+          "bawah10": 6,
+          "rataRasioPasar": 0.93306,
+          "neto": 39.65064
+        },
+        "Builder": {
+          "n": 1180,
+          "rc": 959.16695,
+          "rasio": 0.93578,
+          "bawah10": 11,
+          "rataRasioPasar": 0.93753,
+          "neto": 43.1162
+        }
+      },
+      "rc": 1024.992,
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 11,
+        "belum": 0
+      },
+      "acakGagal": 29.625,
+      "stabil": {
+        "naik": 4,
+        "turun": 0,
+        "pulih": 23,
+        "baruGagal": 3
+      },
+      "panjang": 1.08845,
+      "top10": 0.44513,
+      "selisih": 0.16069,
+      "terisi": 0.52499,
+      "titipan": {
+        "hadir": 960054,
+        "coba": 575062,
+        "isi": 504015,
+        "ganti": 0,
+        "kosong": 0,
+        "kurang": 0,
+        "mahal": 71047,
+        "dariSisa": 20549,
+        "gabungan": 48874,
+        "duaLot": 106043,
+        "sisa": 23732,
+        "unitBeli": 829955,
+        "exp": 50401500,
+        "unit": 806223
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13398.75,
+        "work": 173949.75,
+        "onee": 16963,
+        "pasar": 70785.675,
+        "toko": 25695.5,
+        "kosmetik": 26243.75,
+        "pindah": 1927.5,
+        "ongkos": 0
+      },
+      "sha256": "9870282410902381980cece578b8c863ed74c68681a2793d842eb09422649358"
+    },
+    "isi65": {
+      "lama": 32,
+      "usulan": 78,
+      "kas": true,
+      "level": true,
+      "lolos": true,
+      "gagal": {
+        "stabil": 24,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 12,
+        "kas": 27,
+        "koreksi": 2
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 9,
+          "usulan": 19
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 2,
+          "usulan": 19
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 12,
+          "usulan": 20
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 9,
+          "usulan": 20
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1154,
+          "rc": 1031.7383,
+          "rasio": 1.03603,
+          "bawah10": 4,
+          "rataRasioPasar": 1.11316,
+          "neto": 38.49747
+        },
+        "Blacksmith": {
+          "n": 1205,
+          "rc": 1121.01245,
+          "rasio": 1.12567,
+          "bawah10": 9,
+          "rataRasioPasar": 1.11224,
+          "neto": 37.59233
+        },
+        "Jewelcraft": {
+          "n": 1231,
+          "rc": 951.43786,
+          "rasio": 0.95539,
+          "bawah10": 3,
+          "rataRasioPasar": 0.96967,
+          "neto": 38.93793
+        },
+        "Alchemy": {
+          "n": 1234,
+          "rc": 925.36953,
+          "rasio": 0.92922,
+          "bawah10": 4,
+          "rataRasioPasar": 0.932,
+          "neto": 40.16147
+        },
+        "Builder": {
+          "n": 1176,
+          "rc": 952.8716,
+          "rasio": 0.95683,
+          "bawah10": 9,
+          "rataRasioPasar": 0.97156,
+          "neto": 43.59432
+        }
+      },
+      "rc": 995.85817,
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 11,
+        "belum": 0
+      },
+      "acakGagal": 30.47,
+      "stabil": {
+        "naik": 2,
+        "turun": 0,
+        "pulih": 22,
+        "baruGagal": 0
+      },
+      "panjang": 1.07988,
+      "top10": 0.45749,
+      "selisih": 0.16002,
+      "terisi": 0.57377,
+      "titipan": {
+        "hadir": 960054,
+        "coba": 622622,
+        "isi": 550853,
+        "ganti": 11,
+        "kosong": 0,
+        "kurang": 5,
+        "mahal": 71764,
+        "dariSisa": 22611,
+        "gabungan": 54710,
+        "duaLot": 117808,
+        "sisa": 23671,
+        "unitBeli": 903895,
+        "exp": 55085300,
+        "unit": 880224
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13398.5,
+        "work": 174547,
+        "onee": 16963,
+        "pasar": 73232.425,
+        "toko": 26692.25,
+        "kosmetik": 25957.5,
+        "pindah": 1962.5,
+        "ongkos": 0
+      },
+      "sha256": "735ad6bb639fe45e847ca0e5954eeca307677be54ef689f75b840d4bf8a4e29d"
+    },
+    "asal70": {
+      "lama": 28,
+      "usulan": 70,
+      "kas": true,
+      "level": true,
+      "lolos": false,
+      "gagal": {
+        "stabil": 33,
+        "panjang": 0,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 0,
+        "putar": 0,
+        "mampu": 0,
+        "level": 10,
+        "kas": 32,
+        "koreksi": 10
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 7,
+          "usulan": 18
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 2,
+          "usulan": 18
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 14,
+          "usulan": 20
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 5,
+          "usulan": 14
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1155,
+          "rc": 991.08918,
+          "rasio": 1.01528,
+          "bawah10": 4,
+          "rataRasioPasar": 1.0834,
+          "neto": 38.99633
+        },
+        "Blacksmith": {
+          "n": 1203,
+          "rc": 1090.27515,
+          "rasio": 1.11689,
+          "bawah10": 9,
+          "rataRasioPasar": 1.10637,
+          "neto": 38.08041
+        },
+        "Jewelcraft": {
+          "n": 1241,
+          "rc": 944.81869,
+          "rasio": 0.96788,
+          "bawah10": 4,
+          "rataRasioPasar": 0.98332,
+          "neto": 39.51816
+        },
+        "Alchemy": {
+          "n": 1214,
+          "rc": 940.36326,
+          "rasio": 0.96332,
+          "bawah10": 6,
+          "rataRasioPasar": 0.98333,
+          "neto": 40.81373
+        },
+        "Builder": {
+          "n": 1187,
+          "rc": 915.40691,
+          "rasio": 0.93775,
+          "bawah10": 11,
+          "rataRasioPasar": 0.94555,
+          "neto": 44.0329
+        }
+      },
+      "rc": 976.16967,
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 11,
+        "belum": 0
+      },
+      "acakGagal": 31.455,
+      "stabil": {
+        "pulih": 27,
+        "baruGagal": 4
+      },
+      "panjang": 1.07726,
+      "top10": 0.46033,
+      "selisih": 0.15615,
+      "terisi": 0.622,
+      "titipan": {
+        "hadir": 960054,
+        "coba": 669964,
+        "isi": 597153,
+        "ganti": 68,
+        "kosong": 0,
+        "mahal": 72811,
+        "dariSisa": 24938,
+        "sisa": 23841,
+        "unitBeli": 978457,
+        "exp": 59715300,
+        "unit": 954616
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13398.5,
+        "work": 174859,
+        "onee": 16963,
+        "pasar": 74823.975,
+        "toko": 27437.25,
+        "kosmetik": 25831.25,
+        "pindah": 2020,
+        "ongkos": 0
+      },
+      "sha256": "9e9ca530dca01aa756825938f9014456cfb9575e10ab90e54905ee1bebd63527"
+    },
+    "asalMurah": {
+      "lama": 17,
+      "usulan": 24,
+      "kas": true,
+      "level": true,
+      "lolos": false,
+      "gagal": {
+        "stabil": 17,
+        "panjang": 5,
+        "builder": 0,
+        "lain": 0,
+        "marjin": 0,
+        "selisih": 17,
+        "putar": 0,
+        "mampu": 0,
+        "level": 21,
+        "kas": 36,
+        "koreksi": 55
+      },
+      "kelompok": [
+        {
+          "size": 50,
+          "minat": 0.25,
+          "lama": 9,
+          "usulan": 1
+        },
+        {
+          "size": 50,
+          "minat": 0.65,
+          "lama": 3,
+          "usulan": 15
+        },
+        {
+          "size": 100,
+          "minat": 0.25,
+          "lama": 2,
+          "usulan": 0
+        },
+        {
+          "size": 100,
+          "minat": 0.65,
+          "lama": 3,
+          "usulan": 8
+        }
+      ],
+      "profesi": {
+        "Miner": {
+          "n": 1161,
+          "rc": 1030.50646,
+          "rasio": 0.79148,
+          "bawah10": 11,
+          "rataRasioPasar": 0.81867,
+          "neto": 39.66805
+        },
+        "Blacksmith": {
+          "n": 1165,
+          "rc": 1948.3691,
+          "rasio": 1.49645,
+          "bawah10": 5,
+          "rataRasioPasar": 1.5481,
+          "neto": 36.35071
+        },
+        "Jewelcraft": {
+          "n": 1271,
+          "rc": 1110.65224,
+          "rasio": 0.85304,
+          "bawah10": 9,
+          "rataRasioPasar": 0.86607,
+          "neto": 45.62553
+        },
+        "Alchemy": {
+          "n": 1219,
+          "rc": 1411.35767,
+          "rasio": 1.08399,
+          "bawah10": 7,
+          "rataRasioPasar": 1.07901,
+          "neto": 46.25823
+        },
+        "Builder": {
+          "n": 1184,
+          "rc": 1025.0228,
+          "rasio": 0.78727,
+          "bawah10": 17,
+          "rataRasioPasar": 0.79624,
+          "neto": 42.3571
+        }
+      },
+      "rc": 1301.9965,
+      "awal": {
+        "n": 2400,
+        "hari": 9,
+        "belum": 0
+      },
+      "baru": {
+        "n": 320,
+        "hari": 12,
+        "belum": 0
+      },
+      "acakGagal": 24.625,
+      "stabil": {
+        "pulih": 6,
+        "baruGagal": 44
+      },
+      "panjang": 1.30043,
+      "top10": 0.40565,
+      "selisih": 0.25451,
+      "terisi": 0.57857,
+      "titipan": {
+        "hadir": 960054,
+        "coba": 669964,
+        "isi": 555457,
+        "ganti": 10,
+        "kosong": 0,
+        "mahal": 114507,
+        "dariSisa": 17959,
+        "sisa": 12578,
+        "unitBeli": 901288,
+        "exp": 55545700,
+        "unit": 888710
+      },
+      "arus": {
+        "quest": 19191,
+        "hadiah": 13398,
+        "work": 172304.1125,
+        "onee": 16963,
+        "pasar": 55079.875,
+        "toko": 15225.75,
+        "kosmetik": 27508.75,
+        "pindah": 1915,
+        "ongkos": 0
+      },
+      "sha256": "832b4f7296c5ab22b1ece93441f79232027d64fb96efbe372d985c433dcd1e6c"
+    }
+  }
+}

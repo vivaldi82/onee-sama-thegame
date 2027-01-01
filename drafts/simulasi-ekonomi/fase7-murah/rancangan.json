@@ -1,0 +1,167 @@
+{
+ "TASK-073": {},
+ "TASK-073, termurah": {
+  "termurah": true
+ },
+ "tahap diminta": {
+  "minta": [
+   1,
+   1,
+   1
+  ]
+ },
+ "tahap diminta, termurah": {
+  "minta": [
+   1,
+   1,
+   1
+  ],
+  "termurah": true
+ },
+ "tahap diminta, potongan dua langkah": {
+  "minta": [
+   1,
+   1,
+   1
+  ],
+  "tarif": [
+   [
+    105,
+    10
+   ],
+   [
+    115,
+    15
+   ]
+  ]
+ },
+ "tahap diminta, potongan dua langkah, termurah": {
+  "minta": [
+   1,
+   1,
+   1
+  ],
+  "tarif": [
+   [
+    105,
+    10
+   ],
+   [
+    115,
+    15
+   ]
+  ],
+  "termurah": true
+ },
+ "tahap diminta, potongan dua langkah, praktik untung": {
+  "minta": [
+   1,
+   1,
+   1
+  ],
+  "tarif": [
+   [
+    105,
+    10
+   ],
+   [
+    115,
+    15
+   ]
+  ],
+  "praktikBebas": true
+ },
+ "tahap diminta, potongan dua langkah, termurah dan praktik untung": {
+  "minta": [
+   1,
+   1,
+   1
+  ],
+  "tarif": [
+   [
+    105,
+    10
+   ],
+   [
+    115,
+    15
+   ]
+  ],
+  "termurah": true,
+  "praktikBebas": true
+ },
+ "tahap diminta, potongan dua langkah, isi 50%": {
+  "minta": [
+   1,
+   1,
+   1
+  ],
+  "tarif": [
+   [
+    105,
+    10
+   ],
+   [
+    115,
+    15
+   ]
+  ],
+  "titip": 0.5
+ },
+ "tahap diminta, potongan dua langkah, isi 50%, termurah": {
+  "minta": [
+   1,
+   1,
+   1
+  ],
+  "tarif": [
+   [
+    105,
+    10
+   ],
+   [
+    115,
+    15
+   ]
+  ],
+  "titip": 0.5,
+  "termurah": true
+ },
+ "tahap diminta, potongan dua langkah, isi 40%, termurah": {
+  "minta": [
+   1,
+   1,
+   1
+  ],
+  "tarif": [
+   [
+    105,
+    10
+   ],
+   [
+    115,
+    15
+   ]
+  ],
+  "titip": 0.4,
+  "termurah": true
+ },
+ "tahap diminta, potongan dua langkah, tanpa belanja pilihan": {
+  "minta": [
+   1,
+   1,
+   1
+  ],
+  "tarif": [
+   [
+    105,
+    10
+   ],
+   [
+    115,
+    15
+   ]
+  ],
+  "pilihan": false
+ }
+}
