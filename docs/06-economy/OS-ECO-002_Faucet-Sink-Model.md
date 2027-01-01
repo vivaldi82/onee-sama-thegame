@@ -2,19 +2,19 @@
 |---|---|
 | Document ID | OS-ECO-002 |
 | Title | Faucet & Sink Model |
-| Version | 0.4 |
+| Version | 0.5 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-010 |
-| Related CR | CR-005, CR-011, CR-012, CR-017 |
+| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021 |
 | Supersedes | — |
 
 # Faucet & Sink Model
 
-> TASK-070 membantah asumsi 36% di §2. Dalam simulasi 180 hari, 76% energi dipakai untuk `work`, karena pasar tidak membutuhkan lebih banyak barang dan sisa energi menjadi upah. Uang keluar hanya sekitar 25% dari uang masuk. Perbandingan di §4 karena itu terlalu baik dan tidak dipakai lagi sampai OQ-163 diputuskan.
+> TASK-070 membantah asumsi 36% di §2. Dalam simulasi 180 hari, 76% energi dipakai untuk `work`, karena pasar tidak membutuhkan lebih banyak barang dan sisa energi menjadi upah. Uang keluar hanya sekitar 25% dari uang masuk. Perbandingan di §4 karena itu terlalu baik dan tidak dipakai lagi sampai OQ-163 diputuskan. OQ-163 sudah diputuskan. Arus menurut draf kedua CR-021 ada di §4.1.
 
 Hitungan uang masuk dan keluar pada rilis pertama, dalam Rosa Coins. Inventaris aturannya ada di [OS-GDD-003](../02-gdd/OS-GDD-003_Source-Sink-Inventory.md). Nilai kandidat berasal dari [OS-ECO-001](OS-ECO-001_Economy-Design-Document.md).
 
@@ -77,6 +77,19 @@ Pada upah 20, uang yang masuk jauh melebihi yang keluar setelah kebanyakan pemai
 
 Tidak ada sumber uang tanpa penyerap: uang dari semua sumber dapat dibelanjakan di pasar, dan pasar memotongnya. Seorang pemain yang hanya `work` dan tidak pernah menjual tetap menumpuk uang. Lihat ECO-101.
 
+## 4.1 Arus menurut draf kedua CR-021
+
+Rata-rata per pemain per pekan, dalam RC, dihitung Claude dari 10 pasar berisi 100 pemain selama 180 hari dengan calon TASK-077 (pembeli acak, lima benih, dua minat praktik). Pembeli termurah memberi angka yang hampir sama.
+
+| Masuk | RC | Keluar | RC |
+|---|---:|---|---:|
+| `work` | 138 | Bekal, koleksi dan hiasan | 111 |
+| Quest pemula | 11 | Potongan pasar 5% | 27 |
+| Permintaan Onee-sama | 10 | Barang umum Toko | 16 |
+| Hadiah tujuh hari | 8 | Biaya pindah | 1 |
+
+Sisanya menjadi saldo pemain. Titipan memindahkan sekitar 220 RC per pemain per pekan ke pemain lain dan hanya potongannya yang keluar. Penyerap terbesar bersifat sukarela, sehingga minat belanja menentukan keseimbangan.
+
 ## 5. Sumber tersembunyi
 
 | ID | Jalur | Akibat | Penahan yang diusulkan | Uji |
@@ -85,8 +98,8 @@ Tidak ada sumber uang tanpa penyerap: uang dari semua sumber dapat dibelanjakan 
 | ECO-102 | Akun baru mengambil modal awal lalu memindahkannya | 340 per akun, sekali | Modal kecil dan cair bertahap | TASK-070 |
 | ECO-103 | Paket besar untuk memperkecil potongan tetap | Penyerap utama hampir hilang | Potongan persentase | TASK-070 |
 | ECO-104 | Satu pembelian mahal menaikkan acuan hadiah permintaan Onee-sama | Hadiah minimum ikut naik | Nilai tengah, sedikitnya 3 penjual dan 3 pembeli | TASK-071 |
-| ECO-105 | Akun tambahan menaikkan jumlah pemain aktif agar pekan bebas potongan | Potongan hilang satu pekan untuk semua | Hitung akun yang sudah menyelesaikan quest pemula dan bekerja sedikitnya 3 hari | TASK-071 |
-| ECO-106 | Menunda penyelesaian penjualan sampai pekan bebas | Potongan berkurang | Tarif baru diketahui saat pekan dibuka | TASK-071 |
+| ECO-105 | Akun tambahan menaikkan jumlah pemain aktif agar pekan bebas potongan | Potongan hilang satu pekan untuk semua | Gugur bila CR-021 disahkan, karena potongan tetap setiap pekan | TASK-071 |
+| ECO-106 | Menunda penyelesaian penjualan sampai pekan bebas | Potongan berkurang | Gugur bila CR-021 disahkan, karena potongan tetap setiap pekan | TASK-071 |
 | ECO-107 | Barang Toko atau barang cerita dijual kembali di atas harga beli | Untung tanpa kerja | `HARGA_SISTEM` di atas harga wajar dan jatah harian | TASK-071 |
 | ECO-108 | Kit, bengkel dan perawatan digabung sehingga bahan bertambah tanpa biaya | Barang membanjir | Kit memberi bahan terikat, tambahan bengkel dihitung per 16 unit | TASK-071 |
 
@@ -94,5 +107,6 @@ Tidak ada sumber uang tanpa penyerap: uang dari semua sumber dapat dibelanjakan 
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.5 | 2027-01-01 | Arus menurut draf kedua CR-021. ECO-105 dan ECO-106 gugur pada potongan tetap |
 | 0.4 | 2027-01-01 | Asumsi pemakaian energi dibantah TASK-070 |
 | 0.3 | 2026-12-31 | Draf awal, tiga profil dan delapan sumber tersembunyi |

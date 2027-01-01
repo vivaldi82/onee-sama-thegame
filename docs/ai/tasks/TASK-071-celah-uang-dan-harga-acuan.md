@@ -5,7 +5,7 @@
 - Dikerjakan oleh: Codex (GPT-6.3-Astra)
 - Reasoning effort: xhigh (Playbook Phase 7 §I, deteksi sumber tersembunyi)
 - Skill: karpathy-guidelines, antislop, antislop-copywriting untuk laporan
-- Status: Ditahan sampai TASK-077 selesai. Claude menyesuaikan rancangan dasarnya dengan draf kedua CR-021 sebelum tugas ini dijalankan
+- Status: Ready. Disesuaikan 2027-01-01 dengan draf kedua CR-021 dan hasil TASK-077
 
 ## Fase dan batas
 Fase aktif: Phase 7 dalam jendela desain bersama. "Phase 7: Menulis angka ekonomi di kode atau konfigurasi, menjanjikan besaran reward" dilarang sebelum selesai.
@@ -20,15 +20,22 @@ Mencari jalur yang menghasilkan uang atau barang tanpa kerja sepadan, lalu memil
 - `docs/02-gdd/09-recipe.md` GAME-344 sampai GAME-349, `06-job.md` GAME-232 sampai GAME-238, `12-progression.md` GAME-468 sampai GAME-471
 - `drafts/simulasi-ekonomi/untung-minimal/simulasi.mjs`
 - `docs/15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md`
-- `drafts/simulasi-ekonomi/titipan-tahap/HASIL.md` (hasil TASK-074), beserta `beku.json` dan `model.mjs` di folder yang sama
-- `drafts/simulasi-ekonomi/fase7-praktik/README.md` (EXP praktik dengan alat)
+- `drafts/simulasi-ekonomi/toko-onee-sama/HASIL.md` (hasil TASK-077), beserta `beku.json`, `model.mjs` dan `periksa.mjs` di folder yang sama
 
 ## Batasan
 - Hanya sistem rilis pertama. Jual beli langsung, lelang dan gambling tidak termasuk.
 - Bagian 1, telaah: periksa ECO-101 sampai ECO-108 dan cari jalur lain, terutama gabungan dua sistem. Untuk tiap jalur tulis langkahnya, hasil per akun per minggu, penahan yang ada, dan perubahan terkecil yang menutupnya. Nyatakan juga jalur yang diperiksa dan terbukti aman.
-- Anggap CR-021 berlaku dengan angka pada `titipan-tahap/beku.json` dan EXP praktik alat 1,5 kali. Telaah juga jalur pada titipan dan upah menyesuaikan: akun tambahan yang membeli barang akun utama untuk titipan, barang yang diserahkan dua kali, penggelembungan jumlah pemain aktif agar upah tetap 100% (gabungkan dengan ECO-105), serta menahan atau memindahkan uang menjelang pembukaan pekan.
-- Telaah juga dua jalur dari calon TASK-074: mengosongkan atau menahan penawaran satu tahap agar tahap lain diterima (GAME-707), dan akun tambahan yang membeli alat akun utama untuk praktik.
-- Pada TASK-074, saldo akun utama yang dibantu akun tambahan rata-rata 2.982 dibanding 1.502 pada akun pembanding. Uraikan asal selisih itu (upah akun tambahan, quest pemula, hadiah tujuh hari, titipan atau praktik) dengan skenario `akun` yang sudah ada, lalu beri perubahan terkecil yang menurunkannya. Bedakan akibat akun tambahan dari perbedaan kebiasaan bermain kedua kelompok.
+- Anggap draf kedua CR-021 berlaku dengan angka pada `toko-onee-sama/beku.json`. CR itu mungkin belum disahkan saat tugas ini berjalan. Periksa statusnya dan sebutkan di Hasil. Upah selalu penuh dan potongan tetap 5%, sehingga ECO-105 dan ECO-106 diduga gugur. Pastikan dugaan itu.
+- Telaah jalur berikut dengan cara yang sama seperti ECO-101 sampai ECO-108:
+  1. Akun tambahan membeli barang akun utama untuk titipannya.
+  2. Akun tambahan membeli alat akun utama untuk praktik, dengan EXP 1,5 kali.
+  3. Barang diserahkan dua kali, atau kembali kepada pembuatnya setelah berpindah akun.
+  4. Penawaran satu profesi atau tahap ditahan atau diborong agar GAME-707 atau GAME-708 membuka pilihan yang lebih murah.
+  5. Pindah profesi, pergantian hari atau dua permintaan bersamaan dipakai untuk mendapat lebih dari satu titipan atau bekal per hari.
+  6. Paket bernilai kecil atau harga yang dipecah dipakai untuk mengurangi potongan 5% yang dibulatkan ke atas.
+  7. Koleksi, hiasan atau EXP dari bekal dipindahkan, dijual atau dikembalikan menjadi uang, termasuk lewat transaksi yang dibatalkan.
+- Pada skenario `akun` TASK-077, akun utama yang dibantu akun tambahan menyimpan rata-rata 416 RC dibanding 269 RC pada pemain reguler. Uraikan asal selisih itu (upah akun tambahan, quest pemula, hadiah tujuh hari, titipan atau praktik), lalu beri perubahan terkecil yang menurunkannya. Bedakan akibat akun tambahan dari perbedaan kebiasaan bermain kedua kelompok. Hitung juga seluruh kekayaan yang mengalir ke akun utama, bukan hanya saldo akhir, karena akun utama juga berbelanja di Toko.
+- PO menolak upah yang turun dan potongan yang naik (10:35). Jangan mengusulkan keduanya sebagai penutup celah. Untuk setiap usulan tulis juga akibatnya bagi pemain biasa.
 - Bagian 2, uji kecil: bandingkan rata-rata 20 penjualan, nilai tengah 20 penjualan, dan nilai tengah dengan sedikitnya 3 penjual dan 3 pembeli. Uji satu, tiga dan sebelas pembelian seharga 10 kali lipat. Laporkan perubahan harga acuan dan biaya bagi pelakunya. Uji juga barang yang jarang terjual, dengan 3 dan 8 penjualan dalam riwayat.
 - Di luar penguraian skenario `akun`, jangan menjalankan ulang simulasi pasar penuh.
 - Ini telaah perlindungan untuk permainan milik PO sendiri. Jangan mengubah GDD, SRS, OS-ECO atau register.
@@ -40,7 +47,7 @@ Mencari jalur yang menghasilkan uang atau barang tanpa kerja sepadan, lalu memil
 
 ## Kriteria selesai
 - [ ] ECO-101 sampai ECO-108 masing-masing dinyatakan tertutup, terbuka atau keliru, dengan alasan
-- [ ] Enam jalur CR-021 dan selisih akun utama dinilai dengan cara yang sama
+- [ ] Ketujuh jalur CR-021 dan selisih akun utama dinilai dengan cara yang sama
 - [ ] Setiap jalur baru merujuk ID aturan GDD
 - [ ] Uji harga acuan memberi hasil sama saat diulang
 - [ ] Teks entri HANDOFF ditulis di Hasil brief ini. HANDOFF diperbarui Claude

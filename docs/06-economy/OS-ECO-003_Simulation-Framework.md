@@ -2,7 +2,7 @@
 |---|---|
 | Document ID | OS-ECO-003 |
 | Title | Economy Simulation Framework |
-| Version | 0.9.1 |
+| Version | 0.9.2 |
 | Status | Draft |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
@@ -127,7 +127,20 @@ PO menolak upah yang turun (10:35), lalu memilih upah dan potongan tetap dengan 
 
 Lulus bila sedikitnya 72 dari 80 pasar memenuhi syarat per pasar dan kedua syarat gabungan terpenuhi. Claude mengusulkan ukuran ini setelah hasil terlihat. Batas goyangan lebih longgar daripada OQ-164 (10%), sedangkan batas jangka panjang lebih ketat daripada §4 (1,5). Angka menurut syarat lama, gabungan dan penuh (OQ-164) tetap dilaporkan.
 
-[Hitungan ringan](../../drafts/simulasi-ekonomi/fase7-tetap/README.md) dengan harga yang memakai potongan 5%: 43 / 51 / 7 menurut ketiga cara lama dan 77 menurut OQ-166, bila 90% pemain berbelanja. TASK-077 mengujinya.
+[Hitungan ringan](../../drafts/simulasi-ekonomi/fase7-tetap/README.md) dengan harga yang memakai potongan 5%: 43 / 51 / 7 menurut ketiga cara lama dan 77 menurut OQ-166, bila 90% pemain berbelanja.
+
+### Hasil TASK-077
+
+[TASK-077](../../drafts/simulasi-ekonomi/toko-onee-sama/HASIL.md) lulus menurut OQ-166 pada keempat skenario wajib. Batasnya 72 dari 80 pasar.
+
+| Skenario | Lama | Gabungan | OQ-164 | OQ-166 |
+|---|---:|---:|---:|---:|
+| Acak | 37 | 47 | 14 | 75 |
+| Termurah | 41 | 56 | 12 | 79 |
+| Praktik demi keuntungan sendiri | 43 | 52 | 14 | 78 |
+| Praktik itu dan termurah | 49 | 59 | 13 | 79 |
+
+Menurut ketiga cara lama rancangan ini tidak lulus. Bila hanya 80% pemain berbelanja dan minat turun separuh setelah level 50, 59 pasar lulus. Rancangan tahan terhadap salah satu keadaan itu, tetapi tidak terhadap keduanya sekaligus.
 
 ## 6. Tugas
 
@@ -137,7 +150,7 @@ Lulus bila sedikitnya 72 dari 80 pasar memenuhi syarat per pasar dan kedua syara
 4. [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md): titipan dengan tahap yang diminta. Selesai, lulus menurut OQ-164.
 5. [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md): celah uang dan harga acuan.
 6. [TASK-075](../ai/tasks/TASK-075-uji-praktik-alat.md): EXP praktik dengan alat. Dibatalkan, pertanyaannya masuk TASK-077.
-7. [TASK-077](../ai/tasks/TASK-077-uji-toko-onee-sama.md): uji penuh draf kedua CR-021.
+7. [TASK-077](../ai/tasks/TASK-077-uji-toko-onee-sama.md): uji penuh draf kedua CR-021. Selesai, lulus menurut OQ-166.
 
 Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk dan tidak meramalkan perilaku pemain. Semua angka diperiksa lagi pada masa uji pemain.
 
@@ -145,6 +158,7 @@ Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9.2 | 2027-01-01 | Hasil TASK-077 |
 | 0.9.1 | 2027-01-01 | Draf kedua CR-021, keputusan PO atas OQ-166 dan TASK-077 |
 | 0.9 | 2027-01-01 | Hasil TASK-074 dan TASK-075 |
 | 0.8 | 2027-01-01 | Keputusan PO atas OQ-164 |

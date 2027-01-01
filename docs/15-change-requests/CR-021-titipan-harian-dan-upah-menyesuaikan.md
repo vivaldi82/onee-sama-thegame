@@ -12,18 +12,25 @@
 | Affected Documents | OS-GDD-001 sampai OS-GDD-003, Bab 02, 12 dan 18, OS-SRS-001 (FR-017, FR-020, FR-068, FR-103, FR-104 dan satu FR baru), OS-RTM-001, OS-SRS-002, OS-MVP-001, `docs/09-ux/`. |
 | Affected Requirements | GAME-059, GAME-063, GAME-064, GAME-444, GAME-445. Aturan baru: GAME-706 sampai GAME-715. |
 | Database Impact | Jenis ledger baru untuk bekal, koleksi dan hiasan (OS-DB-001 §4.2). Koleksi memerlukan tingkat per pemain dan benda. Titipan memerlukan satu catatan per pemain dan hari dengan profesi yang diminta, unit yang diserahkan dan klaimnya. Rancangan rinci mengikuti setelah CR disetujui. |
-| Economy Impact | Lihat Hasil penyaringan. Uji penuh terakhir ada di [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md). |
+| Economy Impact | Lihat Hasil uji penuh. Uji terakhir ialah [TASK-077](../ai/tasks/TASK-077-uji-toko-onee-sama.md). |
 | Security Impact | Satu titipan per akun per hari, sekali bayar. Akun tambahan dapat memakai titipan untuk membeli barang akun utama, tetapi titipan tidak memberi uang. |
 | Migration Required | Tidak ada. Belum ada implementasi. |
 | Player Communication | Belum ada rilis. Harga, jatah dan pergantian set perlu terlihat di Toko. |
-| Decision | Proposed. PO memilih arahnya pada 2027-01-01 09:25 UTC+9 lewat kartu: "Titipan harian dan upah menyesuaikan". Teks di bawah belum disetujui. |
+| Decision | Proposed. Arah draf kedua dipilih PO pada 2027-01-01 10:51 dan 11:05 UTC+9. Teks di bawah belum disetujui. |
 | Decision Date | — |
 | Related ADR | ADR-010, ADR-011 |
 | Implemented In | — |
 
-TASK-072 meluluskan 10 dari 40 pasar. Setelah itu jumlah barang pada GAME-706 diubah. TASK-073 menguji perubahan itu. Setelahnya tahap yang diminta dan potongan dua langkah ditambahkan. [TASK-074](../ai/tasks/TASK-074-uji-tahap-diminta.md) menguji rancangan itu dan memenuhi syarat OQ-164.
+PO menolak draf pertama pada 2027-01-01 10:35 karena upah dapat turun sementara potongan pasar naik. Draf kedua ini mengikuti pilihan PO sesudahnya: upah penuh, potongan tetap 5% dan belanja berguna (10:51, OQ-163), lalu EXP dan benda koleksi (11:05, OQ-165).
 
-Pada 2027-01-01 10:35 PO menolak upah yang turun bersama potongan pasar yang naik (GAME-063 dan GAME-066) dan meminta cara lain. Bagian itu akan diganti. Pada 10:51 PO memilih upah penuh, potongan tetap 5% dan barang berguna untuk dibeli. Hasil penyaringannya ada di [fase7-tetap](../../drafts/simulasi-ekonomi/fase7-tetap/README.md) dan belum lulus. Pada 11:05 PO memilih EXP dan benda koleksi sebagai hadiah titipan dan barang harian (OQ-165).
+## Yang dirasakan pemain
+
+- **Upah.** `work` selalu dibayar penuh, 10 RC per energi untuk Beginner dan 15 untuk Intermediate. Keadaan ekonomi tidak mengubahnya.
+- **Potongan pasar.** Penjual membayar 5% dari setiap penjualan. Barang 60 RC dipotong 3 RC. Besarnya sama setiap pekan. Pekan bebas potongan pada aturan sekarang hilang.
+- **Titipan.** Sekali sehari Onee-sama meminta barang buatan pemain lain. Dalam simulasi, harganya biasanya sekitar 60 RC, atau empat kali `work` seorang Intermediate (80% titipan antara 30 dan 96 RC). Uangnya sampai ke pemain yang membuat barang itu setelah potongan. Pemberi titipan mendapat EXP dan benda koleksi, tanpa uang. Titipan boleh dilewati tanpa hukuman.
+- **Toko Onee-sama.** Bekal belajar untuk EXP, benda koleksi bulanan yang dipilih sendiri, dan hiasan profil. Semuanya pilihan. Koleksi dan hiasan hanya mengubah tampilan.
+
+Angka 60 RC dihitung Claude dari 20 pasar berisi 100 pemain pada calon TASK-077, hari 90 dan seterusnya.
 
 ## Perubahan teks
 
@@ -65,7 +72,22 @@ Koleksi dipilih, tidak diundi, supaya tidak menjadi bentuk judi (OQ-003). Benda 
 
 Kandidat uji: potongan 5%, `EXP_TITIPAN` 100, `HARGA_BEKAL` 75, `EXP_BEKAL` 50, `HARGA_KOLEKSI` 25, `JATAH_KOLEKSI` 8, hiasan 100 sampai 6.400 RC. Quest harian memberi 200 EXP.
 
-Hasil draf kedua ada di [fase7-tetap](../../drafts/simulasi-ekonomi/fase7-tetap/README.md): dari 80 pasar, 43 lulus menurut syarat lama, 51 gabungan dan 7 menurut OQ-164, bila 90% pemain berbelanja. Batasnya 72. PO mengganti ukuran kestabilan pada 11:09 (OQ-166), dan menurut ukuran itu 77 lulus. [TASK-077](../ai/tasks/TASK-077-uji-toko-onee-sama.md) mengujinya sebelum PO menilai teks ini.
+## Hasil uji penuh
+
+[TASK-077](../../drafts/simulasi-ekonomi/toko-onee-sama/HASIL.md) (Codex) menguji teks ini pada 80 pasar per skenario. Batasnya 72. Claude mengulangnya dengan hasil identik. Ukuran OQ-166 menentukan kelulusan. PO memilihnya sebelum uji ini, tetapi Claude mengusulkannya setelah hasil hitungan ringan terlihat.
+
+| Cara pemain bertindak | Lama | Gabungan | OQ-164 | OQ-166 (menentukan) |
+|---|---:|---:|---:|---:|
+| Memilih barang acak | 37 | 47 | 14 | **75** |
+| Memilih barang termurah | 41 | 56 | 12 | **79** |
+| Praktik demi keuntungan sendiri | 43 | 52 | 14 | **78** |
+| Praktik itu dan barang termurah | 49 | 59 | 13 | **79** |
+| 80% berbelanja, minat turun separuh setelah level 50 | 19 | 29 | 6 | 59, tidak lulus |
+| 70% berbelanja, minat turun separuh setelah level 50 | 13 | 21 | 2 | 51, tidak lulus |
+
+Draf ini tidak lulus menurut ketiga cara lama. Saldo terendah per akun profesi 0,88 kali rata-rata (batas 0,75), sedikitnya 96% produksi Builder laku secara rata-rata, dan 10% akun terkaya memegang sekitar 21% uang.
+
+Pada [benih lain](../ai/tasks/TASK-077-uji-toko-onee-sama.md), rancangan tetap lulus bila hanya peserta belanja yang turun ke 80% atau hanya minat yang turun separuh.
 
 Bagian berikut mencatat uji draf pertama.
 
@@ -92,7 +114,7 @@ Uang hampir berhenti menumpuk (hari 180/60 menjadi 1,21), tetapi saldo Alchemy, 
 
 ## Setelah TASK-074
 
-[TASK-074](../../drafts/simulasi-ekonomi/titipan-tahap/HASIL.md) menguji seluruh teks di atas kecuali tambahan GAME-445. Batas lulus 72 dari 80 pasar.
+[TASK-074](../../drafts/simulasi-ekonomi/titipan-tahap/HASIL.md) menguji draf pertama tanpa tambahan GAME-445. Batas lulus 72 dari 80 pasar.
 
 | Pemain memilih barang | Syarat lama | Gabungan saja | Usulan penuh, pilihan PO (OQ-164) |
 |---|---:|---:|---:|
@@ -101,12 +123,12 @@ Uang hampir berhenti menumpuk (hari 180/60 menjadi 1,21), tetapi saldo Alchemy, 
 
 Rancangan ini tidak lulus menurut syarat lama. Saldo per akun tiap profesi sedikitnya 0,84 kali rata-rata pada kedua baris.
 
-Bila pemain memilih praktik demi keuntungan sendiri, saldo Blacksmith hanya 0,63 sampai 0,74 kali rata-rata, di bawah batas 0,75. Tambahan GAME-445 menaikkannya menjadi 1,12 pada [hitungan ringan](../../drafts/simulasi-ekonomi/fase7-praktik/README.md). [TASK-075](../ai/tasks/TASK-075-uji-praktik-alat.md) memeriksanya dengan benih baru.
+Bila pemain memilih praktik demi keuntungan sendiri, saldo Blacksmith hanya 0,63 sampai 0,74 kali rata-rata, di bawah batas 0,75. Tambahan GAME-445 menaikkannya menjadi 1,12 pada [hitungan ringan](../../drafts/simulasi-ekonomi/fase7-praktik/README.md). TASK-077 memastikannya pada draf kedua.
 
 ## Risiko
 
-- Rancangan bergantung pada belanja pemain. Bila hanya 80% yang berbelanja dan minat turun separuh setelah level 50, 70 dari 80 pasar lulus menurut OQ-166, di bawah batas 72. Kebiasaan pemain nyata belum diketahui.
-- Koleksi memerlukan gambar baru setiap bulan.
-- Draf kedua dan tambahan GAME-445 belum diuji Codex.
-- Akun utama yang dibantu akun tambahan menyimpan hampir dua kali saldo pembanding pada draf pertama. TASK-071 memeriksanya setelah disesuaikan.
+- Rancangan bergantung pada belanja pemain. Bila hanya 80% yang berbelanja dan minat turun separuh setelah level 50, uang kembali menumpuk. Kebiasaan pemain nyata belum diketahui.
+- Pemain dalam model berhenti berbelanja saat uangnya tinggal 300 RC. Batas itu asumsi dan ikut menentukan hasil.
+- Koleksi memerlukan gambar baru setiap bulan. Model menganggap selalu ada benda yang dapat dinaikkan tingkatnya.
+- Akun utama yang dibantu akun tambahan menyimpan sekitar 1,5 kali saldo pembanding (416 dan 269 RC). [TASK-071](../ai/tasks/TASK-071-celah-uang-dan-harga-acuan.md) mencari penyebab dan penutupnya. Temuannya dapat mengubah angka atau menambah aturan lewat CR berikutnya.
 - Titipan dan Toko menambah fitur pada lingkup yang dibekukan di Gate 3, termasuk tampilannya di Discord dan situs.
