@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-004 |
 | Title | Web Admin UX Specification & Wireframes |
-| Version | 0.8 |
+| Version | 0.9 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | Belum ada |
 | Related ADR | ADR-016 |
-| Related CR | CR-012, CR-013, CR-016, CR-017 dan CR-021. CR-019 belum ditulis |
+| Related CR | CR-012, CR-013, CR-016, CR-017 dan CR-021 sampai CR-024. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
 # Rancangan situs dan aplikasi Owner
@@ -166,6 +166,8 @@ Langkah yang hanya berjalan di Discord menyebut command yang harus dipakai.
 - Setiap hak hadiah harian tampil di baris sendiri dengan tanggal dan profesi penerima EXP. Pemain memilih urutan pengambilannya. Hak ini tidak hangus. Kemajuan target hari ini tampil terpisah dari hak yang sudah siap.
 - Hadiah tujuh hari menyebut batas pengambilannya, yaitu pergantian hari WIB. Tanggal, urutan dan profesi diperiksa lagi saat tombol ditekan. Setelah hadiah ketujuh, baris ini hilang.
 - Titipan hari ini tampil setelah quest pemula selesai (FR-159). Pop up-nya memuat profesi pembuat, tahap, hadiah dan waktu berakhir, lalu dua langkah: pilih barang dan pilih benda koleksi. Alur, barang yang ditolak dan pergantian profesi mengikuti [OS-UX-001 bagian 8.5](OS-UX-001_Discord-UX-Specification.md#85-titipan-harian). Langkah terakhir mengulang tahap, pembuat, EXP, tingkat akhir benda dan keterangan tanpa Rosa Coins. Cari di pasar membuka Pasar dengan jenis dan tahap yang sudah terisi. Hasilnya disaring menurut jenis barang dan hanya memuat buatan pemain lain, sehingga Kristal tidak ikut menampilkan Kristal potong. Mengetik di kolom pencarian mengembalikan pencarian biasa. Setelah diserahkan, kartunya menyebut waktu titipan berikutnya. Titipan tidak masuk daftar langkah berikutnya karena kartunya sudah memiliki tombol dan boleh dilewati.
+- Pilihan benda pada titipan berisi set bulan ini. Setelah keenam bendanya penuh, pilihan itu berganti menjadi benda dari set lama dengan judul nama setnya. Benda yang sudah di tingkat tertinggi tampil tanpa dapat dipilih (GAME-709, CR-024).
+- Akun yang diblokir permanen melihat sebab blokir dan cara mengajukan satu banding lewat `/report appeal`. Setelah banding masuk, keterangannya berganti menjadi sedang ditinjau. Tombol yang mengubah nilai tidak tampil (GAME-822).
 - Baru selesai memuat barang laku dan permintaan yang terpenuhi. Isinya tetap ada walaupun kabar DM dimatikan, dan membukanya tidak mengirim DM lagi.
 
 Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (OQ-138). FR-106 belum menyebut kanalnya, sehingga penegasannya disiapkan lewat CR-019. Sebelum CR itu disahkan, baris ini hanya mengarahkan ke `/quest`. Sketsa menggambarkan keadaan setelah CR-019, yaitu dengan tombol Ambil di situs.
@@ -190,9 +192,9 @@ Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (O
 - Barang umum dari Toko boleh dijual lagi di pasar (OQ-151). Label Barang Toko tampil pada kartu, daftar jualan dan tas, dan tetap ada setelah barangnya berpindah pemilik. Rincian paket menyebut bahwa barang itu tidak bisa dipakai untuk pekerjaan lanjutan, ujian, permintaan atau titipan Onee-sama.
 - Harga, jumlah dan bayaran hanya menerima angka bulat. Titik diterima sebagai pemisah ribuan yang letaknya benar, sehingga `1.500` sah dan `1.5` ditolak tanpa mengubah stok atau saldo.
 - Penolakan setelah persetujuan menyebut sebab, akibat pada barang dan uang, serta langkah berikutnya. Isian formulir tetap ada bila penolakannya berupa batas permintaan (SEC-009).
-- Papan permintaan menempatkan permintaan Onee-sama paling atas dengan hadiah, sisa kuota dan tenggat.
+- Papan permintaan menempatkan permintaan Onee-sama paling atas dengan hadiah, sisa kuota dan tenggat. Permintaan barang hanya menerima alat yang belum pernah dipakai. Bila pemain hanya punya yang terpakai, kartunya menyebut sebab itu dan tombol Serahkan tidak tampil (GAME-553).
 - Penuhi permintaan membuka tiga langkah: periksa syarat, pilih unit yang cocok sampai jumlahnya lengkap, lalu setujui penyerahan. Permintaan tetap dapat dipenuhi walaupun pemintanya sudah keluar dari server.
-- Permintaan pekerjaan dari Onee-sama menampilkan hitungan, tanpa tombol Serahkan.
+- Permintaan pekerjaan dari Onee-sama menampilkan hitungan, tanpa tombol Serahkan. Satu pekerjaan hanya dihitung untuk satu permintaan. Yang paling dulu berakhir diberi tanda Sedang dihitung, dan permintaan lain memiliki tombol Hitung untuk ini (FR-074). Pilihan di situs dan Discord sama.
 - Formulir permintaan mewajibkan mutu minimal untuk alat dan struktur. Kolom itu tidak ada untuk barang tanpa mutu.
 - Milikku memuat penawaran dan permintaan aktif, masa tersisa serta tombol Tarik.
 - Jual barang dimulai dari Tas atau Milikku. Pasang permintaan dimulai dari papan permintaan.
@@ -214,7 +216,7 @@ Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (O
 +--------------------------------------+
 ```
 
-Satukan hanya tampil bila ada tumpukan dengan jenis, cabang, tahap, tingkat, pembuat, asal, kegunaan dan ikatan yang sama. Alat, struktur dan barang tambahan Builder tetap satu per satu (GAME-155), sehingga tidak memiliki tombol Pecah atau Satukan. Barang yang terkunci sekaligus terikat menampilkan kedua status. Buka kunci melepas kunci yang dipasang pemain, sedangkan ikatan permanen tetap ada.
+Satukan hanya tampil bila ada tumpukan dengan jenis, cabang, tahap, tingkat, pembuat, asal, kegunaan dan ikatan yang sama. Alat, struktur dan barang tambahan Builder tetap satu per satu (GAME-155), sehingga tidak memiliki tombol Pecah atau Satukan. Barang yang terkunci sekaligus terikat menampilkan kedua status. Buka kunci melepas kunci yang dipasang pemain, sedangkan ikatan permanen tetap ada. Hiasan selalu terikat pada akun dan tidak punya tombol Jual (GAME-715).
 
 Tombol yang tidak tersedia digantikan keterangan sebabnya. Barang terikat tidak memiliki tombol Jual. Barang yang sedang ditawarkan mengarah ke Milikku. Memakai barang untuk pekerjaan, bengkel atau praktik tetap dilakukan di Discord.
 
@@ -227,8 +229,8 @@ Tiga bagian tampil terpisah: Barang umum, Koleksi dan Hiasan (FR-079, FR-160).
 | Bagian | Isi |
 |---|---|
 | Barang umum | Bekal belajar di paling atas dengan harga, EXP dan status sudah dipakai hari ini. Di bawahnya harga satuan barang umum, sisa jatah hari ini dan batas penggunaannya |
-| Koleksi | Nama set bulan ini, tanggal pergantian, sisa jatah hari ini dan semua benda beserta tingkat yang dimiliki. Pemain memilih bendanya sendiri. Rincian menyebut tingkat sesudah pembelian. Benda di tingkat tertinggi tidak punya tombol beli, dan jumlah yang melewatinya ditolak (GAME-712) |
-| Hiasan | Harga dan status sudah dimiliki. Hiasan yang sudah dimiliki tidak punya tombol beli (UC-027). Pilihan dapat berganti, sedangkan yang sudah dibeli tetap dimiliki |
+| Koleksi | Nama set bulan ini, tanggal pergantian, sisa jatah hari ini dan semua benda beserta tingkat yang dimiliki. Pemain memilih bendanya sendiri. Rincian menyebut tingkat sesudah pembelian. Benda di tingkat tertinggi tidak punya tombol beli, dan jumlah yang melewatinya ditolak (GAME-712). Set lama tidak dijual. Bila keenam benda penuh, rinciannya menyebut bahwa titipan harian menaikkan benda dari set lama |
+| Hiasan | Harga dan status sudah dimiliki. Hiasan yang sudah dimiliki tidak punya tombol beli (UC-027). Pilihan dapat berganti, sedangkan yang sudah dibeli tetap dimiliki. Rincian menyebut bahwa hiasan terikat pada akun sebelum pembelian (GAME-715) |
 
 Hiasan adalah nama yang dilihat pemain untuk kosmetik. Setiap pembelian memakai satu konfirmasi berisi jumlah, total harga dan sisa jatah. Bila jumlahnya melebihi sisa jatah, tidak ada yang terbeli. Pratinjau pada profil sendiri membantu pemain sebelum membeli, tetapi masih USULAN dari catatan situs. Tidak ada edisi musiman. Set koleksi yang berganti setiap bulan mengikuti GAME-712.
 
@@ -276,12 +278,12 @@ Susunan, rumus dan keadaan layar ini mengikuti OS-UX-005. Tabel berikut hanya me
 
 | Hal | Isi |
 |---|---|
-| Data | Kasus menunggu, maintenance atau fitur mati, uang beredar serta uang masuk dan keluar per hari |
+| Data | Kasus menunggu, termasuk dugaan akun ganda yang belum diputuskan, maintenance atau fitur mati, uang beredar serta uang masuk dan keluar per hari |
 | Tindakan | Membuka halaman terkait |
 | Wewenang | Baca ringkasan ekonomi dan kasus |
-| Sumber | FR-143, FR-158, UC-010 |
+| Sumber | FR-143, FR-158, FR-161, UC-010 |
 
-Peringatan lonjakan uang dan transaksi mencurigakan menunggu ambang Telemetry Phase 7. Jumlah pemain online dan inflasi pada sketsa Desember belum punya definisi di SRS, sehingga belum ditampilkan. FR-143 sudah mendefinisikan pemain aktif tujuh hari per profesi.
+Peringatan lonjakan uang menunggu ambang Telemetry Phase 7. Jumlah pemain online dan inflasi pada sketsa Desember belum punya definisi di SRS, sehingga belum ditampilkan. FR-143 sudah mendefinisikan pemain aktif tujuh hari per profesi.
 
 ### 5.2 Ekonomi
 
@@ -323,7 +325,7 @@ Kedua koreksi mengikuti bagian 6.1. Bila uang atau barang sudah berpindah ke pem
 
 ```
 +------------------------------------------------------------+
-| [Keluhan] [Banding] [Pelanggaran]   status: menunggu       |
+| [Keluhan dan banding] [Dugaan akun ganda] [Pelanggaran]    |
 +-----------------------------+------------------------------+
 | Daftar kasus                | Cerita pemain                |
 | pengirim, waktu, status     | Bukti dan riwayat terkait    |
@@ -334,7 +336,7 @@ Kedua koreksi mengikuti bagian 6.1. Bila uang atau barang sudah berpindah ke pem
 | Jenis | Tindakan | Yang tampil sebelum konfirmasi |
 |---|---|---|
 | Keluhan | Tolak, atau terima lalu lanjut ke koreksi yang tertaut | Selisih terbukti dan akibatnya. Putusan kasus dan hasil koreksi tampil sebagai dua status terpisah |
-| Banding | Kabulkan atau tolak, juga setelah masa penangguhan berakhir | Sanksi, sisa masa bila ada, urutan setelah putusan dan pembatasan lain yang tetap berlaku. Bila dikabulkan, pelanggaran keluar dari hitungan dan catatannya tetap ada |
+| Banding | Kabulkan atau tolak, juga setelah masa penangguhan berakhir | Sanksi, sisa masa bila ada, urutan setelah putusan dan pembatasan lain yang tetap berlaku. Pada blokir permanen, layar menyebut bahwa ini satu-satunya banding, saldo dan barang yang tersisa, serta penawaran yang tidak dipasang lagi (GAME-822). Bila dikabulkan, pelanggaran keluar dari hitungan dan catatannya tetap ada |
 | Pelanggaran | Nyatakan tidak terbukti, tangguhkan, atau blokir permanen bila memenuhi syarat | Urutan pelanggaran, masa 1, 7 atau 30 hari, serta akibat pada pasar |
 
 Keadaan akun pada kasus pelanggaran:
@@ -344,6 +346,7 @@ Keadaan akun pada kasus pelanggaran:
 | Masih dugaan | Dibekukan bila sedang diperiksa | Nyatakan terbukti atau tidak terbukti |
 | Terbukti, pelanggaran pertama sampai ketiga | Ditangguhkan 1, 7 atau 30 hari penuh | Tangguhkan |
 | Terbukti, pelanggaran keempat atau berikutnya | Tetap dibekukan sampai ada putusan | Blokir permanen, atau tangguhkan 30 hari sejak putusan |
+| Terbukti memasok akun lain, untuk akun pemasok | Diblokir permanen setelah putusan | Blokir permanen pada kasus pertama (GAME-829) |
 | Terbukti dan paling parah, sejak pelanggaran pertama | Tetap dibekukan sampai ada putusan | Blokir permanen, atau sanksi menurut urutan pelanggarannya. Pilihan kedua adalah tafsir, karena FR-116 tidak menyebutnya |
 
 Blokir permanen menarik penawaran dan permintaan yang masih terbuka. Transaksi yang sudah selesai tidak berubah.
@@ -354,6 +357,47 @@ Saat maintenance, kasus baru tetap masuk dan dapat dibaca. Tombol keputusan, pen
 
 Tombol blokir permanen tidak tersedia pada dugaan yang belum terbukti. Wewenang: baca dan putuskan kasus. Sumber: FR-116 sampai FR-118, FR-120, FR-123, FR-158 dan UC-025.
 
+#### Dugaan akun ganda
+
+Tab ini memuat hasil pemeriksaan harian (FR-161, UC-028). Aplikasi tidak menindak akun sebelum Owner memutuskan.
+
+```
++------------------------------------------------------------+
+| Pemeriksaan terakhir pukul ...                             |
+| Kuat dugaan                                                |
+|   Nama akun | menerima bersih ... dari n akun    [Periksa] |
+| Perlu dilihat                                              |
+|   Nama akun | menerima bersih ... dari n akun    [Periksa] |
++------------------------------------------------------------+
+
+Pop up kasus
++-----------------------------+------------------------------+
+| Ringkasan akun penerima     | [ ] Pemasok 1  [Lihat bukti] |
+| Pelanggaran sebelumnya      | [ ] Pemasok 2  [Lihat bukti] |
+| Keluarga atau akun ganda?   | [Nyatakan terbukti]          |
+|                             | [Bekukan] [Tutup kasus]      |
++-----------------------------+------------------------------+
+```
+
+| Hal | Isi |
+|---|---|
+| Urutan | Kuat dugaan lebih dahulu. Dalam tiap golongan, urut menurut nilai bersih yang diterima |
+| Bukti tiap pemasok | Nilai yang diberikan dan dibalas, harga dibanding penjualan sejenis, bagian kerja dan produksi, jumlah hari belanja pribadi, jeda pembelian, jam bermain dan daftar transaksinya. Semuanya tertutup sampai Lihat bukti dibuka |
+| Keterangan | Keluarga atau teman yang bermain dengan akunnya sendiri boleh berdagang (GAME-825, GAME-830). Keluarga yang hanya bekerja untuk satu anggotanya dapat terlihat sama dengan akun ganda, sehingga Owner perlu bertanya lebih dahulu |
+| Nyatakan terbukti | Aktif setelah sedikitnya satu pemasok dicentang. Layar menyebut akibat bagi setiap akun: pemasok yang dicentang diblokir permanen dan penawarannya ditarik, akun utama ditangguhkan 1, 7 atau 30 hari atau menunggu putusan Owner. Pemasok lain tidak terkena sanksi |
+| Bekukan selama diperiksa | Mengikuti FR-115. Akun dan pemasok yang dibekukan disebut satu per satu |
+| Tutup kasus | Kasus muncul lagi bila golongannya naik atau ada pemasok baru, beserta alasan penutupan sebelumnya (GAME-828) |
+| Alasan | Wajib pada ketiga tindakan |
+| Konfirmasi terakhir | PIN bila ada blokir permanen, konfirmasi biasa untuk pembekuan dan penutupan (bagian 6) |
+| Nilai yang terbukti dipindahkan | Dikoreksi terpisah menurut bagian 6.1, setelah sanksi disahkan |
+| Kosong | Tidak ada dugaan, beserta waktu pemeriksaan terakhir |
+| Pemeriksaan gagal atau belum selesai | Daftar terakhir beserta waktunya |
+| Data berubah sejak pop up dibuka | Putusan ditolak dan kasus dimuat ulang |
+| Wewenang | Baca dan putuskan kasus. Akun lain tidak menerima isi atau ambang, dan percobaannya dicatat |
+| Sumber | FR-115 sampai FR-118, FR-145, FR-146, FR-161, UC-028 |
+
+Nilai ambang tidak ditulis di dokumen ini, di layar atau di pesan untuk pemain (GAME-831). Kuat dugaan tidak membuka tombol blokir tanpa pernyataan terbukti dari Owner.
+
 ### 5.5 Quest Onee-sama
 
 | Hal | Isi |
@@ -361,8 +405,9 @@ Tombol blokir permanen tidak tersedia pada dugaan yang belum terbukti. Wewenang:
 | Data | Sisa anggaran minggu ini, permintaan aktif, pemenuhan, kuota dan tenggat |
 | Formulir | Barang atau jumlah pekerjaan, syarat, hadiah, kuota dan tenggat |
 | Tindakan | Pasang atau batalkan. Permintaan yang sudah terpasang tidak dapat disunting |
+| Pratinjau acuan | Nilai tengah harga satuan dari penjualan terakhir sebanyak `JUMLAH_ACUAN`, beserta jumlah penjual dan pembeli yang berbeda. Jumlah orang yang sedikit berarti acuannya berasal dari kelompok kecil. Bila penjualannya belum cukup, layar menyebut acuan sistem yang dipakai (FR-085) |
 | Pemeriksaan saat mengisi | Hadiah uang untuk barang tidak di bawah acuan per pemenuh. Hadiah untuk seluruh kuota muat di anggaran. Jenis hadiah diperbolehkan. Setiap syarat yang gagal disebut di samping kolomnya |
-| Konfirmasi | Hadiah maksimum bila kuota penuh, sisa anggaran setelahnya dan acuan harga yang dipakai |
+| Konfirmasi | Hadiah maksimum bila kuota penuh, sisa anggaran setelahnya, acuan harga yang dipakai serta jumlah penjual dan pembelinya |
 | Setelah terpasang | Acuan dan hadiah tetap seperti saat dipasang. Pembatalan tidak menarik hadiah yang sudah diterima pemain |
 | Wewenang | Kelola quest Onee-sama |
 | Sumber | FR-085 sampai FR-087, FR-155, UC-024 |

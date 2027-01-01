@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-005 |
 | Title | Onee-sama Owner Dashboard |
-| Version | 0.11 |
+| Version | 0.12 |
 | Status | Working Draft |
 | Owner | Vivaldi |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | — |
 | Related ADR | ADR-016 |
-| Related CR | CR-016, CR-020 dan CR-021 |
+| Related CR | CR-016, CR-020 sampai CR-023 |
 | Supersedes | — |
 
 # Dashboard Owner
@@ -31,7 +31,7 @@ Versi 0.7 menerapkan hasil pemeriksaan Codex pada [TASK-059](../ai/tasks/TASK-05
    - paling banyak tiga hal yang perlu diperiksa, masing-masing satu kalimat dan tombol Lihat;
    - empat kartu: uang beredar, uang masuk, uang keluar dan pemain aktif. Isinya angka, perubahan, gambar data kecil dan keadaan;
    - satu grafik uang masuk dan keluar per hari penuh.
-2. Kartu atau tombol Lihat membuka pop up di tengah layar. Pop up memuat batas sehat, arti, dampak, hal yang bisa diperiksa, rincian dan cara menghitung. Rumus tetap tertutup sampai dibuka. Rincian selanjutnya ada di halaman Ekonomi, dengan tab Uang, Profesi, Harga pasar dan Barang laku. Uang di 10% pemain teratas, perbandingan uang keluar dengan uang masuk dan perputaran antarpemain ada di tab Uang.
+2. Kartu atau tombol Lihat membuka pop up di tengah layar. Pop up memuat batas sehat, arti, dampak, hal yang bisa diperiksa, rincian dan cara menghitung. Rumus tetap tertutup sampai dibuka. Rincian selanjutnya ada di halaman Ekonomi, dengan tab Uang, Profesi, Harga pasar dan Barang laku. Uang di 10% pemain teratas, uang per pemain aktif, perbandingan uang keluar dengan uang masuk dan perputaran antarpemain ada di tab Uang.
 3. Kalimat dampak memakai "dapat". Hal yang berubah bersamaan ditulis "pada waktu yang sama", tanpa menyebutnya sebagai penyebab. Kata "karena" tidak dipakai untuk menjelaskan perubahan angka. Kalimat hanya menyebut hal yang dihitung layar. Dugaan tentang alasan pemain, kelangkaan atau barang menumpuk diganti dengan hal yang perlu diperiksa.
 4. Keadaan ditulis dengan kata: Perlu diperiksa, Dalam batas, Batas belum ada, atau Belum cukup data. Warna keadaan selalu disertai kata.
 5. Semua kalimat berasal dari Message Catalogue dan dipilih menurut aturan tetap. Layar tidak mengarang penjelasan baru.
@@ -39,7 +39,7 @@ Versi 0.7 menerapkan hasil pemeriksaan Codex pada [TASK-059](../ai/tasks/TASK-05
 
 | Keadaan | Yang tampil |
 |---|---|
-| Batas sudah ada | Garis batas sehat di pop up. Jumlah masalah pada kalimat teratas hanya menghitung angka ekonomi di luar batas, sedangkan kasus pemain tidak dihitung. Uang masuk, uang keluar dan perbandingan keduanya berasal dari arus yang sama, sehingga paling banyak dihitung satu masalah. Masalah diurutkan menurut jarak dari batas dibagi lebar batas. Batas satu sisi memakai nilai batas itu sebagai pembagi (OQ-147) |
+| Batas sudah ada | Garis batas sehat di pop up. Jumlah masalah pada kalimat teratas hanya menghitung angka ekonomi di luar batas, sedangkan kasus pemain, termasuk dugaan akun ganda, tidak dihitung. Uang masuk, uang keluar dan perbandingan keduanya berasal dari arus yang sama, sehingga paling banyak dihitung satu masalah. Masalah diurutkan menurut jarak dari batas dibagi lebar batas. Batas satu sisi memakai nilai batas itu sebagai pembagi (OQ-147) |
 | Batas belum ada | Naik atau turun tanpa penilaian. Perubahan diurutkan menurut persentase terbesar tanpa memandang arahnya. Arus uang diwakili uang masuk atau uang keluar, mana yang berubah lebih besar |
 | Data masih sedikit | Nilai dan tulisan Belum cukup data, tanpa perubahan dan tanpa peringatan ekonomi. Kasus pemain tetap tampil bila ada. Garis sasaran tidak tampil. Grafik di Ringkasan muncul setelah satu pekan penuh. Tab Uang tetap menampilkan batang untuk hari yang sudah ada |
 | Gagal memuat | Angka terakhir beserta waktu perhitungannya. Angka, grafik, pembanding dan isi pop up berasal dari perhitungan yang sama |
@@ -97,8 +97,9 @@ PO memilih "Tambahkan keduanya" pada 2026-12-31 17:59 untuk barang buatan yang l
 | Angka | Rumus | Mengapa berguna | Yang belum pasti |
 |---|---|---|---|
 | Barang buatan yang laku, per profesi | Unit buatan periode ini yang sudah dibeli atau diserahkan untuk permintaan ÷ unit yang dibuat periode ini. Setiap unit dihitung sekali meski dijual ulang, sehingga hasilnya paling tinggi 100%. Stok lama dan barang sistem tidak ikut. Tanpa produksi, tampilkan "belum ada data" | Memperlihatkan seberapa banyak hasil kerja yang sampai ke pemain lain (RSK-019). Uang dan jumlah pemain tidak menunjukkannya | Asal unit harus tetap tercatat setelah tumpukan dipecah, digabung atau berpindah. Barang yang dibuat menjelang akhir periode punya lebih sedikit waktu untuk laku. Angka ini tidak menunjukkan stok yang tersisa |
-| Uang di 10% pemain teratas | Saldo 10% akun aktif terkaya ÷ saldo semua akun aktif, dengan jumlah akun dibulatkan ke atas. Himpunan akun aktif dibentuk ulang pada setiap periode | OQ-040 meminta konsentrasi uang diukur | Pada kurang dari 30 akun, kelompok ini hanya 1 sampai 3 orang |
+| Uang di 10% pemain teratas | Saldo 10% akun aktif terkaya ÷ saldo semua akun aktif, dengan jumlah akun dibulatkan ke atas. Himpunan akun aktif dibentuk ulang pada setiap periode | OQ-040 meminta konsentrasi uang diukur. Batas sehat paling banyak 30% ditetapkan PO (OQ-162, ECO-209) | Pada kurang dari 30 akun, kelompok ini hanya 1 sampai 3 orang |
 | Perputaran antarpemain | Nilai Rosa Coins dari pemain ke pemain ÷ nilai semua Rosa Coins yang berpindah, selama 7 hari permainan. Pasar, permintaan pemain dan jual langsung dihitung sebesar uang yang diterima. Pembaginya adalah pembilang ditambah uang masuk dan uang keluar. Uang yang disisihkan atau dikembalikan dan koreksi tidak ikut. Jumlah transaksi antarpemain tampil di sampingnya | Mengukur sasaran 10% di OS-CHT-001 (OQ-022) | Sasaran sedikitnya 10% sudah diputuskan PO. Syarat data cukup menunggu Phase 7. Jual langsung belum ada pada rilis pertama |
+| Uang per pemain aktif | Saldo pemain aktif dibagi jumlah pemain aktif, dibanding empat bulan sebelumnya (ECO-211) | Memperlihatkan apakah uang menumpuk pada pemain yang masih bermain. Batas sehat naik paling banyak 20% ditetapkan PO (OQ-162). Di atas itu, Owner memeriksa menurut OS-ECO-001 §5 | OS-ECO-004 belum merinci apakah saldo akun tidak aktif ikut dihitung. Rumus ini usulan Claude. Saldo bebas, beku dan yang disisihkan dijumlahkan |
 
 Garis 60% pada sketsa memakai sasaran penjualan Builder dari simulasi. PO belum menetapkannya sebagai batas permainan. Garis itu hanya tampil pada baris Builder.
 
@@ -107,6 +108,7 @@ Garis 60% pada sketsa memakai sasaran penjualan Builder dari simulasi. PO belum 
 Ringkasan harian pada OS-ARC-001 §12 belum cukup untuk angka berikut:
 
 - saldo dan keanggotaan akun aktif pada jam pembanding, untuk uang di 10% pemain teratas;
+- jumlah saldo dan jumlah pemain aktif empat bulan sebelumnya, untuk uang per pemain aktif;
 - waktu produksi, profesi pembuat dan penyerahan pertama setiap unit, untuk barang yang laku;
 - satu waktu hitung yang sama untuk saldo, ledger, pekerjaan dan audit.
 
@@ -118,6 +120,7 @@ Ringkasan harian pada OS-ARC-001 §12 belum cukup untuk angka berikut:
 | Harga rata-rata | Rata-rata selalu tampil. Perubahannya dinilai bila jumlah pembelian minimum tercapai pada kedua periode, menunggu Phase 7. Syarat ini terpisah dari `JUMLAH_ACUAN` pada FR-085 |
 | Pendapatan dan barang laku per profesi | Jumlah pemain aktif minimum, menunggu Phase 7 |
 | Uang di 10% pemain teratas | Jumlah akun aktif minimum, menunggu Phase 7 |
+| Uang per pemain aktif | Enam bulan setelah pembukaan, yaitu dua bulan pembukaan ditambah empat bulan pembanding. Sebelum itu nilainya tampil tanpa penilaian |
 | Perputaran antarpemain | Jumlah transaksi minimum, menunggu Phase 7 |
 
 Profesi tanpa pemain aktif menampilkan "belum ada data", sedangkan pemain aktif tanpa penerimaan menghasilkan nol (FR-143).

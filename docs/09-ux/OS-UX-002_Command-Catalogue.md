@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-002 |
 | Title | Command Catalogue |
-| Version | 0.6 |
+| Version | 0.7 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | CR-016, CR-017 dan CR-021. CR-019 belum ditulis |
+| Related CR | CR-016, CR-017 dan CR-021 sampai CR-024. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
 # Katalog command rilis pertama
@@ -87,6 +87,8 @@ Permintaan Onee-sama yang meminta sejumlah pekerjaan memerlukan pekerjaan dari `
 
 Saran otomatis memuat enam pekerjaan graf untuk satu profesi, yaitu dua cabang pada tiga tahap. Builder mendapat tiga tambahan: kit kerja, peningkatan bengkel dan paket perawatan. Paling banyak sembilan pilihan tampil.
 
+Jawaban pribadi menyebut permintaan pekerjaan Onee-sama yang bertambah. Satu pekerjaan hanya dihitung untuk satu permintaan (FR-074). Pemain memilihnya lewat `/request browse`.
+
 `amount` adalah jumlah pelaksanaan resep, bukan jumlah unit hasil. Pada tingkat Beginner isinya hanya boleh satu. Pada tingkat Intermediate, jumlah lebih dari satu berlaku untuk resep dasar dan lintas profesi sampai `JUMLAH_MASSAL`. Opsi ini tidak berlaku untuk barang tambahan Builder.
 
 ### `/market`
@@ -116,7 +118,7 @@ Hak hadiah harian tidak hangus, sehingga beberapa hak dapat siap bersamaan. Seti
 
 Hadiah tujuh hari memerlukan satu pekerjaan graf atau `/work` pada tanggal WIB yang sama dengan klaimnya. Resep tambahan Builder tidak dihitung. Tanggal, urutan dan profesi diperiksa lagi saat klaim. Hadiah hari pertama menyebut barang untuk profesi yang sedang aktif sebelum pemain mengambilnya. Setelah hadiah ketujuh, bagian ini hilang.
 
-Titipan tampil setelah quest pemula selesai. Alurnya ada di [OS-UX-001 bagian 8.5](OS-UX-001_Discord-UX-Specification.md#85-titipan-harian). Titipan ditempatkan di `/quest` supaya jumlah command tidak bertambah. Penempatan ini usulan Claude.
+Titipan tampil setelah quest pemula selesai. Alurnya ada di [OS-UX-001 bagian 8.5](OS-UX-001_Discord-UX-Specification.md#85-titipan-harian). Titipan ditempatkan di `/quest` supaya jumlah command tidak bertambah. Penempatan ini usulan Claude. Setelah keenam benda set bulan ini penuh, pilihan hadiahnya berisi benda dari set lama yang belum penuh (CR-024).
 
 ### `/profile`
 
@@ -155,11 +157,13 @@ Penolakan: barang sedang ditawarkan, jumlah bukan angka bulat, melebihi stok beb
 
 Bot mengisi unit yang cocok secara otomatis bila tidak ada pilihan lain. Bila ada beberapa alat yang memenuhi syarat, pemain memilih unitnya sampai jumlahnya lengkap.
 
-Permintaan Onee-sama ada dua jenis. Permintaan barang mengambil barang sah buatan pemain. Permintaan pekerjaan menghitung pekerjaan graf pemain dan memberi hadiah setelah jumlahnya tercapai. Hadiah Onee-sama tidak dipotong.
+Permintaan Onee-sama ada dua jenis. Permintaan barang mengambil barang sah buatan pemain. Permintaan pekerjaan menghitung pekerjaan graf pemain dan memberi hadiah setelah jumlahnya tercapai. Hadiah Onee-sama tidak dipotong. Alat yang sudah pernah dipakai tidak diterima (FR-087).
+
+Bila lebih dari satu permintaan pekerjaan terbuka, yang paling dulu berakhir dihitung. Tombol Hitung untuk ini memindahkan hitungan ke permintaan lain sebelum pemain bekerja. Pekerjaan yang sudah terhitung tidak ikut pindah.
 
 Permintaan sendiri dapat ditarik saat hanya fitur ini yang dimatikan, dengan syarat yang sama seperti `/market`.
 
-Penolakan: syarat barang tidak cocok, jumlah tidak lengkap, milik sendiri, kuota habis, permintaan sudah ditutup, sudah pernah memenuhi permintaan Onee-sama itu, Owner atau staf ikut serta, mutu minimal belum diisi, pekerjaan lanjutannya belum terbuka, bayaran tidak di atas potongannya, batas permintaan, akun, fitur mati, maintenance. Sumber: FR-082, FR-083, FR-085 sampai FR-087.
+Penolakan: syarat barang tidak cocok, jumlah tidak lengkap, milik sendiri, alat sudah pernah dipakai untuk permintaan Onee-sama, kuota habis, permintaan sudah ditutup, sudah pernah memenuhi permintaan Onee-sama itu, Owner atau staf ikut serta, mutu minimal belum diisi, pekerjaan lanjutannya belum terbuka, bayaran tidak di atas potongannya, batas permintaan, akun, fitur mati, maintenance. Sumber: FR-074, FR-082, FR-083, FR-085 sampai FR-087.
 
 ### `/shop`
 
@@ -167,7 +171,7 @@ Penolakan: syarat barang tidak cocok, jumlah tidak lengkap, milik sendiri, kuota
 |---|---|
 | Deskripsi | Beli barang umum, bekal, koleksi dan hiasan |
 | Opsi | `section`: barang, bekal, koleksi atau hiasan |
-| Isi | Harga, sisa jatah hari ini dan keterangan bahwa barang umum tidak berlaku untuk ujian, pekerjaan lanjutan, permintaan atau titipan Onee-sama. Koleksi menyebut set dan tanggal pergantiannya. Pembelian memakai satu konfirmasi |
+| Isi | Harga, sisa jatah hari ini dan keterangan bahwa barang umum tidak berlaku untuk ujian, pekerjaan lanjutan, permintaan atau titipan Onee-sama. Koleksi menyebut set dan tanggal pergantiannya. Hiasan menyebut bahwa barangnya terikat pada akun. Pembelian memakai satu konfirmasi |
 | Penolakan | Jatah habis, jumlah melebihi sisa jatah atau tingkat tertinggi, saldo kurang, bekal hari ini sudah dipakai, benda sudah di tingkat tertinggi, hiasan sudah dimiliki (UC-027), akun, fitur mati, maintenance |
 | Sumber | FR-021, FR-022, FR-079, FR-160 |
 
@@ -228,9 +232,9 @@ Penolakan: barang tidak ada, bengkel sudah maksimal, bengkel belum maksimal untu
 | Subcommand | Isi | Tersedia bagi |
 |---|---|---|
 | `complaint` | Formulir jenis masalah dan cerita | Semua pemain, termasuk yang dibekukan |
-| `appeal` | Sanksi yang sedang berlaku dan formulir alasan | Pemain yang ditangguhkan. Banding yang sudah masuk tetap ditinjau setelah masanya berakhir |
+| `appeal` | Sanksi yang sedang berlaku dan formulir alasan. Pada blokir permanen, formulir menyebut bahwa banding hanya dapat diajukan satu kali | Pemain yang ditangguhkan dan pemain yang diblokir permanen. Banding atas penangguhan tetap ditinjau setelah masanya berakhir |
 
-Sumber: FR-115, FR-116, FR-118. Saat maintenance, keduanya diterima dan ditindak setelah maintenance selesai (OQ-137, FR-150). Bot membalas dengan `akun.keluhan_diterima_maintenance` atau `akun.banding_diterima_maintenance`.
+Penolakan: tidak ada sanksi yang dapat dibanding, banding atas blokir permanen yang sama sudah pernah diputuskan atau masih ditinjau (GAME-822). Sumber: FR-115 sampai FR-118. Saat maintenance, keduanya diterima dan ditindak setelah maintenance selesai (OQ-137, FR-150). Bot membalas dengan `akun.keluhan_diterima_maintenance` atau `akun.banding_diterima_maintenance`.
 
 ### `/help`
 

@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-003 |
 | Title | Message & Error Copy Catalogue |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | CR-016, CR-017, CR-018 dan CR-021. CR-019 belum ditulis |
+| Related CR | CR-016, CR-017, CR-018 dan CR-021 sampai CR-024. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
 # Katalog pesan rilis pertama
@@ -196,6 +196,9 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `minta.batas` | Semua tempat permintaanmu terpakai. Tarik satu permintaan dahulu. | Lihat permintaanku | FR-082 |
 | `minta.onee_konfirmasi` | Serahkan {barang} ×{jumlah} untukku? Kamu menerima {hadiah}, utuh tanpa potongan. | Serahkan barang / Batal | FR-021, FR-087 |
 | `minta.onee_kerja` | Untuk permintaanku, {selesai} dari {target} pekerjaan sudah selesai. Pekerjaan dari /work tidak dihitung. | Lihat pekerjaan | FR-087 |
+| `minta.onee_pilih_hitungan` | Pekerjaan berikutnya kuhitung untuk permintaan {permintaan}. Yang sudah terhitung tetap di tempatnya. | Lihat permintaan lain | FR-074 |
+| `minta.onee_terhitung` | Pekerjaan ini masuk ke permintaan {permintaan}: {selesai} dari {target}. | Ganti permintaan | FR-074, FR-087 |
+| `minta.onee_terpakai` | {barang} ini sudah pernah dipakai. Aku meminta yang belum dipakai. Barangnya tetap milikmu. | Pilih barang lain / Cari di pasar | FR-087 |
 | `minta.onee_berhasil` | Tepat seperti yang kuminta. Terima {hadiah}. | | FR-087 |
 | `minta.onee_tutup` | Permintaanku sudah berakhir. Barangmu tetap di tas. | Lihat permintaan lain | FR-087 |
 | `minta.onee_bukan_pemain` | Aku hanya menerima hasil kerja pemain. {barang} ini tidak punya pembuat pemain. | Cari di pasar | FR-079, FR-087 |
@@ -217,9 +220,10 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `toko.koleksi_jatah` | Jatah koleksimu hari ini sudah habis. Jatah baru dibuka {waktu}. | | FR-160 |
 | `toko.koleksi_jatah_titipan` | Jatah koleksimu hari ini sudah habis. Jatah baru dibuka {waktu}. Titipan hari ini masih bisa menambah satu tingkat. | Lihat titipan | FR-159, FR-160 |
 | `toko.koleksi_penuh` | {benda} sudah di tingkat tertinggi. Tidak ada uang yang terpakai. | Pilih benda lain | FR-160 |
+| `toko.koleksi_set_penuh` | Keenam benda set ini sudah di tingkat tertinggi. Titipan harian sekarang menaikkan benda dari set lama. | Lihat titipan | FR-159, FR-160 |
 | `toko.koleksi_lewat_tingkat` | {benda} tinggal {sisa} tingkat lagi sampai tingkat tertinggi. Tidak ada uang yang terpakai. | Ubah jumlah | FR-160 |
 | `toko.set_berganti` | Set {set} sudah berganti. Tidak ada uang yang terpakai. Benda yang kamu miliki tetap tampil di profil. | Lihat set baru | FR-160 |
-| `toko.hiasan_konfirmasi` | Beli {kosmetik} seharga {uang}? Hiasan ini hanya mengubah tampilan profilmu. | Beli hiasan / Batal | FR-022, FR-160 |
+| `toko.hiasan_konfirmasi` | Beli {kosmetik} seharga {uang}? Hiasan ini terikat pada akunmu dan hanya mengubah tampilan profil. | Beli hiasan / Batal | FR-022, FR-160 |
 | `toko.hiasan_terbeli` | {kosmetik} sekarang milikmu. Saldomu sekarang {saldo}. | Pasang di profil | FR-022, FR-160 |
 | `toko.tidak_membeli` | Toko tidak membeli barang pemain. Tawarkan di pasar. | Buka pasar | FR-079 |
 | `toko.tidak_dijual` | Hadiah ini hanya diberikan lewat permintaanku dan tidak dijual. | Lihat permintaan | FR-087 |
@@ -248,6 +252,8 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `titipan.tanpa_penawaran` | Belum ada pemain yang menjual barang buatan {profesi}. Kamu boleh menggantinya tanpa biaya. | Ganti ke {profesi_lain} | FR-159 |
 | `titipan.ganti_ditolak` | Barang buatan {profesi} sudah dijual lagi di pasar, jadi titipannya tetap. | Cari di pasar | FR-159 |
 | `titipan.pilih_koleksi` | Kamu menyerahkan {barang} ×{jumlah}. Pilih satu benda yang naik satu tingkat. | Nama tiap benda | FR-159 |
+| `titipan.pilih_set_lama` | Kamu menyerahkan {barang} ×{jumlah}. Keenam benda set {set} sudah penuh, jadi pilih satu benda dari set lama. | Nama tiap benda, menurut set | FR-159 |
+| `titipan.set_lama_belum` | Masih ada benda set {set} yang bisa naik. Pilih dari set itu dahulu. Barang titipanmu tetap di tas. | Pilih benda | FR-159 |
 | `titipan.konfirmasi` | Serahkan {barang} ×{jumlah} untukku? {rincian_barang} Kamu menerima {exp} EXP, dan {profesi_aktif} juga menerima {exp} EXP. {benda} naik menjadi tingkat {tingkat}. Tidak ada Rosa Coins untuk titipan. Barangnya tidak bisa diminta kembali. | Serahkan titipan / Batal | FR-159 |
 | `titipan.diterima` | Tepat seperti yang kuminta. {exp} EXP masuk untukmu dan untuk {profesi_aktif}. {benda} sekarang tingkat {tingkat}. | | FR-159 |
 | `titipan.barang_tidak_sah` | {barang} ini {sebab}, jadi tidak bisa kuterima. Barangnya tetap milikmu. | Pilih barang lain | FR-159 |
@@ -291,11 +297,17 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `akun.ditangguhkan_berat` | Kecurangan ini ceroboh dan merugikan semua orang yang bermain jujur. Akunmu ditangguhkan sampai {waktu} karena {pelanggaran}. Kamu boleh mengajukan banding. | C | FR-116, FR-118 |
 | `akun.menunggu_owner` | Pelanggaranmu terbukti: {pelanggaran}. Akunmu tetap dibekukan sampai ada putusan akhir. | A tegas | FR-116 |
 | `akun.penangguhan_berakhir` | Penangguhanmu sudah berakhir. {status_akses} | A | FR-116, FR-152 |
-| `akun.diblokir` | Aku sudah cukup melihat. Akunmu diblokir permanen karena {pelanggaran}. | C | FR-116, FR-117 |
+| `akun.diblokir` | Aku sudah cukup melihat. Akunmu diblokir permanen karena {pelanggaran}. Kamu boleh mengajukan banding satu kali. | C | FR-116, FR-117, FR-118 |
 | `akun.keluhan_diterima` | Ceritamu sudah kuterima dan akan ditinjau. Belum ada keputusan sampai peninjauan selesai. | A | FR-118 |
 | `akun.keluhan_diterima_maintenance` | Ceritamu sudah kuterima. Permainan sedang dirawat, jadi peninjauannya menunggu sampai perawatan selesai. | A | FR-150 |
 | `akun.banding_diterima` | Bandingmu sudah kuterima dan akan ditinjau. Penangguhannya tetap berlaku sampai ada keputusan atau masanya berakhir. | A | FR-118 |
 | `akun.banding_diterima_maintenance` | Bandingmu sudah kuterima. Keputusannya menunggu sampai perawatan selesai, dan masa penangguhanmu tetap berjalan. | A | FR-150 |
+| `akun.banding_blokir_konfirmasi` | Banding atas blokir ini hanya bisa dikirim satu kali. Pastikan ceritamu sudah lengkap. | A | FR-118 |
+| `akun.banding_blokir_diterima` | Bandingmu sudah kuterima dan akan ditinjau. Akunmu tetap diblokir sampai ada keputusan. | A | FR-118 |
+| `akun.banding_blokir_maintenance` | Bandingmu sudah kuterima. Permainan sedang dirawat, jadi keputusannya menunggu sampai perawatan selesai. Akunmu tetap diblokir. | A | FR-118, FR-150 |
+| `akun.banding_blokir_dikabulkan` | Bandingmu diterima. Blokirnya dicabut dan pelanggaran ini tidak lagi dihitung. Uang dan barang yang tersisa tetap milikmu. Penawaran yang sudah ditarik tidak dipasang lagi. {status_akses} | A | FR-118, FR-161 |
+| `akun.banding_blokir_ditolak` | Bandingmu ditolak. Akunmu tetap diblokir. Alasannya: {alasan}. Keputusan ini tidak bisa dibanding lagi. | A tegas | FR-118 |
+| `akun.banding_blokir_sudah` | Blokir ini sudah pernah kamu banding. Keputusan yang sama hanya bisa dibanding satu kali. | A | FR-118 |
 | `akun.keluhan_dikabulkan` | Keluhanmu diterima. {penggantian} sudah masuk. | A | FR-158 |
 | `akun.keluhan_menunggu_koreksi` | Keluhanmu diterima. Penggantiannya sedang diproses, dan aku akan mengabarimu lagi. | A | FR-158 |
 | `akun.keluhan_ditolak` | Keluhanmu sudah ditinjau, tetapi penggantian tidak diberikan. Alasannya: {alasan}. | A | FR-158 |
@@ -303,14 +315,16 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `akun.banding_dikabulkan_akhir` | Bandingmu diterima. Masa penangguhannya memang sudah lewat, tetapi pelanggaran ini tidak lagi dihitung. | A | FR-118 |
 | `akun.banding_ditolak` | Bandingmu ditolak. Penangguhan tetap berakhir {waktu}. Alasannya: {alasan}. | A tegas | FR-118 |
 | `akun.banding_ditolak_akhir` | Bandingmu ditolak. Masa penangguhannya sudah selesai. Alasannya: {alasan}. | A | FR-118 |
-| `akun.banding_tidak_ada` | Tidak ada penangguhan aktif yang bisa dibanding. Untuk masalah lain, kirim keluhan. | A | FR-118 |
+| `akun.banding_tidak_ada` | Tidak ada penangguhan atau blokir yang bisa dibanding. Untuk masalah lain, kirim keluhan. | A | FR-118 |
 | `server.belum_disetujui` | Server ini belum disetujui untuk masa uji, jadi aku pamit. Pemilik server dapat menghubungi pengelola permainan. | A | FR-154 |
 | `server.bukan_pemilik` | Hanya pemilik server yang dapat mengundangku selama masa uji. Aku pamit dahulu. | A | FR-154 |
 | `server.izin_dicabut` | Izin server ini telah berakhir. Akun, uang dan barang pemain tetap aman. | A | FR-154 |
 
 `{status_akses}` berisi "Akunmu bisa dipakai lagi." bila tidak ada pembatasan lain. Bila masih ada, isinya "{pembatasan} masih berlaku sampai {waktu}." Pembekuan pemeriksaan tidak punya tanggal, sehingga isinya "Akunmu masih diperiksa."
 
-`akun.keluhan_dikabulkan` baru dikirim setelah entri penggantiannya tersimpan dan cocok dengan buktinya. `akun.ditangguhkan_berat` hanya dipakai bila Owner memilih pelanggaran paling parah yang terbukti. Tombol banding menyertai kedua pesan penangguhan. GAME-822 hanya menyebut banding bagi pemain yang ditangguhkan, sehingga pesan blokir permanen tidak menjanjikannya.
+`akun.keluhan_dikabulkan` baru dikirim setelah entri penggantiannya tersimpan dan cocok dengan buktinya. `akun.ditangguhkan_berat` hanya dipakai bila Owner memilih pelanggaran paling parah yang terbukti. Tombol banding menyertai kedua pesan penangguhan. Tombol banding pada `akun.diblokir` membuka `akun.banding_blokir_konfirmasi` lebih dahulu. Setelah banding masuk, tombol itu hilang (GAME-822, CR-022).
+
+Untuk kasus akun ganda, `{pelanggaran}` berisi "akun ini memasok akun lain milikmu" bagi pemasok dan "akunmu menerima pasokan dari akunmu yang lain" bagi akun utama. Pesan tidak menyebut cara deteksi, ambang, golongan dugaan atau daftar bukti (GAME-831). Tidak ada pesan saat akun baru masuk daftar dugaan (GAME-828).
 
 ## 10. Situs dan aplikasi Owner
 
@@ -345,7 +359,15 @@ Mutu hanya disebut untuk alat dan struktur. Mutu setiap unit hasil tampil di `pr
 | `admin.sumber_tidak_cukup` | {sumber} tinggal {ada}, sedangkan koreksi memerlukan {perlu}. Tidak ada yang ditarik sebagian. | Ubah koreksi | FR-120, FR-146 |
 | `admin.quest_syarat` | Permintaan belum bisa dipasang. Yang belum memenuhi: {syarat}. Anggaran belum terpakai. | Ubah permintaan | FR-085, FR-086, FR-155 |
 | `admin.quest_terpasang` | Permintaan yang sudah terpasang tidak bisa diubah. Batalkan, lalu pasang yang baru. | Lihat permintaan | FR-087 |
-| `admin.blokir_belum_sah` | Blokir permanen hanya tersedia untuk pelanggaran terbukti keempat dan seterusnya, atau pelanggaran paling parah yang terbukti. | Buka kasus | FR-116, FR-117 |
+| `admin.blokir_belum_sah` | Blokir permanen hanya tersedia untuk pelanggaran terbukti keempat dan seterusnya, pelanggaran paling parah yang terbukti, atau akun pemasok yang terbukti. | Buka kasus | FR-116, FR-117 |
+| `admin.dugaan_kosong` | Tidak ada dugaan akun ganda. Pemeriksaan terakhir {waktu}. | | FR-161 |
+| `admin.dugaan_belum_diperiksa` | Pemeriksaan akun hari ini belum selesai. Daftar di bawah berasal dari {waktu}. | | FR-161 |
+| `admin.dugaan_kembali` | Kasus ini pernah ditutup {waktu} dengan alasan: {alasan}. Muncul lagi karena {sebab}. | | FR-161 |
+| `admin.dugaan_pilih_pemasok` | Centang sedikitnya satu akun yang terbukti memasok. | | FR-161 |
+| `admin.dugaan_akibat` | {pemasok} diblokir permanen dan penawarannya ditarik. {akun_utama} {akibat_utama}. Akun yang tidak dicentang tidak terkena sanksi. | Lanjut ke konfirmasi / Kembali | FR-116, FR-117, FR-161 |
+| `admin.dugaan_tutup` | Kasus ditutup. Kasus muncul lagi hanya bila golongannya naik atau ada pemasok baru. | | FR-161 |
+| `admin.quest_acuan` | Harga acuan {uang} per unit, dari {n} penjualan terakhir oleh {penjual} penjual dan {pembeli} pembeli berbeda. | | FR-085 |
+| `admin.quest_acuan_sistem` | Penjualan barang ini belum cukup. Hadiah paling sedikit mengikuti {acuan}. | | FR-085 |
 | `admin.belum_ada_data` | belum ada data | | FR-143 |
 
 ## 11. Pertanyaan terbuka

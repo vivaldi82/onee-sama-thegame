@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-001 |
 | Title | Discord UX Specification |
-| Version | 0.7 |
+| Version | 0.8 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
 | Last Updated | 2027-01-01 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | CR-016, CR-017, CR-018 dan CR-021. CR-019 belum ditulis |
+| Related CR | CR-016, CR-017, CR-018 dan CR-021 sampai CR-024. CR-019 belum ditulis |
 | Supersedes | Tidak ada |
 
 # Rancangan pengalaman di Discord
@@ -112,12 +112,12 @@ Tombol Kerja lagi dan Buat lagi muncul setelah hasil sukses. Keduanya baru dapat
 | Produksi dengan masukan buatan pemain | Satu langkah | Bahan, asal, alat dan pemakaian tersisa, energi, hasil |
 | Produksi massal, termasuk produksi dasar | Satu langkah | Jumlah pelaksanaan dan jumlah unit hasil secara terpisah. Total bahan, energi dan keausan. Satu jeda, satu kesempatan cerita dan satu hitungan per target |
 | Beli, jual, pasang dan penuhi permintaan pemain | Satu langkah | Paket utuh, harga, tahap, tingkat lanjutan, mutu bila ada, potongan pasar dan pihak yang menanggungnya |
-| Penuhi permintaan Onee-sama | Satu langkah | Barang yang keluar dan hadiah utuh tanpa potongan |
+| Penuhi permintaan Onee-sama | Satu langkah | Barang yang keluar dan hadiah utuh tanpa potongan. Hanya alat yang belum pernah dipakai yang dapat dipilih |
 | Beli di Toko | Satu langkah | Jumlah, total harga dan sisa jatah |
 | Serahkan titipan | Satu langkah | Jumlah, tahap, pembuat serta nomor seri bila ada. EXP untuk pemain dan profesi aktif, tingkat akhir benda yang dipilih dan keterangan tanpa Rosa Coins |
 | Beli bekal belajar | Satu langkah | Harga, EXP dan profesi penerimanya |
 | Beli benda koleksi | Satu langkah | Benda, tingkat sebelum dan sesudahnya, harga dan sisa jatah |
-| Beli hiasan profil | Satu langkah | Harga dan pratinjau. Hiasan hanya mengubah tampilan |
+| Beli hiasan profil | Satu langkah | Harga dan pratinjau. Hiasan hanya mengubah tampilan dan terikat pada akun pembeli |
 | Pindah profesi | Satu langkah | Biaya, jeda berikutnya dan progres yang tetap tersimpan |
 | Praktik | Satu langkah | Harga, hitungan, energi, potongan pasar yang ditanggung penjual, serta nasib barang. Alat menyebut kata terikat permanen (FR-026) |
 | Ujian | Satu langkah | Masukan yang terpakai dan akses yang didapat |
@@ -136,6 +136,8 @@ Perubahan berikut menentukan nasib persetujuan yang sudah tampil:
 | Praktik: stok di pasar berubah, tetapi harga, unit dan biaya hitungannya tetap | Tetap berlaku (FR-003) |
 | Titipan: hari berganti atau titipan sudah diisi lewat kanal lain | Ditolak. Barang tetap dimiliki (FR-159) |
 | Koleksi: benda yang dipilih sudah di tingkat tertinggi | Ditolak tanpa biaya. Pada titipan, barang tetap dimiliki dan pemain memilih benda lain |
+| Titipan: benda dari set lama dipilih, padahal satu benda set bulan ini belum penuh | Ditolak. Barang tetap dimiliki dan pilihan set bulan ini dimuat ulang (FR-159) |
+| Banding: keputusan yang sama sudah pernah dibanding saat diblokir permanen | Ditolak. Putusan pertama tetap berlaku (GAME-822, FR-118) |
 | Saldo, energi, barang atau hak tidak lagi cukup | Ditolak dengan sebab yang sesuai |
 
 ## 7. Lima menit pertama
@@ -191,13 +193,15 @@ Resep tambahan Builder tidak memberi EXP, tidak memunculkan cerita dan tidak men
 
 Saat bahan kurang, bot menyebut barang yang kurang, jumlahnya dan profesi pembuatnya. Tombolnya Cari di pasar dan Pasang permintaan. Untuk produksi lintas profesi, Toko juga ditawarkan bila barang jenis itu tersedia. Untuk pekerjaan lanjutan dan ujian, Toko tidak ditawarkan karena barangnya tidak sah.
 
+Satu pekerjaan hanya dihitung untuk satu permintaan pekerjaan Onee-sama (FR-074). Bila beberapa permintaan cocok, bot menghitung yang paling dulu berakhir. Pemain dapat memilih permintaan lain di `/request browse` sebelum bekerja. Pilihan itu berlaku sampai diubah atau permintaannya selesai, lalu hitungan kembali ke yang paling dulu berakhir. Masa berlaku pilihan ini usulan Claude. Jawaban pribadi setelah produksi menyebut permintaan yang bertambah.
+
 ### 8.3 Pasar dan papan permintaan
 
-1. `/market browse` menampilkan daftar dengan nama barang, jumlah, harga seluruh paket, asal produksi dan tahap. Mutu hanya tampil pada alat dan struktur. Hasil lanjutan selalu menyebut tingkatnya, yaitu tingkat 1 pada rilis pertama.
+1. `/market browse` menampilkan daftar dengan nama barang, jumlah, harga seluruh paket, asal produksi dan tahap. Mutu hanya tampil pada alat dan struktur. Hasil lanjutan selalu menyebut tingkatnya, yaitu tingkat 1 pada rilis pertama. Barang yang berasal dari Toko selalu berlabel Barang Toko, termasuk setelah tumpukannya dipecah atau dijual lagi (GAME-155, GAME-522).
 2. Pemain membuka satu penawaran, memeriksa rincian, lalu menekan Beli paket ini.
 3. Penjual memilih barang bebas, jumlah dan harga. Pratinjau menampilkan potongan dan uang bersih yang diterima. Pembeli, peminta dan pemenuh juga melihat siapa yang menanggung potongan.
 4. `/request post` menahan bayaran sejak permintaan aktif. Pemenuh harus menyerahkan seluruh jumlah sekaligus. Bot memilih atau meminta pemain memilih unit yang cocok sampai jumlahnya lengkap. Permintaan tetap dapat dipenuhi walaupun pemintanya sudah keluar dari server.
-5. Permintaan Onee-sama tampil paling atas dengan sisa kuota dan tenggat. Permintaan barang memakai tombol Serahkan. Permintaan jumlah pekerjaan menampilkan hitungan yang sudah dicapai.
+5. Permintaan Onee-sama tampil paling atas dengan sisa kuota dan tenggat. Permintaan barang memakai tombol Serahkan dan hanya menampilkan alat yang belum pernah dipakai (GAME-553). Bila pemain hanya punya alat terpakai, bot menyebut sebabnya. Permintaan jumlah pekerjaan menampilkan hitungan yang sudah dicapai. Bila ada lebih dari satu, permintaan yang sedang dihitung diberi tanda Sedang dihitung dan yang lain memiliki tombol Hitung untuk ini.
 
 Barang milik sendiri diberi label Milikmu dan tidak memiliki tombol beli atau penuhi.
 
@@ -213,7 +217,7 @@ Setelah quest pemula selesai, `/quest` dan Beranda menampilkan satu titipan per 
 
 1. Pemain membaca profesi pembuat, tahap, jumlah, hadiah dan waktu berakhirnya. Nama barang yang diterima ikut tertulis, misalnya dua Logam atau dua Kristal.
 2. Bila pemain memiliki barang yang sah, tombolnya Pilih barang. Bila belum, tombolnya Cari di pasar dengan jenis dan tahap yang sudah terisi. Hasilnya disaring menurut jenis barang, bukan potongan namanya, dan hanya memuat buatan pemain lain. Bot juga menyebut sebab barang sejenis di tas belum dapat diserahkan.
-3. Pemain memilih barang, lalu satu benda koleksi yang naik satu tingkat. Benda di tingkat tertinggi tidak dapat dipilih. Hadiah saat seluruh set penuh menunggu OQ-168.
+3. Pemain memilih barang, lalu satu benda koleksi yang naik satu tingkat. Benda di tingkat tertinggi tidak dapat dipilih. Setelah keenam benda set bulan ini penuh, daftar berganti menjadi benda dari set lama yang belum penuh, dikelompokkan menurut set (GAME-709, CR-024). Sebelum itu, bot tidak menampilkan set lama pada titipan.
 4. Serahkan titipan menutup alur. Hasilnya menyebut EXP untuk pemain dan profesi, serta tingkat baru benda itu.
 
 Barang Toko, barang terikat, buatan sendiri dan alat yang sudah terpakai tidak masuk daftar pilihan. Bila tahap yang diminta tidak dijual dalam jumlah cukup, bot menyebut bahwa tahap lain diterima. Bila profesi itu tidak memiliki penawaran sama sekali, bot menawarkan pergantian profesi tanpa biaya. Keduanya tidak muncul hanya karena uang pemain kurang.
@@ -225,14 +229,18 @@ Titipan boleh dilewati. Bot tidak mengirim pengingat dan tidak menegur pemain ya
 `/shop` memuat empat bagian: barang umum, bekal belajar, koleksi dan hiasan (FR-079, FR-160, UC-027).
 
 - Bekal belajar menyebut EXP, profesi penerima dan jatah satu kali sehari. Pada level 50, bot menjelaskan bahwa EXP-nya disimpan.
-- Koleksi menampilkan set bulan ini, tanggal pergantian, tingkat yang dimiliki dan sisa jatah. Pemain memilih bendanya sendiri. Jumlah yang melewati tingkat tertinggi ditolak tanpa biaya. Tidak ada kata atau animasi yang menyerupai undian.
-- Hiasan menampilkan harga dan status sudah dimiliki. Pilihannya dapat berganti, sedangkan yang sudah dibeli tetap dimiliki.
+- Koleksi menampilkan set bulan ini, tanggal pergantian, tingkat yang dimiliki dan sisa jatah. Pemain memilih bendanya sendiri. Jumlah yang melewati tingkat tertinggi ditolak tanpa biaya. Tidak ada kata atau animasi yang menyerupai undian. Toko hanya menjual set bulan ini. Bila keenam bendanya penuh, bot menyebut bahwa titipan harian menaikkan benda dari set lama.
+- Hiasan menampilkan harga dan status sudah dimiliki. Pilihannya dapat berganti, sedangkan yang sudah dibeli tetap dimiliki. Hiasan terikat pada akun, sehingga tidak dapat dijual atau diberikan (GAME-715).
 
 Setiap bagian menyebut bahwa koleksi dan hiasan hanya mengubah tampilan.
 
 ### 8.7 Keluhan dan banding
 
-`/report complaint` membuka formulir berisi jenis masalah dan cerita pemain. `/report appeal` hanya tersedia bagi akun yang sedang ditangguhkan. Keduanya tetap dapat dipakai saat akun dibekukan. Product Owner memutuskan keduanya juga diterima saat maintenance dan ditindak setelahnya (OQ-137, FR-150). Saat maintenance, jawabannya menyebut bahwa kasus baru ditindak setelah perawatan selesai. Bila bot mati sepenuhnya, keduanya tidak dapat dikirim. Jawaban menyatakan bahwa Owner akan meninjau, tanpa menjanjikan hasil atau lama tunggu.
+`/report complaint` membuka formulir berisi jenis masalah dan cerita pemain. `/report appeal` tersedia bagi akun yang sedang ditangguhkan dan akun yang diblokir permanen. Banding atas blokir permanen hanya dapat diajukan satu kali untuk keputusan yang sama (GAME-822, CR-022). Formulirnya menyebut batas itu sebelum dikirim. Keduanya tetap dapat dipakai saat akun dibekukan. Product Owner memutuskan keduanya juga diterima saat maintenance dan ditindak setelahnya (OQ-137, FR-150). Saat maintenance, jawabannya menyebut bahwa kasus baru ditindak setelah perawatan selesai. Bila bot mati sepenuhnya, keduanya tidak dapat dikirim. Jawaban menyatakan bahwa Owner akan meninjau, tanpa menjanjikan hasil atau lama tunggu.
+
+Banding atas blokir permanen yang dikabulkan membuka akun dengan saldo dan barang yang tersisa. Pesannya menyebut bahwa penawaran yang sudah ditarik tidak dipasang lagi.
+
+Pemain tidak menerima kabar saat akunnya masuk daftar dugaan akun ganda. Bila pelanggaran terbukti, pesan sanksi menyebut pelanggarannya tanpa cara deteksi atau ambangnya (GAME-828, GAME-831).
 
 Bila satu pembatasan berakhir, pesannya menyebut pembatasan itu dan yang masih berlaku. Akun baru dinyatakan bebas bila tidak ada pembatasan lain.
 
@@ -248,6 +256,7 @@ Bila satu pembatasan berakhir, pesannya menyebut pembatasan itu dan yang masih b
 | Layanan sempat terputus lebih lama dari `BATAS_SINYAL` | Tenggat pasar, permintaan dan cerita yang tampil sudah digeser selama gangguan. Jeda, sanksi berwaktu dan pergantian hari tetap memakai waktu semula (FR-150) |
 | Satu fitur dimatikan | Nama fitur dan sisa tenggat yang dihentikan. Penawaran dan permintaan dapat ditarik oleh akun tanpa pembatasan, selama maintenance tidak aktif. Bila keduanya aktif, tenggat berjalan lagi setelah kedua penghentian berakhir |
 | Akun dibekukan atau ditangguhkan | Profil dan keluhan tetap tersedia. Tindakan yang mengubah nilai berhenti, termasuk menarik penawaran |
+| Akun diblokir permanen | Profil dan keluhan tetap tersedia, dan banding dapat diajukan satu kali. Tindakan yang mengubah nilai tertutup. Penawaran dan permintaannya sudah ditarik |
 | Bot ditambahkan ke server yang belum disetujui | Alasan bila bot dapat menulis, lalu bot keluar |
 
 Semua command dan tombol yang menjalankan aksi menampilkan keadaan sedang diproses lebih dahulu (bagian 3). Batas lamanya diuji lewat NFR-001 dan NFR-002.
@@ -296,11 +305,11 @@ Tabel ini mencakup semua FR yang masuk rilis pertama, utuh maupun sebagian. FR t
 | FR-103, FR-104, FR-106, FR-107, FR-159 | `/quest`, Beranda |
 | FR-115, FR-116, FR-117, FR-118, FR-120, FR-123 | Pesan pembatasan, `/report`, halaman Kasus |
 | FR-157 | Pencarian pemain di situs |
-| FR-005, FR-006, FR-044, FR-072, FR-119, FR-143, FR-144, FR-145, FR-146, FR-147, FR-148, FR-149, FR-150, FR-151, FR-152, FR-153, FR-154, FR-155, FR-158 | Aplikasi Owner pada OS-UX-004 |
+| FR-005, FR-006, FR-044, FR-072, FR-119, FR-143, FR-144, FR-145, FR-146, FR-147, FR-148, FR-149, FR-150, FR-151, FR-152, FR-153, FR-154, FR-155, FR-158, FR-161 | Aplikasi Owner pada OS-UX-004 |
 
 FR-044 dan FR-072 menguji keseimbangan. Panel ekonomi membantu Owner melihat hasilnya, tetapi ujinya tetap milik Phase 7.
 
-Use case pemain yang aktif, yaitu UC-001, UC-002, UC-009, UC-026 dan UC-027, tersedia lewat `/craft`, `/market`, `/practice`, `/quest` dan `/shop`. Alur lain belum memiliki use case tersendiri dan dirancang langsung dari FR.
+Use case pemain yang aktif, yaitu UC-001, UC-002, UC-009, UC-026 dan UC-027, tersedia lewat `/craft`, `/market`, `/practice`, `/quest` dan `/shop`. Alur lain belum memiliki use case tersendiri dan dirancang langsung dari FR. UC-028 berada di aplikasi Owner.
 
 ## 13. Pemberitahuan
 
