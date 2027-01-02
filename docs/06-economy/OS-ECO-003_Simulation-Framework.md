@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-ECO-003 |
 | Title | Economy Simulation Framework |
-| Version | 0.9.6 |
-| Status | Draft |
+| Version | 0.9.7 |
+| Status | Review |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
-| Last Updated | 2027-01-01 |
+| Last Updated | 2027-01-02 |
 | Approved By | — |
 | Related ADR | — |
-| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021 |
+| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021, CR-022, CR-023, CR-024 |
 | Supersedes | — |
 
 # Economy Simulation Framework
@@ -57,7 +57,9 @@ Model lama belum dapat menilai rilis pertama karena:
 
 ## 4. Syarat lulus
 
-Dinilai per pasar. Satu rancangan lulus bila sedikitnya 36 dari 40 pasar memenuhi semuanya.
+Ini syarat awal. OQ-164 lalu OQ-166 mengganti batas uang, level dan cara menilainya (§5). Yang menentukan sekarang ialah OQ-166, sedikitnya 72 dari 80 pasar.
+
+Pada syarat awal, penilaian dilakukan per pasar. Satu rancangan lulus bila sedikitnya 36 dari 40 pasar memenuhi semuanya.
 
 | Syarat | Batas |
 |---|---|
@@ -66,7 +68,7 @@ Dinilai per pasar. Satu rancangan lulus bila sedikitnya 36 dari 40 pasar memenuh
 | Uang keluar dibanding masuk, di luar modal pemain baru, pekan 9 dan seterusnya | 80% sampai 120% per empat pekan |
 | Barang Builder yang laku | Sedikitnya 60% (PO) |
 | Barang tiap profesi lain yang laku | Sedikitnya 60% |
-| Pendapatan bersih per energi | Di atas upah tingkat yang sama, dan selisih antarprofesi paling banyak 30% upah rata-rata |
+| Pendapatan bersih per energi | Di atas upah tingkat yang sama, dan selisih antarprofesi paling banyak 30% pendapatan bersih rata-rata (OQ-082) |
 | Perputaran antarpemain | Sedikitnya 10% per minggu (PO). Rumus OQ-022: nilai antarpemain dibagi nilai antarpemain ditambah uang masuk dan keluar |
 | Pembelian pertama pemain baru | Separuh pemain baru mampu membeli bahan resep lintas profesi pada hari ketiga |
 | Pemain baru yang masuk pada hari 90 | Mencapai level 25 paling lambat 1,5 kali waktu pemain hari pertama |
@@ -164,6 +166,7 @@ Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9.7 | 2027-01-02 | Tinjauan Gate 5. Pembanding selisih pendapatan di §4 disamakan dengan OQ-082, dan status menjadi Review |
 | 0.9.6 | 2027-01-01 | Keputusan PO atas OQ-082 |
 | 0.9.5 | 2027-01-01 | Porsi quest dan pembanding selisih pendapatan |
 | 0.9.4 | 2027-01-01 | Batas pemusatan uang dari PO (OQ-162) |

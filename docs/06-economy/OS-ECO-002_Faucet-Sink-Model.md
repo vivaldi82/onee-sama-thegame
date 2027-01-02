@@ -2,19 +2,19 @@
 |---|---|
 | Document ID | OS-ECO-002 |
 | Title | Faucet & Sink Model |
-| Version | 0.9 |
+| Version | 0.9.1 |
 | Status | Review |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
-| Last Updated | 2027-01-01 |
+| Last Updated | 2027-01-02 |
 | Approved By | — |
 | Related ADR | ADR-010 |
-| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021 |
+| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021, CR-022, CR-023, CR-024 |
 | Supersedes | — |
 
 # Faucet & Sink Model
 
-> TASK-070 membantah asumsi 36% di §2. Dalam simulasi 180 hari, 76% energi dipakai untuk `work`, karena pasar tidak membutuhkan lebih banyak barang dan sisa energi menjadi upah. Uang keluar hanya sekitar 25% dari uang masuk. Perbandingan di §4 karena itu terlalu baik dan tidak dipakai lagi sampai OQ-163 diputuskan. OQ-163 sudah diputuskan. Arus menurut draf kedua CR-021 ada di §4.1.
+> Angka yang berlaku ada di §4.1 sampai §4.3, serta batas `work` dan modal awal di §2. Baris `work` biasa di §2, tabel potongan 15% dan 20% di §3, dan seluruh §4 adalah hitungan awal yang disimpan sebagai riwayat. TASK-070 membantah asumsi 36% yang dipakainya: dalam simulasi 180 hari, 76% energi dipakai untuk `work`.
 
 Hitungan uang masuk dan keluar pada rilis pertama, dalam Rosa Coins. Inventaris aturannya ada di [OS-GDD-003](../02-gdd/OS-GDD-003_Source-Sink-Inventory.md). Nilai kandidat berasal dari [OS-ECO-001](OS-ECO-001_Economy-Design-Document.md).
 
@@ -48,7 +48,7 @@ Angka di atas per minggu. Per hari, batas tertinggi seorang pemain ialah 480 ÷ 
 | Hadiah tujuh hari | 140 | Sekali per akun |
 | Permintaan Onee-sama | 500 untuk semua pemain | Per minggu |
 
-## 3. Uang keluar
+## 3. Uang keluar (riwayat)
 
 Simulasi mencatat 9,4 sampai 12,4 pembelian per pemain per minggu dengan harga rata-rata 44, atau belanja 414 sampai 546 pada 21 energi. Belanja profil lain diperkirakan sebanding dengan energinya.
 
@@ -59,7 +59,7 @@ Simulasi mencatat 9,4 sampai 12,4 pembelian per pemain per minggu dengan harga r
 | Potongan 10 per transaksi, paket isi 5 | 13–17 | 19–25 | 22–28 | Wajib, tetapi dapat dihindari |
 | Kosmetik, Toko dan pindah profesi | 0–30 | 0–30 | 0–30 | Pilihan. Asumsi |
 
-## 4. Perbandingan uang keluar dan masuk
+## 4. Perbandingan uang keluar dan masuk (riwayat)
 
 Perilaku biasa, saat potongan berjalan. Kosmetik, Toko dan pindah profesi belum dihitung.
 
@@ -88,7 +88,7 @@ Rata-rata per pemain per pekan, dalam RC, dihitung Claude dari 10 pasar berisi 1
 | Permintaan Onee-sama | 10 | Barang umum Toko | 16 |
 | Hadiah tujuh hari | 8 | Biaya pindah | 1 |
 
-Sisanya menjadi saldo pemain. Titipan memindahkan sekitar 220 RC per pemain per pekan ke pemain lain dan hanya potongannya yang keluar. Penyerap terbesar bersifat sukarela, sehingga minat belanja menentukan keseimbangan.
+Semua angka per pekan. Per hari, uang masuk sekitar 24 RC dan uang keluar sekitar 22 RC per pemain. Sisanya menjadi saldo pemain. Titipan memindahkan sekitar 220 RC per pemain per pekan ke pemain lain dan hanya potongannya yang keluar. Penyerap terbesar bersifat sukarela, sehingga minat belanja menentukan keseimbangan.
 
 ## 4.2 Perbandingan per profil
 
@@ -138,6 +138,7 @@ TASK-071 tidak menemukan jalur yang menghasilkan uang tanpa batas. Kolom Hasil m
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9.1 | 2027-01-02 | Tinjauan Gate 5. Hitungan lama ditandai sebagai riwayat dan arus harian ditambahkan |
 | 0.9 | 2027-01-01 | Sebaran uang pada hari 30, 90 dan 180. Siap ditinjau untuk Gate 5 |
 | 0.7 | 2027-01-01 | CR-023 dan OQ-162 diputuskan PO |
 | 0.6 | 2027-01-01 | Perbandingan per profil (§4.2) dan hasil TASK-071 |

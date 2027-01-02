@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-ECO-001 |
 | Title | Economy Design Document |
-| Version | 0.9 |
+| Version | 0.9.1 |
 | Status | Review |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
-| Last Updated | 2027-01-01 |
+| Last Updated | 2027-01-02 |
 | Approved By | — |
 | Related ADR | ADR-010, ADR-011 |
-| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021, CR-022, CR-023, CR-024 |
+| Related CR | CR-005, CR-011, CR-012, CR-017, CR-021, CR-022, CR-023, CR-024, CR-025 |
 | Supersedes | — |
 
 # Economy Design Document
@@ -55,7 +55,7 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-018 | `HARGA_KOSMETIK` | 100, 200, 400, 800, 1.600, 3.200 dan 6.400, di samping 200, 500 dan 1.000 dari TASK-070 | A, CR-021 GAME-715, TASK-077 |
 | ECO-019 | `HARGA_SISTEM` | Dua kali harga dasar biaya produksi barang yang sama | PO, OQ-097, CR-024 |
 | ECO-020 | `JATAH_BELI_SISTEM` | 3 unit per hari, pembanding 1 | A |
-| ECO-021 | `ANGGARAN_ONEE_SAMA` | 500 per minggu untuk 50 pemain aktif, pembanding 1.000 | A. Sekitar 10% uang baru mingguan |
+| ECO-021 | `ANGGARAN_ONEE_SAMA` | 500 per minggu untuk 50 pemain aktif, pembanding 1.000 | A. Sekitar 6% uang baru mingguan: 10 dari 167 RC per pemain (OS-ECO-002 §4.1) |
 | ECO-022 | `JUMLAH_ACUAN` dan caranya | Nilai tengah harga satuan 20 penjualan terakhir | A. OQ-120, TASK-071, CR-023 |
 | ECO-023 | `HARGA_ACUAN` | Harga dasar biaya produksi | A |
 | ECO-025 | `TANGGA_UPAH` | 90%, 80%, 70%, 60%, 50% mulai 100%, 107%, 115%, 122%, 130% acuan | Tidak dipakai lagi. Draf kedua CR-021 memakai potongan dan upah tetap |
@@ -104,8 +104,26 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-057 | `JENDELA_AKTIF` / `AMBANG_SEPI` | 7 hari / 5 pemain | A. 7 hari sama dengan definisi dashboard OQ-117. Lima ialah setengah rata-rata pada 50 pemain |
 | ECO-058 | `JEDA_PINDAH` | 7 hari, pembanding 5 | Arah beberapa hari: PO, OQ-002. Angka: A |
 | ECO-059 | `TOLERANSI_PENDAPATAN` | 30% dari pendapatan bersih rata-rata kelima profesi, per energi | PO, OQ-082. Ukuran diusulkan setelah hasil uji pertama terlihat |
+| ECO-060 | `LEVEL_RESEP` | 1 untuk resep dasar dan lintas profesi, 25 untuk lanjutan tingkat 1 | Sama dengan model TASK-077. Resep lanjutan untuk umum tetap menunggu kelulusan ujian (GAME-446) |
 
 PO menetapkan quest sebagai jalur utama bila quest harian dan titipan memberi sedikitnya 40% EXP profesi pemain reguler sampai level 25 (OQ-087). Hitungan lama di dokumen ini menulis separuh, tetapi [simulasi](../../drafts/simulasi-ekonomi/quest-utama/README.md) dengan EXP quest harian 200 hanya memberi 30%. Dengan 400 porsinya 40,6% sampai 40,9%, dan level 25 tercapai dalam 7 hari seperti arahan PO pada CR-003. Marginnya tipis, sehingga diperiksa lagi pada uji pemain. Uji ini dijalankan Claude pada 640 pasar, separuhnya dengan benih baru.
+
+Waktu menuju level 50 dihitung dari pemain hari pertama yang bertahan dan tidak pindah profesi, pada 80 pasar yang sama ([skrip](../../drafts/simulasi-ekonomi/quest-utama/level50.mjs)):
+
+| Profil | Level 25 | Level 50 |
+|---|---:|---:|
+| Kasual | Hari 9 | Hari 40 |
+| Reguler | Hari 6 | Hari 28 |
+| Intensif | Hari 5 | Hari 25 |
+
+Sasaran FR-072 untuk level 50 ialah 4 × 7 = 28 hari, dan pemain reguler tepat mencapainya. Level 25 di sini lebih cepat sehari daripada hitungan porsi quest karena pemain yang pindah profesi atau berhenti tidak ikut dihitung.
+
+Dua pemeriksaan yang diminta OS-MVP-001 §3:
+
+- Kesepuluh jalur dapat dibuka. Resep dasar dan lintas profesi tersedia sejak level 1, resep ujian pada level 25, dan resep lanjutan tingkat 1 setelah lulus sampai level 50 (ECO-060).
+- Paket perawatan tidak tertahan selamanya (FR-055). Pada bengkel maksimal satu resep menambah hitungan paling banyak 3 × 1 = 3, sedangkan tambahan biasa terbit tiap 16. Karena itu selalu ada resep tanpa tambahan biasa yang dapat memakai perawatan.
+
+Gate 3 meminta dampak umur alat tanpa perbaikan disimulasikan. Semua uji Phase 7 memakai alat 10 pemakaian tanpa perbaikan, sehingga rilis pertama sudah tercakup. Umur alat diperiksa lagi bila perbaikan dibuka.
 
 `WAKTU_GERBANG` tetap 7 hari dan level maksimum rilis pertama tetap 50. Level pemain hanya gengsi, sehingga memakai rumus yang sama. Parameter lain di GDD milik sistem yang menyusul.
 
@@ -129,6 +147,7 @@ Saldo tidak direset setelah permainan dibuka. Bila simulasi menunjukkan perlu di
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9.1 | 2027-01-02 | Tinjauan Gate 5. `LEVEL_RESEP` (ECO-060), waktu ke level 50, pemeriksaan FR-055 dan umur alat ditulis. Porsi anggaran Onee-sama diperbaiki dari 10% menjadi 6%. Tidak ada kandidat lama yang berubah |
 | 0.9 | 2027-01-01 | Siap ditinjau untuk Gate 5. Pembanding `TOLERANSI_PENDAPATAN` diputuskan PO (OQ-082) |
 | 0.8.6 | 2027-01-01 | CR-024. Kandidat EXP quest harian naik dari 200 menjadi 400 |
 | 0.8.5 | 2027-01-01 | CR-022, CR-023 dan OQ-162 diputuskan PO |
