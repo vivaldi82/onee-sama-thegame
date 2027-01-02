@@ -13,7 +13,7 @@ Saran: GO WITH CONDITIONS. Syarat NO-GO tidak ditemukan. Setiap operasi ekonomi 
 | Syarat Phase 6 §O | Hasil | Bukti |
 |---|---|---|
 | Database Specification berstatus Review | Terpenuhi | OS-DB-001 0.9.7, 50 tabel |
-| ERD sesuai dengan spesifikasi tabel | Terpenuhi | OS-ERD-001 0.9.4. Skrip `buat-spesifikasi.mjs` mencocokkan skema, spesifikasi dan kebutuhan tanpa selisih |
+| ERD sesuai dengan spesifikasi tabel | Terpenuhi setelah perbaikan | OS-ERD-001 0.9.5. Skrip mencocokkan nama tabel ERD dengan `skema.sql`, dan `buat-spesifikasi.mjs` mencocokkan skema dengan spesifikasi |
 | Setiap operasi ekonomi punya transaksi, kunci dan pencegah aksi ganda | Terpenuhi | OS-DB-002 §3 |
 | Saldo negatif dicegah | Terpenuhi | CHECK pada saldo dan barang. Tidak ada kolom desimal di `skema.sql` |
 | Strategi indeks dan catatan audit | Terpenuhi | OS-DB-001 |
@@ -62,6 +62,7 @@ Tidak ada temuan yang mengubah aturan permainan.
 | 9 | Dokumen menyebut rancangan tahan bila minat belanja turun separuh. Uji ulang membantahnya (Codex) | Diperbaiki di OS-ECO-003 §5 dan CR-021. Lihat risiko 2 |
 | 10 | Nilai harapan cerita kerja dan umur alat belum ditulis | Dihitung Codex, ditulis di OS-ECO-001 §3 |
 | 11 | Batas sehat dan bermasalah ECO-205 bertumpang tindih pada 10 pemain (Codex) | OS-ECO-004 0.9.3 |
+| 12 | Tabel `week_reward` tidak ada di ERD | Ditambahkan |
 
 Temuan 8 memilih angka yang sudah diuji. PO belum pernah melihat angka 40 dan 60 RC, sehingga harganya disebut pada kartu Gate 5.
 
