@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-002 |
 | Title | Command Catalogue |
-| Version | 0.9 |
+| Version | 0.10 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
-| Last Updated | 2027-01-01 |
+| Last Updated | 2027-01-02 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | CR-016, CR-017 dan CR-021 sampai CR-025. CR-019 belum ditulis |
+| Related CR | CR-016, CR-017, CR-019 dan CR-021 sampai CR-025 |
 | Supersedes | Tidak ada |
 
 # Katalog command rilis pertama

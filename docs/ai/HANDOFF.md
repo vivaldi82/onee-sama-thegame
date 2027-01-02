@@ -9,6 +9,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Keadaan saat ini
 
 - Terakhir diperbarui: 2027-01-02 oleh Claude
+- **CR-019 disetujui PO pada 2027-01-02 15:33 dan diterapkan di `main`.** [CR-019](../15-change-requests/CR-019-hadiah-tujuh-hari-di-dua-kanal.md) menegaskan hadiah tujuh hari dapat diambil di situs atau Discord. GDD 1.16, Rule Index 1.15, SRS 1.13, RTM 1.12.
 - **Gate 5: GO WITH CONDITIONS, 2027-01-02 15:24 (PO).** Phase 6 dan 7 selesai dirancang dan hasilnya di `main`. Dokumennya tetap Review sampai Gate 6: OS-ECO-001 dan OS-ECO-002 0.9.1, OS-ECO-003 0.9.7, OS-ECO-004 0.9.3, OS-ERD-001 0.9.5. Kondisi beserta pemiliknya ada di [Gate Log](../00-project/OS-GATE-001_Gate-Log.md), rinciannya di [tinjauan](../06-economy/phase7-exit-review.md). Kelemahan yang diterima: bila minat belanja turun separuh setelah level 50, hanya 67 dari 80 pasar lulus. Semua angka ekonomi tetap kandidat.
 - **CR-021 disetujui PO pada 2027-01-01 14:26 dan diterapkan. Draf Phase 7 masuk `main`.** [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) menetapkan potongan pasar yang sama setiap pekan, upah penuh, titipan harian dan Toko Onee-sama. Versi dokumennya ada di butir CR-023. Draf ekonomi ada di [`docs/06-economy/`](../06-economy/OS-ECO-001_Economy-Design-Document.md). Semua angkanya kandidat uji. [TASK-077](tasks/TASK-077-uji-toko-onee-sama.md) lulus menurut OQ-166 dengan 75 sampai 79 dari 80 pasar, tetapi hanya 12 sampai 59 menurut ketiga cara lama. Rangkaian uji sebelumnya ada di OS-ECO-003. PO tidak mau upah turun atau potongan naik (10:35). Skema dan tarif pekan sudah disesuaikan di Phase 6. Yang menyusul: `docs/09-ux/`.
 - **CR-022 disetujui PO pada 2027-01-01 17:28, pilihan A, dan diterapkan di `main`.** [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) memberi Owner daftar dugaan akun ganda beserta buktinya. Akun pemasok yang terbukti diblokir permanen, akun utama dibekukan 1, 7 lalu 30 hari. Sistem tidak menjatuhkan sanksi sendiri. OQ-030 ditutup. Versi dokumennya ada di butir CR-023. Dasarnya [TASK-078](tasks/TASK-078-uji-deteksi-akun-ganda.md) dan [TASK-080](tasks/TASK-080-uji-ulang-deteksi-keluarga.md). Ambang yang dipakai saat rilis tidak boleh masuk repositori. Yang menyusul: `docs/05-database/` (kasus dugaan dan pembacaan riwayat) serta `docs/09-ux/` (halaman dugaan, banding atas blokir permanen).
@@ -57,7 +58,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Langkah berikutnya yang disarankan:
   1. Menuju Gate 6: Phase 8 (API dan integrasi) dan Phase 9 (keamanan, termasuk OQ-009a), serta kondisi Gate 5 yang dikerjakan Codex: peluang mutu alat, energi akhir pekan, penawaran kedaluwarsa dan uji ulang perbaikan waktu di laptop PO.
   2. Tampilan untuk CR-022 sampai CR-025 dan OQ-169 sudah ada di `docs/09-ux/` beserta kedua sketsanya, masih Draft. Yang tersisa: tinjauan di sesi terpisah dan percobaan di ponsel sungguhan.
-  3. UI kedua sketsa dipercantik bersama-sama nanti. [CR-019](../15-change-requests/CR-019-hadiah-tujuh-hari-di-dua-kanal.md) (hadiah tujuh hari di situs, OQ-138) menunggu PO.
+  3. UI kedua sketsa dipercantik bersama-sama nanti.
   4. OQ-011 dan OQ-126 jatuh tempo sebelum Gate 7. Umur alat dan angka ekonomi menunggu Phase 7. Minat praktik perlu diuji dengan pemain.
   5. T3–T6 dari [TASK-034](tasks/TASK-034-review-cr-005.md#hasil) masih terbuka.
 
@@ -66,6 +67,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Januari 2027](handoff-archive/2027-01.md) · [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2027-01-02 15:37 — Claude — CR-019 diterapkan dan masuk `main`
+- Instruksi PO: (15:33) memilih "Sahkan dan masukkan ke main" pada kartu "Sahkan CR-019 dan masukkan perubahannya ke main?".
+- Dikerjakan oleh Claude: menerapkan CR-019 dan mencocokkan 902 pasangan GAME dan FR antara SRS dan RTM. Codex tidak dilibatkan karena perubahannya satu kalimat aturan, tiga kriteria dan rujukannya.
+- Berkas berubah: Bab 18, OS-GDD-001 1.16, OS-GDD-002 1.15, OS-SRS-001 1.13, OS-RTM-001 1.12, OS-OQ-001, OS-UX-001 0.11, OS-UX-002 0.10, OS-UX-003 0.11, OS-UX-004 0.12, CR-019. Di OS-SRS-002 dan OS-MVP-001 hanya angka versi acuan yang berubah.
+- Keputusan / OQ baru: CR-019 disetujui. OQ-138 berlaku penuh.
+- Berikutnya: tinjauan dokumen UX di sesi terpisah, percobaan di ponsel sungguhan dan mempercantik UI.
 
 ### 2027-01-02 15:32 — Claude — Usulan CR-019, hadiah tujuh hari di dua tempat
 - Instruksi PO: tidak ada yang baru. Koordinator meminta usulan ini ditulis dari keputusan OQ-138.

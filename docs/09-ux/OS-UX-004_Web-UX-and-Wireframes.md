@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-004 |
 | Title | Web Admin UX Specification & Wireframes |
-| Version | 0.11 |
+| Version | 0.12 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
-| Last Updated | 2027-01-01 |
+| Last Updated | 2027-01-02 |
 | Approved By | Belum ada |
 | Related ADR | ADR-016 |
-| Related CR | CR-012, CR-013, CR-016, CR-017 dan CR-021 sampai CR-025. CR-019 belum ditulis |
+| Related CR | CR-012, CR-013, CR-016, CR-017, CR-019 dan CR-021 sampai CR-025 |
 | Supersedes | Tidak ada |
 
 # Rancangan situs dan aplikasi Owner
@@ -170,7 +170,7 @@ Langkah yang hanya berjalan di Discord menyebut command yang harus dipakai.
 - Akun yang diblokir permanen melihat sebab blokir dan cara mengajukan satu banding lewat `/report appeal`. Setelah banding masuk, keterangannya berganti menjadi sedang ditinjau. Setelah banding ditolak, keterangannya menyebut keputusan itu. Tawaran mengajukan banding tidak tampil lagi pada kedua keadaan. Bila ada lebih dari satu keputusan blokir, situs menampilkan daftarnya: waktu, keadaan dan apakah banding masih dapat diajukan. Keputusan yang dibatalkan tetap terlihat sebagai sudah dibatalkan, dan akun tetap diblokir selama satu keputusan masih berlaku (PO 2027-01-01, OQ-169). Tombol yang mengubah nilai tidak tampil (GAME-822).
 - Baru selesai memuat barang laku dan permintaan yang terpenuhi. Isinya tetap ada walaupun kabar DM dimatikan, dan membukanya tidak mengirim DM lagi.
 
-Product Owner memutuskan hadiah tujuh hari dapat diambil di Discord dan situs (OQ-138). FR-106 belum menyebut kanalnya, sehingga penegasannya disiapkan lewat CR-019. Sebelum CR itu disahkan, baris ini hanya mengarahkan ke `/quest`. Sketsa menggambarkan keadaan setelah CR-019, yaitu dengan tombol Ambil di situs.
+Hadiah tujuh hari dapat diambil di situs atau di Discord (GAME-700, [CR-019](../15-change-requests/CR-019-hadiah-tujuh-hari-di-dua-kanal.md)). Tombol Ambil tampil setelah pemain bekerja hari itu. Sebelum bekerja, baris ini menyebut bahwa pemain perlu bekerja dulu di Discord.
 
 ### 4.3 Pasar dan papan permintaan
 
@@ -486,4 +486,3 @@ Koreksi saldo dan barang memerlukan satu persetujuan Owner sebelum kedua konfirm
 | Daftar fitur dengan tombol mati | OQ-126 |
 | Jejak audit yang lebih luas | OQ-011 |
 | Tambahan angka di Ringkasan dan Ekonomi | CR-020 |
-| Klaim hadiah tujuh hari di situs | CR-019 |

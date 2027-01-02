@@ -37,7 +37,7 @@
 
 ### Acuan dan keputusan
 
-[Charter 1.3](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.15](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.12](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.10](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
+[Charter 1.3](../00-project/OS-CHT-001_Project-Charter.md), [Core Loop](OS-LOOP-001_Core-Loop-Document.md) dan [graf 1.5](OS-LOOP-002_Job-Ecosystem-Map.md), [GDD 1.16](../02-gdd/OS-GDD-001_Game-Design-Document.md), [SRS 1.13](../03-requirements/OS-SRS-001_Software-Requirements-Specification.md), [RTM 1.12](../03-requirements/OS-RTM-001_Requirement-Traceability-Matrix.md) dan [register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) tetap berlaku. G2 mengizinkan Phase 4 dengan kondisi OQ-003 dan OQ-022. [Catatan 31 Desember](phase4-exploration-notes.md) menggantikan daftar 23 Desember bila berbeda sebagai arahan penyusunan draf.
 
 | Keputusan | Isi yang masih berlaku |
 |---|---|

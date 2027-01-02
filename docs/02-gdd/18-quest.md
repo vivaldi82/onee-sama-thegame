@@ -30,7 +30,7 @@ GAME-705 Hadiah quest harian dan mingguan, termasuk GAME-698, cair saat pemain m
 
 GAME-699 Pemain baru memperoleh hadiah pada tujuh hari yang berbeda, sekali per akun. Hari yang terlewat hanya menunda hadiah berikutnya dan tidak menghanguskannya (PO 2026-12-23, PO 2026-12-24).
 
-GAME-700 Hadiah satu hari dapat diklaim setelah pemain menyelesaikan satu pekerjaan graf atau `work` pada hari itu, paling banyak satu hadiah per hari menurut GAME-381 (PO 2026-12-24). Pekerjaan dan klaim harus terjadi pada hari yang sama (PO 2026-12-30, OQ-096, CR-009).
+GAME-700 Hadiah satu hari dapat diklaim setelah pemain menyelesaikan satu pekerjaan graf atau `work` pada hari itu, paling banyak satu hadiah per hari menurut GAME-381 (PO 2026-12-24). Pekerjaan dan klaim harus terjadi pada hari yang sama (PO 2026-12-30, OQ-096, CR-009). Hadiah itu dapat diklaim di situs atau di Discord, dan hanya klaim sah pertama yang berlaku (PO 2026-12-31, OQ-138, CR-019).
 
 GAME-701 Isi hadiah mengikuti `HADIAH_TUJUH_HARI` dan terdiri atas uang serta barang setara hasil dasar. Hadiah tidak memberi EXP, kelulusan, bahan langka atau barang langka berefek (USULAN).
 

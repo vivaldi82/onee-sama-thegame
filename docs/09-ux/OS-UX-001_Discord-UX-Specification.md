@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-UX-001 |
 | Title | Discord UX Specification |
-| Version | 0.10 |
+| Version | 0.11 |
 | Status | Draft |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-31 |
-| Last Updated | 2027-01-01 |
+| Last Updated | 2027-01-02 |
 | Approved By | Belum ada |
 | Related ADR | Belum ada |
-| Related CR | CR-016, CR-017, CR-018 dan CR-021 sampai CR-025. CR-019 belum ditulis |
+| Related CR | CR-016, CR-017, CR-018, CR-019 dan CR-021 sampai CR-025 |
 | Supersedes | Tidak ada |
 
 # Rancangan pengalaman di Discord
@@ -317,7 +317,7 @@ Diputuskan Product Owner (OQ-131). Pemain menerima kabar barang laku dan permint
 
 ## 14. Keputusan dan pertanyaan terbuka
 
-Product Owner memutuskan OQ-129 sampai OQ-138 pada 2026-12-31. [Register](../00-project/OS-OQ-001_Open-Questions-Register.md) memuat rinciannya. OQ-137 berlaku lewat [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md). OQ-138 baru berlaku setelah CR-019 disahkan.
+Product Owner memutuskan OQ-129 sampai OQ-138 pada 2026-12-31. [Register](../00-project/OS-OQ-001_Open-Questions-Register.md) memuat rinciannya. OQ-137 berlaku lewat [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md). OQ-138 berlaku lewat [CR-019](../15-change-requests/CR-019-hadiah-tujuh-hari-di-dua-kanal.md).
 
 Dua dari tiga pertanyaan TASK-058 masih memakai saran Claude sebagai pegangan sampai Product Owner mengoreksinya.
 

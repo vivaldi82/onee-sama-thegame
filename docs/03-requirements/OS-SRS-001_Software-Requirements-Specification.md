@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-SRS-001 |
 | Title | Software Requirements Specification |
-| Version | 1.12 |
+| Version | 1.13 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-29 |
-| Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023, CR-024 dan CR-025 |
-| Approval Date | 2027-01-01 |
+| Last Updated | 2027-01-02 |
+| Approved By | Vivaldi (Product Owner), CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023, CR-024, CR-025 dan CR-019 |
+| Approval Date | 2027-01-02 |
 | Related ADR | — |
-| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-020, CR-021, CR-022, CR-023, CR-024, CR-025 |
+| Related CR | CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-013, CR-014, CR-016, CR-017, CR-018, CR-019, CR-020, CR-021, CR-022, CR-023, CR-024, CR-025 |
 | Supersedes | — |
 
 # Software Requirements Specification
@@ -28,7 +28,7 @@ Versi ini memuat kriteria untuk Bab 01–12, Bab 14–25 dan tujuh belas fungsi 
 
 ## 2. Ruang lingkup dan acuan
 
-SRS mengikuti GDD 1.15 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) menambah NFR-009 sampai NFR-011, [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md) memindahkan fungsi admin ke aplikasi Owner dan menambah SEC-010, SEC-011 serta NFR-012, dan [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md) mengubah FR-150. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah enam kriteria pada FR-045. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengubah FR-020 dan menambah FR-159 serta FR-160. [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) menambah FR-161 dan menyesuaikan FR-115 sampai FR-118 serta FR-158. Kalimat yang menunggu OQ-030 pada FR lain kini mengikuti GAME-830: akun berbeda dianggap pemain berbeda sampai Owner menyatakan pelanggaran terbukti. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) menyesuaikan FR-074, FR-077, FR-085, FR-087, FR-088 dan FR-160. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007). [CR-024](../15-change-requests/CR-024-ukuran-quest-toko-dan-koleksi.md) memberi ukuran pada FR-072 dan FR-079 serta pilihan set lama pada FR-159. [CR-025](../15-change-requests/CR-025-pilihan-permintaan-dan-koleksi-penuh.md) menambah kriteria pada FR-074 dan FR-159.
+SRS mengikuti GDD 1.16 setelah [CR-005](../15-change-requests/CR-005-ekonomi-s0.md), [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md), [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md), [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md), [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md), [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md), [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) dan [CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md). [CR-013](../15-change-requests/CR-013-halaman-keluhan-dan-sanksi.md) menambah FR-158. [CR-014](../15-change-requests/CR-014-batas-ringan-bot-dan-situs.md) menambah NFR-009 sampai NFR-011, [CR-016](../15-change-requests/CR-016-aplikasi-owner-terpisah.md) memindahkan fungsi admin ke aplikasi Owner dan menambah SEC-010, SEC-011 serta NFR-012, dan [CR-017](../15-change-requests/CR-017-layanan-terputus-dan-bantuan-saat-maintenance.md) mengubah FR-150. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah enam kriteria pada FR-045. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengubah FR-020 dan menambah FR-159 serta FR-160. [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) menambah FR-161 dan menyesuaikan FR-115 sampai FR-118 serta FR-158. Kalimat yang menunggu OQ-030 pada FR lain kini mengikuti GAME-830: akun berbeda dianggap pemain berbeda sampai Owner menyatakan pelanggaran terbukti. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) menyesuaikan FR-074, FR-077, FR-085, FR-087, FR-088 dan FR-160. [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md) dan [Job Ecosystem Map](../01-product/OS-LOOP-002_Job-Ecosystem-Map.md) 1.5 menjelaskan tujuan dan hubungan antarprofesi. [Register OQ](../00-project/OS-OQ-001_Open-Questions-Register.md) memisahkan situs pemain (OQ-013/021) dari fungsi admin (OQ-005/007). [CR-024](../15-change-requests/CR-024-ukuran-quest-toko-dan-koleksi.md) memberi ukuran pada FR-072 dan FR-079 serta pilihan set lama pada FR-159. [CR-025](../15-change-requests/CR-025-pilihan-permintaan-dan-koleksi-penuh.md) menambah kriteria pada FR-074 dan FR-159. [CR-019](../15-change-requests/CR-019-hadiah-tujuh-hari-di-dua-kanal.md) menambah kriteria kanal pada FR-106.
 
 Bab 13 tetap draf Post-MVP tanpa ketergantungan MVP. Tunggu OQ-003 dan CR sebelum menurunkan rinciannya. Baris Rilis pada tiap kebutuhan adalah penanda dari Gate 3. Untuk rilis pertama, blok yang berlaku mengikuti [OS-MVP-001](../01-product/OS-MVP-001_MVP-Scope-Baseline.md) §2 dan [Pengecualian rilis pertama](../02-gdd/OS-GDD-001_Game-Design-Document.md#pengecualian-rilis-pertama) (OQ-021, OQ-034, OQ-051, OQ-054). FR-036 pada rilis pertama menguji alat yang keluar permanen saat daya tahannya habis, tanpa jatah perbaikan. OQ-022 diukur di FR-143. PO menetapkan `UNTUNG_MINIMAL` sebesar 5% untuk jual beli langsung (OQ-100). Pengujian parameter ekonomi tetap di Phase 7.
 
@@ -223,7 +223,7 @@ Uji setiap resep secara terpisah untuk kit kerja, peningkatan bengkel pribadi, p
 
 Sistem harus menerima tindakan yang diizinkan di kedua kanal meski mitra sedang tidak hadir. OQ-021 masih mengatur pembagian rilis situs.
 
-- Sumber: GAME-001, GAME-471, GAME-532, GAME-705
+- Sumber: GAME-001, GAME-471, GAME-532, GAME-700, GAME-705
 - Prioritas usulan: Must
 - Rilis: MVP sebagian
 - Memuat USULAN: GAME-471
@@ -1655,7 +1655,7 @@ Sistem harus menolak penyelesaian sebagian ketika hadiah tidak muat. Uji hanya j
 
 ### FR-106 · Urutan hadiah tujuh hari
 
-Sistem harus membatasi rangkaian tujuh hadiah pada satu kali per akun. FR-016 menguji komponen uang serentak setelah `work` dan FR-013 menguji perpindahan server atau profesi.
+Sistem harus membatasi rangkaian tujuh hadiah pada satu kali per akun. FR-016 menguji komponen uang serentak setelah `work` dan FR-013 menguji perpindahan server atau profesi. Klaim memakai kanal FR-009.
 
 - Sumber: GAME-381, GAME-699, GAME-700, GAME-701, GAME-704
 - Prioritas usulan: Must
@@ -1667,6 +1667,9 @@ Sistem harus membatasi rangkaian tujuh hadiah pada satu kali per akun. FR-016 me
 - GIVEN beberapa hari berlalu tanpa aktivitas WHEN pemain bekerja lalu mengklaim pada hari aktif berikutnya THEN pemain menerima hadiah berikut dalam urutan tanpa kehilangan atau merangkap hari.
 - GIVEN pemain telah mengklaim pada tujuh hari berbeda WHEN ia memulai ulang lalu memenuhi syarat kerja hari lain THEN tidak ada rangkaian kedua, uang, barang atau alat awal baru.
 - GIVEN klaim sah pada tiap hari WHEN pemain membandingkan keadaan sebelum dan sesudah klaim THEN hanya uang dan barang setara hasil dasar sesuai hari itu yang bertambah, tanpa EXP, lisensi, bahan langka atau barang langka berefek.
+- GIVEN pemain sudah menyelesaikan satu pekerjaan graf atau `work` hari ini WHEN ia mengklaim di situs THEN hadiah yang cair sama dengan hasil klaim di Discord, dan Discord menampilkan hadiah hari itu sudah diambil. Ulangi dengan kanal dibalik.
+- GIVEN hadiah hari ini siap diambil WHEN klaim dari situs dan Discord masuk bersamaan THEN hanya satu hadiah terbit dan klaim lain tidak mengubah keadaan. Ulangi dengan masing-masing kanal sebagai pemenang.
+- GIVEN pemain belum bekerja hari ini WHEN ia mengklaim di situs THEN hadiah tidak cair dan urutan tetap.
 
 ### FR-107 · Isi hadiah pertama menurut profesi
 

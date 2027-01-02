@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-GDD-002 |
 | Title | Onee-sama Rule Index |
-| Version | 1.14 |
+| Version | 1.15 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-018, CR-021, CR-022, CR-023, CR-024 dan CR-025 |
-| Approval Date | 2027-01-01 |
+| Last Updated | 2027-01-02 |
+| Approved By | Vivaldi (Product Owner), CR-018, CR-021, CR-022, CR-023, CR-024, CR-025 dan CR-019 |
+| Approval Date | 2027-01-02 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-018, CR-021, CR-022, CR-023, CR-024, CR-025 |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-018, CR-019, CR-021, CR-022, CR-023, CR-024, CR-025 |
 | Supersedes | OS-GDD-002 1.1 |
 
 # Rule Index
@@ -21,7 +21,7 @@ Status "USULAN" berarti seluruh atau sebagian aturan itu adalah rincian susunan 
 
 Jumlah: 561 aturan, 299 di antaranya memuat usulan.
 
-[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) mengubah kalimat setelah ringkasan. Lihat [GAME-153](04-item.md) untuk pengecualian EXP resep tambahan Builder dan [GAME-236](06-job.md) untuk syarat konsumsi kit. [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menambah penahanan bonus pada [GAME-235](06-job.md). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menambah kalimat setelah ringkasan pada GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menambah GAME-580 dan kalimat setelah ringkasan pada 26 aturan yang mencantumkannya sebagai rujukan. [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) menambah satu baris pada tabel biaya GAME-580 dan kalimat setelah ringkasan pada GAME-821. [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) mengubah kalimat setelah ringkasan pada GAME-236, GAME-237 dan GAME-250. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah kalimat setelah ringkasan pada GAME-232. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengganti GAME-063 dan GAME-064, menambah GAME-706 sampai GAME-715, serta mengubah kalimat setelah ringkasan pada GAME-444, GAME-445, GAME-522 dan GAME-550. [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) mengubah GAME-801, menambah kalimat setelah ringkasan pada GAME-805, GAME-814, GAME-819 dan GAME-822, serta menambah GAME-825 sampai GAME-831. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) mengubah kalimat setelah ringkasan pada GAME-155, GAME-466, GAME-522, GAME-553, GAME-554 dan GAME-715. [CR-024](../15-change-requests/CR-024-ukuran-quest-toko-dan-koleksi.md) menambah kalimat setelah ringkasan pada GAME-442, GAME-539, GAME-709 dan GAME-712. [CR-025](../15-change-requests/CR-025-pilihan-permintaan-dan-koleksi-penuh.md) menambah kalimat setelah ringkasan pada GAME-553 dan GAME-709.
+[CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) mengubah kalimat setelah ringkasan. Lihat [GAME-153](04-item.md) untuk pengecualian EXP resep tambahan Builder dan [GAME-236](06-job.md) untuk syarat konsumsi kit. [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menambah penahanan bonus pada [GAME-235](06-job.md). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menambah kalimat setelah ringkasan pada GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686. [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menambah GAME-580 dan kalimat setelah ringkasan pada 26 aturan yang mencantumkannya sebagai rujukan. [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) menambah satu baris pada tabel biaya GAME-580 dan kalimat setelah ringkasan pada GAME-821. [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) mengubah kalimat setelah ringkasan pada GAME-236, GAME-237 dan GAME-250. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menambah kalimat setelah ringkasan pada GAME-232. [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) mengganti GAME-063 dan GAME-064, menambah GAME-706 sampai GAME-715, serta mengubah kalimat setelah ringkasan pada GAME-444, GAME-445, GAME-522 dan GAME-550. [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) mengubah GAME-801, menambah kalimat setelah ringkasan pada GAME-805, GAME-814, GAME-819 dan GAME-822, serta menambah GAME-825 sampai GAME-831. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) mengubah kalimat setelah ringkasan pada GAME-155, GAME-466, GAME-522, GAME-553, GAME-554 dan GAME-715. [CR-024](../15-change-requests/CR-024-ukuran-quest-toko-dan-koleksi.md) menambah kalimat setelah ringkasan pada GAME-442, GAME-539, GAME-709 dan GAME-712. [CR-025](../15-change-requests/CR-025-pilihan-permintaan-dan-koleksi-penuh.md) menambah kalimat setelah ringkasan pada GAME-553 dan GAME-709. [CR-019](../15-change-requests/CR-019-hadiah-tujuh-hari-di-dua-kanal.md) menambah kalimat setelah ringkasan pada GAME-700.
 
 ## Bab 01 · Player
 
@@ -530,7 +530,7 @@ Jumlah: 561 aturan, 299 di antaranya memuat usulan.
 | GAME-697 | Quest mingguan meminta penyelesaian `TARGET_MINGGUAN` pekerjaan lintas profesi atau lanjutan yang memakai masukan buatan pemain lain. | USULAN | CR-009, OQ-050, OQ-095 |
 | GAME-698 | Quest mingguan juga dapat memberi satu barang langka berefek khas quest menurut `PELUANG_LANGKA`. | USULAN | OQ-043 |
 | GAME-699 | Pemain baru memperoleh hadiah pada tujuh hari yang berbeda, sekali per akun. | Tanpa label | — |
-| GAME-700 | Hadiah satu hari dapat diklaim setelah pemain menyelesaikan satu pekerjaan graf atau `work` pada hari itu, paling banyak satu hadiah per hari menurut GAME-381. | Tanpa label | CR-009, OQ-096 |
+| GAME-700 | Hadiah satu hari dapat diklaim setelah pemain menyelesaikan satu pekerjaan graf atau `work` pada hari itu, paling banyak satu hadiah per hari menurut GAME-381. | Tanpa label | CR-009, CR-019, OQ-096, OQ-138 |
 | GAME-701 | Isi hadiah mengikuti `HADIAH_TUJUH_HARI` dan terdiri atas uang serta barang setara hasil dasar. | USULAN | — |
 | GAME-702 | Hadiah hari pertama memuat satu alat sederhana sesuai profesi aktif: penyangga untuk Miner, tungku untuk Blacksmith, dan perlengkapan untuk Jewelcraft serta Alchemy. | Tanpa label | CR-009, OQ-096 |
 | GAME-703 | Alat sederhana setara hasil dasar bermutu terendah dan terikat pada penerimanya. | USULAN | — |

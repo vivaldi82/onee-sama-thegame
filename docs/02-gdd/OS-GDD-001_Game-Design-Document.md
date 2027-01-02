@@ -2,15 +2,15 @@
 |---|---|
 | Document ID | OS-GDD-001 |
 | Title | Onee-sama Game Design Document |
-| Version | 1.15 |
+| Version | 1.16 |
 | Status | Amended (disetujui PO lewat CR) |
 | Owner | Vivaldi |
 | Created | 2026-12-22 |
-| Last Updated | 2027-01-01 |
-| Approved By | Vivaldi (Product Owner), CR-018, CR-021, CR-022, CR-023, CR-024 dan CR-025 |
-| Approval Date | 2027-01-01 |
+| Last Updated | 2027-01-02 |
+| Approved By | Vivaldi (Product Owner), CR-018, CR-021, CR-022, CR-023, CR-024, CR-025 dan CR-019 |
+| Approval Date | 2027-01-02 |
 | Related ADR | — |
-| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-018, CR-021, CR-022, CR-023, CR-024, CR-025 |
+| Related CR | CR-001, CR-002, CR-003, CR-004, CR-005, CR-006, CR-007, CR-008, CR-009, CR-010, CR-011, CR-012, CR-018, CR-019, CR-021, CR-022, CR-023, CR-024, CR-025 |
 | Supersedes | OS-GDD-001 1.1 |
 
 # Game Design Document
@@ -21,7 +21,7 @@ Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosys
 
 [CR-006](../15-change-requests/CR-006-bonus-kit-exp-builder.md) memperjelas syarat bahan terikat pada cerita `work` (GAME-236) dan pengecualian bonus EXP barang event pada resep tambahan Builder (GAME-153). [CR-007](../15-change-requests/CR-007-bonus-cerita-saat-pembekuan.md) menahan bonus cerita selama akun dibekukan atau ditangguhkan (GAME-235). [CR-008](../15-change-requests/CR-008-keputusan-srs-30-desember.md) menuliskan enam keputusan dari penyusunan SRS (GAME-018, GAME-059, GAME-178, GAME-233, GAME-234, GAME-458 dan GAME-686). [CR-009](../15-change-requests/CR-009-keputusan-srs-kedua.md) menuliskan keputusan kedua dari penyusunan SRS, termasuk aturan baru GAME-580 tentang harga terendah jual beli langsung. Versi bab lain tetap. [CR-010](../15-change-requests/CR-010-alat-gabungan-dan-blokir-penawar.md) menetapkan biaya acuan barang hasil penggabungan pada GAME-580 dan nasib lelang saat penawar tertinggi diblokir permanen pada GAME-821. [CR-011](../15-change-requests/CR-011-perlengkapan-kerja-lima-profesi.md) memperluas pemakai kit cerita `work` ke kelima profesi (GAME-236, GAME-237 dan GAME-250).
 
-[CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) menambahkan bagian Pengecualian rilis pertama tanpa mengubah teks aturan di bab. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menetapkan peluang cerita 10% dan urutan cerita yang diacak per pemain (GAME-232). [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) menetapkan potongan pasar yang sama setiap pekan (GAME-063 dan GAME-064) serta menambah titipan harian dan Toko Onee-sama (GAME-706 sampai GAME-715). [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) melarang akun ganda yang memasok akun lain, menambah daftar dugaan bagi Owner dan menetapkan sanksinya (GAME-825 sampai GAME-831). Rujukan OQ-030 di bab lain dijawab GAME-830. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) menutup celah uang kecil pada permintaan Onee-sama dan Toko (GAME-155, GAME-466, GAME-522, GAME-553, GAME-554 dan GAME-715). [CR-024](../15-change-requests/CR-024-ukuran-quest-toko-dan-koleksi.md) menetapkan ukuran quest sebagai jalur utama, harga Toko dan pilihan saat koleksi penuh (GAME-442, GAME-539, GAME-709 dan GAME-712). CR-024 juga memberi ukuran kesetaraan pendapatan antarprofesi (GAME-231). [CR-025](../15-change-requests/CR-025-pilihan-permintaan-dan-koleksi-penuh.md) menetapkan masa berlaku pilihan permintaan (GAME-553) serta benda set lama dan koleksi penuh (GAME-709).
+[CR-012](../15-change-requests/CR-012-penyesuaian-rilis-pertama.md) menambahkan bagian Pengecualian rilis pertama tanpa mengubah teks aturan di bab. [CR-018](../15-change-requests/CR-018-peluang-dan-urutan-cerita.md) menetapkan peluang cerita 10% dan urutan cerita yang diacak per pemain (GAME-232). [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) menetapkan potongan pasar yang sama setiap pekan (GAME-063 dan GAME-064) serta menambah titipan harian dan Toko Onee-sama (GAME-706 sampai GAME-715). [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) melarang akun ganda yang memasok akun lain, menambah daftar dugaan bagi Owner dan menetapkan sanksinya (GAME-825 sampai GAME-831). Rujukan OQ-030 di bab lain dijawab GAME-830. [CR-023](../15-change-requests/CR-023-penutupan-celah-uang.md) menutup celah uang kecil pada permintaan Onee-sama dan Toko (GAME-155, GAME-466, GAME-522, GAME-553, GAME-554 dan GAME-715). [CR-024](../15-change-requests/CR-024-ukuran-quest-toko-dan-koleksi.md) menetapkan ukuran quest sebagai jalur utama, harga Toko dan pilihan saat koleksi penuh (GAME-442, GAME-539, GAME-709 dan GAME-712). CR-024 juga memberi ukuran kesetaraan pendapatan antarprofesi (GAME-231). [CR-025](../15-change-requests/CR-025-pilihan-permintaan-dan-koleksi-penuh.md) menetapkan masa berlaku pilihan permintaan (GAME-553) serta benda set lama dan koleksi penuh (GAME-709). [CR-019](../15-change-requests/CR-019-hadiah-tujuh-hari-di-dua-kanal.md) menegaskan tempat klaim hadiah tujuh hari (GAME-700).
 
 ## Aturan penulisan
 
@@ -52,7 +52,7 @@ Dasar: [Core Loop](../01-product/OS-LOOP-001_Core-Loop-Document.md), [Job Ecosys
 | 15 Trading | `15-trading.md` | GAME-561 s.d. 600 | 1.6 |
 | 16 Marriage | `16-marriage.md` | GAME-601 s.d. 640 | 1.5 |
 | 17 Housing | `17-housing.md` | GAME-641 s.d. 680 | 1.1 |
-| 18 Quest | `18-quest.md` | GAME-681 s.d. 720 | 1.15 |
+| 18 Quest | `18-quest.md` | GAME-681 s.d. 720 | 1.16 |
 | 19 Achievement | `19-achievement.md` | GAME-721 s.d. 760 | 1.0 |
 | 20 Event | `20-event.md` | GAME-761 s.d. 800 | 1.1 |
 | 21 Moderation | `21-moderation.md` | GAME-801 s.d. 840 | 1.11 |

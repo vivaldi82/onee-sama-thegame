@@ -16,10 +16,10 @@
 | Security Impact | Situs memakai pemeriksaan sesi dan kepemilikan akun yang sudah berlaku. Kedua kanal tidak dapat memberi hadiah ganda karena haknya sama. |
 | Migration Required | Tidak ada. Belum ada implementasi. |
 | Player Communication | Beranda situs menampilkan tombol Ambil setelah pemain bekerja hari itu. Sebelum bekerja, halaman menyebut bahwa pemain perlu bekerja dulu di Discord. |
-| Decision | Menunggu PO |
-| Decision Date | — |
+| Decision | Approved oleh PO |
+| Decision Date | 2027-01-02, 15:33 UTC+9 |
 | Related ADR | — |
-| Implemented In | Belum diterapkan |
+| Implemented In | GDD 1.16, Rule Index 1.15, SRS 1.13, RTM 1.12, OS-UX-001 0.11, OS-UX-002 0.10, OS-UX-003 0.11, OS-UX-004 0.12 |
 
 ## Teks GDD
 
@@ -42,3 +42,4 @@ FR-009 menambah GAME-700 pada sumbernya. RTM menambah pasangan GAME-700 dengan F
 | Tanggal | Perubahan |
 |---|---|
 | 2027-01-02 | Diajukan kepada PO |
+| 2027-01-02 | Disetujui PO dan diterapkan |
