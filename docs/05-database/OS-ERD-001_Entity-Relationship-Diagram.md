@@ -2,14 +2,14 @@
 |---|---|
 | Document ID | OS-ERD-001 |
 | Title | Entity Relationship Diagram |
-| Version | 0.9.3 |
+| Version | 0.9.5 |
 | Status | Review |
 | Owner | Vivaldi (Architect) |
 | Created | 2026-12-31 |
-| Last Updated | 2027-01-01 |
+| Last Updated | 2027-01-02 |
 | Approved By | — |
 | Related ADR | ADR-001, ADR-002, ADR-003, ADR-010, ADR-011, ADR-012, ADR-016, ADR-017 |
-| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-021, CR-022, CR-023, CR-024 |
+| Related CR | CR-005, CR-007, CR-008, CR-012, CR-013, CR-015, CR-016, CR-017, CR-018, CR-021, CR-022, CR-023, CR-024, CR-025 |
 | Supersedes | — |
 
 # Entity Relationship Diagram
@@ -82,8 +82,10 @@ erDiagram
   offer |o..o| trade : "nomor aksi"
   buy_request |o..o| trade : "nomor aksi"
   week ||--o{ onee_quest : "menanggung anggaran"
+  item_kind ||--o{ week_reward : "terbit sebagai hadiah"
   onee_quest ||--o{ onee_quest_player : "diikuti"
   player ||--o{ onee_quest_player : "mengikuti"
+  onee_quest |o--o{ player : "dipilih"
   player ||--o{ errand : "menerima titipan"
   player ||--o{ collectible : "memiliki"
   economy_version ||--o{ week : "acuan"

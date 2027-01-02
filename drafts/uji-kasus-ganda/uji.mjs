@@ -299,14 +299,16 @@ async function scenarios(pool, q, check) {
 
   await q("insert into week(start,opened_at,quest_budget,action_id,economy_version) values('2027-01-04',now(),10000,1,1)")
   for (const mode of ['cancel', 'full', 'expire']) {
+    await q('update heartbeat set seen_at=clock_timestamp()')
     await batch('7.' + mode, async (p, rival, n, owner, forward) => {
       const [{ id }, fallback] = await q(`insert into onee_quest(opened_at,due_at,action_id,week_start,goal_qty,quota,reward_coins)
         select now()-interval '1 hour',now()+delay,nextval('activity_id_seq'),'2027-01-04',2,1,5
-        from (values ($1::interval),(interval '2 days')) z(delay) returning id`, [mode === 'expire' ? '150 milliseconds' : '1 day'])
+        from (values ($1::interval),(interval '2 days')) z(delay) returning id`, [mode === 'expire' ? '600 milliseconds' : '1 day'])
       if (mode === 'full') {
-        must(await a.craft(pool, rival, null, 1, undefined, id))
+        must(await a.choose(pool, rival, id))
+        must(await a.craft(pool, rival, null, 1))
         assert.equal((await a.fulfil(pool, rival, id)).code, 11)
-        must(await a.craft(pool, rival, null, 1, undefined, id))
+        must(await a.craft(pool, rival, null, 1))
       }
       const close = async () => {
         if (mode === 'full') return must(await a.fulfil(pool, rival, id))
@@ -316,19 +318,19 @@ async function scenarios(pool, q, check) {
           await x.q('update onee_quest set state=2,closed_action_id=$2 where id=$1 and state=0', [id, x.id])
         }))
       }
+      must(await a.choose(pool, p, id))
       let ran = false
       const craftPool = instrument(pool, async (c, s, v) => {
         if (s.includes('select * from player where') && !forward) { await close(); ran = true }
         const r = await c.query(s, v)
-        if (s.includes('select z.id from onee_quest') && forward) { await close(); ran = true }
+        if (s.startsWith(a.JOBS) && forward) { await close(); ran = true }
         return r
       })
       const key = 's:craft-' + p
-      const made = await a.craft(craftPool, p, null, 1, key, id)
+      const made = await a.craft(craftPool, p, null, 1, key)
       assert.ok(ran)
-      if (forward) must(made)
-      else assert.equal(made.code, 28)
-      const repeat = await a.craft(pool, p, null, 1, key, fallback.id)
+      must(made)
+      const repeat = await a.craft(pool, p, null, 1, key)
       assert.ok(repeat.repeat && repeat.id === made.id)
       const claim = await a.fulfil(pool, p, id)
       assert.equal(claim.code, mode === 'expire' ? 15 : 13)
@@ -336,8 +338,10 @@ async function scenarios(pool, q, check) {
       const r = await one(`select ref,(select coalesce(sum(progress),0) from onee_quest_player where player_id=$1) progress,
         (select count(*) from ledger where player_id=$1 and kind=23) rewards,
         (select count(*) from ledger where player_id=$3 and kind=23) rival from activity where id=$2`, [p, made.id, rival])
-      assert.deepEqual(r, { ref: forward ? id : null, progress: Number(forward), rewards: 0, rival: Number(mode === 'full') })
-      return forward ? 'creditNoReward' : 'rejected'
+      // uji berjalan lima sekaligus, jadi urutan biasa dapat memilih permintaan milik uji lain
+      if (!forward) assert.ok(r.ref && r.ref !== id)
+      assert.deepEqual(r, { ref: forward ? id : r.ref, progress: 1, rewards: 0, rival: Number(mode === 'full') })
+      return forward ? 'creditNoReward' : 'fallback'
     })
   }
   await check(7)

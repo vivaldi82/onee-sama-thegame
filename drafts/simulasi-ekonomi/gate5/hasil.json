@@ -1,0 +1,351 @@
+{
+  "expHarian": 400,
+  "ceritaPerKejadian": {
+    "tanpaKit": {
+      "peluang": 0.35,
+      "aman": {
+        "bonus": 1,
+        "bahan": 0
+      },
+      "berisiko": {
+        "bonus": 1.05,
+        "bahan": 0
+      },
+      "bonusJikaDua": 0.7
+    },
+    "kit55": {
+      "peluang": 0.55,
+      "aman": {
+        "bonus": 1,
+        "bahan": 2
+      },
+      "berisiko": {
+        "bonus": 1.65,
+        "bahan": 1.1
+      },
+      "bonusJikaDua": 1.1
+    },
+    "kit80": {
+      "peluang": 0.8,
+      "aman": {
+        "bonus": 1,
+        "bahan": 2
+      },
+      "berisiko": {
+        "bonus": 2.4,
+        "bahan": 1.6
+      },
+      "bonusJikaDua": 1.6
+    }
+  },
+  "umurAlat": {
+    "dasar": 10,
+    "lintas": 10,
+    "lanjutan1": 10.28
+  },
+  "acak": {
+    "suka": 0.9,
+    "minat50": 0.9,
+    "pasar": 80,
+    "lulus": {
+      "lama": 27,
+      "gabungan": 46,
+      "oq164": 12,
+      "oq166": 77
+    },
+    "gabungan": {
+      "kasTerendah": 0.884915,
+      "kasCukup": true,
+      "d1": 7,
+      "d90": 10,
+      "level": true
+    },
+    "rasio180per60": 1.058009,
+    "top10Hari180": 0.215824,
+    "pasarDiAtas30Persen": 0,
+    "profil20": {
+      "kasual": {
+        "masuk": 119.98344,
+        "keluar": 103.364185,
+        "rasio": 0.861487,
+        "tanpaModal": 1.015807
+      },
+      "reguler": {
+        "masuk": 190.193918,
+        "keluar": 175.43345,
+        "rasio": 0.922393,
+        "tanpaModal": 1.028861
+      },
+      "intensif": {
+        "masuk": 219.156375,
+        "keluar": 212.511782,
+        "rasio": 0.969681,
+        "tanpaModal": 1.05751
+      }
+    },
+    "profil80": {
+      "kasual": {
+        "masuk": 121.013259,
+        "keluar": 104.002865,
+        "rasio": 0.859434,
+        "tanpaModal": 1.014644
+      },
+      "reguler": {
+        "masuk": 191.606005,
+        "keluar": 177.072869,
+        "rasio": 0.924151,
+        "tanpaModal": 1.026547
+      },
+      "intensif": {
+        "masuk": 220.292451,
+        "keluar": 213.966354,
+        "rasio": 0.971283,
+        "tanpaModal": 1.061929
+      }
+    }
+  },
+  "a": {
+    "suka": 0.8,
+    "minat50": 0.9,
+    "pasar": 80,
+    "lulus": {
+      "lama": 19,
+      "gabungan": 34,
+      "oq164": 11,
+      "oq166": 75
+    },
+    "gabungan": {
+      "kasTerendah": 0.872152,
+      "kasCukup": true,
+      "d1": 7,
+      "d90": 10,
+      "level": true
+    },
+    "rasio180per60": 1.059725,
+    "top10Hari180": 0.234161,
+    "pasarDiAtas30Persen": 0,
+    "profil20": {
+      "kasual": {
+        "masuk": 120.09712,
+        "keluar": 101.771732,
+        "rasio": 0.847412,
+        "tanpaModal": 0.999084
+      },
+      "reguler": {
+        "masuk": 189.115524,
+        "keluar": 174.244655,
+        "rasio": 0.921366,
+        "tanpaModal": 1.028411
+      },
+      "intensif": {
+        "masuk": 218.49415,
+        "keluar": 210.500886,
+        "rasio": 0.963417,
+        "tanpaModal": 1.050966
+      }
+    },
+    "profil80": {
+      "kasual": {
+        "masuk": 120.784798,
+        "keluar": 102.413176,
+        "rasio": 0.847898,
+        "tanpaModal": 1.001384
+      },
+      "reguler": {
+        "masuk": 191.144738,
+        "keluar": 176.02792,
+        "rasio": 0.920914,
+        "tanpaModal": 1.023226
+      },
+      "intensif": {
+        "masuk": 220.135113,
+        "keluar": 212.829413,
+        "rasio": 0.966813,
+        "tanpaModal": 1.057112
+      }
+    }
+  },
+  "b": {
+    "suka": 0.9,
+    "minat50": 0.5,
+    "pasar": 80,
+    "lulus": {
+      "lama": 19,
+      "gabungan": 47,
+      "oq164": 12,
+      "oq166": 67
+    },
+    "gabungan": {
+      "kasTerendah": 0.919352,
+      "kasCukup": true,
+      "d1": 7,
+      "d90": 11,
+      "level": false
+    },
+    "rasio180per60": 1.088501,
+    "top10Hari180": 0.223063,
+    "pasarDiAtas30Persen": 0,
+    "profil20": {
+      "kasual": {
+        "masuk": 132.961264,
+        "keluar": 114.432149,
+        "rasio": 0.860643,
+        "tanpaModal": 0.997411
+      },
+      "reguler": {
+        "masuk": 206.022462,
+        "keluar": 190.802928,
+        "rasio": 0.926127,
+        "tanpaModal": 1.023954
+      },
+      "intensif": {
+        "masuk": 236.508301,
+        "keluar": 228.776581,
+        "rasio": 0.967309,
+        "tanpaModal": 1.047959
+      }
+    },
+    "profil80": {
+      "kasual": {
+        "masuk": 133.421257,
+        "keluar": 114.125059,
+        "rasio": 0.855374,
+        "tanpaModal": 0.993174
+      },
+      "reguler": {
+        "masuk": 207.359198,
+        "keluar": 192.759478,
+        "rasio": 0.929592,
+        "tanpaModal": 1.023968
+      },
+      "intensif": {
+        "masuk": 237.136535,
+        "keluar": 229.262364,
+        "rasio": 0.966795,
+        "tanpaModal": 1.050061
+      }
+    }
+  },
+  "c": {
+    "suka": 0.8,
+    "minat50": 0.5,
+    "pasar": 80,
+    "lulus": {
+      "lama": 17,
+      "gabungan": 37,
+      "oq164": 5,
+      "oq166": 68
+    },
+    "gabungan": {
+      "kasTerendah": 0.91475,
+      "kasCukup": true,
+      "d1": 7,
+      "d90": 11,
+      "level": false
+    },
+    "rasio180per60": 1.100684,
+    "top10Hari180": 0.244071,
+    "pasarDiAtas30Persen": 2,
+    "profil20": {
+      "kasual": {
+        "masuk": 132.614154,
+        "keluar": 113.216219,
+        "rasio": 0.853727,
+        "tanpaModal": 0.989782
+      },
+      "reguler": {
+        "masuk": 205.407175,
+        "keluar": 189.478909,
+        "rasio": 0.922455,
+        "tanpaModal": 1.020225
+      },
+      "intensif": {
+        "masuk": 236.503975,
+        "keluar": 227.555654,
+        "rasio": 0.962164,
+        "tanpaModal": 1.042387
+      }
+    },
+    "profil80": {
+      "kasual": {
+        "masuk": 133.115559,
+        "keluar": 113.75065,
+        "rasio": 0.854526,
+        "tanpaModal": 0.992562
+      },
+      "reguler": {
+        "masuk": 206.760308,
+        "keluar": 191.045214,
+        "rasio": 0.923994,
+        "tanpaModal": 1.018108
+      },
+      "intensif": {
+        "masuk": 237.223728,
+        "keluar": 227.081334,
+        "rasio": 0.957245,
+        "tanpaModal": 1.039653
+      }
+    }
+  },
+  "d": {
+    "suka": 0.7,
+    "minat50": 0.5,
+    "pasar": 80,
+    "lulus": {
+      "lama": 7,
+      "gabungan": 25,
+      "oq164": 4,
+      "oq166": 60
+    },
+    "gabungan": {
+      "kasTerendah": 0.894103,
+      "kasCukup": true,
+      "d1": 7,
+      "d90": 10,
+      "level": true
+    },
+    "rasio180per60": 1.112026,
+    "top10Hari180": 0.258365,
+    "pasarDiAtas30Persen": 8,
+    "profil20": {
+      "kasual": {
+        "masuk": 132.601652,
+        "keluar": 111.825976,
+        "rasio": 0.843323,
+        "tanpaModal": 0.977735
+      },
+      "reguler": {
+        "masuk": 205.136367,
+        "keluar": 187.0174,
+        "rasio": 0.911674,
+        "tanpaModal": 1.008434
+      },
+      "intensif": {
+        "masuk": 235.786818,
+        "keluar": 226.638661,
+        "rasio": 0.961202,
+        "tanpaModal": 1.041608
+      }
+    },
+    "profil80": {
+      "kasual": {
+        "masuk": 133.06291,
+        "keluar": 112.473779,
+        "rasio": 0.845268,
+        "tanpaModal": 0.981859
+      },
+      "reguler": {
+        "masuk": 206.708517,
+        "keluar": 188.999206,
+        "rasio": 0.914327,
+        "tanpaModal": 1.007479
+      },
+      "intensif": {
+        "masuk": 237.000247,
+        "keluar": 227.66671,
+        "rasio": 0.960618,
+        "tanpaModal": 1.043404
+      }
+    }
+  }
+}

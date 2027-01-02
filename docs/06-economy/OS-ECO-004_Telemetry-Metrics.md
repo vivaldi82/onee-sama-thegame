@@ -2,11 +2,11 @@
 |---|---|
 | Document ID | OS-ECO-004 |
 | Title | Telemetry & Metrics Specification |
-| Version | 0.9.2 |
+| Version | 0.9.3 |
 | Status | Review |
 | Owner | Vivaldi (Game Designer) |
 | Created | 2026-12-31 |
-| Last Updated | 2027-01-01 |
+| Last Updated | 2027-01-02 |
 | Approved By | — |
 | Related ADR | ADR-010, ADR-016 |
 | Related CR | CR-005, CR-011, CR-012, CR-017, CR-021, CR-022, CR-023 |
@@ -26,7 +26,7 @@ Semua batas berstatus usulan. Kolom Bermasalah memicu prosedur OS-ECO-001 §5 se
 | ECO-202 | Uang keluar dibanding masuk per 7 hari, di luar modal pemain baru | 80% sampai 120% | 60% sampai di bawah 80%, atau di atas 120% sampai 150% | Di bawah 60% atau di atas 150% |
 | ECO-203 | Uang masuk per hari | Tidak dinilai sendiri. Tanda galat bila upah satu akun dalam seminggu melebihi 24 × upah tertinggi | | |
 | ECO-204 | Uang keluar per hari | Tidak dinilai sendiri. Lihat ECO-202 | | |
-| ECO-205 | Pemain aktif tiap profesi | Sedikitnya setengah rata-rata lima profesi | Di bawah setengah, dengan sedikitnya 2 pemain | Kurang dari 2 pemain |
+| ECO-205 | Pemain aktif tiap profesi | Sedikitnya setengah rata-rata lima profesi dan sedikitnya 2 pemain | Di bawah setengah, dengan sedikitnya 2 pemain | Kurang dari 2 pemain |
 | ECO-206 | Pendapatan rata-rata tiap profesi terhadap rata-rata empat pekan sebelumnya | Berubah paling banyak 30% | Di atas 30% sampai 50% | Lebih dari 50% |
 | ECO-207 | Harga rata-rata per 7 hari | Berubah paling banyak 15% | Di atas 15% sampai 30% | Lebih dari 30% |
 | ECO-208 | Barang buatan yang laku | Sedikitnya 60% | 45% sampai di bawah 60% | Di bawah 45% |
@@ -95,6 +95,7 @@ Phase 6 perlu menjaga riwayat 35 hari tetap dapat dibaca tanpa membongkar arsip.
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 0.9.3 | 2027-01-02 | ECO-205: satu pemain selalu "bermasalah", juga bila rata-ratanya dua (TASK-084) |
 | 0.9.2 | 2027-01-01 | Golongan tidak lagi bertumpang tindih di batasnya (TASK-082). Nilai batas tetap |
 | 0.9.1 | 2027-01-01 | Rumus ECO-211. Hanya saldo akun aktif yang dihitung |
 | 0.9 | 2027-01-01 | Siap ditinjau untuk Gate 5, tanpa perubahan batas |

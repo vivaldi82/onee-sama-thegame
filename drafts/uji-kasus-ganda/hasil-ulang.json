@@ -47,15 +47,15 @@
     },
     "7.cancel": {
       "creditNoReward": 25,
-      "rejected": 25
+      "fallback": 25
     },
     "7.full": {
       "creditNoReward": 25,
-      "rejected": 25
+      "fallback": 25
     },
     "7.expire": {
       "creditNoReward": 25,
-      "rejected": 25
+      "fallback": 25
     },
     "8.collect": {
       "oldGained": 25,

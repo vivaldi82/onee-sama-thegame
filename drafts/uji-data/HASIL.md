@@ -1,6 +1,6 @@
 # Uji rancangan data Phase 6
 
-Dijalankan Claude pada 2026-12-31 dan diulang 2027-01-01 setelah TASK-065, CR-020, CR-021 sampai CR-024 dan ADR-017, PostgreSQL 16.16 di mesin cloud. Semua harga, resep dan sebaran aksi adalah data uji. Kecepatannya bukan ukuran laptop PO.
+Dijalankan Claude pada 2026-12-31 dan diulang 2027-01-01 setelah TASK-065, CR-020, CR-021 sampai CR-025 dan ADR-017, PostgreSQL 16.16 di mesin cloud. Semua harga, resep dan sebaran aksi adalah data uji. Kecepatannya bukan ukuran laptop PO.
 
 ## Isi folder
 
@@ -46,11 +46,13 @@ Dua belas pencocokan OS-DB-002 §7 diperiksa setelah setiap kelompok, dan semuan
 | Quest pemula belum selesai | Tidak ada titipan |
 | Koleksi bulan ini penuh | Titipan dapat menaikkan benda set lama. Selama satu benda belum penuh, benda set lama ditolak dan barang titipan tidak hilang |
 | Satu pekerjaan, beberapa permintaan Onee-sama | Hanya permintaan yang berakhir paling dulu, atau pilihan pemain, yang bertambah. Lima kiriman yang sama menambah satu |
+| Pilihan permintaan (CR-025) | Bertahan pada beberapa pekerjaan. Setelah diganti, terpenuhi atau ditutup, pekerjaan berikutnya mengikuti urutan biasa. Permintaan barang dan yang berakhir tidak dapat dipilih |
+| Semua set koleksi penuh | Titipan memberi EXP tanpa mengubah koleksi. Ditolak selama satu benda belum penuh |
 | Satu tempat tersisa pada permintaan, delapan pemain | Satu berhasil |
 | Alat terpakai dan barang Toko pada permintaan Onee-sama | Ditolak tanpa efek. Alat baru diterima |
 | Label Toko | Bertahan setelah tumpukan dipecah dan dijual dua kali |
 | Nilai tengah harga | Sama dengan hitungan pecahan bulat pada 200 sampel acak. Satu penjualan 10 kali harga tidak menggeser batas |
-| 20 aksi serentak selama 8 detik | 11.338 percobaan, 1.315 per detik, p95 25,2 ms, tanpa galat |
+| 20 aksi serentak selama 8 detik | Tanpa galat. 1.315 percobaan per detik dengan p95 25,2 ms. Setelah CR-025, 1.091 per detik dengan p95 31,3 ms saat uji lain berjalan di mesin yang sama |
 | Saldo pada waktu lampau | 1.500 dari 1.500 sama dengan salinan saat itu |
 | Dashboard dibuka 72 kali selama beban: uang awal ditambah arus dibanding uang akhir | Selalu cocok dalam satu snapshot. Tanpa snapshot, 71 dari 72 menampilkan selisih semu |
 | Uang di 10% akun teratas pada 15 waktu lampau | Sama dengan salinan saat itu |
@@ -97,6 +99,15 @@ Empat celah diperbaiki Claude. Celah keempat ditemukan Codex lewat pembacaan, ta
 
 Codex mengusulkan tabel tambahan untuk celah kedua dan ketiga. Tabel `sanction` sudah dapat memuatnya, sehingga tidak ada tabel baru. Jalankan `DATABASE_URL=... node drafts/uji-kasus-ganda/uji.mjs`. Hasilnya di [`hasil-ulang.json`](../uji-kasus-ganda/hasil-ulang.json), sedangkan `hasil.json` memuat uji sebelum perbaikan.
 
+### Pilihan permintaan di laptop
+
+Codex menjalankan [TASK-083](../../docs/ai/tasks/TASK-083-uji-pilihan-dan-perbaikan-kasus.md#hasil-diisi-pelaksana) di laptop PO. Keempat perbaikan di atas lulus, begitu juga pilihan permintaan dan titipan saat koleksi penuh. Dari pembacaan, Codex menemukan dua celah waktu. Claude menutupnya di `alat.mjs` dan menambahkan uji yang gagal bila salah satu perbaikannya dilepas:
+
+| Celah | Perbaikan | Uji |
+|---|---|---|
+| Setelah layanan mati, pilihan yang masih berlaku dapat dianggap berakhir karena jedanya belum tersimpan | Memilih dan bekerja memakai kunci sinyal. Sinyal yang lebih tua dari 60 detik dipakai sebagai waktu penilaian | 20 kali saat bot sedang menyimpan jeda, dan sekali sebelum jeda disimpan. Semua pekerjaan masuk ke pilihan pemain |
+| Permintaan yang terbit setelah waktu aksi dapat ikut dihitung | Hanya permintaan yang dibuka sampai waktu aksi | Permintaan disisipkan tepat sebelum daftar dibaca. Pekerjaan tidak masuk ke sana dan pilihan ke sana ditolak |
+
 ## Ukuran dan kecepatan baca
 
 Data: 100 akun, 200 percobaan sehari, 42 hari. Rinciannya ada di OS-DB-001 §3 dan §6.
@@ -111,7 +122,7 @@ Data: 100 akun, 200 percobaan sehari, 42 hari. Rinciannya ada di OS-DB-001 §3 d
 
 - Praktik, ujian, bengkel, penangguhan keempat dan hadiah barang dari permintaan Onee-sama.
 - Koreksi nilai setelah akun ganda terbukti. Cara koreksinya sama dengan yang sudah diuji.
-- Perbaikan setelah TASK-081 di laptop PO. Ujinya baru dijalankan di mesin cloud.
+- Dua perbaikan waktu setelah TASK-083 di laptop PO. Ujinya baru dijalankan di mesin cloud.
 - Giliran titipan menurut jawaban OQ-167.
 - Cerita yang ditarik atau ditambahkan saat urutan berjalan.
 - Pencocokan malam yang memakai riwayat padat, dan ukuran pada pola main yang sebenarnya.

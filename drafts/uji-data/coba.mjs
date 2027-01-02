@@ -190,24 +190,63 @@ await done('jenis uang baru')
   await late(); v = (await a.errandOf(pool, p)).profession; [m] = await makers(v); await get(m, 10 + v, 2); assert.equal((await a.handIn(pool, p, 4, { kind: 10 + v })).code, 34)
   assert.equal(ok(await all(Array.from({ length: 5 }, () => a.handIn(pool, p, 101, { kind: 10 + v })))), 1); assert.equal(await lv(101), 1); assert.equal((await a.collect(pool, p, 101)).code, 34)
   await late(); v = (await a.errandOf(pool, p)).profession; [m] = await makers(v); await get(m, 10 + v, 2); await q('update collectible set level=20 where player_id=$1 and item=101', [p])
-  assert.equal((await a.handIn(pool, p, 101, { kind: 10 + v })).code, 18); assert.ok((await a.handIn(pool, p, 102, { kind: 10 + v })).ok)
+  assert.equal((await a.handIn(pool, p, 101, { kind: 10 + v })).code, 18); assert.equal((await a.handIn(pool, p, null, { kind: 10 + v })).code, 34); assert.ok((await a.handIn(pool, p, 102, { kind: 10 + v })).ok)
+  // semua set penuh: hanya EXP, koleksi tidak berubah (CR-025)
+  await late(); v = (await a.errandOf(pool, p)).profession; [m] = await makers(v); await get(m, 10 + v, 2); await q('insert into collectible select $1,i,20 from unnest($2::int[]) i on conflict(player_id,item) do update set level=20', [p, a.OLD])
+  const col = () => q('select * from collectible where player_id=$1 order by item', [p]), xp = async () => (await q('select exp from player where id=$1', [p]))[0].exp, c1 = await col(), e1 = await xp()
+  assert.equal((await a.handIn(pool, p, 102, { kind: 10 + v })).code, 18); assert.ok((await a.handIn(pool, p, null, { kind: 10 + v })).ok); assert.deepEqual(await col(), c1); assert.equal(await xp(), e1 + 100)
 }
 await done('titipan, bekal dan koleksi')
+// 9a. dua celah waktu dari TASK-083: jeda yang belum tersimpan, dan permintaan yang terbit setelah waktu aksi
+{
+  const p = 59, wk = (await q("select start::text s from week limit 1"))[0].s, put = `insert into onee_quest(opened_at,due_at,reward_coins,action_id,week_start,goal_qty,quota)`
+  const quest = async (from, to) => (await q(`${put} values(clock_timestamp()+$1::interval,clock_timestamp()+$2::interval,7,1,$3,50,5) returning id`, [from, to, wk]))[0].id
+  const prog = async i => (await q('select progress n from onee_quest_player where quest_id=$1 and player_id=$2', [i, p]))[0]?.n ?? 0
+  const beatAt = t => q('update heartbeat set seen_at=clock_timestamp()-$1::interval', [t]), tidy = () => q('update onee_quest set state=3,closed_action_id=1 where state=0')
+  await tidy(); const mine = await quest('-3 hours', '-5 seconds'), other = await quest('-1 hour', '5 hours')
+  await beatAt('1 second'); assert.equal((await a.choose(pool, p, mine)).code, 28)
+  // sinyal terakhir 10 menit lalu, jeda belum tersimpan: tenggat dinilai pada sinyal itu
+  await beatAt('10 minutes'); assert.ok((await a.choose(pool, p, mine)).ok); assert.ok((await a.craft(pool, p, null, 1)).ok); assert.deepEqual([await prog(mine), await prog(other)], [1, 0])
+  // bot sedang menyimpan jeda: pekerjaan dan pilihan menunggu, lalu membaca jeda itu
+  for (let i = 0; i < 20; i++) {
+    await q('delete from pause'); await beatAt('10 minutes'); await q('update onee_quest set due_at=clock_timestamp()-interval \'5 seconds\' where id=$1', [mine])
+    const c = await pool.connect(); await c.query('begin'); await c.query('select pg_advisory_xact_lock(2)')
+    await c.query("insert into pause(from_at,until_at,feature,cause) select seen_at,clock_timestamp(),0,3 from heartbeat"); await c.query('update heartbeat set seen_at=clock_timestamp()')
+    let free = false; const r = all([a.choose(pool, p, mine), a.craft(pool, p, null, 1)]).then(x => { assert.ok(free); return x })
+    await new Promise(r => setTimeout(r, 30)); free = true; await c.query('commit'); c.release()
+    assert.ok((await r).every(x => x.ok)); assert.deepEqual([await prog(mine), await prog(other)], [i + 2, 0])
+  }
+  await q('delete from pause'); await beatAt('0 seconds'); await tidy()
+  // permintaan terbit di antara pengambilan waktu dan pembacaan daftar
+  const base = await quest('-1 hour', '5 hours'), fresh = 900000
+  const during = fn => ({ async connect() { const c = await pool.connect(); return { release: () => c.release(), async query(t, v) { if (typeof t === 'string' && t.startsWith(a.JOBS)) await fn(); return c.query(t, v) } } } })
+  const publish = id => () => q(`insert into onee_quest(id,opened_at,due_at,reward_coins,action_id,week_start,goal_qty,quota) overriding system value values($1,clock_timestamp(),clock_timestamp()+interval '1 hour',7,1,$2,9,5)`, [id, wk])
+  assert.ok((await a.craft(during(publish(fresh)), p, null, 1)).ok); assert.deepEqual([await prog(base), await prog(fresh)], [1, 0])
+  assert.equal((await a.choose(during(publish(fresh + 1)), p, fresh + 1)).code, 28); assert.ok((await a.choose(pool, p, fresh + 1)).ok); await q('update player set quest_pick=null where id=$1', [p]); await tidy()
+}
+await done('waktu pilihan permintaan')
 // 9b. CR-023: satu pekerjaan untuk satu permintaan, alat belum terpakai, nilai tengah dan label Toko
 {
   const p = 60, wk = (await q("select start::text s from week limit 1"))[0].s
   const quest = async (hours, goal, kind = null, quota = 5) => (await q("insert into onee_quest(opened_at,due_at,reward_coins,action_id,week_start,goal_qty,quota,goal_kind) values(now(),now()+$1*interval '1 hour',7,1,$2,$3,$4,$5) returning id", [hours, wk, goal, quota, kind]))[0].id
   const prog = async (...ids) => Promise.all(ids.map(async i => (await q('select progress n from onee_quest_player where quest_id=$1 and player_id=$2', [i, p]))[0]?.n ?? 0))
+  await q('update heartbeat set seen_at=clock_timestamp()')
   await q("update onee_quest set state=3,closed_action_id=1 where state=0")
   const late = await quest(9, 3), soon = await quest(2, 2), goods = await quest(1, 1, 1), gone = await quest(1, 9); await q("update onee_quest set opened_at=now()-interval '3 hours',due_at=now()-interval '1 second' where id=$1", [gone])
   const r = await all(Array.from({ length: 5 }, () => a.craft(pool, p, null, 1, 's:job1'))); assert.equal(ok(r), 1); assert.deepEqual(await prog(late, soon, goods, gone), [0, 1, 0, 0])
   assert.equal((await q("select ref from activity where player_id=$1 and command=2 and result=0 order by id desc limit 1", [p]))[0].ref, soon)
-  await a.craft(pool, p, null, 1, undefined, late); assert.deepEqual(await prog(late, soon), [1, 1]); assert.equal((await a.craft(pool, p, null, 1, undefined, goods)).code, 28)
-  assert.equal((await a.fulfil(pool, p, soon)).code, 11); await a.craft(pool, p, null, 1); await a.craft(pool, p, null, 1); assert.deepEqual(await prog(late, soon), [2, 2])
+  // pilihan bertahan pada beberapa pekerjaan sampai diganti, terpenuhi atau ditutup. Setelah itu kembali ke urutan biasa (CR-025)
+  const job = () => a.craft(pool, p, null, 1), pick = async () => (await q('select quest_pick n from player where id=$1', [p]))[0].n
+  assert.ok((await a.choose(pool, p, late)).ok); await job(); for (const bad of [goods, gone, 0]) assert.equal((await a.choose(pool, p, bad)).code, 28)
+  assert.equal(await pick(), late); assert.equal((await a.fulfil(pool, p, soon)).code, 11); await job(); assert.deepEqual(await prog(late, soon), [2, 1])
+  const shut = await quest(8, 9); assert.ok((await a.choose(pool, p, shut)).ok); await job(); await job(); assert.deepEqual(await prog(late, soon, shut), [2, 1, 2])
+  await q('update onee_quest set state=3,closed_action_id=1 where id=$1', [shut]); await job(); assert.deepEqual(await prog(late, soon, shut), [2, 2, 2])
+  assert.equal((await a.choose(pool, p, soon)).code, 28); assert.ok((await a.choose(pool, p, late)).ok); await job(); const next = await quest(9, 9); await job(); assert.deepEqual(await prog(late, next), [3, 1])
+  assert.ok((await a.fulfil(pool, p, late)).ok)
   const coins = async () => (await q('select coins c from player where id=$1', [p]))[0].c, c0 = await coins()
   assert.equal(ok(await all(Array.from({ length: 5 }, () => a.fulfil(pool, p, soon)))), 1); assert.equal(await coins(), c0 + 7); assert.equal((await a.fulfil(pool, p, gone)).code, 15)
   // satu tempat tersisa diperebutkan delapan pemain
-  const last = await quest(5, 1, null, 1); for (let i = 61; i < 69; i++) await a.craft(pool, i, null, 1, undefined, last)
+  const last = await quest(5, 1, null, 1); for (let i = 61; i < 69; i++) { assert.ok((await a.choose(pool, i, last)).ok); await a.craft(pool, i, null, 1) }
   assert.equal(ok(await all(Array.from({ length: 8 }, (_, i) => a.fulfil(pool, 61 + i, last)))), 1)
   // alat terpakai ditolak tanpa efek, alat baru diterima
   const tool = await quest(5, 1, 4), { unit: old } = await a.forge(pool, p, 4); await q('update unit set locked=true where owner_id=$1 and id<>$2', [p, old]); await a.craft(pool, p, null, 1); await q('update unit set locked=false where owner_id=$1', [p])
