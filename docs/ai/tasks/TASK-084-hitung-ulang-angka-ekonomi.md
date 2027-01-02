@@ -101,7 +101,7 @@ Diterima. `gate5/hitung.mjs` memberi hasil identik di mesin cloud. Claude mengul
 
 - ECO-021: pembaginya uang baru per pekan pada OS-ECO-002 §4.1, sehingga porsinya sekitar 6%.
 - Energi akhir pekan: aturannya tetap tanpa batas harian (OS-ECO-002 §2). Simulasinya menjadi kondisi sebelum Gate 6.
-- Harga Toko: batas bawah termasuk harga dasar (OS-ECO-001 §4), menunggu persetujuan PO pada Gate 5.
+- Harga Toko: batas bawah termasuk harga dasar (OS-ECO-001 §4), disetujui PO pada Gate 5 (2027-01-02 15:24).
 - ECO-205: kurang dari 2 pemain selalu bermasalah.
 
 Taksiran lama di OS-ECO-002 §3 dan perkiraan lama pindah profesi dibiarkan karena tidak menentukan hasil.

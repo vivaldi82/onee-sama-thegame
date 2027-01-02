@@ -53,7 +53,7 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-016 | `AMBANG_BIAYA` | 115% | Tidak dipakai lagi. Draf kedua CR-021 memakai potongan dan upah tetap |
 | ECO-017 | `BIAYA_PINDAH` | 200, pembanding 400 | A. Sekitar satu sampai dua minggu upah |
 | ECO-018 | `HARGA_KOSMETIK` | 100, 200, 400, 800, 1.600, 3.200 dan 6.400, di samping 200, 500 dan 1.000 dari TASK-070 | A, CR-021 GAME-715, TASK-077 |
-| ECO-019 | `HARGA_SISTEM` | Dua kali harga dasar pada §4. Untuk bahan dasar 40 RC (hasil 3 per resep) dan 60 RC (hasil 2) | Pengali: PO, OQ-097, CR-024. Harga terendah: A, sama dengan TASK-077 |
+| ECO-019 | `HARGA_SISTEM` | Dua kali harga dasar pada §4. Untuk bahan dasar 40 RC (hasil 3 per resep) dan 60 RC (hasil 2) | Pengali: PO, OQ-097, CR-024. Harga terendah: sama dengan TASK-077, disetujui PO 2027-01-02 15:24 |
 | ECO-020 | `JATAH_BELI_SISTEM` | 3 unit per hari, pembanding 1 | A |
 | ECO-021 | `ANGGARAN_ONEE_SAMA` | 500 per minggu untuk 50 pemain aktif, pembanding 1.000 | A. Sekitar 6% uang baru mingguan: 10 dari 167 RC per pemain (OS-ECO-002 §4.1) |
 | ECO-022 | `JUMLAH_ACUAN` dan caranya | Nilai tengah harga satuan 20 penjualan terakhir | A. OQ-120, TASK-071, CR-023 |

@@ -2,6 +2,8 @@
 
 Ditinjau Claude pada 2027-01-02 di sesi terpisah dari penulisan (RULEBOOK §8), mulai dari commit `f572866`. Codex menghitung ulang angka ekonomi lewat [TASK-084](../ai/tasks/TASK-084-hitung-ulang-angka-ekonomi.md). Tinjauan ini adalah masukan. Keputusan gate milik PO.
 
+**Keputusan PO, 2027-01-02 15:24 (UTC+9): GO WITH CONDITIONS.** PO memilih "Sahkan dengan syarat". Lihat [Gate Log](../00-project/OS-GATE-001_Gate-Log.md). Isi di bawah adalah keadaan sebelum keputusan itu.
+
 Gate 5 menutup Phase 6 dan Phase 7 sekaligus. Dokumennya dinilai pada versi Review 0.9.n dan baru menjadi 1.0 saat Gate 6 ditutup (Playbook §3.2).
 
 ## Hasil

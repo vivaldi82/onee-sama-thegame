@@ -6,7 +6,7 @@
 | Status | Aktif |
 | Owner | Vivaldi (Product Owner) |
 | Created | 2026-12-21 |
-| Last Updated | 2026-12-31 |
+| Last Updated | 2027-01-02 |
 | Approved By | — |
 | Related ADR | — |
 | Related CR | — |
@@ -15,6 +15,28 @@
 # Gate Log
 
 Format mengikuti OS-PLAYBOOK-001 v2.3 §12.1. Entri hanya ditambah, terbaru di paling atas.
+
+## G5: penutupan Phase 6 dan Phase 7
+
+| Field | Nilai |
+|---|---|
+| Gate | G5 |
+| Tanggal | 2027-01-02 |
+| Fase Tercakup | Phase 6, Phase 7 |
+| Status | GO WITH CONDITIONS |
+| Deliverables | Versi Review yang dinilai: OS-DOM-001 0.9.3, OS-ERD-001 0.9.5, OS-DB-001 0.9.7, OS-DB-002 0.9.7, OS-DB-003 0.9, OS-DB-004 0.9.5, OS-ECO-001 0.9.1, OS-ECO-002 0.9.1, OS-ECO-003 0.9.7, OS-ECO-004 0.9.3. Status tetap Review sampai Gate 6 ditutup |
+| Conditions | OQ-003 (tujuan dan angka gambling): PO, sebelum gambling dirancang atau dikerjakan. `PELUANG_MUTU` (ECO-036), energi yang ditumpuk pada akhir pekan dan penawaran yang kedaluwarsa diuji di simulasi: Codex, sebelum Gate 6. Dua perbaikan waktu setelah TASK-083 dan batas tunggu sinyal 2 detik diuji di laptop PO: Codex, sebelum Gate 6. Praktik, ujian, bengkel, penangguhan keempat, hadiah barang permintaan Onee-sama dan pencocokan malam diuji pada skema: Codex, sebelum irisan terkait dinyatakan selesai. Minat belanja setelah level 50 diukur: Claude melaporkan dan PO memutuskan, selama uji pemain sebelum rilis publik. OQ-167: PO, sebelum Gate 7 |
+| Open Questions | Blocking terbuka dengan jadwal: OQ-003, OQ-009a, OQ-009b, OQ-010. Non-blocking: OQ-011, 023, 024, 081, 084, 098, 114, 115, 126, 128, 144 sampai 150, 167 |
+| Jeda Tinjau | Aturan dan angka terakhir berubah 2027-01-01, ditinjau 2027-01-02 di sesi lain. Jeda satu hari §12.2 tidak dipenuhi untuk perbaikan dokumen yang ditulis pada hari penilaian. PO meminta pengesahan dipercepat (2026-12-31 15:11), dan kartu Gate 5 menyebutnya |
+| Approved By | Vivaldi (Product Owner), 2027-01-02 15:24 (UTC+9) |
+
+Catatan:
+- PO memilih "Sahkan dengan syarat". Pilihan itu juga menyetujui Migration Strategy, harga bahan dasar di Toko (40 dan 60 RC) dan penggabungan ke `main`.
+- Uang masuk melebihi uang keluar pada ketiga profil bila modal pemain baru dihitung. Mitigasinya Toko Onee-sama, batas OQ-162, pemantauan OS-ECO-004 dan prosedur OS-ECO-001 §5.
+- Simulasi lulus OQ-166 di 77 sampai 80 dari 80 pasar, tetapi hanya 12 sampai 57 menurut tiga ukuran lama. Bila minat belanja turun separuh setelah level 50, hasilnya 67, di bawah batas 72.
+- Kondisi Gate 4 tentang uji beban pembukaan pekan dan kunci sinyal terpenuhi lewat TASK-065. Kondisi Gate 3 tentang OQ-012 dan OQ-022 ditutup PO pada 2026-12-31. Kondisi Gate 4 lainnya tetap berlaku.
+- Semua angka ekonomi tetap kandidat sampai diuji dengan pemain.
+- Rincian: `docs/06-economy/phase7-exit-review.md`. Codex menghitung ulang angkanya (TASK-084). Pemeriksaan AI adalah masukan; keputusan oleh PO.
 
 ## G4: penutupan Phase 5
 
