@@ -47,13 +47,13 @@ Kolom Dasar memakai tiga label. **PO** sudah diputuskan. **S** berasal dari simu
 | ECO-010 | `UPAH_PER_ENERGI` Beginner / Intermediate | 10 / 15, pembanding 10 / 20 | S untuk 10 / 20. A untuk 15. Harus di bawah hasil bersih produksi (GAME-062) |
 | ECO-011 | `HADIAH_QUEST` | 200, pembanding 100, 400 dan 3.000 | A. Cukup untuk satu resep lintas profesi: dua sampai tiga bahan sekitar 44 dan sisa untuk alat termurah |
 | ECO-012 | `BAGIAN_LANGKAH` | 40% lalu 60% dari hadiah | S (120 dan 180) |
-| ECO-013 | `HADIAH_TUJUH_HARI` | Uang 20 per hari. Hari pertama alat sederhana, hari lain satu bahan dasar. Pembanding uang 50 | A. 50 berasal dari S |
+| ECO-013 | `HADIAH_TUJUH_HARI` | Uang 20 per hari. Hari pertama alat sederhana, atau satu bahan bagi Builder (GAME-702). Hari lain satu bahan dasar. Pembanding uang 50 | A. 50 berasal dari S |
 | ECO-014 | `BIAYA_PASAR` | 5% harga dibulatkan ke atas, tetap setiap pekan | Tetap: PO, OQ-163. Angka: A, TASK-077 |
 | ECO-015 | Acuan uang per pemain aktif | 1.000, pembanding 500 dan 2.000 | Tidak dipakai lagi. Draf kedua CR-021 memakai potongan dan upah tetap |
 | ECO-016 | `AMBANG_BIAYA` | 115% | Tidak dipakai lagi. Draf kedua CR-021 memakai potongan dan upah tetap |
 | ECO-017 | `BIAYA_PINDAH` | 200, pembanding 400 | A. Sekitar satu sampai dua minggu upah |
 | ECO-018 | `HARGA_KOSMETIK` | 100, 200, 400, 800, 1.600, 3.200 dan 6.400, di samping 200, 500 dan 1.000 dari TASK-070 | A, CR-021 GAME-715, TASK-077 |
-| ECO-019 | `HARGA_SISTEM` | Dua kali harga dasar biaya produksi barang yang sama | PO, OQ-097, CR-024 |
+| ECO-019 | `HARGA_SISTEM` | Dua kali harga dasar pada §4. Untuk bahan dasar 40 RC (hasil 3 per resep) dan 60 RC (hasil 2) | Pengali: PO, OQ-097, CR-024. Harga terendah: A, sama dengan TASK-077 |
 | ECO-020 | `JATAH_BELI_SISTEM` | 3 unit per hari, pembanding 1 | A |
 | ECO-021 | `ANGGARAN_ONEE_SAMA` | 500 per minggu untuk 50 pemain aktif, pembanding 1.000 | A. Sekitar 6% uang baru mingguan: 10 dari 167 RC per pemain (OS-ECO-002 §4.1) |
 | ECO-022 | `JUMLAH_ACUAN` dan caranya | Nilai tengah harga satuan 20 penjualan terakhir | A. OQ-120, TASK-071, CR-023 |
@@ -118,6 +118,17 @@ Waktu menuju level 50 dihitung dari pemain hari pertama yang bertahan dan tidak 
 
 Sasaran FR-072 untuk level 50 ialah 4 × 7 = 28 hari, dan pemain reguler tepat mencapainya. Level 25 di sini lebih cepat sehari daripada hitungan porsi quest karena pemain yang pindah profesi atau berhenti tidak ikut dihitung.
 
+Nilai harapan untuk sistem berbasis peluang, dihitung Codex (TASK-084):
+
+| Sistem | Rata-rata |
+|---|---|
+| Cerita kerja, pilihan aman | Bonus 1 |
+| Cerita kerja, pilihan berisiko | Bonus 1,05 tanpa kit, 1,65 atau 2,40 dengan kit menurut petunjuk |
+| Umur alat dasar dan lintas profesi | 10 pemakaian |
+| Umur alat lanjutan tingkat 1 | 10,28 pemakaian menurut ECO-036 |
+
+Pilihan berisiko selalu sedikit lebih baik dalam rata-rata EXP. Dengan kit, pilihan aman memberi lebih banyak bahan: 2 dibanding 1,1 atau 1,6. Semua simulasi memakai umur alat 10 pada setiap tahap.
+
 Dua pemeriksaan yang diminta OS-MVP-001 §3:
 
 - Kesepuluh jalur dapat dibuka. Resep dasar dan lintas profesi tersedia sejak level 1, resep ujian pada level 25, dan resep lanjutan tingkat 1 setelah lulus sampai level 50 (ECO-060).
@@ -129,7 +140,9 @@ Gate 3 meminta dampak umur alat tanpa perbaikan disimulasikan. Semua uji Phase 7
 
 ## 4. Model harga
 
-Harga dasar biaya produksi per unit = (biaya bahan + bagian harga alat yang terpakai + energi × upah tingkat itu) ÷ jumlah hasil, lalu ditambah potongan. Harga ini dipakai untuk memeriksa simulasi, `HARGA_ACUAN` dan `HARGA_SISTEM`. Pemain tetap bebas memasang harga lain.
+Harga dasar biaya produksi per unit = (biaya bahan + bagian harga alat yang terpakai + energi × upah tingkat itu) ÷ jumlah hasil, lalu ditambah potongan. Untuk bahan tahap dasar, harga dasar paling rendah 20 RC bila resep menghasilkan 3 unit dan 30 RC bila menghasilkan 2 unit. Simulasi memakai batas itu sebagai harga jual awal pemain. Tanpa batas ini rumus hanya memberi 7 dan 9 RC, sehingga Toko menjual seharga 14 dan 18 RC, lebih murah daripada pemain. Itu bertentangan dengan GAME-539. Saat belanja melemah, harga semurah itu juga menurunkan hasil uji dari 67 menjadi 51 dari 80 pasar karena jarak pendapatan antarprofesi melebar.
+
+Harga ini dipakai untuk memeriksa simulasi, `HARGA_ACUAN` dan `HARGA_SISTEM`. Pemain tetap bebas memasang harga lain.
 
 Produksi harus menghasilkan lebih banyak daripada `work` dengan energi yang sama (GAME-062). Bila tidak, pemain memilih mencetak uang dan pasar kosong.
 
@@ -147,7 +160,7 @@ Saldo tidak direset setelah permainan dibuka. Bila simulasi menunjukkan perlu di
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
-| 0.9.1 | 2027-01-02 | Tinjauan Gate 5. `LEVEL_RESEP` (ECO-060), waktu ke level 50, pemeriksaan FR-055 dan umur alat ditulis. Porsi anggaran Onee-sama diperbaiki dari 10% menjadi 6%. Tidak ada kandidat lama yang berubah |
+| 0.9.1 | 2027-01-02 | Tinjauan Gate 5. `LEVEL_RESEP` (ECO-060), waktu ke level 50, nilai harapan, harga dasar terendah bahan (§4), pemeriksaan FR-055 dan umur alat ditulis. Porsi anggaran Onee-sama diperbaiki dari 10% menjadi 6%. Harga Toko kini ditulis seperti yang diuji, dan kandidat lain tetap |
 | 0.9 | 2027-01-01 | Siap ditinjau untuk Gate 5. Pembanding `TOLERANSI_PENDAPATAN` diputuskan PO (OQ-082) |
 | 0.8.6 | 2027-01-01 | CR-024. Kandidat EXP quest harian naik dari 200 menjadi 400 |
 | 0.8.5 | 2027-01-01 | CR-022, CR-023 dan OQ-162 diputuskan PO |

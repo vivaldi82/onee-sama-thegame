@@ -104,6 +104,8 @@ Bila hanya 70% pemain berbelanja dan minatnya separuh setelah level 50, angkanya
 
 **Uang masuk melebihi uang keluar pada ketiga profil bila modal pemain baru dihitung.** Playbook Phase 7 §P meminta mitigasi untuk keadaan ini. Selisihnya mengisi saldo yang mulai dari nol. Saldo rata-rata hari 180 hanya 1,03 sampai 1,05 kali hari 60 pada keempat skenario wajib TASK-077, dan 1,14 kali pada skenario belanja terlemah. Penahannya ialah Toko Onee-sama, yang bersifat sukarela. Karena itu OS-ECO-004 memantau perbandingan ini dan OS-ECO-001 §5 mengatur penyesuaiannya. Batas yang diterima PO ada di OQ-162. Kecukupannya dinilai PO di Gate 5.
 
+Dengan EXP quest harian 400 (TASK-084) rasionya tetap 86%, 92% dan 97%, atau 102%, 103% dan 106% tanpa modal pemain baru. Pada keadaan belanja terlemah menjadi 84%, 91% dan 96%, atau 98%, 101% dan 104%.
+
 ## 4.3 Sebaran uang
 
 Saldo per pemain aktif dalam RC, rentang empat skenario wajib dengan EXP quest harian 400 ([cara hitung](../../drafts/simulasi-ekonomi/quest-utama/README.md)).
@@ -138,7 +140,7 @@ TASK-071 tidak menemukan jalur yang menghasilkan uang tanpa batas. Kolom Hasil m
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
-| 0.9.1 | 2027-01-02 | Tinjauan Gate 5. Hitungan lama ditandai sebagai riwayat dan arus harian ditambahkan |
+| 0.9.1 | 2027-01-02 | Tinjauan Gate 5. Hitungan lama ditandai sebagai riwayat dan arus harian serta rasio dengan EXP quest harian 400 ditambahkan |
 | 0.9 | 2027-01-01 | Sebaran uang pada hari 30, 90 dan 180. Siap ditinjau untuk Gate 5 |
 | 0.7 | 2027-01-01 | CR-023 dan OQ-162 diputuskan PO |
 | 0.6 | 2027-01-01 | Perbandingan per profil (§4.2) dan hasil TASK-071 |

@@ -94,3 +94,14 @@ Baca hanya ini. Jangan membaca seluruh GDD, SRS atau log HANDOFF.
 - Berkas yang diubah Codex — brief ini dan [skrip](../../../drafts/simulasi-ekonomi/gate5/hitung.mjs) serta [hasil](../../../drafts/simulasi-ekonomi/gate5/hasil.json). Dari `drafts/simulasi-ekonomi/`, dua eksekusi `node gate5/hitung.mjs` memberi SHA-256 identik `101c62b582cf28d88856dbd6a86e0d4cb1c5ddd47fce5f7642e135c54a6e9d00`.
 - OPEN QUESTION — Pembagi apa yang dipakai untuk 10% ECO-021, berapa batas energi akhir pekan dan apakah batas bawah harga Toko termasuk biaya dasar? Ketiganya memengaruhi perbandingan arus. Untuk ECO-205, status mana yang berlaku saat batas bertumpang tindih?
 - Batas — Sebaran perilaku sintetis. Angka historis OS-ECO-003 §§1–5 sebelum TASK-077 dan uji terpisah CR-022/023 hanya dapat dicocokkan antardokumen atau secara aritmetis karena sumber ujinya di luar brief. Claude menangani tinjauan aturan dan HANDOFF. Tidak ada penilaian Gate 5.
+
+## Tinjauan Claude, 2027-01-02
+
+Diterima. `gate5/hitung.mjs` memberi hasil identik di mesin cloud. Claude mengulang minat yang turun separuh dengan dua kelompok benih lain (69 dan 75 dari 80), menguji harga Toko tanpa batas bawah, lalu menerapkan temuan yang memengaruhi penilaian. Jawaban atas pertanyaan di atas:
+
+- ECO-021: pembaginya uang baru per pekan pada OS-ECO-002 §4.1, sehingga porsinya sekitar 6%.
+- Energi akhir pekan: aturannya tetap tanpa batas harian (OS-ECO-002 §2). Simulasinya menjadi kondisi sebelum Gate 6.
+- Harga Toko: batas bawah termasuk harga dasar (OS-ECO-001 §4), menunggu persetujuan PO pada Gate 5.
+- ECO-205: kurang dari 2 pemain selalu bermasalah.
+
+Taksiran lama di OS-ECO-002 §3 dan perkiraan lama pindah profesi dibiarkan karena tidak menentukan hasil.

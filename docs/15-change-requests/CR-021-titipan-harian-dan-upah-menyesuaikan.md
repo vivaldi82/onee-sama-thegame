@@ -90,6 +90,8 @@ Draf ini tidak lulus menurut ketiga cara lama. Saldo terendah per akun profesi 0
 
 Pada [benih lain](../ai/tasks/TASK-077-uji-toko-onee-sama.md), rancangan tetap lulus bila hanya peserta belanja yang turun ke 80% atau hanya minat yang turun separuh.
 
+**Koreksi 2027-01-02 (TASK-084).** Bagian kedua tidak berlaku umum. Dengan EXP quest harian 400, minat yang turun separuh meluluskan 211 dari 240 pasar, di bawah batas setara 216. Lihat OS-ECO-003 §5.
+
 Bagian berikut mencatat uji draf pertama.
 
 ## Hasil penyaringan

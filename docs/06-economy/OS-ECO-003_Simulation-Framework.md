@@ -142,11 +142,29 @@ Lulus bila sedikitnya 72 dari 80 pasar memenuhi syarat per pasar dan kedua syara
 | Praktik demi keuntungan sendiri | 43 | 52 | 14 | 78 |
 | Praktik itu dan termurah | 49 | 59 | 13 | 79 |
 
-Menurut ketiga cara lama rancangan ini tidak lulus. Bila hanya 80% pemain berbelanja dan minat turun separuh setelah level 50, 59 pasar lulus. Rancangan tahan terhadap salah satu keadaan itu, tetapi tidak terhadap keduanya sekaligus.
+Menurut ketiga cara lama rancangan ini tidak lulus. Bila hanya 80% pemain berbelanja dan minat turun separuh setelah level 50, 59 pasar lulus. Uji ulang dengan EXP quest harian 400 ada di bagian Belanja lemah di bawah.
 
 ### Porsi quest dan EXP quest harian 400
 
-[Hitungan Claude](../../drafts/simulasi-ekonomi/quest-utama/README.md) menemukan bahwa quest hanya memberi 30% EXP profesi pada calon TASK-077, di bawah batas 40% dari PO (OQ-087). Dengan EXP quest harian 400 porsinya 40,6% sampai 40,9%. Keempat skenario lulus OQ-166 di 77 sampai 79 pasar, dan 79 sampai 80 pada benih baru. Menurut cara lama / gabungan / OQ-164, rentangnya 27–39 / 46–57 / 12–20. Skenario belanja lemah belum diulang dengan nilai ini.
+[Hitungan Claude](../../drafts/simulasi-ekonomi/quest-utama/README.md) menemukan bahwa quest hanya memberi 30% EXP profesi pada calon TASK-077, di bawah batas 40% dari PO (OQ-087). Dengan EXP quest harian 400 porsinya 40,6% sampai 40,9%. Keempat skenario lulus OQ-166 di 77 sampai 79 pasar, dan 79 sampai 80 pada benih baru. Menurut cara lama / gabungan / OQ-164, rentangnya 27–39 / 46–57 / 12–20.
+
+### Belanja lemah dengan EXP quest harian 400
+
+Codex menguji lima keadaan dengan benih beku ([TASK-084](../ai/tasks/TASK-084-hitung-ulang-angka-ekonomi.md)). Batas OQ-166 ialah 72 dari 80 pasar.
+
+| Keadaan | Lama | Gabungan | OQ-164 | OQ-166 | Saldo hari 180 ÷ 60 | Uang di 10% teratas |
+|---|---:|---:|---:|---:|---:|---:|
+| Acuan, 90% berbelanja | 27 | 46 | 12 | 77 | 1,06 | 21,6% |
+| 80% berbelanja | 19 | 34 | 11 | 75 | 1,06 | 23,4% |
+| Minat turun separuh setelah level 50 | 19 | 47 | 12 | 67 | 1,09 | 22,3% |
+| Keduanya | 17 | 37 | 5 | 68 | 1,10 | 24,4% |
+| 70% berbelanja dan minat turun separuh | 7 | 25 | 4 | 60 | 1,11 | 25,8% |
+
+Claude mengulang dua keadaan dengan benih lain. Pada 80% berbelanja, 73 pasar lulus. Pada minat yang turun separuh, 69 dan 75 pasar lulus, sehingga gabungan ketiga kelompok benih 211 dari 240 dengan batas setara 216. Bila minat turun ke 0,7 pada benih beku, 78 pasar lulus ([skrip](../../drafts/simulasi-ekonomi/gate5/ulang-claude.mjs)).
+
+Jadi rancangan tahan bila lebih sedikit pemain berbelanja, tetapi sedikit di bawah batas bila minat turun separuh. Pernyataan lama bahwa rancangan tahan terhadap masing-masing keadaan berasal dari benih lain dengan EXP 200 dan tidak berlaku umum. Kegagalannya berupa saldo yang naik lebih dari 1,2 kali dan jarak pendapatan antarprofesi. Pendatang hari 90 juga memerlukan 11 hari ke level 25, di atas batas 10,5.
+
+Yang belum diuji: energi yang disimpan lalu dihabiskan pada akhir pekan, penawaran yang benar-benar kedaluwarsa setelah 72 jam, dan pembelian Toko lebih dari satu unit sehari.
 
 Syarat selisih pendapatan di uji memakai pendapatan rata-rata. Terhadap upah rata-rata, hanya 4 dari 320 pasar TASK-077 yang lulus batas 30%. PO memilih pendapatan rata-rata pada 2027-01-01 21:01 (OQ-082), dan menurut ukuran itu semua 320 pasar lulus.
 
@@ -166,7 +184,7 @@ Perilaku dalam simulasi bersifat buatan. Hasilnya menyaring rancangan yang buruk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
-| 0.9.7 | 2027-01-02 | Tinjauan Gate 5. Pembanding selisih pendapatan di §4 disamakan dengan OQ-082, dan status menjadi Review |
+| 0.9.7 | 2027-01-02 | Tinjauan Gate 5. Pembanding selisih pendapatan di §4 disamakan dengan OQ-082, dan status menjadi Review. Hasil belanja lemah dari TASK-084, yang membatalkan pernyataan bahwa rancangan tahan bila minat turun separuh |
 | 0.9.6 | 2027-01-01 | Keputusan PO atas OQ-082 |
 | 0.9.5 | 2027-01-01 | Porsi quest dan pembanding selisih pendapatan |
 | 0.9.4 | 2027-01-01 | Batas pemusatan uang dari PO (OQ-162) |

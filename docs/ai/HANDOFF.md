@@ -8,7 +8,8 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 
 ## Keadaan saat ini
 
-- Terakhir diperbarui: 2027-01-01 oleh Claude
+- Terakhir diperbarui: 2027-01-02 oleh Claude
+- **Gate 5 menunggu keputusan PO.** Claude membaca ulang Phase 6 dan 7 di sesi terpisah, Codex menghitung ulang angkanya ([TASK-084](tasks/TASK-084-hitung-ulang-angka-ekonomi.md)). [Tinjauan](../06-economy/phase7-exit-review.md) menyarankan GO WITH CONDITIONS. Hasilnya di cabang `claude/phase7-gate5`, belum di `main`: OS-ECO-001 dan OS-ECO-002 0.9.1, OS-ECO-003 0.9.7 (Review), OS-ECO-004 0.9.3. Minat belanja yang turun separuh setelah level 50 hanya meluluskan 67 dari 80 pasar.
 - **CR-021 disetujui PO pada 2027-01-01 14:26 dan diterapkan. Draf Phase 7 masuk `main`.** [CR-021](../15-change-requests/CR-021-titipan-harian-dan-upah-menyesuaikan.md) menetapkan potongan pasar yang sama setiap pekan, upah penuh, titipan harian dan Toko Onee-sama. Versi dokumennya ada di butir CR-023. Draf ekonomi ada di [`docs/06-economy/`](../06-economy/OS-ECO-001_Economy-Design-Document.md). Semua angkanya kandidat uji. [TASK-077](tasks/TASK-077-uji-toko-onee-sama.md) lulus menurut OQ-166 dengan 75 sampai 79 dari 80 pasar, tetapi hanya 12 sampai 59 menurut ketiga cara lama. Rangkaian uji sebelumnya ada di OS-ECO-003. PO tidak mau upah turun atau potongan naik (10:35). Skema dan tarif pekan sudah disesuaikan di Phase 6. Yang menyusul: `docs/09-ux/`.
 - **CR-022 disetujui PO pada 2027-01-01 17:28, pilihan A, dan diterapkan di `main`.** [CR-022](../15-change-requests/CR-022-deteksi-dan-sanksi-akun-ganda.md) memberi Owner daftar dugaan akun ganda beserta buktinya. Akun pemasok yang terbukti diblokir permanen, akun utama dibekukan 1, 7 lalu 30 hari. Sistem tidak menjatuhkan sanksi sendiri. OQ-030 ditutup. Versi dokumennya ada di butir CR-023. Dasarnya [TASK-078](tasks/TASK-078-uji-deteksi-akun-ganda.md) dan [TASK-080](tasks/TASK-080-uji-ulang-deteksi-keluarga.md). Ambang yang dipakai saat rilis tidak boleh masuk repositori. Yang menyusul: `docs/05-database/` (kasus dugaan dan pembacaan riwayat) serta `docs/09-ux/` (halaman dugaan, banding atas blokir permanen).
 - **CR-024 disetujui PO pada 2027-01-01 17:34 dan diterapkan di `main`. OQ-082 diputuskan pukul 21:01 dan diterapkan di `main`.** [CR-024](../15-change-requests/CR-024-ukuran-quest-toko-dan-koleksi.md) menetapkan quest harian dan titipan sedikitnya 40% EXP profesi, harga Toko dua kali harga dasar dan pilihan set lama saat koleksi penuh. Kandidat EXP quest harian naik dari 200 menjadi 400. Selisih pendapatan antarprofesi paling banyak 30% dari pendapatan bersih rata-rata (OQ-082). [CR-025](../15-change-requests/CR-025-pilihan-permintaan-dan-koleksi-penuh.md) disetujui PO pukul 21:07: pilihan permintaan berlaku sampai diganti, benda set lama boleh dibuka, dan titipan tetap memberi EXP saat koleksi penuh. GDD 1.15, Rule Index 1.14, SRS 1.12, RTM 1.11 (161 FR, 913 blok), OS-SRS-002 1.8, OS-MVP-001 1.8, OS-ECO-001 Review 0.9, OS-ECO-002 Review 0.9, OS-ECO-004 Review 0.9.2, OS-ECO-003 0.9.6. Keadaan menuju Gate 5 ada di [tinjauan Phase 7](../06-economy/phase7-exit-review.md).
@@ -64,6 +65,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Januari 2027](handoff-archive/2027-01.md) · [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2027-01-02 09:20 — Claude — Tinjauan Gate 5
+- Instruksi PO: tidak ada yang baru. Lanjutan dari "apakah proses pengesahan bisa kita percepat saja" (2026-12-31 15:11) dan "ok apa lagi yang bisa kita kerjakan" (2027-01-01 23:35).
+- Dikerjakan oleh Claude: mencocokkan syarat Phase 6 dan 7 dengan dokumennya, menghitung waktu ke level 50, mengulang hasil Codex dengan benih lain dan memperbaiki dokumen. Codex mengerjakan TASK-084 di laptop PO: hitung ulang semua angka dan uji belanja lemah.
+- Berkas berubah: OS-ECO-001 sampai OS-ECO-004, `phase7-exit-review.md`, CR-021 (koreksi), OS-OQ-001 (tenggat OQ-098, OQ-114, OQ-115), TASK-084, `drafts/simulasi-ekonomi/gate5/`, `drafts/simulasi-ekonomi/quest-utama/level50.mjs`, `docs/ai/HANDOFF.md`, di cabang `claude/phase7-gate5`.
+- Keputusan / OQ baru: tidak ada. Harga bahan di Toko (40 dan 60 RC) menunggu PO bersama Gate 5.
+- Berikutnya: PO memutuskan Gate 5 dan penggabungan ke `main`.
 
 ### 2027-01-01 22:26 — Claude — Pilihan permintaan masuk `main`
 - Instruksi PO: (22:26) memilih "Masukkan sekarang" pada kartu "Masukkan penyimpanan pilihan permintaan Onee-sama ke main?".
