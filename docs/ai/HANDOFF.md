@@ -57,7 +57,7 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 - Langkah berikutnya yang disarankan:
   1. Menuju Gate 6: Phase 8 (API dan integrasi) dan Phase 9 (keamanan, termasuk OQ-009a), serta kondisi Gate 5 yang dikerjakan Codex: peluang mutu alat, energi akhir pekan, penawaran kedaluwarsa dan uji ulang perbaikan waktu di laptop PO.
   2. Tampilan untuk CR-022 sampai CR-025 dan OQ-169 sudah ada di `docs/09-ux/` beserta kedua sketsanya, masih Draft. Yang tersisa: tinjauan di sesi terpisah dan percobaan di ponsel sungguhan.
-  3. UI kedua sketsa dipercantik bersama-sama nanti. CR-019 (hadiah tujuh hari di situs, OQ-138) belum ditulis.
+  3. UI kedua sketsa dipercantik bersama-sama nanti. [CR-019](../15-change-requests/CR-019-hadiah-tujuh-hari-di-dua-kanal.md) (hadiah tujuh hari di situs, OQ-138) menunggu PO.
   4. OQ-011 dan OQ-126 jatuh tempo sebelum Gate 7. Umur alat dan angka ekonomi menunggu Phase 7. Minat praktik perlu diuji dengan pemain.
   5. T3–T6 dari [TASK-034](tasks/TASK-034-review-cr-005.md#hasil) masih terbuka.
 
@@ -66,6 +66,13 @@ Simpan entri log ringkas. Bila log melewati sekitar 30 entri, pindahkan entri la
 ## Log
 
 [Arsip Januari 2027](handoff-archive/2027-01.md) · [Arsip Desember 2026](handoff-archive/2026-12.md)
+
+### 2027-01-02 15:32 — Claude — Usulan CR-019, hadiah tujuh hari di dua tempat
+- Instruksi PO: tidak ada yang baru. Koordinator meminta usulan ini ditulis dari keputusan OQ-138.
+- Dikerjakan oleh Claude: menulis CR-019. Codex tidak dilibatkan karena isinya satu kalimat aturan dan tiga kriteria dari keputusan yang sudah ada.
+- Berkas berubah: [CR-019](../15-change-requests/CR-019-hadiah-tujuh-hari-di-dua-kanal.md), `docs/ai/HANDOFF.md` di cabang `claude/cr-019-hadiah-tujuh-hari`.
+- Keputusan / OQ baru: tidak ada. CR-019 menunggu PO. GDD, SRS dan dokumen UX belum diubah.
+- Berikutnya: setelah disahkan, terapkan ke dokumen yang disebut di CR lalu gabungkan ke `main`.
 
 ### 2027-01-02 15:28 — Claude — Tampilan dan sketsa masuk `main`
 - Instruksi PO: (15:28) "ok merge ke main", atas permintaan izin menggabungkan halaman baru.
